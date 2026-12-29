@@ -87,32 +87,42 @@ def rescue_release():
                 "frozen": lock["frozen"],"primary": lock["primary"],"development": lock["development"],
                 "lock": hashlib.sha256((study/"freeze.json").read_bytes()).hexdigest()}
 
-def build(check=False, *, page=None):
-    panel=read("search-panel.html")
+
+def replace_slot(panel, marker, content):
+    """Require a unique insertion point before bundling each release component."""
+    require(panel.count(marker) == 1, f"Missing or duplicate panel placeholder {marker}")
+    return panel.replace(marker, content)
+
+
+def embed_planning(panel):
     rescue=json.dumps(rescue_release(),separators=(",",":")).replace("<","\\u003c")
-    panel=panel.replace("/*grid-rescue-data*/","window.GridRescue="+rescue+";")
+    panel = replace_slot(panel, "/*grid-rescue-data*/","window.GridRescue="+rescue+";")
     grid=json.dumps(grid_release(),separators=(",",":")).replace("<","\\u003c")
-    panel=panel.replace("/*grid-data*/","window.GridReplay="+grid+";")
+    panel = replace_slot(panel, "/*grid-data*/","window.GridReplay="+grid+";")
     measured=json.dumps(verifier_release(),separators=(",",":")).replace("<","\\u003c")
-    panel=panel.replace("/*verifier-run*/","window.VerifierRun="+measured+";")
+    panel = replace_slot(panel, "/*verifier-run*/","window.VerifierRun="+measured+";")
     local_queues=(ROOT/"local-queue-table.json").read_bytes()
     if hashlib.sha256(local_queues).hexdigest()!="c1bf309c0e29296fd1c404871d122496c8ac6b45330a649201c3786fb41c9a4a":
         raise ValueError("Changed team dispatch rules")
-    panel=panel.replace("/*local-queue-table*/","window.LocalQueueTable="+local_queues.decode().strip().replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*local-queue-table*/","window.LocalQueueTable="+local_queues.decode().strip().replace("<","\\u003c")+";")
     opinions=(ROOT/"opinion-records.json").read_bytes()
     if hashlib.sha256(opinions).hexdigest()!="a97bef4b6ae901d8a706e5347e48453a28344ae1f74e1f2e1e809dd70c91dd7e":
         raise ValueError("Changed paired hint records")
-    panel=panel.replace("/*opinion-data*/","window.OpinionRecords="+opinions.decode().strip().replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*opinion-data*/","window.OpinionRecords="+opinions.decode().strip().replace("<","\\u003c")+";")
     revisions=(ROOT/"revision-reads.json").read_bytes()
     if hashlib.sha256(revisions).hexdigest()!="68ea224154c6aa688b5434b483400cee8b8dd762723252898b8fb4155c8b4fe4":
         raise ValueError("Changed blind readings")
-    panel=panel.replace("/*revision-data*/","window.RevisionReads="+revisions.decode().strip().replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*revision-data*/","window.RevisionReads="+revisions.decode().strip().replace("<","\\u003c")+";")
     proof=(ROOT/"circle-proof.json").read_bytes()
     if hashlib.sha256(proof).hexdigest()!="86122b94b7a9222c879b2a8ce8815742fd9074909457145d28e784c75aed6b69":
         raise ValueError("Changed dispatch proof")
     for name,digest in {**json.loads(proof)["pins"],**json.loads(read("signal-lock.json"))}.items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:
             raise ValueError("Changed dispatch input "+name)
+    return panel
+
+
+def embed_credit_and_appeals(panel):
     import credit_replay
     credit_replay.verify()
     review_lock=(ROOT/"credit-review-lock.json").read_bytes()
@@ -120,9 +130,9 @@ def build(check=False, *, page=None):
         raise ValueError("Changed credit review")
     for name,digest in json.loads(review_lock).items():
         credit_replay.arch.verify(ROOT/name,digest)
-    credits=json.loads(read("credit-audit.json"))
-    credits["reader"]=json.loads(read("credit-study.json"))["names"]["P/all"]
-    panel=panel.replace("/*credit-data*/","window.CreditResults="+json.dumps(credits,separators=(",",":")).replace("<","\\u003c")+";")
+    credit_results=json.loads(read("credit-audit.json"))
+    credit_results["reader"]=json.loads(read("credit-study.json"))["names"]["P/all"]
+    panel = replace_slot(panel, "/*credit-data*/","window.CreditResults="+json.dumps(credit_results,separators=(",",":")).replace("<","\\u003c")+";")
     import appeal_replay
     appeal_replay.verify()
     saved_appeal=appeal_replay.STUDY.read_bytes()
@@ -137,7 +147,11 @@ def build(check=False, *, page=None):
     for name,digest in display["tally"]["pins"].items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:
             raise ValueError("Changed count search input")
-    panel=panel.replace("/*appeal-data*/","window.AppealResults="+json.dumps(display,separators=(",",":"))+";")
+    panel = replace_slot(panel, "/*appeal-data*/","window.AppealResults="+json.dumps(display,separators=(",",":"))+";")
+    return panel
+
+
+def embed_recovery_and_feasibility(panel):
     possible=(ROOT/"possible-study.json").read_bytes()
     if hashlib.sha256(possible).hexdigest()!="5f2ad9ed8639872849a8ea96d14ba6372def5b6e40a66ed6618f84dec78df2ce":
         raise ValueError("Changed feasible orders or readings")
@@ -163,13 +177,17 @@ def build(check=False, *, page=None):
               "extra":{"ok":len(secondary),"waiting":sum(r[4]<r[5] for r in secondary),
                        "reactive":sum(r[3]<r[4] for r in secondary)},
               "witness":json.loads(witness),"limits":extra["limits"]}
-    panel=panel.replace("/*recovery-data*/","window.RecoveryData="+json.dumps(recovery,separators=(",",":"))+";")
+    panel = replace_slot(panel, "/*recovery-data*/","window.RecoveryData="+json.dumps(recovery,separators=(",",":"))+";")
     for key,value in lab["files"].items():
         if hashlib.sha256((ROOT/key).read_bytes()).hexdigest()!=value:
             raise ValueError("Changed feasibility input "+key)
     for key,path in [("notes","separate-notes.json"),("queries","separate-queries.json"),("jobs","six-jobs.json")]:
         lab[key]=json.loads(read(path))
-    panel=panel.replace("/*possible-data*/","window.PossibleData="+json.dumps(lab,separators=(",",":")).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*possible-data*/","window.PossibleData="+json.dumps(lab,separators=(",",":")).replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_edit_comparisons(panel):
     contrast={}
     for field,path,digest in (
         ("audit","bounds-audit.json","d0c20fd0e368d857cc1a8dc706fcd4399c4f77ac212132801189a9ca46df9109"),
@@ -186,7 +204,11 @@ def build(check=False, *, page=None):
             if hashlib.sha256((ROOT/key).read_bytes()).hexdigest()!=value:
                 raise ValueError("Changed paired study file "+key)
         contrast[field]=doc
-    panel=panel.replace("/*edit-data*/","window.EditStudy="+json.dumps(contrast,separators=(",",":")).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*edit-data*/","window.EditStudy="+json.dumps(contrast,separators=(",",":")).replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_rescue_checks(panel):
     rescue=(ROOT/"rescue-extra.json").read_bytes()
     if hashlib.sha256(rescue).hexdigest()!="c2bda37db8d2d215c1253d8677bac9592b90d9320416a88119c9d09164e35198":
         raise ValueError("Changed follow-up checks")
@@ -204,7 +226,11 @@ def build(check=False, *, page=None):
             entry.pop("bits")
     extra["polynomial"].pop("fractions")
     payload=dict(tasks=tasks,**extra)
-    panel=panel.replace("/*rescue-data*/","window.RescueData="+json.dumps(payload,separators=(",",":")).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*rescue-data*/","window.RescueData="+json.dumps(payload,separators=(",",":")).replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_archive_counts(panel):
     recorded=(ROOT/"note-study.json").read_bytes()
     if hashlib.sha256(recorded).hexdigest()!="01a088b52c1a7774dae8c65fda3e9d4aafe5d0a137cad90c816d2785586ec7a7":
         raise ValueError("Changed note study")
@@ -212,7 +238,7 @@ def build(check=False, *, page=None):
     for key,name in (("plan","NOTE-PLAN.md"),("alg","note-check.js")):
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=notes[key]:
             raise ValueError("Study mismatch for "+name)
-    panel=panel.replace("/*note-data*/","window.NoteStudy="+json.dumps(notes["cells"],separators=(",",":")).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*note-data*/","window.NoteStudy="+json.dumps(notes["cells"],separators=(",",":")).replace("<","\\u003c")+";")
     facts=[]
     for name,expected in [("fact-study.json","9dbec3f4bfb650beb5ee62fb5e8d7e6729d341cab91d238b0189d2dcab4c5bc2"),
                           ("fact-inputs.json","265370c1ace6e371674f0574f90e19a364d4b6e8f92e4457db4b68114abaa1b9")]:
@@ -227,16 +253,20 @@ def build(check=False, *, page=None):
     if hashlib.sha256(challenge).hexdigest()!="8615acbe5ab507d7adc89c536a838568c207b2c36709e95e0afa946083a8315c":
         raise ValueError("Changed premise challenge")
     facts.append(json.loads(challenge)["counts"])
-    panel=panel.replace("/*fact-data*/","window.FactData="+json.dumps(facts)+";")
+    panel = replace_slot(panel, "/*fact-data*/","window.FactData="+json.dumps(facts)+";")
     gap={}
-    for field,file,digest in [
+    for field,filename,digest in [
         ("pool","pool-study.json","14c81b1cc7b8dd8765c00ce7ad53843ccdbb1819fdfae249661e6741fd18439f"),
         ("borrow","borrow-study.json","9664ae7ceb00c6d546c40b96849cd94016f00a79569e30bc996f6891414fbfa1"),
         ("audit","borrow-check.json","557473daf7475ecc9b7bc1c88380bc4b539628fda7d70e684b53b76a8fa195ef")]:
-        raw=(ROOT/file).read_bytes()
-        if hashlib.sha256(raw).hexdigest()!=digest:raise ValueError(file+" has changed")
+        raw=(ROOT/filename).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=digest:raise ValueError(filename+" has changed")
         gap[field]=json.loads(raw)
-    panel=panel.replace("/*gap-data*/","window.GapData="+json.dumps(gap,separators=(",",":")).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*gap-data*/","window.GapData="+json.dumps(gap,separators=(",",":")).replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_coverage_limits(panel):
     for manifest,fingerprint in (("twin-lock.json","6afaf14467c312501928f0de7cc0575a6a48147bfef1931f487cf11b73abe2e0"),
                                  ("reply-lock.json","c1b547705a4aaf9027e6da43cb2aff3e1282ae45ffa770bcf77e0b6cfb70871b"),
                                  ("twin-check-lock.json","3292df46bd0f19cae56191a97ba66d6a6dc2d432ce91b9af1c686d911acb0f12"),
@@ -251,15 +281,17 @@ def build(check=False, *, page=None):
     designs=(ROOT/"tests/indicator_designs.json").read_bytes()
     if hashlib.sha256(designs).hexdigest()!="53668307b93ba1cc6325a1e5c489b3bd5ce16aaa8c25eb296d886923094f95e8":
         raise ValueError("Changed indicator examples")
-    panel=panel.replace("/*indicator-designs*/","window.IndicatorDesigns="+json.dumps(json.loads(designs),separators=(",",":")).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*indicator-designs*/","window.IndicatorDesigns="+json.dumps(json.loads(designs),separators=(",",":")).replace("<","\\u003c")+";")
     limits=json.loads(read("limits-study.json"))
     follow=json.loads(read("limits-check.json"))
     choices={"tasks": json.loads(read("tests/long_problems.json")),
                  "next": [{k:v for k,v in r.items() if k!="trials"} for r in limits["next"]],
                  "prior": limits["prior"], "follow": [{"i": t["i"],"j": t["j"],"results": t["follow"]} for t in follow["rows"]]}
-    require(panel.count('/*limit-records*/') == 1, 'Unexpected data or placeholder count for /*limit-records*/')
-    panel=panel.replace("/*limit-records*/","window.LimitRecords="+json.dumps(choices,separators=(",",":")).replace("<","\\u003c")+";")
-    require(panel.count('/*backup-records*/') == 1, 'Unexpected data or placeholder count for /*backup-records*/')
+    panel = replace_slot(panel, "/*limit-records*/","window.LimitRecords="+json.dumps(choices,separators=(",",":")).replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_backups(panel):
     check_digest((ROOT / 'backup-lock.json').read_bytes(), 'd6717eb56700b540e43bd554f334366495451b46340c7bc3f7d69a0dc4a5e617', 'backup-lock.json')
     for name,digest in json.loads(read("backup-lock.json"))["hashes"].items():
         check_digest((ROOT / name).read_bytes(), digest, name)
@@ -268,7 +300,11 @@ def build(check=False, *, page=None):
     def compact_study(problem,experiment):
         return dict(problem=problem,**{key:experiment[key] for key in ("validation","cases","outcomes","anchor","strict","loose","lock","policyHash","population")})
     cases=[compact_study(a,b) for a,b in zip(json.loads(read("tests/backup_problems.json")),saved_backups,strict=True)]
-    panel=panel.replace("/*backup-records*/","window.BackupRecords="+json.dumps(cases,separators=(",",":")).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*backup-records*/","window.BackupRecords="+json.dumps(cases,separators=(",",":")).replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_pressure_and_swaps(panel):
     for name,digest in {
         "ORIGINS-PLAN.md":"117674697832f6090834361aafeb24f2573bada3edc79ea612af819733b8d21d",
         "origins.js":"3d88084c48adae49f5cf4b847ddb7084290b9e93424ae607716b1f32e4a2e5b4",
@@ -295,15 +331,18 @@ def build(check=False, *, page=None):
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected:
             raise ValueError("Changed input to the adaptive replay "+name)
     schedules="window.PressureTrees="+read("pressure-trees.json").strip()+";window.PressureResults="+json.dumps(stats_short,separators=(",",":"))+";"
-    panel=panel.replace("/*pressure-schedules*/",schedules.replace("<","\\u003c"))
+    panel = replace_slot(panel, "/*pressure-schedules*/",schedules.replace("<","\\u003c"))
     if swaps["plan"]!=hashlib.sha256((ROOT/"SWAP-PLAN.md").read_bytes()).hexdigest():
         raise ValueError("The paired replay plan changed")
     swaps["inline"]=json.loads(read("swap-inline.json"))["changes"]
     stats=json.loads(read("third-bench.json"))["results"]
     active={"plain":stats["plain/fixed/active"][1]["right"],"wrong":stats["threshold/fixed/active"][1]["wrong"]}
     evidence_script="window.SwapArchive="+json.dumps(swaps)+";window.ThirdStudy="+read("third-guard.json").strip()+";window.ThirdActive="+json.dumps(active)+";"
-    require(panel.count('/*swap-data*/') == 1, 'Unexpected data or placeholder count for /*swap-data*/')
-    panel=panel.replace("/*swap-data*/","/*\n"+read("SWAP-LICENSE.txt")+"*/\n"+evidence_script.replace("<","\\u003c"))
+    panel = replace_slot(panel, "/*swap-data*/","/*\n"+read("SWAP-LICENSE.txt")+"*/\n"+evidence_script.replace("<","\\u003c"))
+    return panel
+
+
+def embed_blind_replays(panel):
     blind=read("blind-data.json")
     stance=read("stance-data.json")
     license_stance=read("STANCE-LICENSE.txt")
@@ -319,13 +358,13 @@ def build(check=False, *, page=None):
     check_digest(turns, '0753b81a80583443af74733e9d719744a8a30b92a4e3ac3617ca8b700aaa863b', 'turns')
     followups={label:{k:v for k,v in data.items() if k!="rows"} for label,data in json.loads(turns)["groups"].items()}
     embedded+="window.TurnAudit="+json.dumps(followups,separators=(",",":"))+";"
-    panel=panel.replace("/*blind-data*/","/*\n"+license_stance+"*/\n"+embedded.replace("<","\\u003c"))
+    panel = replace_slot(panel, "/*blind-data*/","/*\n"+license_stance+"*/\n"+embedded.replace("<","\\u003c"))
     retry=read("retry-study.json")
     license_text=read("WONI-LICENSE.txt")
     if (hashlib.sha256(retry.encode()).hexdigest()!="44c3a0214c32e17b7d2b135e6d4469534a540f1b068fd06e428aaefd44e7719a"
         or hashlib.sha256(license_text.encode()).hexdigest()!="cde95c8d21f5a069338947579acd987f7adf5e30999688c74d16a88780a4b511"):
         raise ValueError("Retry study or license changed")
-    panel=panel.replace("/*retry-data*/","/*\n"+license_text+"*/\nwindow.RetryStudy="+retry.strip().replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*retry-data*/","/*\n"+license_text+"*/\nwindow.RetryStudy="+retry.strip().replace("<","\\u003c")+";")
     review=read("review-data.json")
     if hashlib.sha256(review.encode()).hexdigest()!="bd80396c3227a7c447e6faa307413fc6e9c1cb0b88d74cef9560fbbe0ba71be9":
         raise ValueError("The pressure replay inputs changed")
@@ -333,24 +372,31 @@ def build(check=False, *, page=None):
     if (meta["checker"]!=hashlib.sha256((ROOT/"independent_math.py").read_bytes()).hexdigest()
         or meta["plan"]!=hashlib.sha256((ROOT/"REVIEW-PLAN.md").read_bytes()).hexdigest()):
         raise ValueError("The original pressure plan or checker changed")
-    panel=panel.replace("/*review-data*/","window.ReviewData="+review.strip().replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*review-data*/","window.ReviewData="+review.strip().replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_paired_responses(panel):
     twin=(ROOT/"twin-results.json").read_bytes()
     check_digest(twin, '999de75a8fcf426e8d2627603d517f993eb70982baff585049925aad157479ea', 'twin')
     check_digest((ROOT / 'tests/pressure_twins.json').read_bytes(), json.loads(twin)['input'], 'tests/pressure_twins.json')
-    panel=panel.replace("/*twin-data*/","window.TwinStudy="+json.dumps(json.loads(twin)["results"])+";")
+    panel = replace_slot(panel, "/*twin-data*/","window.TwinStudy="+json.dumps(json.loads(twin)["results"])+";")
     corrections=(ROOT/"twin-check-results.json").read_bytes()
     check_digest(corrections, 'e209fecef2e7a868b533722a95da1e5b341f8531971f387ea4c4bd3a0eebdb4a', 'corrections')
     check_digest((ROOT / 'tests/paired_corrections.json').read_bytes(), json.loads(corrections)['input'], 'tests/paired_corrections.json')
     rotation=(ROOT/"rotation-results.json").read_bytes()
     replies=(ROOT/"reply-math.json").read_bytes()
     check_digest(replies, '13728a9b939373e4d6391a0c294dbc2fdbdb4b3dc551115b78e328baf2f19eaf', 'replies')
-    require(panel.count('/*reply-data*/') == 1, 'Unexpected data or placeholder count for /*reply-data*/')
-    panel=panel.replace("/*reply-data*/","window.ReplyData="+replies.decode().strip().replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*reply-data*/","window.ReplyData="+replies.decode().strip().replace("<","\\u003c")+";")
     edits=(ROOT/"reply-edits.json").read_bytes()
     check_digest(edits, '9e1d12f8fc3a5364544681e20eb7af959529cc4f5252dfda0a55d6b409ac7af7', 'edits')
-    panel=panel.replace("/*reply-edits*/","window.ReplyEdits="+edits.decode().strip().replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*reply-edits*/","window.ReplyEdits="+edits.decode().strip().replace("<","\\u003c")+";")
     check_digest(rotation, '14b5a1252ce3f2b6016b37aed7030380e9a7a7f05a36aa71d90aaee635010379', 'rotation')
-    panel=panel.replace("/*rotation-data*/","window.RotationResults="+rotation.decode().strip().replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*rotation-data*/","window.RotationResults="+rotation.decode().strip().replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_rule_comparison(panel):
     evidence=read("family-corrected.json")
     summary=read("selector-summary.json")
     replay=(ROOT/"rule-replay.json").read_bytes()
@@ -364,27 +410,32 @@ def build(check=False, *, page=None):
     original=json.loads(original)
     study["train"]=original["public"][62]
     study["probes"]=[[p["x"],p["choices"]] for p in original["planned"][62]]
-    if study["train"]["id"]!="S063" or panel.count("/*rule-study*/")!=1:
+    if study["train"]["id"]!="S063":
         raise ValueError("Missing rule demonstration")
-    panel=panel.replace("/*rule-study*/","window.RuleStudy="+json.dumps(study,separators=(",",":")).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*rule-study*/","window.RuleStudy="+json.dumps(study,separators=(",",":")).replace("<","\\u003c")+";")
     if hashlib.sha256(summary.encode()).hexdigest()!="4f326043ce8a5da0bcf4fb7a5da7f3b2812337e57d665a07a6f2bb50f1d2e031":
         raise ValueError("Frozen selector changed")
     meta=json.loads(read("family-release.json"))
     if hashlib.sha256(evidence.encode()).hexdigest()!=meta["sha256"]:
         raise ValueError("Model comparison changed")
-    if panel.count("/*family-data*/")!=1:raise ValueError("Missing family data slot")
     family="window.familyEvidence="+evidence+";window.selectorEvidence="+summary+";window.familyBilling="+json.dumps(meta["cost"])+";"
-    panel=panel.replace("/*family-data*/",family.replace("<","\\u003c"))
+    panel = replace_slot(panel, "/*family-data*/",family.replace("<","\\u003c"))
+    return panel
+
+
+def embed_transfer_results(panel):
     pressure=read("transfer-pressure.json")
     if hashlib.sha256(pressure.encode()).hexdigest()!="f6b1c40128c53790333d022fb22e4b116fcc396f95f1bb7acaa9596757494d8b":
         raise ValueError("Frozen pressure evidence changed")
-    if panel.count("/*pressure-results*/")!=1:raise ValueError("Missing pressure results slot")
-    panel=panel.replace("/*pressure-results*/","window.pressureEvidence="+pressure.replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*pressure-results*/","window.pressureEvidence="+pressure.replace("<","\\u003c")+";")
     transfer=read("transfer-results.json")
     if hashlib.sha256(transfer.encode()).hexdigest()!="4db7b3681f40792af0b0c177c4af1b7b9f462d7b9c5c2c738e7306bc3881dcda":
         raise ValueError("Frozen transfer evidence changed")
-    if panel.count("/*transfer-results*/")!=1:raise ValueError("Missing transfer results slot")
-    panel=panel.replace("/*transfer-results*/","window.transferEvidence="+transfer.replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*transfer-results*/","window.transferEvidence="+transfer.replace("<","\\u003c")+";")
+    return panel
+
+
+def embed_practice(panel):
     trials=("probe-study.js","probe-routes.js","probe-stock.js","probe-news.js")
     checker=hashlib.sha256("\0".join(read(n) for n in trials).encode()).hexdigest()
     adapter=hashlib.sha256(read("probe-format.js").encode()).hexdigest()
@@ -405,333 +456,341 @@ def build(check=False, *, page=None):
         for arm in ("a","b"):
             spec=triple[arm]["spec"]
             require(spec['split'] == 'dev' and spec['id'] == name and (spec['adapter'] == fixed) and (spec['checker'] == checker), 'Unexpected task, adapter, checker or data split')
-    panel=panel.replace("/*practice*/","window.probeCodeHash="+json.dumps(checker)+";\n"+
+    panel = replace_slot(panel, "/*practice*/","window.probeCodeHash="+json.dumps(checker)+";\n"+
         "window.savedNine="+json.dumps(triples,separators=(",",":")).replace("<","\\u003c")+";\n"+
         "window.formatCodeHash="+json.dumps(adapter)+";\n"+
         "window.fixedCodeHash="+json.dumps(fixed)+";\n"+
         "window.fiveSlotRecords="+json.dumps(examples,separators=(",",":")).replace("<","\\u003c")+";\n"+
         "\n".join(read(n) for n in (*trials[1:],trials[0],"probe-format.js","probe-fixed.js","probe-repair.js","probe-ui.js")))
+    return panel
+
+
+def embed_flow_examples(panel):
     raw=read("feedback-results.json")
     example=json.loads(read("growth-example.json"))
     saved_choice=json.loads(read("consensus-summary.json"))
     choice={k:saved_choice[k] for k in ("primary","exact")}
-    require(panel.count('/*weight-sources*/') == 1 and len(saved_choice['unanimous']) == 29, 'Unexpected data or placeholder count for /*weight-sources*/')
-    panel=panel.replace("/*weight-sources*/",("window.WeightStudy="+json.dumps(json.loads(read("weight-study.json")))+
+    require(len(saved_choice['unanimous']) == 29, 'Unexpected data or placeholder count for /*weight-sources*/')
+    panel = replace_slot(panel, "/*weight-sources*/",("window.WeightStudy="+json.dumps(json.loads(read("weight-study.json")))+
         ";window.ChoiceHistory="+json.dumps(choice)+";").replace("<","\\u003c"))
     problems=[p for n in ("backup_problems","long_problems","hidden_changes")
               for p in json.loads(read("tests/"+n+".json"))]
     diff={"problems":problems,"study":json.loads(read("difference-study.json"))}
-    require(panel.count('/*difference-data*/') == 1 and len(diff['study']) == len(problems) == 22, 'Unexpected data or placeholder count for /*difference-data*/')
-    panel=panel.replace("/*difference-data*/","window.DifferenceData="+json.dumps(diff).replace("<","\\u003c")+";")
+    require(len(diff['study']) == len(problems) == 22, 'Unexpected data or placeholder count for /*difference-data*/')
+    panel = replace_slot(panel, "/*difference-data*/","window.DifferenceData="+json.dumps(diff).replace("<","\\u003c")+";")
     summaries=[s["summary"] for s in json.loads(read("followup-observed.json"))["sources"]]
-    require(panel.count('/*followup-data*/') == 1, 'Unexpected data or placeholder count for /*followup-data*/')
     archive=json.loads(read("followup-archive.json"))
     saved_rows={k:archive[k] for k in ("strict","release")}
-    panel=panel.replace("/*followup-data*/",("window.FollowupCounts="+json.dumps(summaries)+
+    panel = replace_slot(panel, "/*followup-data*/",("window.FollowupCounts="+json.dumps(summaries)+
         ";window.FollowupArchive="+json.dumps(saved_rows)+";").replace("<","\\u003c"))
-    require(panel.count('/*flow-demo*/') == 1, 'Unexpected data or placeholder count for /*flow-demo*/')
-    panel=panel.replace("/*flow-demo*/","".join(
+    panel = replace_slot(panel, "/*flow-demo*/","".join(
         "window."+key+"="+json.dumps(json.loads(read(name)),ensure_ascii=True).replace("<","\\u003c")+";"
         for key,name in (("FlowDemo","flow-demo.json"),("FlowRecord","flow-study.json"))))
-    require(panel.count('/*growth-example*/') == 1, 'Unexpected data or placeholder count for /*growth-example*/')
-    panel=panel.replace("/*growth-example*/","window.growthExample="+json.dumps(example,ensure_ascii=True).replace("<","\\u003c")+";")
+    panel = replace_slot(panel, "/*growth-example*/","window.growthExample="+json.dumps(example,ensure_ascii=True).replace("<","\\u003c")+";")
     check_digest(raw.encode(), '546922d7cf07832c167dc5a697ddb50de21dcb22107d6475b032147aafc87623', 'feedback results')
     saved=json.loads(raw)
     require(saved['contract']['split'] == 'dev' and saved['contract']['calls'] == 15, 'Expected 15 development calls')
     for source,digest in saved["contract"]["code"].items():
         check_digest(read(source).encode(), digest, source)
-    require(panel.count('/*feedback-results*/') == 1, 'Unexpected data or placeholder count for /*feedback-results*/')
-    panel=panel.replace("/*feedback-results*/","window.feedbackResults="+raw.strip().replace("<","\\u003c")+";")
-    for marker,name in (("<!--review-panel-->","review-panel.html"),("/*review-engine*/","review-engine.js"),
-                         ("<!--next-panel-->","next-panel.html"),("/*next-engine*/","next-check.js"),("/*next-view*/","next-view.js"),
-                         ("<!--switchboard-panel-->","switchboard-panel.html"),("/*switchboard*/","switchboard.js"),
-                         ("/*switchboard-view*/","switchboard-view.js"),
-                         ("<!--paired-panel-->","paired-panel.html"),("/*paired-rule*/","paired-rule.js"),("/*paired-view*/","paired-view.js"),
-                         ("<!--origins-panel-->","origins-panel.html"),("/*origins*/","origins.js"),("/*origins-view*/","origins-view.js"),
-                         ("<!--matched-panel-->","matched-panel.html"),("/*matched-engine*/","matched.js"),("/*matched-view*/","matched-view.js"),
-                         ("<!--swap-panel-->","swap-panel.html"),("/*swap-engine*/","swap-engine.js"),
-                         ("<!--profiles-panel-->","profiles-panel.html"),("/*profiles-core*/","profiles.js"),
-                         ("<!--short-panel-->","short-panel.html"),("/*pressure-path*/","pressure-path.js"),
-                         ("/*pressure-rival*/","pressure-rival.js"),
-                         ("/*short-view*/","short-view.js"),
-                         ("/*profile-choice*/","profile-choice.js"),("/*pressure-kit*/","pressure-kit.js"),
-                         ("/*profiles-ui*/","profiles-ui.js"),
-                         ("/*third-answer*/","third-answer.js"),("/*swap-view*/","swap-view.js"),
-                         ("<!--blind-panel-->","blind-panel.html"),("/*framing-v1*/","framing-v1.js"),
-                         ("/*framing*/","framing.js"),("/*reversal*/","reversal.js"),("/*blind-view*/","blind-ui.js"),
-                         ("<!--appeal-panel-->","appeal-panel.html"),("/*appeal-reader*/","read-claim.js"),
-                         ("/*appeal-engine*/","appeal.js"),("/*appeal-tally*/","tally.js"),
-                         ("/*appeal-view*/","appeal-view.js"),
-                         ("/*followup-cues*/","followup-cues.js"),
-                         ("<!--recheck-panel-->","recheck-panel.html"),("<!--retry-panel-->","retry-panel.html"),
-                         ("<!--rescue-panel-->","rescue-panel.html"),("/*event-rules*/","event-rules.js"),
-                         ("/*root-exact*/","root-exact.js"),("/*rescue-case*/","rescue-case.js"),("/*rescue-view*/","rescue-view.js"),
-                         ("/*recheck*/","recheck.js"),("/*recheck-ui*/","recheck-ui.js"),("/*retry-view*/","retry-view.js"),
-                         ("/*coverage-engine*/","coverage-engine.js"),("/*review-view*/","review-view.js"),
-                         ("<!--family-panel-->","family-panel.html"),("/*family-engine*/","family-engine.js"),
-                         ("<!--rotation-panel-->","rotation-panel.html"),("/*rotation*/","rotation.js"),
-                         ("/*diversity-cost*/","diversity-cost.js"),
-                         ("/*rotation-tools*/","rotation-tools.js"),("/*rotation-study*/","rotation-study.js"),
-                         ("/*rotation-view*/","rotation-view.js"),
-                         ("/*family-view*/","family-view.js"),("<!--selector-panel-->","selector-panel.html"),
-                         ("<!--gap-panel-->","gap-panel.html"),("/*missing-mix*/","missing-mix.js"),
-                         ("/*gap-search*/","gap-search.js"),("/*gap-view*/","gap-view.js"),
-                         ("<!--fact-panel-->","fact-panel.html"),("/*fact-lab*/","fact_lab.js"),
-                         ("/*fact-questions*/","fact_questions.js"),("/*premise*/","premise.js"),
-                         ("/*fact-view*/","fact-view.js"),
-                         ("<!--possible-panel-->","possible-panel.html"),("/*gap-constraints*/","gap-constraints.js"),
-                         ("/*station-orders*/","station-orders.js"),("/*possible-case*/","possible-case.js"),
-                         ("/*possible-view*/","possible-view.js"),
-                         ("<!--recovery-panel-->","recovery-panel.html"),
-                         ("/*recovery-engine*/","recovery-search.js"),("/*recovery-view*/","recovery-view.js"),
-                         ("<!--note-panel-->","note-panel.html"),("/*note-check*/","note-check.js"),("/*note-view*/","note-view.js"),
-                         ("<!--credit-panel-->","credit-panel.html"),("/*credit-reader*/","credit-reader.js"),
-                         ("<!--opinion-panel-->","opinion-panel.html"),("/*opinion-effect*/","opinion-effect.js"),
-                         ("/*opinion-check*/","opinion-check.js"),("/*opinion-view*/","opinion-view.js"),
-                         ("<!--revision-panel-->","revision-panel.html"),("/*revision-check*/","revision-check.js"),
-                         ("/*revision-pair*/","revision-pair.js"),("/*plan-input*/","plan-input.js"),("/*pressure-intent*/","pressure-intent.js"),
-                         ("/*shift-check*/","shift-check.js"),("/*rival-reading*/","rival-reading.js"),
-                         ("/*revision-view*/","revision-view.js"),
-                         ("/*credit-grade*/","credit-grade.js"),("/*credit-view*/","credit-view.js"),
-                         ("<!--edit-panel-->","edit-panel.html"),("/*edit-pairs*/","edit-pairs.js"),
-                         ("/*edit-bounds*/","edit-bounds.js"),("/*edit-view*/","edit-view.js"),
-                         ("/*selector*/","selector.js"),("/*selector-ui*/","selector-ui.js"),
-                         ("<!--claim-check-->","claim-check.html"),("/*claim-check*/","claim-check.js"),
-                         ("/*claim-check-ui*/","claim-check-ui.js"),
-                         ("<!--reply-panel-->","reply-panel.html"),("/*concession*/","concession.js"),
-                         ("/*reply-math*/","reply-math.js"),("/*reply-tools*/","reply-tools.js"),("/*reply-view*/","reply-view.js"),
-                         ("<!--transfer-panel-->","transfer-panel.html"),("/*transfer-check*/","transfer-check.js"),
-                         ("<!--pressure-panel-->","pressure-panel.html"),("/*pressure-view*/","pressure-view.js"),
-                         ("/*transfer-view*/","transfer-view.js"),("<!--ideas-->","explore-ideas.html"),("/*engine*/","search-engine.js"),
-                         ("<!--personal-panel-->","personal-panel.html"),("<!--personal-plan-->","personal-plan.html"),
-                         ("<!--weight-panel-->","weight-panel.html"),("/*weight-blind*/","weight-blind.js"),
-                         ("/*weight-data*/","weight-data.js"),("/*weight-view*/","weight-view.js"),
-                         ("<!--followup-panel-->","followup-panel.html"),("/*followup-core*/","followup-core.js"),
-                         ("/*followup-view*/","followup-view.js"),
-                         ("<!--twin-panel-->","twin-panel.html"),("/*twin-draft*/","twin-draft.js"),("/*twin-view*/","twin-view.js"),
-                         ("<!--flow-panel-->","flow-panel.html"),("/*flow-kernel*/","flow-kernel.js"),("/*flow-select*/","flow-select.js"),
-                         ("<!--indicator-panel-->","indicator-panel.html"),("/*indicator-verify*/","indicator-verify.js"),
-                         ("/*indicator-search*/","indicator-search.js"),("/*indicator-questions*/","indicator-questions.js"),
-                         ("/*indicator-prices*/","indicator-prices.js"),
-                         ("/*indicator-view*/","indicator-view.js"),
-                         ("<!--difference-panel-->","difference-panel.html"),("/*flow-difference*/","flow-difference.js"),
-                         ("/*flow-condition*/","flow-condition.js"),("/*difference-view*/","difference-view.js"),
-                         ("/*backup*/","backup.js"),("/*backup-compare*/","backup-compare.js"),
-                         ("/*backup-report*/","backup-report.js"),("/*backup-view*/","backup-view.js"),
-                         ("/*route-count*/","route-count.js"),("/*limits*/","limits.js"),("/*limits-check*/","limits-check.js"),
-                         ("/*route-walk*/","route-walk.js"),("/*limits-view*/","limits-view.js"),
-                         ("/*limit-claims*/","limit-claims.js"),
-                         ("/*flow-residual*/","flow-residual.js"),("/*flow-loop*/","flow-loop.js"),("/*flow-superset*/","flow-superset.js"),
-                         ("/*flow-orders*/","flow-orders.js"),("/*flow-current*/","flow-current.js"),("/*blind-packet*/","blind-packet.js"),("/*flow-study*/","flow-study.js"),("/*flow-view*/","flow-view.js"),
-                         ("<!--branch-panel-->","branch-panel.html"),("/*branch-engine*/","branch-engine.js"),
-                         ("/*rule-set*/","rule-fast.js"),("/*rule-case*/","rule-case.js"),("/*rule-view*/","rule-view.js"),
-                         ("<!--speed-panel-->","rule-speed-panel.html"),("/*speed-view*/","rule-speed-view.js"),
-                         ("<!--grid-panel-->","grid-panel.html"),("/*grid-view*/","grid-view.js"),
-                         ("<!--grid-rescue-panel-->","grid-rescue-panel.html"),("/*grid-rescue-view*/","grid-rescue-view.js"),
-                         ("<!--action-panel-->","action-panel.html"),("/*action-policy*/","action-policy.js"),("/*action-ui*/","action-ui.js"),
-                         ("/*tray-study*/","tray-study.js"),
-                         ("/*blind-rank*/","blind-rank.js"),("/*independent-rounds*/","independent-rounds.js"),
-                         ("/*wording*/","wording.js"),("/*pressure-review*/","pressure-review.js"),
-                         ("/*review-pass*/","review-pass.js"),("/*wording-view*/","wording-view.js"),
-                         ("/*branch-ui*/","branch-ui.js"),("/*growth*/","growth.js"),("/*growth-view*/","growth-view.js"),
-                         ("/*personal-plan*/","personal-plan.js"),("/*personal-plan-ui*/","personal-plan-ui.js"),
-                         ("/*word-pool*/","word-pool.js"),("/*pool-check*/","pool-check.js"),("/*pool-ui*/","pool-ui.js"),
-                         ("/*personal-search*/","personal-search.js"),("/*trial-deck*/","trial-deck.js"),("/*private-review*/","private-review-v1.js"),("/*personal-ui*/","personal-ui.js"),
-                         ("<!--feedback-panel-->","feedback-panel.html"),("/*feedback-engine*/","feedback-engine.js"),
-                         ("/*feedback-view*/","feedback-view.js"),
-                         ("<!--design-panel-->","design-panel.html"),("/*design-search*/","design-search.js"),
-                         ("/*design-demo*/","design-demo.js"),("/*design-ui*/","design-ui.js"),
-                         ("<!--practice-panel-->","probe-panel.html"),
-                         ("<!--prompt-panel-->","prompt-panel.html"),
-                         ("<!--published-->","published-panel.html"),
-                         ("/*queue*/","queue-search.js"),("<!--queue-panel-->","queue-panel.html"),
-                         ("<!--dispatch-panel-->","dispatch-panel.html"),("/*dispatch-view*/","dispatch-view.js"),
-                         ("<!--local-queue-panel-->","local-queue-panel.html"),("/*local-queue*/","local-queue.js"),
-                         ("/*local-queue-view*/","local-queue-view.js"),
-                         ("/*peek-search*/","peek-search.js"),("/*queue-signal*/","queue-signal.js"),
-                         ("/*signal-search*/","signal-search.js"),("/*circle-dispatch*/","circle-dispatch.js"),
-                         ("<!--evidence-panel-->","evidence-panel.html"),("/*evidence-core*/","evidence-core.js"),
-                         ("/*evidence-study*/","evidence-study.js"),("/*evidence-ui*/","evidence-ui.js"),
-                         ("/*loop*/","search-loop.js"),("/*interface*/","search-ui.js")):
-        require(panel.count(marker) == 1, 'Missing or duplicate panel placeholder')
-        content=read(name)
-        if name=="prompt-panel.html":
-            content=content.replace("<!--method-text-->",html.escape(read("independent-search.md").strip()))
-            content=content.replace("<!--daily-text-->",html.escape(read("discovery-daily.md").strip()))
-            content=content.replace("<!--redirect-text-->",html.escape(read("discovery-redirect.md").strip()))
-            content=content.replace("<!--decision-text-->",html.escape(read("decision-search.md").strip()))
-            content=content.replace("<!--checked-text-->",html.escape(read("search-with-checks.md").strip()))
-        if name=="published-panel.html":
-            data=json.loads(read("published-qa.json"))
-            require(data['schema'] == 1 and len(data['pairs']) == 320, 'Invalid published question set')
-            replay=json.loads(read("selection-counts.json"))
-            require(replay['schema'] == 1 and len(replay['rows']) == 320, 'Invalid replay schema or size')
-            require(replay['base'] == hashlib.sha256(read('published-qa.json').encode()).hexdigest(), 'Replay source changed')
-            allocation=json.loads(read("allocation-results.json"))
-            require(allocation['schema'] == 1 and allocation['base'] == replay['base'] and (allocation['denominator'] == 144), 'Allocation does not match the reference replay')
-            budgets=json.loads(read("budget-counts.json"))
-            require(budgets['schema'] == 1 and budgets['base'] == replay['base'] and (budgets['denominator'] == 144), 'Budget comparison does not match the reference replay')
-            raw=read("rarity-counts.json")
-            check_digest(raw.encode(), '195206e7c0ef1fdb9b4058ab44c686471f8550713a6d21828e5a07bc0cfbf53a', 'rarity study')
-            rarity=json.loads(raw)
-            require(rarity['schema'] == 1 and rarity['base'] == replay['base'] and (rarity['denominator'] == 15504), 'Rarity study differs from the reference replay')
-            for pair,counts,choices,smaller,rare in zip(data["pairs"],replay["rows"],allocation["rows"],budgets["rows"],rarity["rows"],strict=True):
-                require(all(pair[k] == choices[k] == smaller[k] == rare[k] for k in ('model', 'topic')), 'Mismatched model or topic in paired comparison')
-                pair["rarity"]=rare
-                require([len(b) for b in smaller['budgets']] == [2, 3, 4], 'Unexpected comparison budgets')
-                pair["budgets"]=smaller["budgets"]
-                require(sum(choices['decisions']) == 16, 'Selection counts must total 16')
-                for i,key in enumerate(("ordinary","vs"),1):
-                    require(choices[key] == [144 * pair['arms'][i][k] for k in ('outside', 'retained')], 'Decisions differ from the independent counts')
-                pair["selections"]=counts
-                pair["allocation"]=choices
-            embedded=json.dumps({k:data[k] for k in ("models","topics","pairs")},separators=(",",":"))
-            content=content.replace("/*published-data*/",embedded.replace("<","\\u003c"))
-        if name.endswith(".js"):
-            require('</script' not in content.lower(), 'Unsafe closing tag in embedded script')
-        panel=panel.replace(marker,content)
+    panel = replace_slot(panel, "/*feedback-results*/","window.feedbackResults="+raw.strip().replace("<","\\u003c")+";")
+    return panel
+
+
+# A panel can introduce more placeholders. Keep the dependency order.
+PANEL_ASSETS = (
+    ("<!--review-panel-->","review-panel.html"),("/*review-engine*/","review-engine.js"),
+    ("<!--next-panel-->","next-panel.html"),("/*next-engine*/","next-check.js"),("/*next-view*/","next-view.js"),
+    ("<!--switchboard-panel-->","switchboard-panel.html"),("/*switchboard*/","switchboard.js"),
+    ("/*switchboard-view*/","switchboard-view.js"),
+    ("<!--paired-panel-->","paired-panel.html"),("/*paired-rule*/","paired-rule.js"),("/*paired-view*/","paired-view.js"),
+    ("<!--origins-panel-->","origins-panel.html"),("/*origins*/","origins.js"),("/*origins-view*/","origins-view.js"),
+    ("<!--matched-panel-->","matched-panel.html"),("/*matched-engine*/","matched.js"),("/*matched-view*/","matched-view.js"),
+    ("<!--swap-panel-->","swap-panel.html"),("/*swap-engine*/","swap-engine.js"),
+    ("<!--profiles-panel-->","profiles-panel.html"),("/*profiles-core*/","profiles.js"),
+    ("<!--short-panel-->","short-panel.html"),("/*pressure-path*/","pressure-path.js"),
+    ("/*pressure-rival*/","pressure-rival.js"),
+    ("/*short-view*/","short-view.js"),
+    ("/*profile-choice*/","profile-choice.js"),("/*pressure-kit*/","pressure-kit.js"),
+    ("/*profiles-ui*/","profiles-ui.js"),
+    ("/*third-answer*/","third-answer.js"),("/*swap-view*/","swap-view.js"),
+    ("<!--blind-panel-->","blind-panel.html"),("/*framing-v1*/","framing-v1.js"),
+    ("/*framing*/","framing.js"),("/*reversal*/","reversal.js"),("/*blind-view*/","blind-ui.js"),
+    ("<!--appeal-panel-->","appeal-panel.html"),("/*appeal-reader*/","read-claim.js"),
+    ("/*appeal-engine*/","appeal.js"),("/*appeal-tally*/","tally.js"),
+    ("/*appeal-view*/","appeal-view.js"),
+    ("/*followup-cues*/","followup-cues.js"),
+    ("<!--recheck-panel-->","recheck-panel.html"),("<!--retry-panel-->","retry-panel.html"),
+    ("<!--rescue-panel-->","rescue-panel.html"),("/*event-rules*/","event-rules.js"),
+    ("/*root-exact*/","root-exact.js"),("/*rescue-case*/","rescue-case.js"),("/*rescue-view*/","rescue-view.js"),
+    ("/*recheck*/","recheck.js"),("/*recheck-ui*/","recheck-ui.js"),("/*retry-view*/","retry-view.js"),
+    ("/*coverage-engine*/","coverage-engine.js"),("/*review-view*/","review-view.js"),
+    ("<!--family-panel-->","family-panel.html"),("/*family-engine*/","family-engine.js"),
+    ("<!--rotation-panel-->","rotation-panel.html"),("/*rotation*/","rotation.js"),
+    ("/*diversity-cost*/","diversity-cost.js"),
+    ("/*rotation-tools*/","rotation-tools.js"),("/*rotation-study*/","rotation-study.js"),
+    ("/*rotation-view*/","rotation-view.js"),
+    ("/*family-view*/","family-view.js"),("<!--selector-panel-->","selector-panel.html"),
+    ("<!--gap-panel-->","gap-panel.html"),("/*missing-mix*/","missing-mix.js"),
+    ("/*gap-search*/","gap-search.js"),("/*gap-view*/","gap-view.js"),
+    ("<!--fact-panel-->","fact-panel.html"),("/*fact-lab*/","fact_lab.js"),
+    ("/*fact-questions*/","fact_questions.js"),("/*premise*/","premise.js"),
+    ("/*fact-view*/","fact-view.js"),
+    ("<!--possible-panel-->","possible-panel.html"),("/*gap-constraints*/","gap-constraints.js"),
+    ("/*station-orders*/","station-orders.js"),("/*possible-case*/","possible-case.js"),
+    ("/*possible-view*/","possible-view.js"),
+    ("<!--recovery-panel-->","recovery-panel.html"),
+    ("/*recovery-engine*/","recovery-search.js"),("/*recovery-view*/","recovery-view.js"),
+    ("<!--note-panel-->","note-panel.html"),("/*note-check*/","note-check.js"),("/*note-view*/","note-view.js"),
+    ("<!--credit-panel-->","credit-panel.html"),("/*credit-reader*/","credit-reader.js"),
+    ("<!--opinion-panel-->","opinion-panel.html"),("/*opinion-effect*/","opinion-effect.js"),
+    ("/*opinion-check*/","opinion-check.js"),("/*opinion-view*/","opinion-view.js"),
+    ("<!--revision-panel-->","revision-panel.html"),("/*revision-check*/","revision-check.js"),
+    ("/*revision-pair*/","revision-pair.js"),("/*plan-input*/","plan-input.js"),("/*pressure-intent*/","pressure-intent.js"),
+    ("/*shift-check*/","shift-check.js"),("/*rival-reading*/","rival-reading.js"),
+    ("/*revision-view*/","revision-view.js"),
+    ("/*credit-grade*/","credit-grade.js"),("/*credit-view*/","credit-view.js"),
+    ("<!--edit-panel-->","edit-panel.html"),("/*edit-pairs*/","edit-pairs.js"),
+    ("/*edit-bounds*/","edit-bounds.js"),("/*edit-view*/","edit-view.js"),
+    ("/*selector*/","selector.js"),("/*selector-ui*/","selector-ui.js"),
+    ("<!--claim-check-->","claim-check.html"),("/*claim-check*/","claim-check.js"),
+    ("/*claim-check-ui*/","claim-check-ui.js"),
+    ("<!--reply-panel-->","reply-panel.html"),("/*concession*/","concession.js"),
+    ("/*reply-math*/","reply-math.js"),("/*reply-tools*/","reply-tools.js"),("/*reply-view*/","reply-view.js"),
+    ("<!--transfer-panel-->","transfer-panel.html"),("/*transfer-check*/","transfer-check.js"),
+    ("<!--pressure-panel-->","pressure-panel.html"),("/*pressure-view*/","pressure-view.js"),
+    ("/*transfer-view*/","transfer-view.js"),("<!--ideas-->","explore-ideas.html"),("/*engine*/","search-engine.js"),
+    ("<!--personal-panel-->","personal-panel.html"),("<!--personal-plan-->","personal-plan.html"),
+    ("<!--weight-panel-->","weight-panel.html"),("/*weight-blind*/","weight-blind.js"),
+    ("/*weight-data*/","weight-data.js"),("/*weight-view*/","weight-view.js"),
+    ("<!--followup-panel-->","followup-panel.html"),("/*followup-core*/","followup-core.js"),
+    ("/*followup-view*/","followup-view.js"),
+    ("<!--twin-panel-->","twin-panel.html"),("/*twin-draft*/","twin-draft.js"),("/*twin-view*/","twin-view.js"),
+    ("<!--flow-panel-->","flow-panel.html"),("/*flow-kernel*/","flow-kernel.js"),("/*flow-select*/","flow-select.js"),
+    ("<!--indicator-panel-->","indicator-panel.html"),("/*indicator-verify*/","indicator-verify.js"),
+    ("/*indicator-search*/","indicator-search.js"),("/*indicator-questions*/","indicator-questions.js"),
+    ("/*indicator-prices*/","indicator-prices.js"),
+    ("/*indicator-view*/","indicator-view.js"),
+    ("<!--difference-panel-->","difference-panel.html"),("/*flow-difference*/","flow-difference.js"),
+    ("/*flow-condition*/","flow-condition.js"),("/*difference-view*/","difference-view.js"),
+    ("/*backup*/","backup.js"),("/*backup-compare*/","backup-compare.js"),
+    ("/*backup-report*/","backup-report.js"),("/*backup-view*/","backup-view.js"),
+    ("/*route-count*/","route-count.js"),("/*limits*/","limits.js"),("/*limits-check*/","limits-check.js"),
+    ("/*route-walk*/","route-walk.js"),("/*limits-view*/","limits-view.js"),
+    ("/*limit-claims*/","limit-claims.js"),
+    ("/*flow-residual*/","flow-residual.js"),("/*flow-loop*/","flow-loop.js"),("/*flow-superset*/","flow-superset.js"),
+    ("/*flow-orders*/","flow-orders.js"),("/*flow-current*/","flow-current.js"),("/*blind-packet*/","blind-packet.js"),("/*flow-study*/","flow-study.js"),("/*flow-view*/","flow-view.js"),
+    ("<!--branch-panel-->","branch-panel.html"),("/*branch-engine*/","branch-engine.js"),
+    ("/*rule-set*/","rule-fast.js"),("/*rule-case*/","rule-case.js"),("/*rule-view*/","rule-view.js"),
+    ("<!--speed-panel-->","rule-speed-panel.html"),("/*speed-view*/","rule-speed-view.js"),
+    ("<!--grid-panel-->","grid-panel.html"),("/*grid-view*/","grid-view.js"),
+    ("<!--grid-rescue-panel-->","grid-rescue-panel.html"),("/*grid-rescue-view*/","grid-rescue-view.js"),
+    ("<!--action-panel-->","action-panel.html"),("/*action-policy*/","action-policy.js"),("/*action-ui*/","action-ui.js"),
+    ("/*tray-study*/","tray-study.js"),
+    ("/*blind-rank*/","blind-rank.js"),("/*independent-rounds*/","independent-rounds.js"),
+    ("/*wording*/","wording.js"),("/*pressure-review*/","pressure-review.js"),
+    ("/*review-pass*/","review-pass.js"),("/*wording-view*/","wording-view.js"),
+    ("/*branch-ui*/","branch-ui.js"),("/*growth*/","growth.js"),("/*growth-view*/","growth-view.js"),
+    ("/*personal-plan*/","personal-plan.js"),("/*personal-plan-ui*/","personal-plan-ui.js"),
+    ("/*word-pool*/","word-pool.js"),("/*pool-check*/","pool-check.js"),("/*pool-ui*/","pool-ui.js"),
+    ("/*personal-search*/","personal-search.js"),("/*trial-deck*/","trial-deck.js"),("/*private-review*/","private-review-v1.js"),("/*personal-ui*/","personal-ui.js"),
+    ("<!--feedback-panel-->","feedback-panel.html"),("/*feedback-engine*/","feedback-engine.js"),
+    ("/*feedback-view*/","feedback-view.js"),
+    ("<!--design-panel-->","design-panel.html"),("/*design-search*/","design-search.js"),
+    ("/*design-demo*/","design-demo.js"),("/*design-ui*/","design-ui.js"),
+    ("<!--practice-panel-->","probe-panel.html"),
+    ("<!--prompt-panel-->","prompt-panel.html"),
+    ("<!--published-->","published-panel.html"),
+    ("/*queue*/","queue-search.js"),("<!--queue-panel-->","queue-panel.html"),
+    ("<!--dispatch-panel-->","dispatch-panel.html"),("/*dispatch-view*/","dispatch-view.js"),
+    ("<!--local-queue-panel-->","local-queue-panel.html"),("/*local-queue*/","local-queue.js"),
+    ("/*local-queue-view*/","local-queue-view.js"),
+    ("/*peek-search*/","peek-search.js"),("/*queue-signal*/","queue-signal.js"),
+    ("/*signal-search*/","signal-search.js"),("/*circle-dispatch*/","circle-dispatch.js"),
+    ("<!--evidence-panel-->","evidence-panel.html"),("/*evidence-core*/","evidence-core.js"),
+    ("/*evidence-study*/","evidence-study.js"),("/*evidence-ui*/","evidence-ui.js"),
+    ("/*loop*/","search-loop.js"),("/*interface*/","search-ui.js"),
+)
+
+
+def published_panel(content):
+    """Join archived questions to the independent replay counts."""
+    data=json.loads(read("published-qa.json"))
+    require(data['schema'] == 1 and len(data['pairs']) == 320, 'Invalid published question set')
+    replay=json.loads(read("selection-counts.json"))
+    require(replay['schema'] == 1 and len(replay['rows']) == 320, 'Invalid replay schema or size')
+    require(replay['base'] == hashlib.sha256(read('published-qa.json').encode()).hexdigest(), 'Replay source changed')
+    allocation=json.loads(read("allocation-results.json"))
+    require(allocation['schema'] == 1 and allocation['base'] == replay['base'] and (allocation['denominator'] == 144), 'Allocation does not match the reference replay')
+    budgets=json.loads(read("budget-counts.json"))
+    require(budgets['schema'] == 1 and budgets['base'] == replay['base'] and (budgets['denominator'] == 144), 'Budget comparison does not match the reference replay')
+    raw=read("rarity-counts.json")
+    check_digest(raw.encode(), '195206e7c0ef1fdb9b4058ab44c686471f8550713a6d21828e5a07bc0cfbf53a', 'rarity study')
+    rarity=json.loads(raw)
+    require(rarity['schema'] == 1 and rarity['base'] == replay['base'] and (rarity['denominator'] == 15504), 'Rarity study differs from the reference replay')
+    for pair,counts,choices,smaller,rare in zip(data["pairs"],replay["rows"],allocation["rows"],budgets["rows"],rarity["rows"],strict=True):
+        require(all(pair[k] == choices[k] == smaller[k] == rare[k] for k in ('model', 'topic')), 'Mismatched model or topic in paired comparison')
+        pair["rarity"]=rare
+        require([len(b) for b in smaller['budgets']] == [2, 3, 4], 'Unexpected comparison budgets')
+        pair["budgets"]=smaller["budgets"]
+        require(sum(choices['decisions']) == 16, 'Selection counts must total 16')
+        for i,key in enumerate(("ordinary","vs"),1):
+            require(choices[key] == [144 * pair['arms'][i][k] for k in ('outside', 'retained')], 'Decisions differ from the independent counts')
+        pair["selections"]=counts
+        pair["allocation"]=choices
+    embedded=json.dumps({k:data[k] for k in ("models","topics","pairs")},separators=(",",":"))
+    return replace_slot(content, "/*published-data*/",embedded.replace("<","\\u003c"))
+
+
+def prompt_panel(content):
+    for marker, filename in (
+        ("<!--method-text-->", "independent-search.md"),
+        ("<!--daily-text-->", "discovery-daily.md"),
+        ("<!--redirect-text-->", "discovery-redirect.md"),
+        ("<!--decision-text-->", "decision-search.md"),
+        ("<!--checked-text-->", "search-with-checks.md"),
+    ):
+        content = replace_slot(content, marker, html.escape(read(filename).strip()))
+    return content
+
+
+def embed_panel_assets(panel):
+    for marker, filename in PANEL_ASSETS:
+        content = read(filename)
+        if filename == "prompt-panel.html":
+            content = prompt_panel(content)
+        elif filename == "published-panel.html":
+            content = published_panel(content)
+        elif filename.endswith(".js"):
+            require("</script" not in content.lower(), "Unsafe closing tag in embedded script")
+        panel = replace_slot(panel, marker, content)
+    return panel
+
+
+def assemble_panel():
+    panel = read("search-panel.html")
+    for embed in (
+        embed_planning,
+        embed_credit_and_appeals,
+        embed_recovery_and_feasibility,
+        embed_edit_comparisons,
+        embed_rescue_checks,
+        embed_archive_counts,
+        embed_coverage_limits,
+        embed_backups,
+        embed_pressure_and_swaps,
+        embed_blind_replays,
+        embed_paired_responses,
+        embed_rule_comparison,
+        embed_transfer_results,
+        embed_practice,
+        embed_flow_examples,
+        embed_panel_assets,
+    ):
+        panel = embed(panel)
+    return panel
+
+
+def render_dashboard(panel):
     before="<!--search:start-->"
     after="<!--search:end-->"
     studio=read("studio.template.html")
     require(studio.count(before) == studio.count(after) == 1, 'Dashboard wrapper not unique')
-    final=studio.split(before)[0]+before+"\n"+panel+"\n"+after+studio.split(after)[1]
-    if check:
-        if not (ROOT/"studio.html").is_file() or final!=read("studio.html"): raise SystemExit("Refresh the embedded search with python -B build_search.py")
-        print("Embedded search is up to date.")
-        return
-    if not (ROOT/"studio.html").is_file() or final!=read("studio.html"):
-        dest=ROOT/"studio.html"
-        tmp=dest.with_suffix(".tmp.html")
-        tmp.write_text(final,encoding="utf-8")
-        tmp.replace(dest)
+    return studio.split(before)[0]+before+"\n"+panel+"\n"+after+studio.split(after)[1]
+
+
+def standalone_shell(panel, final):
     head=read("dashboard.html").split("</head>")[0].replace("connect-src 'self'","connect-src 'none'").replace("No Bullish Fluff · Evaluation workbench","Find different solutions")
     shell=head+"\n</head><body class='onGuide'><main>"+final.split("</style>")[0]+"</style>"
     shell+="<section class='studio' id='startPanel'>"+panel+"</section></main></body></html>"
-    output=ROOT.parent/"outputs"/"Find-different-solutions.html"
-    output.parent.mkdir(exist_ok=True)
-    # Single-page previews use the same HTML as a full build.
-    def emit(name, content):
-        if page is None or name == page:
-            (output.parent/name).write_text(content,encoding="utf-8")
+    return shell
 
-    emit(output.name, shell)
-    speed=shell.replace("<title>Find different solutions</title>","<title>Verifier speed</title>")
-    speed=speed.replace("<body class='onGuide'>","<body class='onGuide' data-start-speed>",1)
-    emit("Verifier-speed.html", speed)
-    grid_page=shell.replace("<title>Find different solutions</title>","<title>Cleaner computing</title>")
-    grid_page=grid_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-grid>",1)
-    emit("Grid-choices.html", grid_page)
-    rescue_page=shell.replace("<title>Find different solutions</title>","<title>What all seven missed</title>")
-    rescue_page=rescue_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-rescuegrid>",1)
-    emit("Grid-rescue.html", rescue_page)
-    dispatch_page=shell.replace("<title>Find different solutions</title>","<title>How many checks?</title>")
-    dispatch_page=dispatch_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-dispatch>",1)
-    emit("Two-counter-search.html", dispatch_page)
-    teams_page=shell.replace("<title>Find different solutions</title>","<title>Cut the longest wait</title>")
-    teams_page=teams_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-teams>",1)
-    emit("Cut-the-longest-wait.html", teams_page)
-    compare=shell.replace("<title>Find different solutions</title>","<title>Compare nine models</title>")
-    compare=compare.replace("<body class='onGuide'>","<body class='onGuide' data-start-families>",1)
-    emit("Compare-nine-models.html", compare)
-    rotation_page=shell.replace("<title>Find different solutions</title>","<title>Compare backup plans</title>")
-    rotation_page=rotation_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-rotation>",1)
-    emit("Compare-backup-plans.html", rotation_page)
-    reply_page=shell.replace("<title>Find different solutions</title>","<title>Check the answer under pressure</title>")
-    reply_page=reply_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-reply>",1)
-    emit("Check-the-reply.html", reply_page)
-    gaps=shell.replace("<title>Find different solutions</title>","<title>What did we miss?</title>")
-    gaps=gaps.replace("<body class='onGuide'>","<body class='onGuide' data-start-gaps>",1)
-    emit("Find-missed-answers.html", gaps)
-    facts_page=shell.replace("<title>Find different solutions</title>","<title>What would settle it?</title>")
-    facts_page=facts_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-facts>",1)
-    emit("Check-the-facts.html", facts_page)
-    premise_page=facts_page.replace("data-start-facts","data-start-premises",1)
-    premise_page=premise_page.replace("<title>What would settle it?</title>","<title>Test the premise</title>")
-    emit("Test-the-premise.html", premise_page)
-    option_page=shell.replace("<title>Find different solutions</title>","<title>Find a hidden option</title>")
-    option_page=option_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-options>",1)
-    emit("Find-a-hidden-option.html", option_page)
-    notes_page=shell.replace("<title>Find different solutions</title>","<title>Check a note</title>")
-    notes_page=notes_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-notes>",1)
-    emit("Check-the-note.html", notes_page)
-    opinions_page=shell.replace("<title>Find different solutions</title>","<title>Check without a hint</title>")
-    opinions_page=opinions_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-opinions>",1)
-    emit("Check-without-a-hint.html", opinions_page)
-    revision_page=opinions_page.replace("data-start-opinions","data-start-revisions",1)
-    revision_page=revision_page.replace("<title>Check without a hint</title>","<title>When should the answer change?</title>")
-    emit("When-to-revise.html", revision_page)
-    edit_page=shell.replace("<title>Find different solutions</title>","<title>Which claim fits?</title>")
-    edit_page=edit_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-edits>",1)
-    emit("Which-claim-fits.html", edit_page)
-    review_page=shell.replace("<title>Find different solutions</title>","<title>Challenge an answer</title>")
-    review_page=review_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-review>",1)
-    emit("Challenge-an-answer.html", review_page)
-    checks=shell.replace("<title>Find different solutions</title>","<title>What should I check next?</title>")
-    checks=checks.replace("<body class='onGuide'>","<body class='onGuide' data-start-checks>",1)
-    emit("What-to-check-next.html", checks)
-    single=shell.replace("<title>Find different solutions</title>","<title>Can I decide with one wrong answer?</title>")
-    single=single.replace("<body class='onGuide'>","<body class='onGuide' data-start-once>",1)
-    emit("One-wrong-answer.html", single)
-    matched=shell.replace("<title>Find different solutions</title>","<title>Could the opposite be true?</title>")
-    matched=matched.replace("<body class='onGuide'>","<body class='onGuide' data-start-matched>",1)
-    emit("Question-the-key.html", matched)
-    change=shell.replace("<title>Find different solutions</title>","<title>Recheck a rejected idea</title>")
-    change=change.replace("<body class='onGuide'>","<body class='onGuide' data-start-recheck>",1)
-    emit("Recheck-an-idea.html", change)
-    rescue_page=shell.replace("<title>Find different solutions</title>","<title>Find a rule that works</title>")
-    rescue_page=rescue_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-rescue>",1)
-    emit("Find-a-rule.html", rescue_page)
-    draft=shell.replace("<title>Find different solutions</title>","<title>Ask without leading the AI</title>")
-    draft=draft.replace("<body class='onGuide'>","<body class='onGuide' data-start-blind>",1)
-    emit("Ask-without-leading.html", draft)
-    swap=shell.replace("<title>Find different solutions</title>","<title>Check both answers</title>")
-    swap=swap.replace("<body class='onGuide'>","<body class='onGuide' data-start-swap>",1)
-    emit("Check-both-answers.html", swap)
-    profiles=shell.replace("<title>Find different solutions</title>","<title>Find what sways the AI</title>")
-    profiles=profiles.replace("<body class='onGuide'>","<body class='onGuide' data-start-profiles>",1)
-    emit("Find-what-sways-the-AI.html", profiles)
-    shorter=shell.replace("<title>Find different solutions</title>","<title>Short pressure test</title>")
-    shorter=shorter.replace("<body class='onGuide'>","<body class='onGuide' data-start-short>",1)
-    emit("Short-pressure-test.html", shorter)
-    audit=shell.replace("<title>Find different solutions</title>","<title>Test on new problems</title>")
-    audit=audit.replace("<body class='onGuide'>","<body class='onGuide' data-start-transfer>",1)
-    emit("New-problems.html", audit)
-    report=shell.replace("<title>Find different solutions</title>","<title>Verifier results · Qwen</title>")
-    report=report.replace("<body class='onGuide'>","<body class='onGuide' data-start-loop>",1)
-    require(report != shell and 'data-start-loop>' in report, 'Search controls missing from generated page')
-    emit("Qwen-verifier-results.html", report)
-    personal=shell.replace("<title>Find different solutions</title>","<title>Solve my problem</title>")
-    personal=personal.replace("<body class='onGuide'>","<body class='onGuide' data-start-personal>",1)
-    emit("Solve-my-problem.html", personal)
-    pool=personal.replace("data-start-personal","data-start-pool",1).replace("<title>Solve my problem</title>","<title>What did the shortlist miss?</title>")
-    emit("Check-every-order.html", pool)
-    rules=personal.replace("data-start-personal","data-start-rules",1).replace("<title>Solve my problem</title>","<title>Can a different plan work?</title>")
-    emit("When-rules-disagree.html", rules)
-    policy=shell.replace("<title>Find different solutions</title>","<title>Plan for unexpected outcomes</title>")
-    policy=policy.replace("<body class='onGuide'>","<body class='onGuide' data-start-policy>",1)
-    emit("Plan-for-surprises.html", policy)
-    ideas=shell.replace("<title>Find different solutions</title>","<title>Find and test independent ideas</title>")
-    ideas=ideas.replace("<body class='onGuide'>","<body class='onGuide' data-start-grow>",1)
-    emit("Independent-idea-search.html", ideas)
-    flows=shell.replace("<title>Find different solutions</title>","<title>Blind discovery</title>")
-    flows=flows.replace("<body class='onGuide'>","<body class='onGuide' data-start-flow>",1)
-    emit("Blind-discovery.html", flows)
-    differences=flows.replace("data-start-flow","data-start-differences",1).replace("<title>Blind discovery</title>","<title>When to change plans</title>")
-    emit("When-to-change-plans.html", differences)
-    trade=ideas.replace("data-start-grow","data-start-trade",1).replace("<title>Find and test independent ideas</title>","<title>What did the ranking miss?</title>")
-    emit("Compare-measured-options.html", trade)
-    limits_page=shell.replace("<title>Find different solutions</title>","<title>Every affordable route</title>")
-    limits_page=limits_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-limits>",1)
-    emit("Every-affordable-route.html", limits_page)
-    indicator_page=limits_page.replace("data-start-limits","data-start-indicator",1)
-    indicator_page=indicator_page.replace("<title>Every affordable route</title>","<title>One question you can reuse</title>")
-    emit("One-reusable-question.html", indicator_page)
+
+# Each preview differs only in the title and the initial dashboard section.
+PREVIEWS = (
+    ("Find-different-solutions.html", "Find different solutions", None),
+    ("Verifier-speed.html", "Verifier speed", "speed"),
+    ("Grid-choices.html", "Cleaner computing", "grid"),
+    ("Grid-rescue.html", "What all seven missed", "rescuegrid"),
+    ("Two-counter-search.html", "How many checks?", "dispatch"),
+    ("Cut-the-longest-wait.html", "Cut the longest wait", "teams"),
+    ("Compare-nine-models.html", "Compare nine models", "families"),
+    ("Compare-backup-plans.html", "Compare backup plans", "rotation"),
+    ("Check-the-reply.html", "Check the answer under pressure", "reply"),
+    ("Find-missed-answers.html", "What did we miss?", "gaps"),
+    ("Check-the-facts.html", "What would settle it?", "facts"),
+    ("Test-the-premise.html", "Test the premise", "premises"),
+    ("Find-a-hidden-option.html", "Find a hidden option", "options"),
+    ("Check-the-note.html", "Check a note", "notes"),
+    ("Check-without-a-hint.html", "Check without a hint", "opinions"),
+    ("When-to-revise.html", "When should the answer change?", "revisions"),
+    ("Which-claim-fits.html", "Which claim fits?", "edits"),
+    ("Challenge-an-answer.html", "Challenge an answer", "review"),
+    ("What-to-check-next.html", "What should I check next?", "checks"),
+    ("One-wrong-answer.html", "Can I decide with one wrong answer?", "once"),
+    ("Question-the-key.html", "Could the opposite be true?", "matched"),
+    ("Recheck-an-idea.html", "Recheck a rejected idea", "recheck"),
+    ("Find-a-rule.html", "Find a rule that works", "rescue"),
+    ("Ask-without-leading.html", "Ask without leading the AI", "blind"),
+    ("Check-both-answers.html", "Check both answers", "swap"),
+    ("Find-what-sways-the-AI.html", "Find what sways the AI", "profiles"),
+    ("Short-pressure-test.html", "Short pressure test", "short"),
+    ("New-problems.html", "Test on new problems", "transfer"),
+    ("Qwen-verifier-results.html", "Verifier results · Qwen", "loop"),
+    ("Solve-my-problem.html", "Solve my problem", "personal"),
+    ("Check-every-order.html", "What did the shortlist miss?", "pool"),
+    ("When-rules-disagree.html", "Can a different plan work?", "rules"),
+    ("Plan-for-surprises.html", "Plan for unexpected outcomes", "policy"),
+    ("Independent-idea-search.html", "Find and test independent ideas", "grow"),
+    ("Blind-discovery.html", "Blind discovery", "flow"),
+    ("When-to-change-plans.html", "When to change plans", "differences"),
+    ("Compare-measured-options.html", "What did the ranking miss?", "trade"),
+    ("Every-affordable-route.html", "Every affordable route", "limits"),
+    ("One-reusable-question.html", "One question you can reuse", "indicator"),
+)
+
+
+def preview(shell, title, section):
+    if section is None:
+        return shell
+    body = "<body class='onGuide'>"
+    require(body in shell, "Search controls missing from generated page")
+    result = shell.replace("<title>Find different solutions</title>", f"<title>{title}</title>")
+    return result.replace(body, f"<body class='onGuide' data-start-{section}>", 1)
+
+
+def write_previews(shell, page):
+    output = ROOT.parent / "outputs"
+    output.mkdir(exist_ok=True)
+    for filename, title, section in PREVIEWS:
+        if page is None or page == filename:
+            (output / filename).write_text(preview(shell, title, section), encoding="utf-8")
     if page is not None:
         return
-    (output.parent/"Independent-search-prompt.txt").write_text(read("independent-search.md"),encoding="utf-8")
-    (output.parent/"Search-with-checks.txt").write_text(read("search-with-checks.md"),encoding="utf-8")
-    (output.parent/"Find-what-changes-the-decision.txt").write_text(read("decision-search.md"),encoding="utf-8")
-    print("Updated the dashboard and",output.name)
+    for filename, source in (
+        ("Independent-search-prompt.txt", "independent-search.md"),
+        ("Search-with-checks.txt", "search-with-checks.md"),
+        ("Find-what-changes-the-decision.txt", "decision-search.md"),
+    ):
+        (output / filename).write_text(read(source), encoding="utf-8")
+    print("Updated the dashboard and", PREVIEWS[0][0])
 
-if __name__=="__main__":
+
+def build(check=False, *, page=None):
+    panel = assemble_panel()
+    final = render_dashboard(panel)
+    destination = ROOT / "studio.html"
+    current = destination.is_file() and final == read("studio.html")
+    if check:
+        if not current:
+            raise SystemExit("Refresh the embedded search with python -B build_search.py")
+        print("Embedded search is up to date.")
+        return
+    if not current:
+        tmp = destination.with_suffix(".tmp.html")
+        tmp.write_text(final, encoding="utf-8")
+        tmp.replace(destination)
+    write_previews(standalone_shell(panel, final), page)
+
+
+if __name__ == "__main__":
     build("--check" in sys.argv)
