@@ -6,9 +6,9 @@ import re
 from collections import Counter, defaultdict
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import urlopen
 
 from node_runner import run_node
+from public_source import download
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT.parent / "work" / "xiao"
@@ -28,8 +28,7 @@ def require(p, reason):
 def fetch_source(name, fetch):
     path = CACHE/name
     if not path.exists() and fetch:
-        with urlopen(SOURCE+"download/"+TAG+"/"+name, timeout=60) as f:
-            b = f.read(20000000)
+        b = download(SOURCE+"download/"+TAG+"/"+name, timeout=60, limit=20000000)
         require(sha256(b).hexdigest() == FILES[name], "Unexpected download")
         CACHE.mkdir(exist_ok=True,parents=True)
         with path.open("xb") as f:

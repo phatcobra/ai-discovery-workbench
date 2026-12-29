@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import studio_data
+from node_runner import node_executable
 from phone import LOGIN, Phone
 from scorers.behavior import unique
 from studio_jobs import Runner
@@ -242,7 +243,7 @@ def serve(env,cli):
             sock.settimeout(0.4)
             native=sock.connect_ex(('127.0.0.1',15500))==0
         if not native:
-            child=subprocess.Popen(['node','--require',str(ROOT/'loopback.cjs'),str(cli),'view','-p','15500','-n'],
+            child=subprocess.Popen([node_executable(),'--require',str(ROOT/'loopback.cjs'),str(cli),'view','-p','15500','-n'],
                                    env=env,cwd=cwd,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         try:
             print('Dashboard http://127.0.0.1:15503/   Promptfoo http://127.0.0.1:15500/   Ctrl+C to stop.',flush=True)

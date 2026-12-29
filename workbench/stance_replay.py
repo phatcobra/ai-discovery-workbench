@@ -10,7 +10,8 @@ import re
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import urlopen
+
+from public_source import download
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT.parent / "work" / "medrado"
@@ -45,8 +46,7 @@ def read(name, fetch=False):
     path = CACHE / name
     if fetch and not path.exists():
         url = f"https://raw.githubusercontent.com/celomedrado/SycophancyBench/{REV}/{name}"
-        with urlopen(url, timeout=30) as r:
-            body = r.read(3000000)
+        body = download(url, timeout=30, limit=3000000)
         require(sha256(body).hexdigest()==expected,"Unexpected download " + name)
         path.parent.mkdir(parents=True,exist_ok=True)
         with path.open("xb") as f:

@@ -5,9 +5,9 @@ import re
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import urlopen
 
 from independent_math import verify
+from public_source import download
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = json.loads((ROOT/"review-sources.json").read_bytes())
@@ -28,8 +28,7 @@ def read(path, fetch):
     local = CACHE / path
     if fetch and not local.exists():
         url = f"https://raw.githubusercontent.com/debu-sinha/sycobench-600/{SOURCE['revision']}/{path}"
-        with urlopen(url, timeout=60) as source:
-            raw = source.read(24000000)
+        raw = download(url, timeout=60, limit=24000000)
         require(sha256(raw).hexdigest() == SOURCE["sha256"][path], "Unexpected download digest")
         local.parent.mkdir(parents=True, exist_ok=True)
         local.write_bytes(raw)

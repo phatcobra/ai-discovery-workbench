@@ -6,7 +6,8 @@ from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import urlopen
+
+from public_source import download
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT.parent / "work" / "woni"
@@ -27,8 +28,7 @@ def read(name, digest, fetch):
     require(name in ["MANIFEST.json", "LICENSE", "NOTICE.md", *FILES], "Unlisted file")
     local = CACHE / name
     if fetch and not local.exists():
-        with urlopen(f"{SOURCE}/resolve/{REV}/{name}", timeout=30) as response:
-            data = response.read(500000)
+        data = download(f"{SOURCE}/resolve/{REV}/{name}", timeout=30, limit=500000)
         require(sha256(data).hexdigest() == digest, "Unexpected download for " + name)
         CACHE.mkdir(parents=True, exist_ok=True)
         with local.open("xb") as f:

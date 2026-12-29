@@ -1,15 +1,12 @@
 """Optional UI smoke check against a running bench.py view with demo + rules saved.
 Requires an existing Playwright Python runtime and Chrome. Makes only local requests.
 """
-import json
-from urllib.request import urlopen
-
+from browser_runs import dashboard_runs
 from playwright.sync_api import sync_playwright
 
 base = "http://127.0.0.1:15503"
 native = "http://127.0.0.1:15500"
-with urlopen(base + "/runs", timeout=5) as fp:
-    runs = json.load(fp)
+runs = dashboard_runs()
 demo = next(r for r in runs if r["provider"] == "mock" and r["repeat"] == 3
             and set(r["case_hashes"]) == {"D01","D02","D03","D04","M01"})
 rules = next(r for r in runs if r["kind"] == "rules")

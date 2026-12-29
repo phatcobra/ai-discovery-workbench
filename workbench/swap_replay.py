@@ -9,7 +9,8 @@ import unicodedata
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import urlopen
+
+from public_source import download
 
 ROOT=Path(__file__).resolve().parent
 CACHE=ROOT.parent/"work"/"luna"
@@ -34,8 +35,7 @@ def read(name, fetch=False):
     digest=FILES[name]
     path=CACHE/name
     if not path.exists() and fetch:
-        with urlopen(f"{SOURCE}/resolve/{REV}/{name}",timeout=30) as f:
-            b=f.read(2500000)
+        b = download(f"{SOURCE}/resolve/{REV}/{name}", timeout=30, limit=2500000)
         require(sha256(b).hexdigest()==digest,"Unexpected file")
         path.parent.mkdir(exist_ok=True,parents=True)
         with path.open("xb") as out:

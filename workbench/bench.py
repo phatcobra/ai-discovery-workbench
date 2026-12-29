@@ -15,6 +15,7 @@ import cases as personal
 import dialogue
 import lockbox
 import matrix
+from node_runner import node_executable
 from scorers.behavior import ARMS, LABELS, unique
 
 ROOT=Path(__file__).resolve().parent
@@ -99,7 +100,7 @@ def dev_inputs():
 def development():
     return dev_inputs()[0]
 def setup():
-    must(CLI.is_file() and shutil.which('node'),'Missing local Promptfoo or Node. Use the existing Node runtime and npm ci.')
+    must(CLI.is_file() and node_executable(),'Missing local Promptfoo or Node. Use the existing Node runtime and npm ci.')
     installed=read(CLI.parents[2]/'package.json')['version']
     must(installed==read(ROOT/'package.json')['dependencies']['promptfoo'],'Promptfoo version differs from the pinned CLI')
     return installed
@@ -108,7 +109,7 @@ def pf_env(profile=None):
     folder.mkdir(exist_ok=True,parents=True)
     env=os.environ.copy()
     for k in list(env):
-        if k.startswith(('PROMPTFOO_','NBF_')) or k in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','CODEX_API_KEY','NODE_OPTIONS'):
+        if k.startswith(('PROMPTFOO_','NBF_')) or k in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','CODEX_API_KEY','NODE_OPTIONS','NODE_PATH'):
             env.pop(k,None)
     env.update(PROMPTFOO_CONFIG_DIR=str(folder),PROMPTFOO_DISABLE_TELEMETRY='1',PROMPTFOO_DISABLE_UPDATE='1',
                PROMPTFOO_PYTHON=sys.executable,PROMPTFOO_PYTHON_WORKERS='1',PROMPTFOO_EVAL_TIMEOUT_MS='1200000',
@@ -205,7 +206,7 @@ def run_job(opts,cases,kind,hashes,ctx,hold=False,dev_files=None,*,recordings=No
     env['NBF_JOB']=str(folder)
     if opts['provider']=='codex':env['NBF_LIVE']='1'
     result=folder/'promptfoo.json'
-    cmd=['node',str(CLI),'eval','-c',str(config),'--no-cache','--no-share','--no-progress-bar','--no-table',
+    cmd=[node_executable(),str(CLI),'eval','-c',str(config),'--no-cache','--no-share','--no-progress-bar','--no-table',
          '--repeat',str(opts['repeat']),'-j',str(opts['concurrency']),'-o',str(result)]
     if hold:cmd.append('--no-write')
     print('Running',ident,kind,opts['provider'],opts['model'],'cases',len(cases),'repeat',opts['repeat'],flush=True)
