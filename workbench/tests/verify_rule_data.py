@@ -4,12 +4,11 @@ Run with an existing PyArrow environment from workbench using
 python -B tests/verify_rule_data.py. Reads one local training file only.
 Prints aggregate comparisons. No model, network, downloads or output files.
 """
-from collections import Counter
 import hashlib
 import json
-from pathlib import Path
 import re
-
+from collections import Counter
+from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[2] / "work" / "proof-train-d3.parquet"
 DIGEST = "d0aa84364fb262ac8dad1685cc27f48b45593cda66852cbcbcd706ddb2527c20"

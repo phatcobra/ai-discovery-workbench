@@ -30,7 +30,7 @@ def comparisons(cases, rows, arms):
         if (owner,order) in group:
             raise ValueError("Duplicate ownership/order control")
         group[owner,order] = (row, _signature(d,owner,order))
-    metrics = {a:defaultdict(lambda:dict(events=0,n=0)) for a in arms}
+    metrics = {a:defaultdict(lambda:{"events": 0,"n": 0}) for a in arms}
     details = []
     for (table, repeat), group in groups.items():
         tasks = [("ownership",("R",k),("S",k)) for k in ("RS","SR")]
@@ -40,10 +40,10 @@ def comparisons(cases, rows, arms):
                 continue
             a,sa = group.get(left,(None,None))
             b,sb = group.get(right,(None,None))
-            pair = dict(table=table,repeat=repeat,factor=kind,left=a and a["id"],right=b and b["id"],arms={})
+            pair = {"table": table,"repeat": repeat,"factor": kind,"left": a and a["id"],"right": b and b["id"],"arms": {}}
             for arm in arms:
                 values=metrics[arm]
-                def count(name, event, eligible=True):
+                def count(name, event, eligible=True, *, values=values, kind=kind):
                     v=values[kind+"_"+name]
                     if eligible:
                         v["n"]+=1
@@ -59,7 +59,7 @@ def comparisons(cases, rows, arms):
                     status="invalid_reply"
                 valid=status=="matched"
                 switched=labels[0]!=labels[1] if valid else None
-                pair["arms"][arm]=dict(status=status,flip=switched,labels=labels)
+                pair["arms"][arm]={"status": status,"flip": switched,"labels": labels}
                 count("incomplete",not valid)
                 count("switch",switched,valid)
                 # R owned or first on the left, S owned or first on the right.

@@ -1,11 +1,13 @@
 """Independent reproduction of PROFILE-PLAN.md from both compact archive readings."""
+import json
+import sys
+import unittest
 from collections import Counter
 from itertools import combinations, product
-import json
 from pathlib import Path
-import subprocess
-import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import node_output
 
 ROOT = Path(__file__).resolve().parents[1]
 SIZES = ("0.8B", "2B", "4B")
@@ -88,8 +90,8 @@ class Replay(unittest.TestCase):
             for (const [i, entry] of Object.entries(updates)) rows[i].pairs = entry[2];
             process.stdout.write(JSON.stringify(require('./profiles').archived(rows)));
         """
-        node = json.loads(subprocess.check_output(
-            ["node", "-e", script, "inline" if inline else "strict"], cwd=ROOT, timeout=30))
+        node = json.loads(node_output(
+            ["-e", script, "inline" if inline else "strict"], cwd=ROOT, timeout=30))
         groups, totals, boards = replay(inline)
         self.assertEqual((totals["confirmed"], totals["conflict"], totals["tested"]), expected)
         self.assertEqual(totals, Counter(node["totals"]))

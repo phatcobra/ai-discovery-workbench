@@ -1,12 +1,12 @@
 """Retrospective sensitivity checks and a separate exploratory completion search."""
-from collections import defaultdict, Counter
-from pathlib import Path
 import json
 import sys
 import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
 
-import public_qa as q
 import borrow_replay as br
+import public_qa as q
 
 DEST=Path(__file__).with_name('borrow-check.json')
 
@@ -60,11 +60,11 @@ def calculate():
     aligned=indices(keys,q.normalize)
     soft=indices(keys,loose)
     primary=json.loads(br.DEST.read_bytes())
-    fields=dict(schema=1,original=q.digest(br.DEST.read_bytes()))
+    fields={'schema': 1,'original': q.digest(br.DEST.read_bytes())}
     for name,source,ix in [('full',allanswers,aligned),('loose',[[loose(v) for v in s] for s in allanswers],soft)]:
         fields[name]=[br.assess(source,ix,i) for i in range(40)]
-    fulltext=set(x for lst in allanswers for x in lst if x)
-    archive=set(x for lst in seq for x in lst if x)
+    fulltext={x for lst in allanswers for x in lst if x}
+    archive={x for lst in seq for x in lst if x}
     grids=[]
     for i,((lookup,_),terms) in enumerate(zip(aligned,seq,strict=True)):
         known={lookup.get(x) for x in archive}
@@ -78,7 +78,7 @@ def calculate():
                 ranks.append(j)
                 seen.add(evaluated[x])
                 q.require(not any(x in text for text in fulltext),'Phrase in raw reply')
-        grids.append(dict(topic=i,tried=len(ordered),ranks=ranks))
+        grids.append({'topic': i,'tried': len(ordered),'ranks': ranks})
     q.require(sum(x['tried'] for x in grids)==521,'Grid size')
     q.require([r['topic'] for r in grids if r['ranks']]==[36],'Extra topic')
     words=complete(seq[36])

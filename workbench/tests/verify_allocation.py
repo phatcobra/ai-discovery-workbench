@@ -3,15 +3,14 @@
 Run python -B tests/verify_allocation.py with the existing PyArrow environment.
 No network access, output files, fitting or generated replies.
 """
+import json
+import sys
 from fractions import Fraction
 from itertools import combinations, product
-import json
 from pathlib import Path
-import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import public_qa as qa
-
 
 COUNTS = {"ordinary": 4, "vs": 0, "split": 2, "moreOrdinary": 3, "moreVS": 1}
 SCALE = 144

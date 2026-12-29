@@ -1,14 +1,20 @@
 """Check phone-size UI and authenticated routes. All model access uses mocks."""
+import json
+import sys
+import tempfile
+import threading
 from pathlib import Path
-import json, sys, tempfile, threading
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
 from playwright.sync_api import sync_playwright
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-import viewer, probe_run
 import matched_search
+import probe_run
+import viewer
 from test_matched import mock_run
-from test_probe_run import PROFILE, ANSWER
+from test_probe_run import ANSWER, PROFILE
 
 
 def main():
@@ -32,12 +38,12 @@ def main():
                 pg=browser.new_page(viewport={"width":width,"height":790},has_touch=True,is_mobile=True)
                 pg.set_default_timeout(9000)
                 errors=[]
-                pg.on("pageerror",lambda e:errors.append(str(e)))
+                pg.on("pageerror",lambda e, report=errors.append: report(str(e)))
                 pg.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) or r.request.url==portable else r.abort())
                 pg.goto(path)
-                def click(k):pg.click("#"+k)
-                def fits():assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-                def choose(k,v):pg.select_option("#pr"+k,v)
+                def click(k, page=pg): page.click("#"+k)
+                def fits(page=pg): assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                def choose(k, v, page=pg): page.select_option("#pr"+k,v)
                 if path.startswith(base):
                     pg.locator("#learnAccess",has_text="Examples are offline").wait_for(state="attached")
                 click("sPromptGuide")

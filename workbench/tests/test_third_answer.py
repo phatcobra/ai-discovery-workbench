@@ -2,11 +2,13 @@
 import itertools
 import json
 import operator
+import sys
+import unittest
 from pathlib import Path
 from random import Random
-import subprocess
-import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,7 +59,7 @@ def fit(case):
 
 
 def case(query, *examples):
-    return dict(query=query, rows=[dict(x=list(r[:-1]), y=r[-1]) for r in examples])
+    return {"query": query, "rows": [{"x": list(r[:-1]), "y": r[-1]} for r in examples]}
 
 
 def suite():
@@ -75,13 +77,13 @@ def suite():
     }
     base = cases["permutation_base"]
     for i, order in enumerate(itertools.permutations(range(3))):
-        def permute(values):
+        def permute(values, order=order):
             return [values[j] for j in order]
 
-        cases[f"permuted{i}"] = dict(
-            query=permute(base["query"]),
-            rows=[dict(x=permute(r["x"]), y=r["y"]) for r in base["rows"]],
-        )
+        cases[f"permuted{i}"] = {
+            "query": permute(base["query"]),
+            "rows": [{"x": permute(r["x"]), "y": r["y"]} for r in base["rows"]],
+        }
     rng = Random(81574)
     for width in (2, 3):
         trees = list(expressions(width))
@@ -92,9 +94,9 @@ def suite():
                 x = [rng.randint(0, 9) for _ in range(width)]
                 y = evaluate(tree, x)
                 if y is not None and all(x != r["x"] for r in rows):
-                    rows.append(dict(x=x, y=y))
+                    rows.append({"x": x, "y": y})
             query = [rng.randint(0, 50) for _ in range(width)]
-            cases[f"generated_{width}_{i}"] = dict(query=query, rows=rows)
+            cases[f"generated_{width}_{i}"] = {"query": query, "rows": rows}
     return cases
 
 
@@ -110,9 +112,8 @@ class ThirdAnswer(unittest.TestCase):
                 return {possible, test};
             })));
         """
-        result = subprocess.run(["node", "-e", js], cwd=ROOT, text=True,
-                                input=json.dumps(list(cls.cases.values())),
-                                stdout=subprocess.PIPE, check=True, timeout=60)
+        result = run_node(["-e", js], cwd=ROOT, text=True,
+                                stdin_data=json.dumps(list(cls.cases.values())), check=True, timeout=60)
         cls.results = dict(zip(cls.cases, json.loads(result.stdout), strict=True))
 
     def test_third_answer_and_limits(self):
@@ -121,7 +122,7 @@ class ThirdAnswer(unittest.TestCase):
         self.assertEqual(self.results["negative_division"]["possible"], [-3])
         self.assertEqual(self.results["largest_product"]["possible"], [125000])
         for name in ("conflict", "cannot_fit", "zero_divisor", "non_integer"):
-            self.assertEqual(self.results[name], dict(possible=[], test=None))
+            self.assertEqual(self.results[name], {"possible": [], "test": None})
 
     def test_permuting_columns_does_not_change_possible_values(self):
         self.assertEqual(self.results["permutation_base"]["possible"], [0, 20])

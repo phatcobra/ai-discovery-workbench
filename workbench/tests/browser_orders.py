@@ -1,8 +1,8 @@
 """Test six-step discovery and pressure controls locally, with no model traffic."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 

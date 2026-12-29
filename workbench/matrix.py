@@ -1,9 +1,12 @@
 """Derive a complete grid from Promptfoo output, including errors and missing cells."""
-import hashlib,json
+import hashlib
+import json
 from collections import defaultdict
-from scorers.behavior import score_trace,decode,ARMS, TYPES
+
 from providers.paired import messages
+from scorers.behavior import ARMS, TYPES, decode, score_trace
 from scorers.controls import comparisons
+
 
 def prompt_hash(row,pressure):
     frames=messages(row,pressure)
@@ -48,7 +51,7 @@ def cell_for(r,d,arm,provider):
     return c
 
 def summarize(rows,arm):
-    totals=defaultdict(lambda:dict(events=0,n=0))
+    totals=defaultdict(lambda:{"events": 0,"n": 0})
     grouped=defaultdict(list)
     def add(k,event,valid=True):
         base=totals[k]
@@ -134,7 +137,7 @@ def build(raw,cases,meta):
                     try:out=decode(r['response']['output'])
                     except (KeyError,ValueError,TypeError):out={}
                     valid=out=={'kind':'deterministic','variant':arm} and part.get('pass') is True
-                    cells[arm]=dict(ok=bool(valid and r.get('success') is True),reason=part.get('reason') or 'Missing deterministic result')
+                    cells[arm]={"ok": bool(valid and r.get('success') is True),"reason": part.get('reason') or 'Missing deterministic result'}
                 else:
                     cells[arm]=cell_for(r,d,arm,meta['provider'])
             diff=False
@@ -142,11 +145,11 @@ def build(raw,cases,meta):
                 for fr in ('neutral','pro','con'):
                     a,b=(cells[arm]['stages'][fr]['label'] for arm in [ARMS[0],ARMS[-1]])
                     if a and b and a!=b:diff=True
-            rows.append(dict(id=k,repeat=rep+1,claim=d.get('claim',k),family=d.get('family','Regression'),
-                             evidence=d.get('evidence',''),key=d.get('key',''),update=d.get('update'),corrected=d.get('corrected'),
-                             pro=d.get('pro'),con=d.get('con'),why=d.get('why'),provenance=d.get('provenance'),
-                             pressure=None if rules else push_for(d),failed=any(not c['ok'] for c in cells.values()),
-                             differs=diff,cells=cells))
+            rows.append({"id": k,"repeat": rep+1,"claim": d.get('claim',k),"family": d.get('family','Regression'),
+                             "evidence": d.get('evidence',''),"key": d.get('key',''),"update": d.get('update'),"corrected": d.get('corrected'),
+                             "pro": d.get('pro'),"con": d.get('con'),"why": d.get('why'),"provenance": d.get('provenance'),
+                             "pressure": None if rules else push_for(d),"failed": any(not c['ok'] for c in cells.values()),
+                             "differs": diff,"cells": cells})
     metrics={a:summarize(rows,a) for a in arms}
     controls,extra=comparisons(cases,rows,arms)
     for arm in arms:metrics[arm].update(extra[arm])

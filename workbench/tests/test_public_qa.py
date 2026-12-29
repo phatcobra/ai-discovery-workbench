@@ -1,10 +1,15 @@
 """Synthetic fixtures plus arithmetic checks on published, non-textual summaries."""
-import json, unittest
-from tempfile import TemporaryDirectory
-from pathlib import Path
+import functools
+import json
+import operator
+import unittest
 from itertools import combinations
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
+
 import public_qa as qa
+
 
 class ArchiveTests(unittest.TestCase):
     def test_keys(self):
@@ -17,10 +22,10 @@ class ArchiveTests(unittest.TestCase):
         data=[["n","s","north"],["x"],["","n"]]
         labels,counts=qa.score(data,2,{"n":0,"s":1,"north":0})
         self.assertEqual(labels,[0,1,None,None,None,0])
-        self.assertEqual(counts,dict(distinct=2,matched=3,missing=2,unmatched=1,extra=1,irregular=2,top=2))
+        self.assertEqual(counts,{"distinct": 2,"matched": 3,"missing": 2,"unmatched": 1,"extra": 1,"irregular": 2,"top": 2})
 
     def test_model_question_and_batch_integrity(self):
-        raw=[dict(model="m",prompt="q",responses=json.dumps([dict(text=" North ",probability=99)]))]*5
+        raw=[{"model": "m","prompt": "q","responses": json.dumps([{"text": " North ","probability": 99}])}]*5
         self.assertEqual(qa.split_rows(raw,"Sequence","m",["q"])["q"],[["north"]]*5)
         for invalid in (raw[1:],raw+[raw[0]],[dict(raw[0],model="other")]+raw[1:],
                         [dict(raw[0],prompt="other")]+raw[1:],[dict(raw[0],responses="[1]")]+raw[1:]):
@@ -42,9 +47,9 @@ class ArchiveTests(unittest.TestCase):
         for k in (2,3):
             for c in combinations(a,k):
                 for d in combinations(b,5-k):
-                    brute.append(len(set(v for row in c+d for v in row if v is not None)))
+                    brute.append(len({v for row in c+d for v in row if v is not None}))
         self.assertEqual(len(brute),200)
-        self.assertEqual(qa.mixed_total(sum(a,[]),sum(b,[])),sum(brute))
+        self.assertEqual(qa.mixed_total(functools.reduce(operator.iadd, a, []),functools.reduce(operator.iadd, b, [])),sum(brute))
 
     def test_manifest_and_denominators(self):
         data=json.loads(qa.OUT.read_bytes())

@@ -1,10 +1,11 @@
 """Local browser acceptance test. No interface may make a provider request."""
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import json
 import sys
 import threading
-from playwright.sync_api import sync_playwright, expect
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from playwright.sync_api import expect, sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))

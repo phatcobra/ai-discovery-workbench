@@ -1,11 +1,10 @@
 """Synthetic Tailscale records only. No command, network or listener is needed."""
-from copy import deepcopy
 import importlib.util
-from pathlib import Path
 import sys
 import unittest
+from copy import deepcopy
+from pathlib import Path
 from unittest.mock import patch
-
 
 spec = importlib.util.spec_from_file_location("_tail_pair_fixture", Path(__file__).resolve().parents[1] / "phone_tail.py")
 tail = importlib.util.module_from_spec(spec)

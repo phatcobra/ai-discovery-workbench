@@ -1,16 +1,16 @@
 """Replay the frozen cost limits and admissions using explicit Python state sets."""
+import json
+import unittest
 from collections import Counter
 from itertools import product
-import json
 from pathlib import Path
-import unittest
 
 if __package__:
-    from .test_search_limits import solve
     from .test_flow_replay import directions, necessary, passes, reselect
+    from .test_search_limits import solve
 else:
-    from test_search_limits import solve
     from test_flow_replay import directions, necessary, passes, reselect
+    from test_search_limits import solve
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,15 +21,15 @@ def load(filename):
 
 
 def base(raw):
-    return dict(start=[s["start"] for s in raw["stocks"]],
-                min=[s["min"] for s in raw["stocks"]], limit=raw["limit"])
+    return {"start": [s["start"] for s in raw["stocks"]],
+                "min": [s["min"] for s in raw["stocks"]], "limit": raw["limit"]}
 
 
 def enabled(raw):
     """Index moves in the order of the numeric wire representation."""
     def key(x):
         return json.dumps(x, separators=(",", ":"))
-    moves = [dict(cost=a["cost"], take=a["take"], give=sorted(a["give"], key=key))
+    moves = [{"cost": a["cost"], "take": a["take"], "give": sorted(a["give"], key=key)}
              for a in raw["actions"] if not a.get("off")]
     return sorted(moves, key=key), [s["cap"] for s in raw["stocks"]]
 
@@ -60,7 +60,7 @@ def settings(cap, case):
     probes, pool = [], []
 
     def offer(dest, limit, axis=0, field="start", change=0):
-        point = dict(limit=limit, start=case["start"][:], min=case["min"][:])
+        point = {"limit": limit, "start": case["start"][:], "min": case["min"][:]}
         point[field][axis] += change
         key = (limit, *point["start"], *point["min"])
         if 0 <= point[field][axis] <= cap[axis] and key not in seen:

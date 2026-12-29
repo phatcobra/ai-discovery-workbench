@@ -1,12 +1,12 @@
 """Offline checks of fixtures and saved Qwen replies. No live model access."""
+import json
+import unittest
 from contextlib import redirect_stdout
 from copy import deepcopy
-from io import StringIO
 from hashlib import sha256
-import json
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import MagicMock, patch
 
 import matched_search as trial
@@ -61,8 +61,8 @@ class MatchedTest(unittest.TestCase):
         outcomes=[]
         # Independent arithmetic on the returned lunch codes, in the order
         # wraps, fruit, drinks, dollars. No checker functions supply this table.
-        cartons=dict(A=(12,12,12,54),B=(12,0,0,30),C=(0,16,0,13),D=(0,0,16,10),
-                     E=(8,8,0,26),F=(8,0,8,24),G=(0,10,10,15))
+        cartons={"A": (12,12,12,54),"B": (12,0,0,30),"C": (0,16,0,13),"D": (0,0,16,10),
+                     "E": (8,8,0,26),"F": (8,0,8,24),"G": (0,10,10,15)}
         for item in self.plan["plans"]:
             task=item["id"]
             doc=docs[task]
@@ -92,7 +92,7 @@ class MatchedTest(unittest.TestCase):
                     self.assertEqual(status,row["status"])
                     outcomes.append(status)
         self.assertEqual([outcomes.count(x) for x in ("valid","failed","abstained")],[1,12,23])
-        self.assertEqual(trial.summarize(records)["valid_out_of_12"],dict(ordinary=1,original=0,draft=0))
+        self.assertEqual(trial.summarize(records)["valid_out_of_12"],{"ordinary": 1,"original": 0,"draft": 0})
 
     def test_one_shared_baseline_per_task_and_exact_requests(self):
         expected, responses, positions = [], [], {}
@@ -105,10 +105,10 @@ class MatchedTest(unittest.TestCase):
                 # Distinct token counts catch swapped arms even for identical abstentions.
                 num = len(expected)
                 positions[group["id"], arm] = num
-                responses.append(dict(model=base.SOURCE["model"], done=True, done_reason="stop",
-                                      eval_count=num, prompt_eval_count=100+num,
-                                      message=dict(role="assistant", content='{"codes":["-","-","-","-"]}',
-                                                   thinking="PRIVATE_FAKE_THOUGHT")))
+                responses.append({"model": base.SOURCE["model"], "done": True, "done_reason": "stop",
+                                      "eval_count": num, "prompt_eval_count": 100+num,
+                                      "message": {"role": "assistant", "content": '{"codes":["-","-","-","-"]}',
+                                                   "thinking": "PRIVATE_FAKE_THOUGHT"}})
         self.remote.rpc.side_effect = responses
         self.assertEqual(trial.evaluate(self.remote, self.plan, self.folder), 9)
         self.assertEqual([c.args for c in self.remote.rpc.call_args_list], expected)
@@ -147,8 +147,8 @@ class MatchedTest(unittest.TestCase):
             for arm in item["order"]:
                 slots={"ordinary":["-"]*4, "original":[codes[0]]*4, "draft":codes}[arm]
                 ended="length" if truncate and item["id"]=="news" and arm=="draft" else "stop"
-                responses.append(dict(model=base.SOURCE["model"],done=True,done_reason=ended,
-                                      message=dict(role="assistant",content=json.dumps({"codes":slots}))))
+                responses.append({"model": base.SOURCE["model"],"done": True,"done_reason": ended,
+                                      "message": {"role": "assistant","content": json.dumps({"codes":slots})}})
         return responses
 
     def mock_ledger(self, truncate=False):
@@ -171,7 +171,7 @@ class MatchedTest(unittest.TestCase):
             self.assertEqual((doc["a"]["spec"],doc["b"]["spec"]),(item["original"],item["draft"]))
             self.assertEqual(doc["a"]["replies"]["ordinary"],doc["b"]["replies"]["ordinary"])
             self.assertEqual(doc["version"],"ollama-three-v1")
-        self.assertEqual(result["valid_out_of_12"],dict(ordinary=0,original=3,draft=12))
+        self.assertEqual(result["valid_out_of_12"],{"ordinary": 0,"original": 3,"draft": 12})
         self.assertEqual([row["scores"]["draft"]["added"] for row in result["rows"]],[2,4,1])
         self.assertTrue(all(row["comparable"] for row in result["rows"]))
         path=self.folder/"news-ordinary.json"
@@ -221,6 +221,6 @@ class MatchedTest(unittest.TestCase):
         modal.Sandbox.create.return_value.terminate.assert_called_once_with(wait=True)
         self.assertEqual(self.remote.rpc.call_count,1)
         self.assertEqual(json.loads((dest/"closed.json").read_bytes()),
-                         dict(complete=False,requested=1,pairs=0,termination_confirmed=True))
+                         {"complete": False,"requested": 1,"pairs": 0,"termination_confirmed": True})
         with self.assertRaisesRegex(ValueError,"Incomplete"):
             trial.export(dest,self.folder/"invalid")

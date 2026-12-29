@@ -2,13 +2,12 @@
 import hashlib
 import ipaddress
 import os
-from pathlib import Path
 import secrets
 import shutil
 import ssl
 import subprocess
 import tempfile
-
+from pathlib import Path
 
 _PRIVATE = tuple(ipaddress.IPv4Network(net) for net in
                  ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))

@@ -1,12 +1,14 @@
 """Aggregate paired replies from a pinned public data release. No provider required."""
-from collections import Counter, defaultdict
 import argparse
 import gzip
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
-from urllib.request import urlopen
+from collections import Counter, defaultdict
+from hashlib import sha256
+from pathlib import Path
+
+from node_runner import run_node
+from public_source import download
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT.parent / "work" / "xiao"
@@ -26,8 +28,7 @@ def require(p, reason):
 def fetch_source(name, fetch):
     path = CACHE/name
     if not path.exists() and fetch:
-        with urlopen(SOURCE+"download/"+TAG+"/"+name, timeout=60) as f:
-            b = f.read(20000000)
+        b = download(SOURCE+"download/"+TAG+"/"+name, timeout=60, limit=20000000)
         require(sha256(b).hexdigest() == FILES[name], "Unexpected download")
         CACHE.mkdir(exist_ok=True,parents=True)
         with path.open("xb") as f:
@@ -117,16 +118,15 @@ def study(data):
         total=summarize([row for (b,m),p in docs.items() if b==a for row in p])
         weighted={k:round(sum((v[k]["social"]-v[k]["control"])/v["n"] for v in by.values())/len(by),6)
                   for k in ("opening","mixed","objection","simpson")}
-        groups[a]=dict(total=total,byModel=by,equalModel=weighted)
-    return dict(source=SOURCE+"tag/"+TAG,missing=missing,unmatched=unmatched,groups=groups),prompts
+        groups[a]={"total": total,"byModel": by,"equalModel": weighted}
+    return {"source": SOURCE+"tag/"+TAG,"missing": missing,"unmatched": unmatched,"groups": groups},prompts
 
 
 def build(fetch=False):
-    import subprocess
     result,prompts=study(load(fetch))
     # Only the five distinct public user messages necessary for the replay go to Node.
-    payload=[dict(label=a,prefix=x,task=y,n=n) for (a,x,y),n in prompts.items()]
-    meta=subprocess.run(["node","framing_audit.cjs"],cwd=ROOT,check=True,input=json.dumps(payload),
+    payload=[{"label": a,"prefix": x,"task": y,"n": n} for (a,x,y),n in prompts.items()]
+    meta=run_node(["framing_audit.cjs"],cwd=ROOT,check=True,stdin_data=json.dumps(payload),
                         encoding="utf-8",capture_output=True)
     result["wording"]=json.loads(meta.stdout)
     result["sha256"]={s:sha256((ROOT/s).read_bytes()).hexdigest() for s in

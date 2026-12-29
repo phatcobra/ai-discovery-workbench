@@ -1,8 +1,8 @@
 """Offline checks of the backup study, using exhaustive Python outcome enumeration."""
-from itertools import combinations
 import json
-from pathlib import Path
 import unittest
+from itertools import combinations
+from pathlib import Path
 
 if __package__:
     from .test_flow_replay import directions, passes

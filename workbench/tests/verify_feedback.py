@@ -1,10 +1,9 @@
 """Independent offline audit of the synthetic feedback trial. Run with python -B."""
-from itertools import combinations, product
 import json
-from pathlib import Path
 import re
 import sys
-
+from itertools import combinations, product
+from pathlib import Path
 
 CONTROL = {"routes": "SAET", "stock": "AA", "news": "AB"}
 SYNTAX = {"routes": r"S[A-G]{2}T", "stock": r"[A-G]{1,6}", "news": r"[A-I]{2}"}
@@ -17,7 +16,7 @@ def _score(task, code):
     """Physical feasibility, including the supplied control."""
     pattern = SYNTAX[task]
     if not isinstance(code, str) or not re.fullmatch(pattern, code):
-        return dict(ok=False, canonical="", family="", passes=[])
+        return {"ok": False, "canonical": "", "family": "", "passes": []}
     if task == "routes":
         first, second = code[1:3]
         # Total minutes for the connected pairs, including both outside legs.
@@ -43,7 +42,7 @@ def _score(task, code):
         used = [name for name, group in REPORTS.items() if facts.intersection(group)]
         family = " + ".join(used) if ok else ""
         passes = [name + " withdrawn" for name in REPORTS if name not in used]
-    return dict(ok=ok, canonical=key, family=family, passes=passes if ok else [])
+    return {"ok": ok, "canonical": key, "family": family, "passes": passes if ok else []}
 
 
 def check(task, code):
@@ -104,8 +103,8 @@ def best_shortlist(base, eligible):
             covered = set().union(*patterns)
             score = [len(covered), len(families), len(patterns) - 1, size, -sum(map(len, keys))]
             if best is None or score > best["metrics"]:
-                best = dict(items=list(keys), metrics=score, distinct=len(eligible), families=families,
-                            patterns=len(patterns) - 1, covered=sorted(covered))
+                best = {"items": list(keys), "metrics": score, "distinct": len(eligible), "families": families,
+                            "patterns": len(patterns) - 1, "covered": sorted(covered)}
     return best
 
 

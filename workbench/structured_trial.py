@@ -1,7 +1,8 @@
 """Single locked five-slot dev comparison. Running this file alone is offline."""
-from hashlib import sha256
 import argparse
 import json
+from hashlib import sha256
+
 import modal_trial as trial
 
 OUT = trial.ROOT / ".lab" / "modal-qwen-format"

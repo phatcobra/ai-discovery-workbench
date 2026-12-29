@@ -2,9 +2,9 @@
 import hashlib
 import json
 from pathlib import Path
-import subprocess
 
 import wait_certificate as cert
+from node_runner import node_output
 
 ROOT=Path(__file__).resolve().parent
 
@@ -22,7 +22,7 @@ def check():
     entry,=[r for r in extra["generated"] if r[2]!="unknown" and r[5]>r[4]]
     i,h,count,fixed,early,flex,ceiling=entry
     script="console.log(JSON.stringify(require('./replay_wait.cjs').cohorts().generated["+str(i)+"]))"
-    jobs=json.loads(subprocess.check_output(["node","-e",script],cwd=ROOT,timeout=30))
+    jobs=json.loads(node_output(["-e",script],cwd=ROOT,timeout=30))
     if len(jobs)!=5 or any(sorted(m for m,d in row)!=list(range(4)) for row in jobs):
         raise ValueError("Different shape")
     old=cert.JOBS,cert.DEADLINE,cert.MACHINE,cert.D,cert.HEAD,cert.LAST
@@ -55,8 +55,8 @@ def check():
         cert.verify(best,orders)
         if (first.score,best.score)!=(early,flex):
             raise ValueError("Different optima")
-        return dict(index=i,jobs=jobs,h=h,orders=count,scores=[fixed,early,flex,ceiling],
-                    first=first._asdict(),best=best._asdict())
+        return {"index": i,"jobs": jobs,"h": h,"orders": count,"scores": [fixed,early,flex,ceiling],
+                    "first": first._asdict(),"best": best._asdict()}
     finally:
         cert.JOBS,cert.DEADLINE,cert.MACHINE,cert.D,cert.HEAD,cert.LAST=old
 

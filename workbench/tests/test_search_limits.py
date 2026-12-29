@@ -4,11 +4,10 @@ Uses only the original permitted actions, capacities, read charges, and the
 recorded scenario inputs. A counted sequence ends on guaranteed success or
 when it cannot legally continue. Branches of nature do not multiply counts.
 """
-from functools import cache
 import json
-from pathlib import Path
 import unittest
-
+from functools import cache
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -76,7 +75,7 @@ def solve(raw, case):
 
     try:
         f, a, wins, dead = visit(frozenset([tuple(case["start"])]), case["limit"])
-        return dict(fixed=f, adaptive=a, wins=wins, dead=dead)
+        return {"fixed": f, "adaptive": a, "wins": wins, "dead": dead}
     finally:
         visit.cache_clear()
 
@@ -99,9 +98,9 @@ class SearchLimits(unittest.TestCase):
         ]}
         case = {"start": [0], "min": [5], "limit": 6}
         # Five advances, or one idle before one of those five advances.
-        self.assertEqual(solve(raw, case), dict(fixed=5, adaptive=5, wins=6, dead=57))
+        self.assertEqual(solve(raw, case), {"fixed": 5, "adaptive": 5, "wins": 6, "dead": 57})
         self.assertEqual(solve(raw, dict(case, start=[5])),
-                         dict(fixed=0, adaptive=0, wins=1, dead=0))
+                         {"fixed": 0, "adaptive": 0, "wins": 1, "dead": 0})
 
     def test_read_all_outcomes_and_reject_partial_overflow(self):
         raw = {"stocks": [{"cap": 1}] * 4, "readCost": 1, "actions": [
@@ -111,13 +110,13 @@ class SearchLimits(unittest.TestCase):
             {"take": [1, 0, 0, 0], "give": [[0, 0, 0, 1], [0, 0, 0, 2]], "cost": 1},
         ]}
         case = {"start": [1, 0, 0, 0], "min": [0, 0, 0, 1], "limit": 5}
-        self.assertEqual(solve(raw, case), dict(fixed=None, adaptive=5, wins=0, dead=1))
+        self.assertEqual(solve(raw, case), {"fixed": None, "adaptive": 5, "wins": 0, "dead": 1})
         self.assertIsNone(solve(raw, dict(case, limit=4))["adaptive"])
         self.assertEqual(solve(dict(raw, readCost=0), case)["adaptive"], 4)
         shortcut = {"take": [1, 0, 0, 0], "give": [[0, 0, 0, 1]], "cost": 6}
         raw["actions"].append(shortcut)
         self.assertEqual(solve(raw, dict(case, limit=6)),
-                         dict(fixed=6, adaptive=5, wins=1, dead=1))
+                         {"fixed": 6, "adaptive": 5, "wins": 1, "dead": 1})
 
     def test_exact_feasibility_of_all_archived_cases(self):
         computed, old = replay()

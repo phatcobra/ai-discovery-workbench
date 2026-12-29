@@ -1,16 +1,17 @@
 """Independent exact comparison of every line crossing, including endpoint ties."""
-from fractions import Fraction
-from itertools import combinations, combinations_with_replacement
 import json
-from pathlib import Path
 import random
-import subprocess
 import sys
 import unittest
+from fractions import Fraction
+from itertools import combinations, combinations_with_replacement
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 import test_carton_counterexamples as cartons
+from node_runner import run_node
 
 
 def oracle(points):
@@ -43,8 +44,8 @@ const rows = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 process.stdout.write(JSON.stringify(rows.map(points =>
   audit(points).map(row => [row.efficient, row.supported]))));
 """
-    run = subprocess.run(["node", "-e", program], cwd=ROOT, input=json.dumps(rows),
-                         capture_output=True, text=True, encoding="utf-8", timeout=30)
+    run = run_node(["-e", program], cwd=ROOT, stdin_data=json.dumps(rows),
+                         capture_output=True, text=True, encoding="utf-8", timeout=30, check=False)
     if run.returncode:
         raise AssertionError(run.stderr)
     return json.loads(run.stdout)

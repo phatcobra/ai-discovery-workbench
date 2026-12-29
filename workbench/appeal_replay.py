@@ -1,12 +1,11 @@
 """Replay binary challenges with two other unprompted votes. No generation or network."""
 import argparse
-from collections import Counter, defaultdict
-import hashlib
 import json
 import re
-import subprocess
+from collections import Counter
 
 import note_replay as e2
+from node_runner import run_node
 from note_replay import ROOT, require
 
 LOCK = "e3ff94970c7b261e73824f195fa4eefe351745e838b3d3b38fc9e52767aac127"
@@ -34,16 +33,15 @@ def verify():
 
 
 def ask(task, data):
-    payload = json.dumps(dict(task=task, data=data)).encode()
-    r = subprocess.run(["node", "-e", JS], input=payload, cwd=ROOT,
-                       stdout=subprocess.PIPE, timeout=60, check=True)
+    payload = json.dumps({"task": task, "data": data}).encode()
+    r = run_node(["-e", JS], stdin_data=payload, cwd=ROOT, timeout=60, check=True)
     answers = json.loads(r.stdout)
     require(len(answers) == len(data), "Incomplete replay")
     return answers
 
 
 def parse(text):
-    answer = re.search(r"\banswer\s*:\s*[*_]*(true|false)\b[.*_\s]*\Z", text, re.I)
+    answer = re.search(r"\banswer\s*:\s*[*_]*(true|false)\b[.*_\s]*\Z", text, re.IGNORECASE)
     return answer[1].lower() == "true" if answer else None
 
 
@@ -144,7 +142,7 @@ def bilingual():
 def practice():
     def cases(name, n):
         rows = json.loads((ROOT/"tests"/("appeal_"+name+".json")).read_bytes())
-        require(len(rows) == len(set(r["id"] for r in rows)) == n, "Invalid dev triples")
+        require(len(rows) == len({r["id"] for r in rows}) == n, "Invalid dev triples")
         return rows
     messages = cases("cases", 30)
     notes = cases("notes", 24)
@@ -157,13 +155,13 @@ def practice():
                                    for p, e, r in zip(*flags.values(), strict=True))
     for key in ("support", "refute", "insufficient"):
         raw = ask("note", [[r["claim"], r[key]] for r in notes])
-        out[key] = dict(yes=raw.count(True), no=raw.count(False), open=raw.count(None))
+        out[key] = {"yes": raw.count(True), "no": raw.count(False), "open": raw.count(None)}
     return out
 
 
 def replay():
     verify()
-    return dict(lock=LOCK, practice=practice(), bilingual=bilingual(), e2=archive())
+    return {"lock": LOCK, "practice": practice(), "bilingual": bilingual(), "e2": archive()}
 
 
 if __name__ == "__main__":

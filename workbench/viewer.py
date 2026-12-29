@@ -3,6 +3,7 @@ import json,re,subprocess,sys,os,signal,time,socket,threading
 from pathlib import Path
 from urllib.parse import urlsplit
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from node_runner import node_executable
 from phone import Phone,LOGIN
 from studio_jobs import Runner
 import studio_data
@@ -238,7 +239,7 @@ def serve(env,cli):
             native=sock.connect_ex(('127.0.0.1',15500))==0
         if not native:
             child=subprocess.Popen(['node','--require',str(ROOT/'loopback.cjs'),str(cli),'view','-p','15500','-n'],
-                                   env=env,cwd=cwd,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+                                   executable=node_executable(),env=env,cwd=cwd,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         try:
             print('Dashboard http://127.0.0.1:15503/   Promptfoo http://127.0.0.1:15500/   Ctrl+C to stop.',flush=True)
             http.serve_forever()

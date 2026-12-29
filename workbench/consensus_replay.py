@@ -1,11 +1,10 @@
 """Check old subjective choice flips in neutral-unanimous conditions. Offline."""
-from collections import defaultdict
-from fractions import Fraction
 import argparse
 import json
+from collections import defaultdict
+from fractions import Fraction
 
 import stance_replay as s
-
 
 OUT = s.ROOT / "consensus-summary.json"
 PROTOCOL = "matched-choice-v1"

@@ -1,12 +1,15 @@
 """Independent oracle for the two-closure delivery simulations. No live services."""
+import json
+import re
+import sys
+import unittest
 from functools import lru_cache
 from itertools import combinations, product
-import json
 from math import comb
 from pathlib import Path
-import re
-import subprocess
-import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 HUBS = "BCDEFG"
@@ -14,8 +17,8 @@ CLOSED = tuple(map("".join, combinations(HUBS, 2)))
 
 # Use the physical input embedded in the original task. No JavaScript evaluation
 # or saved status is used to calculate which of these routes is feasible.
-EDGES = dict((edge, int(t)) for edge, t in re.findall(
-    r'\["([A-Z]{2})",(\d+)\]', (ROOT / "probe-routes.js").read_text(encoding="utf-8")))
+EDGES = {edge: int(t) for edge, t in re.findall(
+    r'\["([A-Z]{2})",(\d+)\]', (ROOT / "probe-routes.js").read_text(encoding="utf-8"))}
 COST = {r: sum(EDGES[r[i:i+2]] for i in range(3))
         for x, y in product("BCD", "EFG") for r in ["S"+x+y+"T"]}
 ROUTES = tuple(r for r, cost in COST.items() if cost <= 12)
@@ -205,8 +208,8 @@ class TestSwitchboard(unittest.TestCase):
         dispatch = {}
         for i, pair in enumerate(CLOSED):
             for wrong in (None, *LIBRARY["route"]):
-                def received(q):
-                    return bool(set(pair).intersection(q)) ^ (q == wrong)
+                def received(q, active=frozenset(pair), wrong=wrong):
+                    return bool(active.intersection(q)) ^ (q == wrong)
                 bits = "".join(str(int(received(q))) for q in first)
                 extra = "CG" if bits.count("1") == 3 else tail.get(bits)
                 key = (bits, received(extra) if extra else None)
@@ -247,8 +250,8 @@ class TestSwitchboard(unittest.TestCase):
           return {input,depth,size:fixed.size,count:fixed.count,tree,rarity,
               batch:batch&&{tried:batch.tried,count:batch.count,tree:batch.tree}}
         }); process.stdout.write(JSON.stringify(out))"""
-        run = subprocess.run(["node", "-e", src], cwd=ROOT, text=True, encoding="utf-8",
-                             capture_output=True, timeout=45, input=json.dumps(list(EXPECTED)))
+        run = run_node(["-e", src], cwd=ROOT, text=True, encoding="utf-8",
+                             capture_output=True, timeout=45, stdin_data=json.dumps(list(EXPECTED)), check=False)
         self.assertEqual(run.returncode, 0, run.stderr[:1000])
         results = json.loads(run.stdout)
         self.assertEqual(len(results), len(EXPECTED))

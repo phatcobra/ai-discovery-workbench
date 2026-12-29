@@ -1,9 +1,12 @@
 """Cross-check every fixed, conditional and extra control simulation with a second interpreter."""
 import json
+import sys
 from pathlib import Path
-import subprocess
 
 import pool_oracle as O
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,7 +21,7 @@ def verify():
 const problems = ["backup","long"].flatMap(k=>require("./tests/"+k+"_problems.json"));
 require("./pool-check").replay(problems).then(x=>process.stdout.write(JSON.stringify(x)))
 """
-    got = json.loads(subprocess.run(["node","-e",driver],cwd=ROOT,capture_output=True,
+    got = json.loads(run_node(["-e",driver],cwd=ROOT,capture_output=True,
                                     check=True,timeout=60).stdout)
     oracle = O.study()
     checked, paths, controls = 0, 0, 0
@@ -29,7 +32,7 @@ require("./pool-check").replay(problems).then(x=>process.stdout.write(JSON.strin
         require([r["matrix"] for r in result["entries"]] == expected["matrix"])
         raw = result["problem"]
         caps = [s["cap"] for s in raw["stocks"]]
-        def matrix(word):
+        def matrix(word, *, raw=raw, expected=expected, caps=caps):
             steps = [raw["actions"][expected["map"][i]-1] for i in word]
             return [O.passes(steps,s,caps) for s in expected["probes"]]
         checked += sum(map(len,expected["matrix"]))
@@ -52,9 +55,9 @@ require("./pool-check").replay(problems).then(x=>process.stdout.write(JSON.strin
             combine = bool(winners) and all(len(set(w))==2 for w in winners)
             require(case["mustCombine"] == combine)
             require(case["uniqueOrder"] == (combine and len(winners)==1))
-    expected = dict(plans=282,listed=66,conditional=216,unbound=1032,tests=3928,passed=122,
-                    cases=219,shown=38,all=57,ordinary=44,full=63,mustCombine=19,
-                    uniqueOrder=6,shownBase=4,allBase=7,fullBase=8)
+    expected = {"plans": 282,"listed": 66,"conditional": 216,"unbound": 1032,"tests": 3928,"passed": 122,
+                    "cases": 219,"shown": 38,"all": 57,"ordinary": 44,"full": 63,"mustCombine": 19,
+                    "uniqueOrder": 6,"shownBase": 4,"allBase": 7,"fullBase": 8}
     require(got["totals"] == expected)
     print("Cross-checked",checked,"fixed-order outcomes,",controls,"controls,",paths,"conditional branch outcomes.")
     print(expected)

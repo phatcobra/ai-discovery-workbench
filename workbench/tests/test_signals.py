@@ -1,13 +1,13 @@
 import json
-from pathlib import Path
-import subprocess
 import sys
 import unittest
+from pathlib import Path
 
 W=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(W))
 sys.path.insert(0,str(W/"tests"))
 import circle_proof
+from node_runner import run_node
 from peek_oracle import oracle
 
 
@@ -30,7 +30,7 @@ class TestSignals(unittest.TestCase):
          const r=p.analyze({n,short,long,target});
          return {counts:r.caps.map(t=>t.wins),visible:r.visible}
         })))"""
-        output=subprocess.run(["node","-e",code],input=json.dumps(cases),cwd=W,text=True,
+        output=run_node(["-e",code],stdin_data=json.dumps(cases),cwd=W,text=True,
                               capture_output=True,check=True,timeout=30)
         self.assertEqual(json.loads(output.stdout),[oracle(*a) for a in cases])
 

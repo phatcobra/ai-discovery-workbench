@@ -1,9 +1,9 @@
 """Mobile and desktop end-to-end tests of local blind discovery. No model traffic."""
 import json
-from pathlib import Path
 import sys
 import tempfile
 import threading
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -159,7 +159,7 @@ def exercise(page, url, folder):
     first, second = doc["rounds"]
     assert len(first["rows"]) == 195
     assert second["kind"] == "supplied"
-    assert second["validation"] == [dict(start=[3, 2, 0], min=[0, 0, 3], limit=9)]
+    assert second["validation"] == [{"start": [3, 2, 0], "min": [0, 0, 3], "limit": 9}]
     assert all(r["validation"] is None if r["cheap"] else len(r["validation"]) == 1
                for r in second["rows"])
     element("Demo").click()

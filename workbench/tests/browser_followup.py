@@ -1,7 +1,8 @@
 """Interactive phone and desktop checks. Allow only the local page and static GETs."""
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,7 +134,7 @@ def main():
         try:
             for width, url in [(375, f"http://127.0.0.1:{http.server_port}/"),
                                (1220, (ROOT.parent / "outputs" / "Independent-idea-search.html").as_uri())]:
-                page = browser.new_page(viewport=dict(width=width, height=880),
+                page = browser.new_page(viewport={"width": width, "height": 880},
                                         is_mobile=width < 500, has_touch=width < 500)
                 exercise(page, url)
                 page.close()

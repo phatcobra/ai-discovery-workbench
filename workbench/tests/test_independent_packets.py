@@ -11,21 +11,21 @@ import discovery_local as api
 
 class Packets(unittest.TestCase):
     def setUp(self):
-        self.data = dict(model="qwen3.5:4b", goal="Count seats", limits="No extra chairs",
-                         tried=[], failures=[], checks=["Count >= 5"], avoid=["Rent a truck"],
-                         confirm=True, stage="first", round=1)
+        self.data = {"model": "qwen3.5:4b", "goal": "Count seats", "limits": "No extra chairs",
+                         "tried": [], "failures": [], "checks": ["Count >= 5"], "avoid": ["Rent a truck"],
+                         "confirm": True, "stage": "first", "round": 1}
 
     def test_reject_bad_stage_or_history_before_any_transport(self):
         with patch.object(api.ollama_local, "_request") as send:
-            for delta in (dict(stage=[]), dict(stage="free"), dict(stage="challenge"),
-                          dict(failures=["old"]), dict(tried=["Start here"]),
-                          dict(stage="first", round=2),
-                          dict(stage="challenge", round=2, tried=["Prior example"]),
-                          dict(stage="challenge", round=3, failures=["miss on check 1 · <one pass>"]),
-                          dict(stage="challenge", round=4, tried=[], author="Authority"),
-                          dict(stage="challenge", round=4, votes=[5]),
-                          dict(stage="challenge", round=4, failures={}),
-                          dict(opinion="Agree with me"), dict(temperature=2)):
+            for delta in ({"stage": []}, {"stage": "free"}, {"stage": "challenge"},
+                          {"failures": ["old"]}, {"tried": ["Start here"]},
+                          {"stage": "first", "round": 2},
+                          {"stage": "challenge", "round": 2, "tried": ["Prior example"]},
+                          {"stage": "challenge", "round": 3, "failures": ["miss on check 1 · <one pass>"]},
+                          {"stage": "challenge", "round": 4, "tried": [], "author": "Authority"},
+                          {"stage": "challenge", "round": 4, "votes": [5]},
+                          {"stage": "challenge", "round": 4, "failures": {}},
+                          {"opinion": "Agree with me"}, {"temperature": 2}):
                 with self.subTest(delta=delta), self.assertRaises(api.DiscoveryError):
                     api.propose({**self.data, **delta}, lambda: True)
             send.assert_not_called()

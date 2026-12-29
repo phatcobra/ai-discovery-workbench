@@ -1,8 +1,8 @@
 """Reconstruct anonymous passage readings and count changes in saved E2 replies."""
 import argparse
+import json
 from collections import Counter
 from hashlib import sha256
-import json
 
 import appeal_replay
 import opinion_replay
@@ -69,7 +69,7 @@ def generate():
     verify(source, PINS[source.name])
     data = readings(json.loads(source.read_bytes())["items"], rows)
     require(len(data) == 400, "Question count")
-    payload = json.dumps(dict(version=1, reads=data), separators=(",", ":")) + "\n"
+    payload = json.dumps({"version": 1, "reads": data}, separators=(",", ":")) + "\n"
     return payload.encode(), count(rows, data)
 
 

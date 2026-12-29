@@ -1,13 +1,15 @@
 """Independent two-counter scheduling oracle and information checks."""
+import json
+import sys
+import unittest
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from itertools import product
-import json
 from pathlib import Path
-import subprocess
-import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 SIZES = (4, 6, 8, 10)
@@ -103,7 +105,7 @@ class TestLocalQueue(unittest.TestCase):
             return {code,left,right};
           })));
         """
-        result = subprocess.run(["node", "-e", script], cwd=ROOT, input=json.dumps(cases),
+        result = run_node(["-e", script], cwd=ROOT, stdin_data=json.dumps(cases),
                                 text=True, capture_output=True, check=True, timeout=30)
         rows = json.loads(result.stdout)
         self.assertEqual(len(rows), len(cases))
@@ -154,7 +156,7 @@ class TestLocalQueue(unittest.TestCase):
           process.stdout.write(JSON.stringify([rows,cuts.map(([s,l])=>L.band(12,s,l))]));
         """
         data = [list(BANDS.values()), worlds, [(r.denominator, r.numerator) for r in ratios]]
-        result = subprocess.run(["node", "-e", script], cwd=ROOT, input=json.dumps(data),
+        result = run_node(["-e", script], cwd=ROOT, stdin_data=json.dumps(data),
                                 text=True, capture_output=True, check=True, timeout=60)
         rows, actual_bands = json.loads(result.stdout)
         self.assertEqual(actual_bands, [twelve_band(r) for r in ratios])

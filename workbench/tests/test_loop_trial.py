@@ -5,7 +5,8 @@ import unittest
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
-from unittest.mock import MagicMock,patch
+from unittest.mock import MagicMock, patch
+
 import loop_trial as trial
 import verify_feedback
 
@@ -23,9 +24,9 @@ class LoopTests(unittest.TestCase):
         answers=[]
         for task in ("SAET SDET SBET SCGT","BCDEF CDFFFG AAAAAA CFFFGG","AF GH BC CB"):
             for i in range(5):
-                answers.append(dict(model=trial.base.SOURCE["model"],done=True,done_reason="stop",
-                                    message=dict(role="assistant",thinking="private-fixture",
-                                                 content=json.dumps({"codes":task.split()}))))
+                answers.append({"model": trial.base.SOURCE["model"],"done": True,"done_reason": "stop",
+                                    "message": {"role": "assistant","thinking": "private-fixture",
+                                                 "content": json.dumps({"codes":task.split()})}})
         self.remote.rpc.side_effect=answers
         trial.launch(self.modal,self.folder)
         self.assertEqual(self.remote.rpc.call_count,15)
@@ -39,7 +40,7 @@ class LoopTests(unittest.TestCase):
         for task in data["tasks"]:
             a,b,c=(task["arms"][k] for k in (*trial.ARMS,"solo"))
             self.assertEqual(a[0],b[0])
-            self.assertEqual(len(set(r["prompt"] for r in a)),1)
+            self.assertEqual(len({r["prompt"] for r in a}),1)
             self.assertTrue(all(r["prompt"] is None for r in c))
             for j in (1,2):
                 self.assertIn("Round "+str(j),b[j]["prompt"])
@@ -69,7 +70,7 @@ class LoopTests(unittest.TestCase):
         self.assertFalse(self.folder.exists())
 
     def test_malformed_and_short_replies_never_gain_raw_credit(self):
-        replies=[dict(text=s,done_reason=reason) for s,reason in (
+        replies=[{"text": s,"done_reason": reason} for s,reason in (
             ('{"codes":["BC","CD","CE","BE"]}',"length"),
             ('{"codes":[],"codes":["BC","CD","CE","BE"]}',"stop"),
             ('{"codes":["BC","-","CD","CE"]}',"stop"))]

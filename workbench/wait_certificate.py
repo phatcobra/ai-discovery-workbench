@@ -5,9 +5,8 @@ and the binary splits needed to certify the result. Operation 4*j+p is step p
 of job j. Both indices and machine numbers start at zero.
 """
 
-from itertools import permutations, product
+from itertools import pairwise, permutations, product
 from typing import NamedTuple
-
 
 JOBS = (
     ((3, 7), (2, 5), (0, 4), (1, 8)),
@@ -67,7 +66,7 @@ def feasible_orders():
         succ = [[i + 1] if i % 4 != 3 else [] for i in OPS]
         indegree = [int(i % 4 != 0) for i in OPS]
         for chain in chains:
-            for i, j in zip(chain, chain[1:]):
+            for i, j in pairwise(chain):
                 succ[i].append(j)
                 indegree[j] += 1
 
@@ -148,7 +147,8 @@ def split(order, low, high, cut):
     increases in the forward pass are bounded by the old feasible high.
     """
     j, t = cut
-    assert low[j] < t <= high[j]
+    if not (low[j] < t <= high[j]):
+        raise ValueError('Certificate threshold is outside its interval')
     later = list(low)
     later[j] = t
     for i in order.topo:
@@ -165,7 +165,7 @@ def split(order, low, high, cut):
 def replay(order, starts, r, extra):
     """Direct earliest dispatch under a repair order, independent of windows."""
     reveal = starts[r] + D[r]
-    times = [s if s < reveal else reveal for s in starts]
+    times = [min(reveal, s) for s in starts]
     for i in order.topo:
         end = times[i] + D[i] + (extra if i == r else 0)
         if end > DEADLINE:

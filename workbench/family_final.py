@@ -1,10 +1,12 @@
 """Report only. Never accesses a provider. Keeps both strict and transport-aware records."""
-import json,sys
-from pathlib import Path
-import family_wire as wire
-import family_trial as f
+import json
+import sys
+
 import family_report as strict
-from family_trial import raw,h,check
+import family_trial as f
+import family_wire as wire
+from family_trial import check, h, raw
+
 
 def collect():
     get=lambda name:strict.get(wire.OUT,name)
@@ -59,7 +61,7 @@ def verify(d):
     from verify_families import audit
     print("Independent audit",audit(d))
     for k in [*strict.ARMS,"pool"]:
-        print(k,list(d["scores"][k][m] for m in ("codes","patterns","exclusive","assisted","assistedCodes")),
+        print(k,[d["scores"][k][m] for m in ("codes","patterns","exclusive","assisted","assistedCodes")],
               sum(int(r["invalid"]) for turns in d["runs"].get(k,{}).values() for r in turns),"unusable")
 
 if __name__=="__main__":

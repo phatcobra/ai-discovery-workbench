@@ -1,7 +1,7 @@
 """Validate Python source and check the standalone demo's offline policy."""
-from pathlib import Path
 import tabnanny
 import tokenize
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 

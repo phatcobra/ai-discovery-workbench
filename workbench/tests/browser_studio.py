@@ -1,9 +1,13 @@
 """Optional full dashboard check against a disposable project and existing Promptfoo.
 Uses only loopback. No installed skills, real personal tests, LAN or model calls.
 """
+import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import subprocess,sys,os,shutil,time,json,http.client
+
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -36,10 +40,10 @@ http.serve_forever()"""
                 page.goto(base)
                 def fits():
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),page.evaluate("document.documentElement.scrollWidth")
-                def click(id):
-                    page.locator("#"+id).click()
-                def fill(id,value):
-                    page.locator("#"+id).fill(value)
+                def click(element_id):
+                    page.locator("#"+element_id).click()
+                def fill(element_id,value):
+                    page.locator("#"+element_id).fill(value)
                 def run(key,count):
                     assert page.input_value("#runProvider")=="replay"
                     assert page.locator("#runList input:checked").input_value()==key

@@ -3,13 +3,12 @@
 Run python -B tests/indicator_stress.py from workbench. No generated policy,
 evaluation code or results from the dashboard are inputs to these calculations.
 """
+import json
 from collections import Counter
 from itertools import product
-import json
 from pathlib import Path
 
 from indicator_oracle import costs, solve
-
 
 HERE = Path(__file__).parent
 KINDS = ("none", "axis", "pair", "any_one", "adaptive", "full")
@@ -41,7 +40,8 @@ def skate_witness(problem, mode):
     """
     stocks = problem["stocks"]
     prices = Counter()
-    for outcomes in product(range(2), repeat=3):
+
+    def simulate(outcomes):
         q = [row["start"] for row in stocks]
         draws = iter(outcomes)
         spent = 0
@@ -81,13 +81,16 @@ def skate_witness(problem, mode):
             # The voucher supplies two ready pairs. The final inspection is
             # skipped, so a different third draw does not create a new history.
             if outcomes[2]:
-                continue
+                return
             move(3)
             if read():
                 move(1)
         check(all(q[i] >= s["min"] for i, s in enumerate(stocks)), (q, outcomes))
         check(spent <= problem["limit"], spent)
         prices[spent] += 1
+
+    for outcomes in product(range(2), repeat=3):
+        simulate(outcomes)
     return prices
 
 

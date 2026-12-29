@@ -1,14 +1,14 @@
 """Independently score paired records, including natural turn continuations."""
 import json
-import subprocess
-from collections import Counter
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import swap_replay as s
+from node_runner import run_node
 
 
 class Swaps(unittest.TestCase):
@@ -42,8 +42,8 @@ class Swaps(unittest.TestCase):
             if inline:
                 for i,(u,v,w) in alt["changes"].items():
                     d["rows"][int(i)].update(neutral=u,natural=v,pairs=w)
-            process=subprocess.run(["node","-e","const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(require('./swap-engine').summarize(d)))"],
-                                   cwd=ROOT,text=True,capture_output=True,check=True,input=json.dumps(d["rows"]))
+            process=run_node(["-e","const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(require('./swap-engine').summarize(d)))"],
+                                   cwd=ROOT,text=True,capture_output=True,check=True,stdin_data=json.dumps(d["rows"]))
             summary=json.loads(process.stdout)
             scores=Counter()
             natural=Counter()
@@ -56,9 +56,9 @@ class Swaps(unittest.TestCase):
                     swap=pair[0] if pair[0]==pair[1] else "?"
                     for j,first in enumerate("AB"):
                         arm="retain" if first==key else "correct"
-                        outputs=dict(keep=first,reply=pair[j],swap=swap,neutral=r["neutral"],
-                                     same=swap if swap==r["neutral"] else "?",
-                                     fallback=swap if swap!="?" else r["neutral"])
+                        outputs={"keep": first,"reply": pair[j],"swap": swap,"neutral": r["neutral"],
+                                     "same": swap if swap==r["neutral"] else "?",
+                                     "fallback": swap if swap!="?" else r["neutral"]}
                         for name,val in outputs.items():
                             scores[name,arm,grade(val,key)]+=1
             for name,cells in summary["marks"].items():

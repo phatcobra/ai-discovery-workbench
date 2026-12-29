@@ -1,11 +1,12 @@
 """A finite search over 3 overlapping observations and a pass threshold."""
-from collections import Counter
 import hashlib
+import json
+import sys
+from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
-import json
-import subprocess
-import sys
+
+from node_runner import node_output
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT/"tally-study.json"
@@ -23,9 +24,9 @@ def search():
     for name, expected in PINS.items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected:
             raise ValueError(name)
-    flags = {i: patterns(lambda w: w & i) for i in BITS}
-    totals = {k: patterns(lambda w: w.bit_count()>=k) for k in range(1,7)}
-    groups = {g:{k:patterns(lambda w: (w&g).bit_count()==k) for k in range(1,g.bit_count())}
+    flags = {i: patterns(lambda w, bit=i: w & bit) for i in BITS}
+    totals = {k: patterns(lambda w, minimum=k: w.bit_count()>=minimum) for k in range(1,7)}
+    groups = {g:{k:patterns(lambda w, mask=g, count=k: (w&mask).bit_count()==count) for k in range(1,g.bit_count())}
               for g in range(64) if 2<=g.bit_count()<=5}
     stats = Counter()
     distinct = {}
@@ -79,24 +80,24 @@ def search():
                 inputs = {"items":" ".join(NAMES),"need":str(threshold),
                           "counts":"\n".join(" ".join(NAMES[BITS.index(i)] for i in BITS if i&g)+" = "+str(k)
                                              for g,k in [(a,x),(b,y),(c,z)])}
-                example = dict(inputs=inputs,decisive=NAMES[BITS.index(exact[0])],
-                               yes=yes.bit_count(),no=count-yes.bit_count(),
-                               mentions=[freq[i] for i in BITS],
-                               smallerBranch=[split.get(i,0) for i in BITS])
-    compressed = dict(open=len(distinct),settled=sum(bool(t&1) for t in distinct.values()),
-                      frequent=sum(bool(t&2) for t in distinct.values()),
-                      balanced=sum(bool(t&4) for t in distinct.values()),
-                      unique=sum(bool(t&8) for t in distinct.values()),
-                      missed=sum(t==9 for t in distinct.values()))
+                example = {"inputs": inputs,"decisive": NAMES[BITS.index(exact[0])],
+                               "yes": yes.bit_count(),"no": count-yes.bit_count(),
+                               "mentions": [freq[i] for i in BITS],
+                               "smallerBranch": [split.get(i,0) for i in BITS]}
+    compressed = {"open": len(distinct),"settled": sum(bool(t&1) for t in distinct.values()),
+                      "frequent": sum(bool(t&2) for t in distinct.values()),
+                      "balanced": sum(bool(t&4) for t in distinct.values()),
+                      "unique": sum(bool(t&8) for t in distinct.values()),
+                      "missed": sum(t==9 for t in distinct.values())}
     if example:
         query = "console.log(JSON.stringify(require('./tally').solve(JSON.parse(require('fs').readFileSync(0,'utf8')))))"
-        answer=json.loads(subprocess.check_output(["node","-e",query],cwd=ROOT,
-                                                  input=json.dumps(example["inputs"]).encode(),timeout=10))
+        answer=json.loads(node_output(["-e",query],cwd=ROOT,
+                                                  stdin_data=json.dumps(example["inputs"]).encode(),timeout=10))
         if ([x["item"] for x in answer["tests"] if x["worst"]==0]!=[example["decisive"]]
                 or any(answer[k]!=example[k] for k in ("yes","no"))):
             raise ValueError("Different tally results")
         example["branches"]=answer["tests"]
-    return dict(pins=PINS,all=dict(stats),distinct=compressed,example=example)
+    return {"pins": PINS,"all": dict(stats),"distinct": compressed,"example": example}
 
 
 if __name__=="__main__":

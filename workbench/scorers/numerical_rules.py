@@ -6,9 +6,9 @@ Example from the workbench root:
 import argparse
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGRESSION = ROOT / "regression"
@@ -28,8 +28,7 @@ def _run(script, *args, timeout=90):
     proc = subprocess.run(
         [sys.executable, "-I", "-B", "-X", "utf8", str(REGRESSION / script), *args],
         cwd=REGRESSION, stdin=subprocess.DEVNULL, capture_output=True,
-        timeout=timeout, shell=False,
-    )
+        timeout=timeout, shell=False, check=False)
     if proc.returncode:
         lines = proc.stderr.decode("utf8", "replace").splitlines()
         details = [line for line in lines if line.startswith(("FAIL:", "ERROR:", "FAILED (", "AssertionError:"))]

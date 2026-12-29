@@ -1,13 +1,12 @@
 """Local review of existing replies. Cannot submit prompts or access a provider."""
 import argparse
-from html import escape
 import json
-from pathlib import Path
 import re
 import secrets
 import stat
 import subprocess
 import sys
+from html import escape
 
 import bench
 from providers.paired import messages

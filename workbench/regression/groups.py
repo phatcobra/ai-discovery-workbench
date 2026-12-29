@@ -2,9 +2,9 @@
 import ast
 import json
 import os
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PROBE = "test_probes.AdversarialReview."

@@ -1,9 +1,11 @@
 """Negative controls. Run single-test witnesses against a fresh temporary copy per edit."""
-from pathlib import Path
-import tempfile
-import subprocess
-import os, sys, shutil
 import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 
 root=Path(__file__).resolve().parent
 skill=(Path(sys.argv[1]) if len(sys.argv)>1 else root / 'no-bullish-fluff').resolve(strict=True)
@@ -37,7 +39,8 @@ for what,script,source,change,test in changes:
         shutil.copytree(skill,copy)
         f=copy/"scripts"/(script+".py")
         src=f.read_text("utf8")
-        assert src.count(source)==1, (what, source,src.count(source))
+        if not (src.count(source) == 1):
+            raise ValueError('Mutation target must occur exactly once', (what, source, src.count(source)))
         edited=src.replace(source,change)
         compile(edited,str(f),"exec")
         f.write_text(edited,"utf8")

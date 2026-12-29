@@ -1,12 +1,11 @@
 """Phone TLS tests use only in-memory handshakes. No sockets or OS trust changes."""
 import hashlib
 import importlib.util
-from pathlib import Path
 import ssl
 import subprocess
 import unittest
+from pathlib import Path
 from unittest.mock import patch
-
 
 spec = importlib.util.spec_from_file_location("phone_tls", Path(__file__).resolve().parents[1] / "phone_tls.py")
 tls = importlib.util.module_from_spec(spec)
@@ -36,9 +35,9 @@ def handshake(server, hostname, public_cert):
 
 
 class PhoneTLS(unittest.TestCase):
-    bad = ["172.15.255.255", "172.32.0.1", "169.254.1.3", "100.64.0.1", "127.0.0.1",
+    bad = ("172.15.255.255", "172.32.0.1", "169.254.1.3", "100.64.0.1", "127.0.0.1",
            "0.0.0.0", "::", "::1", "::ffff:192.168.7.9", "8.8.8.8", "224.0.0.1",
-           "10.2.03.4", "10.1.2.3/24", "10.1.2.3\nDNS.2=example.org", "10.0.0.1;exit", None, 10]
+           "10.2.03.4", "10.1.2.3/24", "10.1.2.3\nDNS.2=example.org", "10.0.0.1;exit", None, 10)
 
     def test_address_filter(self):
         good = ["10.0.0.2", "10.0.0.11", "172.16.0.1", "172.31.255.254", IP]

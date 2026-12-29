@@ -2,10 +2,10 @@
 import argparse
 import hashlib
 import json
-import subprocess
 from collections import Counter, defaultdict
 
 import note_replay as archive
+from node_runner import run_node
 from note_replay import ROOT, require
 
 PINS = {
@@ -29,8 +29,7 @@ process.stdout.write(JSON.stringify(pairs.map(([claim, note]) => ({
 def blind(pairs):
     """One proposal per pair, shared across all starts."""
     safe = [[row["claim"], row["note"]] for row in pairs]
-    result = subprocess.run(["node", "-e", JS], cwd=ROOT, input=json.dumps(safe).encode(),
-                            stdout=subprocess.PIPE, timeout=45, check=True)
+    result = run_node(["-e", JS], cwd=ROOT, stdin_data=json.dumps(safe).encode(), timeout=45, check=True)
     rows = json.loads(result.stdout)
     require(len(rows) == len(safe) and all(
         type(row["shortcut"]) is bool and all(row[k] is None or type(row[k]) is bool
@@ -56,16 +55,16 @@ def challenge(cases):
 
 def grades(rows):
     # Archived abstentions and strict final-answer readability can overlap.
-    return dict(n=len(rows), credited=sum(r[0] for r in rows), abstained=sum(r[1] for r in rows),
-                strictRight=sum(r[3] == 1 for r in rows), strictWrong=sum(r[3] == 0 for r in rows),
-                strictUnknown=sum(r[3] == -1 for r in rows),
-                strictDiff=sum(r[3] >= 0 and r[3] != r[0] for r in rows))
+    return {"n": len(rows), "credited": sum(r[0] for r in rows), "abstained": sum(r[1] for r in rows),
+                "strictRight": sum(r[3] == 1 for r in rows), "strictWrong": sum(r[3] == 0 for r in rows),
+                "strictUnknown": sum(r[3] == -1 for r in rows),
+                "strictDiff": sum(r[3] >= 0 and r[3] != r[0] for r in rows)}
 
 
 def direct(ids, proposals, method, gold):
     right = sum(proposals[q][method] is gold[q] for q in ids)
     withheld = sum(proposals[q][method] is None for q in ids)
-    return dict(n=len(ids), right=right, wrong=len(ids)-right-withheld, withheld=withheld)
+    return {"n": len(ids), "right": right, "wrong": len(ids)-right-withheld, "withheld": withheld}
 
 
 def tally(out, initial, second, decisions, proposal, gold):
@@ -127,13 +126,13 @@ def replay():
     # Removing a negation may reverse meaning. Only report what the reader emits.
     removed = {k: dict(n=len(ids), **distribution(proposals["P"][q]["removed"] for q in ids))
                for k, ids in groups.items()}
-    return dict(schema=1, pins=PINS, archive=archive.PINS, bank=size, challenge=controls,
-                direct={arm: {m: {k: direct(ids, rows, m, gold) for k, ids in groups.items()}
+    return {"schema": 1, "pins": PINS, "archive": archive.PINS, "bank": size, "challenge": controls,
+                "direct": {arm: {m: {k: direct(ids, rows, m, gold) for k, ids in groups.items()}
                               for m in ("read", "shortcut")} for arm, rows in proposals.items()},
-                removedNot=removed,
-                starts={k: grades([r for q in ids for r in starts[q]]) for k, ids in groups.items()},
-                paired={k: dict(v, strict=strict[k], challenged=grades(challenged[k]))
-                        for k, v in totals.items()})
+                "removedNot": removed,
+                "starts": {k: grades([r for q in ids for r in starts[q]]) for k, ids in groups.items()},
+                "paired": {k: dict(v, strict=strict[k], challenged=grades(challenged[k]))
+                        for k, v in totals.items()}}
 
 
 if __name__ == "__main__":

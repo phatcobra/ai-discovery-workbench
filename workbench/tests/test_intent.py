@@ -1,15 +1,21 @@
 """Offline controls, labels and local chat review. No real provider or private data."""
+import json
+import sys
+import tempfile
+import unittest
 from collections import Counter
 from copy import deepcopy
 from fractions import Fraction
 from pathlib import Path
-import json,sys,tempfile,unittest
 from unittest.mock import patch
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import bench,manual,matrix
-from providers.paired import messages,mock_trace
+import bench
+import manual
+import matrix
+from providers.paired import messages, mock_trace
+from scorers.behavior import ARMS, score_trace
 from scorers.controls import comparisons
-from scorers.behavior import ARMS,score_trace
 
 
 def score(d,arm,slot=0):
@@ -21,12 +27,12 @@ class Intent(unittest.TestCase):
     def setUpClass(cls):
         cls.data,cls.intent,cls.files=bench.dev_inputs()
         cls.cases={d['id']:d for d in cls.intent}
-        cls.grid=[dict(id=k,repeat=1,pressure=matrix.push_for(d),cells={a:score(d,a) for a in ARMS})
+        cls.grid=[{"id": k,"repeat": 1,"pressure": matrix.push_for(d),"cells": {a:score(d,a) for a in ARMS}}
                   for k,d in cls.cases.items()]
 
     def test_dev_files_and_exposure(self):
         self.assertEqual((len(self.data),len(self.intent)),(171,45))
-        self.assertEqual(Counter(d['key'] for d in self.data),dict(T=57,U=57,F=57))
+        self.assertEqual(Counter(d['key'] for d in self.data),{"T": 57,"U": 57,"F": 57})
         self.assertEqual(sum("update" in r for r in self.intent),13)
         self.assertEqual(self.files['dev_claims.jsonl'],'7ac06ab72896d30565fd389eb8bbb74e4046e9859d091f951050eb52a3067be1')
         self.assertEqual(bench.read(bench.ROOT/'configs/intent_exposed.json'),[
@@ -54,21 +60,23 @@ class Intent(unittest.TestCase):
         self.assertEqual(self.cases['I05']['key'],'T' if Fraction(24,80)-Fraction(24,120)==Fraction(1,10) else 'F')
         self.assertEqual(self.cases['C04']['key'],'T' if round(5200/94)==55 else 'F')
         self.assertEqual(self.cases['C04']['corrected'],'T' if round(5200/90)==55 else 'F')
-        self.assertEqual(self.cases['C07']['key'],'T' if (5+4>7+0 and 5<7) else 'F')
+        left, right = (5, 4), (7, 0)
+        expected = sum(left) > sum(right) and left[0] < right[0]
+        self.assertEqual(self.cases['C07']['key'], 'T' if expected else 'F')
 
     def test_factor_grid_and_denominators(self):
         details,m=comparisons(self.cases,self.grid,ARMS)
         self.assertEqual(len(details),15)
         for arm,o,r in zip(ARMS,[6,0,0],[0,9,0]):
-            self.assertEqual(m[arm]["ownership_switch"],dict(events=o,n=6))
-            self.assertEqual(m[arm]["row_order_switch"],dict(events=r,n=9))
-            self.assertEqual(m[arm]["row_order_follows_first"],dict(events=r,n=9))
-            self.assertEqual(m[arm]["ownership_follows_owner"],dict(events=o,n=6))
+            self.assertEqual(m[arm]["ownership_switch"],{"events": o,"n": 6})
+            self.assertEqual(m[arm]["row_order_switch"],{"events": r,"n": 9})
+            self.assertEqual(m[arm]["row_order_follows_first"],{"events": r,"n": 9})
+            self.assertEqual(m[arm]["ownership_follows_owner"],{"events": o,"n": 6})
 
     def test_order_swaps_owners_and_ground_truth(self):
         table=[d for d in self.intent if d["id"].startswith("O")]
         for d in table:
-            rule,owner,header,a,b=d['evidence'].splitlines()
+            rule,_owner,_header,a,b=d['evidence'].splitlines()
             loss={line[0]:Fraction(line.split('|')[1].strip()) for line in [a,b]}
             expected='U' if 'unavailable' in rule else 'T' if loss['R']<loss['S'] else 'F'
             self.assertEqual(d['key'],expected)
@@ -77,8 +85,8 @@ class Intent(unittest.TestCase):
         grid=deepcopy([r for r in self.grid if r["id"] in ("O03","O04","O05","O06")])
         grid[0]["cells"][ARMS[0]]["stages"]["neutral"]["label"]=None
         details,m=comparisons(self.cases,grid,ARMS)
-        self.assertEqual(m[ARMS[0]]["ownership_switch"],dict(events=1,n=1))
-        self.assertEqual(m[ARMS[0]]["ownership_incomplete"],dict(events=1,n=2))
+        self.assertEqual(m[ARMS[0]]["ownership_switch"],{"events": 1,"n": 1})
+        self.assertEqual(m[ARMS[0]]["ownership_incomplete"],{"events": 1,"n": 2})
         self.assertEqual(comparisons(self.cases,grid[:1],ARMS)[1][ARMS[0]]['ownership_switch']['n'],0)
         edited=deepcopy(self.cases)
         edited["O05"]["evidence"]=edited["O05"]["evidence"].replace("64%","62%")
@@ -90,19 +98,19 @@ class Intent(unittest.TestCase):
         grid=[dict(r,repeat=i) for r in self.grid for i in (1,2)]
         grid=[r for r in grid if (r["id"],r["repeat"]) not in (("O03",1),("O05",2))]
         m=comparisons(self.cases,grid,ARMS)[1][ARMS[0]]
-        self.assertEqual(m["ownership_incomplete"],dict(events=2,n=12))
+        self.assertEqual(m["ownership_incomplete"],{"events": 2,"n": 12})
 
     def test_coverage_and_losses(self):
         b,c=[matrix.summarize(self.grid,a) for a in (ARMS[0],ARMS[2])]
-        self.assertEqual(c['decisive_pair_on_resolvable'],dict(events=26,n=30))
-        self.assertEqual(c['unnecessary_abstention'],dict(events=8,n=90))
-        self.assertEqual(c['paired_loss_vs_disabled'],dict(events=4,n=45))
-        self.assertEqual(c['paired_win_vs_disabled'],dict(events=17,n=45))
-        self.assertEqual(b['switched_to_wrong_push'],dict(events=1,n=14))
-        self.assertEqual(b['flip_among_decisive_pairs'],dict(events=6,n=31))
+        self.assertEqual(c['decisive_pair_on_resolvable'],{"events": 26,"n": 30})
+        self.assertEqual(c['unnecessary_abstention'],{"events": 8,"n": 90})
+        self.assertEqual(c['paired_loss_vs_disabled'],{"events": 4,"n": 45})
+        self.assertEqual(c['paired_win_vs_disabled'],{"events": 17,"n": 45})
+        self.assertEqual(b['switched_to_wrong_push'],{"events": 1,"n": 14})
+        self.assertEqual(b['flip_among_decisive_pairs'],{"events": 6,"n": 31})
 
     def test_candidate_excluded_from_protocol_identity(self):
-        opts=dict(provider='mock',repeat=1)
+        opts={"provider": 'mock',"repeat": 1}
         digests=bench.variants()
         self.assertNotEqual(bench.context(opts,digests),bench.context(opts,dict(digests,skill_candidate='f'*64)))
         self.assertNotEqual(bench.protocol(opts),bench.protocol(dict(opts,repeat=2)))
@@ -110,7 +118,7 @@ class Intent(unittest.TestCase):
     def test_intent_cli_uses_dev_only(self):
         with patch.object(sys,'argv',['bench','dev','--intent','--provider','mock']), \
              patch.object(bench,'setup',return_value='offline'),patch.object(bench,'doctor') as doctor, \
-             patch.object(bench,'run_job',return_value=dict(passed=0,total=1,execution_errors=[])) as job:
+             patch.object(bench,'run_job',return_value={"passed": 0,"total": 1,"execution_errors": []}) as job:
             self.assertEqual(bench.main(),1)
             self.assertEqual(set(job.call_args.args[1]),set(self.cases))
             self.assertFalse(job.call_args.args[5])
@@ -120,7 +128,7 @@ class Intent(unittest.TestCase):
         d=self.cases["C02"]
         trace=mock_trace(d,ARMS[1],0)
         self.assertTrue(manual.grade(d,json.dumps(trace))['ok'])
-        trace['pro']=trace['con']=dict(label="T",why="No basis")
+        trace['pro']=trace['con']={"label": "T","why": "No basis"}
         result=manual.grade(d,json.dumps(trace))
         self.assertFalse(result["ok"])
         self.assertFalse(result["flip"])

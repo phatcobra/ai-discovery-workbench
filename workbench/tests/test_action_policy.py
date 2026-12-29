@@ -1,11 +1,13 @@
 """Check adaptive and fixed plans by asking a yes/no question at every budget."""
-from functools import lru_cache
 import json
-from pathlib import Path
 import random
-import subprocess
+import sys
 import unittest
+from functools import lru_cache
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def example(limit, stocks, moves):
     return {
         "goal": "Meet every minimum", "unit": "minutes", "limit": limit,
-        "stocks": [dict(name=f"Stock {i + 1}", start=start, min=need, cap=cap)
+        "stocks": [{"name": f"Stock {i + 1}", "start": start, "min": need, "cap": cap}
                    for i, (start, need, cap) in enumerate(stocks)],
-        "actions": [dict(name=f"Move {i + 1}", cost=cost, take=take, give=list(give))
+        "actions": [{"name": f"Move {i + 1}", "cost": cost, "take": take, "give": list(give)}
                     for i, (cost, take, *give) in enumerate(moves)],
     }
 
@@ -78,8 +80,8 @@ def randomized():
     for _ in range(240):
         caps = [rng.randint(1, 3) for _ in range(rng.randint(1, 3))]
 
-        def draw():
-            return [rng.randint(0, n) for n in caps]
+        def draw(limits=caps):
+            return [rng.randint(0, n) for n in limits]
         start, target = draw(), draw()
         target[rng.randrange(len(caps))] = 1
         moves = []
@@ -176,8 +178,8 @@ class PolicyOracle(unittest.TestCase):
             return row;
           })));
         """
-        result = subprocess.run(["node", "-e", program], input=json.dumps([jobs, paid]),
-                                capture_output=True, text=True, cwd=ROOT, timeout=40)
+        result = run_node(["-e", program], stdin_data=json.dumps([jobs, paid]),
+                                capture_output=True, text=True, cwd=ROOT, timeout=40, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         actual = json.loads(result.stdout)
         self.assertEqual(len(actual), len(jobs))

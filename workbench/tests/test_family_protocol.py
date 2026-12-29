@@ -1,11 +1,12 @@
 """The family comparisons are always tested on saved data. No paid fixtures."""
 import hashlib
-from pathlib import Path
-import unittest
 import json
+import unittest
+
+import family_repair as patch
 import family_trial as family
 import family_wire as transport
-import family_repair as patch
+
 
 def read(name):
     return json.loads((family.ROOT/name).read_bytes())
@@ -17,8 +18,8 @@ class Families(unittest.TestCase):
         self.assertEqual(family.h(transport.lock()),data["wireHash"])
         self.assertEqual(family.h(patch.plan()),data["amendmentHash"])
         self.assertEqual(sorted(sum(family.CHAINS,())),sorted(family.MODELS))
-        self.assertEqual(len(set(v[1] for v in family.MODELS.values())),9)
-        self.assertEqual(len(set(v[2] for v in family.MODELS.values())),8)
+        self.assertEqual(len({v[1] for v in family.MODELS.values()}),9)
+        self.assertEqual(len({v[2] for v in family.MODELS.values()}),8)
         self.assertEqual(hashlib.sha256(transport.FIRST.read_bytes()).hexdigest(),data["wire"]["first"])
     def test_suffix_only(self):
         suffix=transport.SUFFIX
@@ -26,7 +27,7 @@ class Families(unittest.TestCase):
         for s,reason,want in [(text+suffix,"stop",text),(text+suffix+"!","stop",text+suffix+"!"),
                               (text+suffix,"length",text+suffix),(text+suffix+suffix,"stop",text+suffix),
                               ("garbage"+text,"stop","garbage"+text)]:
-            reply=dict(text=s,done_reason=reason)
+            reply={"text": s,"done_reason": reason}
             self.assertEqual(transport.normalize(reply)["text"],want)
             self.assertEqual(reply["text"],s)
     def test_only_affected_handoffs_changed(self):

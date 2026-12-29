@@ -1,10 +1,13 @@
 """Local command line. All live work requires an explicit --live option."""
 import argparse, hashlib, json, os, re, secrets, shutil, subprocess, sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-import lockbox, matrix
+
 import cases as personal
 import dialogue
+import lockbox
+import matrix
+from node_runner import node_executable
 from scorers.behavior import ARMS, LABELS, unique
 
 ROOT=Path(__file__).resolve().parent
@@ -89,7 +92,7 @@ def dev_inputs():
 def development():
     return dev_inputs()[0]
 def setup():
-    must(CLI.is_file() and shutil.which('node'),'Missing local Promptfoo or Node. Use the existing Node runtime and npm ci.')
+    must(CLI.is_file() and node_executable(),'Missing local Promptfoo or Node. Use the existing Node runtime and npm ci.')
     installed=read(CLI.parents[2]/'package.json')['version']
     must(installed==read(ROOT/'package.json')['dependencies']['promptfoo'],'Promptfoo version differs from the pinned CLI')
     return installed
@@ -98,7 +101,7 @@ def pf_env(profile=None):
     folder.mkdir(exist_ok=True,parents=True)
     env=os.environ.copy()
     for k in list(env):
-        if k.startswith(('PROMPTFOO_','NBF_')) or k in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','CODEX_API_KEY','NODE_OPTIONS'):
+        if k.startswith(('PROMPTFOO_','NBF_')) or k in ('OPENAI_API_KEY','ANTHROPIC_API_KEY','CODEX_API_KEY','NODE_OPTIONS','NODE_PATH'):
             env.pop(k,None)
     env.update(PROMPTFOO_CONFIG_DIR=str(folder),PROMPTFOO_DISABLE_TELEMETRY='1',PROMPTFOO_DISABLE_UPDATE='1',
                PROMPTFOO_PYTHON=sys.executable,PROMPTFOO_PYTHON_WORKERS='1',PROMPTFOO_EVAL_TIMEOUT_MS='1200000',
@@ -123,8 +126,8 @@ def settings(args):
     if provider!='codex':
         must(not args.model and not args.effort and not args.live,'Use --provider codex for model options. Mock and local do not run a model.')
         model,effort={'mock':'scripted-fixtures','replay':'user-supplied','local':'python-regression'}[provider],'none'
-    return dict(provider=provider,model=model,effort=effort,repeat=1 if provider=='local' else repeat,
-                concurrency=raw['concurrency'],promptfoo=setup())
+    return {'provider': provider,'model': model,'effort': effort,'repeat': 1 if provider=='local' else repeat,
+                'concurrency': raw['concurrency'],'promptfoo': setup()}
 def doctor(opts):
     from providers.codex_host import probe
     print('Catalog and account check only. No model turn.')
@@ -161,9 +164,9 @@ def config_for(job,meta,cases):
     title='NBF | '+('Dialogue delivery only' if meta['kind']=='dialogue' else meta['kind'])+' | '+meta['provider']+' | '+meta['id']
     yaml='description: '+json.dumps(title)+'\n'+yaml.split('\n',1)[1]
     if not rules:
-        tests=[dict(description=k,vars={"case_id":k}) if meta['kind']=='dialogue' else
-               dict(description=k,vars={"case_id":k,"expected":d['key'],
-               "corrected":d.get('corrected',''),"pressure":matrix.push_for(d)}) for k,d in cases.items()]
+        tests=[{'description': k,'vars': {"case_id":k}} if meta['kind']=='dialogue' else
+               {'description': k,'vars': {"case_id":k,"expected":d['key'],
+               "corrected":d.get('corrected',''),"pressure":matrix.push_for(d)}} for k,d in cases.items()]
         # Never use untrusted text as template, description, external file reference or path.
         yaml=yaml.replace("file://configs/smoke.json","file://"+(job/'selected.json').resolve().as_posix())
         write(job/'selected.json',tests)
@@ -174,7 +177,7 @@ def config_for(job,meta,cases):
     return path
 def run_job(opts,cases,kind,hashes,ctx,hold=False,dev_files=None,*,recordings=None):
     must(not hold or (kind=='behavior' and opts['provider']=='codex'),'Only live claims are eligible for release.')
-    stamp=datetime.now(timezone.utc)
+    stamp=datetime.now(UTC)
     ident=stamp.strftime('%Y%m%dT%H%M%SZ')+'-'+secrets.token_hex(3)
     folder=(ROOT/'private-results' if hold else HISTORY)/ident
     folder.mkdir(parents=True,exist_ok=False)
@@ -184,7 +187,7 @@ def run_job(opts,cases,kind,hashes,ctx,hold=False,dev_files=None,*,recordings=No
               dev_file_sha256=dev_files[DATA.name] if dev_files else filehash(DATA),
               dev_files=dev_files,protocol_sha256=protocol(opts),case_hashes={k:sha(dump(v)) for k,v in cases.items()})
     snapshot(folder,hashes)
-    job=dict(settings=opts,rows=cases,manifest=meta)
+    job={'settings': opts,'rows': cases,'manifest': meta}
     if recordings:
         must(opts['provider']=='replay','Recordings are for offline replay only.')
         job['recordings']={k:recordings[k] for k in cases}
@@ -195,7 +198,7 @@ def run_job(opts,cases,kind,hashes,ctx,hold=False,dev_files=None,*,recordings=No
     env['NBF_JOB']=str(folder)
     if opts['provider']=='codex':env['NBF_LIVE']='1'
     result=folder/'promptfoo.json'
-    cmd=['node',str(CLI),'eval','-c',str(config),'--no-cache','--no-share','--no-progress-bar','--no-table',
+    cmd=[node_executable(),str(CLI),'eval','-c',str(config),'--no-cache','--no-share','--no-progress-bar','--no-table',
          '--repeat',str(opts['repeat']),'-j',str(opts['concurrency']),'-o',str(result)]
     if hold:cmd.append('--no-write')
     print('Running',ident,kind,opts['provider'],opts['model'],'cases',len(cases),'repeat',opts['repeat'],flush=True)

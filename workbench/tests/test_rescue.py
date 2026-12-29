@@ -1,12 +1,12 @@
 """Offline regression checks. No official dataset, credentials or service required."""
-from fractions import Fraction as F
 import hashlib
 import itertools
 import json
 import math
-from pathlib import Path
 import sys
 import unittest
+from fractions import Fraction as F
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -14,6 +14,7 @@ import archive_task_oracle as ref
 import rescue_extended as ext
 import rescue_repairs as fix
 import rescue_replay as rr
+
 
 def read(name):
     return json.loads((ROOT/name).read_bytes())

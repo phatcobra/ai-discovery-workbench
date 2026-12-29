@@ -1,16 +1,17 @@
 """Cross-check all indicator costs via independent Python budget feasibility."""
 import json
-from itertools import product
-from pathlib import Path
-from random import Random
-import subprocess
 import sys
 import unittest
+from itertools import pairwise, product
+from pathlib import Path
+from random import Random
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import indicator_oracle as oracle
 import indicator_stress as stress
+from node_runner import run_node
 
 BATCH = """
 const F=require('./flow-loop'),I=require('./indicator-search');
@@ -33,26 +34,27 @@ def small(seed=71):
     for _ in range(90):
         n = rng.randint(1, 3)
         cap = [rng.randint(1, 4) for _ in range(n)]
-        stocks = [dict(name=str(j), cap=c, start=rng.randint(0, c), min=rng.randint(0, c))
+        stocks = [{"name": str(j), "cap": c, "start": rng.randint(0, c), "min": rng.randint(0, c)}
                   for j, c in enumerate(cap)]
         actions = []
-        vec = lambda: [rng.randint(0, min(c, 2)) for c in cap]
+        def vec(limits=cap):
+            return [rng.randint(0, min(c, 2)) for c in limits]
         for k in range(rng.randint(1, 3)):
-            give = sorted(set(tuple(vec()) for _ in range(2)))
-            m = dict(cost=k+1, take=vec(), give=give, name="A"+str(k))
+            give = sorted({tuple(vec()) for _ in range(2)})
+            m = {"cost": k+1, "take": vec(), "give": give, "name": "A"+str(k)}
             actions.append(m)
-        yield dict(goal="Goal", unit="block", readCost=rng.randint(0, 2), stocks=stocks,
-                   actions=actions, limit=rng.randint(1, 7))
+        yield {"goal": "Goal", "unit": "block", "readCost": rng.randint(0, 2), "stocks": stocks,
+                   "actions": actions, "limit": rng.randint(1, 7)}
 
 
 def compare(tasks):
-    call = subprocess.run(["node", "-e", BATCH], cwd=HERE.parent, check=True, timeout=95,
-                          input=json.dumps(tasks).encode(), stdout=subprocess.PIPE)
+    call = run_node(["-e", BATCH], cwd=HERE.parent, check=True, timeout=95,
+                          stdin_data=json.dumps(tasks).encode())
     totals = [0, 0]
     for index, (raw, rows) in enumerate(zip(tasks, json.loads(call.stdout), strict=True)):
         tested = set()
         for sensor, front in rows:
-            for left, right in zip(front, front[1:]):
+            for left, right in pairwise(front):
                 if not (left[0] > right[0] and left[1] < right[1]):
                     raise AssertionError((index, sensor, front))
         for cap in (0, 1, 2, None):

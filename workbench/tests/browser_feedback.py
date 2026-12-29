@@ -1,7 +1,12 @@
 """Phone-size checks. Allow local read requests only. No model calls."""
-import json,sys,tempfile,threading
+import json
+import sys
+import tempfile
+import threading
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import viewer
@@ -17,15 +22,15 @@ def main():
         with sync_playwright() as pw,tempfile.TemporaryDirectory() as scratch:
             browser=pw.chromium.launch(channel="chrome",headless=True)
             for url,width in ((home+"#loop",390),(standalone,320)):
-                p=browser.new_page(viewport=dict(width=width,height=830),has_touch=True,is_mobile=True)
+                p=browser.new_page(viewport={"width": width,"height": 830},has_touch=True,is_mobile=True)
                 errors=[];forbidden=[]
-                def limit(route):
+                def limit(route, *, report=forbidden.append):
                     if route.request.method=="GET" and (route.request.url==standalone or route.request.url.startswith(home)):
                         return route.continue_()
-                    forbidden.append(route.request.method)
+                    report(route.request.method)
                     route.abort()
                 p.route("**/*",limit)
-                p.on("pageerror",lambda e:errors.append(str(e)))
+                p.on("pageerror",lambda e, report=errors.append: report(str(e)))
                 p.set_default_timeout(6500)
                 p.goto(url)
                 p.locator("#sFeedbackRun").wait_for()

@@ -1,7 +1,12 @@
 """Personal searches on two phone-sized screens. No inference or dashboard writes."""
-import json, sys, tempfile, threading
+import json
+import sys
+import tempfile
+import threading
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+
+from playwright.sync_api import expect, sync_playwright
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import viewer
@@ -89,7 +94,7 @@ def exercise(p, folder):
     p.get_by_text("Reopen my saved search",exact=True).click()
     bad = json.loads(search.read_text(encoding="utf-8"))
     bad["rules"]["checks"][1]["target"]="11"
-    p.set_input_files("#psRead",dict(name="edited.json",mimeType="application/json",buffer=json.dumps(bad).encode()))
+    p.set_input_files("#psRead",{"name": "edited.json","mimeType": "application/json","buffer": json.dumps(bad).encode()})
     expect(el("#psError")).to_contain_text("Cannot reopen")
     p.set_input_files("#psRead",str(search))
     expect(changed).to_have_attribute("data-check","mixed")
@@ -128,9 +133,9 @@ def exercise(p, folder):
     p.click("#psRemove")
     expect(el("#psStored")).to_be_hidden()
     p.click("#psNumbers")
-    for field,value in dict(Title="Water for volunteers",Metric0="Cost",Target0="18",Metric1="Litres",
-                            Target1="7",Item0="Small",Max0="4",Value0_0="3",Value0_1="2",
-                            Item1="Large",Max1="2",Value1_0="5",Value1_1="4").items():
+    for field,value in {"Title": "Water for volunteers","Metric0": "Cost","Target0": "18","Metric1": "Litres",
+                            "Target1": "7","Item0": "Small","Max0": "4","Value0_0": "3","Value0_1": "2",
+                            "Item1": "Large","Max1": "2","Value1_0": "5","Value1_1": "4"}.items():
         p.fill("#np"+field, value)
     fit(p)
     p.click("#npRun")
@@ -159,14 +164,14 @@ def main():
             browser=pw.chromium.launch(channel="chrome",headless=True)
             for url,width in ((home+"#solve",390),(offline,320)):
                 errors=[]
-                p=browser.new_page(viewport=dict(width=width,height=830),has_touch=True,is_mobile=True)
-                def limit(route):
+                p=browser.new_page(viewport={"width": width,"height": 830},has_touch=True,is_mobile=True)
+                def limit(route, *, report=errors.append):
                     if route.request.method=="GET" and (route.request.url==offline or route.request.url.startswith(home)):
                         return route.continue_()
-                    errors.append(route.request.method)
+                    report(route.request.method)
                     route.abort()
                 p.route("**/*",limit)
-                p.on("pageerror",lambda e:errors.append(str(e)))
+                p.on("pageerror",lambda e, report=errors.append: report(str(e)))
                 p.set_default_timeout(4500)
                 p.goto(url)
                 exercise(p,Path(tmp))

@@ -1,13 +1,14 @@
 """Independent forward checks for two whole neighborhoods and the frozen study."""
 import json
-import subprocess
 import sys
 import unittest
 from itertools import product
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
+from node_runner import node_output
 from test_flow_difference import succeeds
 
 
@@ -26,7 +27,7 @@ for (const group of ['backup_problems','long_problems','hidden_changes']){
 }
 console.log(JSON.stringify(rows))
 """
-    return json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT))
+    return json.loads(node_output(["-e", js], cwd=ROOT))
 
 
 def inputs(d, r):
@@ -34,7 +35,7 @@ def inputs(d, r):
     ranges = [range(max(0, x-r), min(c, x+r)+1) for x, c in
               zip(b["start"]+[b["limit"]], d["cap"]+[60])]
     for values in product(*ranges):
-        yield dict(start=list(values[:-1]), limit=values[-1], min=b["min"])
+        yield {"start": list(values[:-1]), "limit": values[-1], "min": b["min"]}
 
 
 def cost(moves, w):
@@ -121,11 +122,11 @@ class ConditionGrid(unittest.TestCase):
         # Check all affordable sequences until first success, with no 4-step cutoff.
         for stars in (0, 1):
             for turns in range(5, 9):
-                s = dict(start=[3, 3, stars], min=[0, 0, 5], limit=turns)
+                s = {"start": [3, 3, stars], "min": [0, 0, 5], "limit": turns}
                 self.assertEqual(list(terminal(s)), [(3, 2, 3)])
         self.assertTrue(succeeds(d, [mapping.index(1)], d["base"]))
         self.assertFalse(succeeds(d, [mapping.index(2), mapping.index(3), mapping.index(3)],
-                                  dict(start=[3, 3, 0], min=[0, 0, 5], limit=6)))
+                                  {"start": [3, 3, 0], "min": [0, 0, 5], "limit": 6}))
 
 
 if __name__ == "__main__":

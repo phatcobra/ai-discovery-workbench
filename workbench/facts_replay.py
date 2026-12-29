@@ -1,7 +1,13 @@
 """Replay signed rules from training data, without exposing answers to solver."""
-from collections import Counter,defaultdict
-import hashlib,json,re,subprocess,sys
+import hashlib
+import json
+import re
+import sys
+from collections import Counter, defaultdict
 from pathlib import Path
+
+from node_runner import run_node
+
 ROOT=Path(__file__).resolve().parent
 SOURCE=ROOT.parent/"work"/"proof-train-d3.parquet"
 STUDY=ROOT/"fact-study.json"
@@ -31,7 +37,7 @@ def parse(row):
         require(len(r) in {2,3},'Rule size')
         for v in values:
             compiled.add(tuple((v if a[0] in {'someone','something'} else a[0],*a[1:]) for a in r))
-    vocab=sorted(set(a[:3] for r in [facts,targets,*compiled] for a in r))
+    vocab=sorted({a[:3] for r in [facts,targets,*compiled] for a in r})
     index={key:2*i+1 for i,key in enumerate(vocab)}
     encode=lambda a:index[a[:3]]+(a[-1]!='+')
     dto={'facts':sorted(map(encode,facts)),'rules':sorted([encode(a) for a in r] for r in compiled),'queries':list(map(encode,targets))}
@@ -47,7 +53,7 @@ def run():
         records=batch.to_pylist()
         tasks=[parse(row) for row in records]
         data=''.join(json.dumps(ground,separators=(',',':'))+'\n' for ground,refs in tasks)
-        proc=subprocess.run(['node','facts_engine.cjs']+(['--inputs'] if '--inputs' in sys.argv else []),cwd=ROOT,input=data,text=True,stdout=subprocess.PIPE,check=True,timeout=180)
+        proc=run_node(['facts_engine.cjs']+(['--inputs'] if '--inputs' in sys.argv else []),cwd=ROOT,stdin_data=data,text=True,check=True,timeout=180)
         for row,(_,refs),raw in zip(records,tasks,proc.stdout.splitlines(),strict=True):
             name=row['id']
             require(name not in seen,'Duplicate ID')
@@ -59,7 +65,7 @@ def run():
                 summaries[group].update(counts)
                 summaries[group].update(theories=1,questions=len(refs),errors=err)
     require(len(seen)==4816 and summaries['total']['questions']==69388,'Source size')
-    return dict(source=PIN,plan=PLANSHA,counts=summaries,errors=errors)
+    return {"source": PIN,"plan": PLANSHA,"counts": summaries,"errors": errors}
 if __name__=="__main__":
     data=run()
     print(data["counts"]["total"])

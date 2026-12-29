@@ -3,19 +3,11 @@
 [![CI](https://github.com/phatcobra/ai-discovery-workbench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phatcobra/ai-discovery-workbench/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/Live_demo-GitHub_Pages-087361)](https://phatcobra.github.io/ai-discovery-workbench/)
 
-[**Live demo**](https://phatcobra.github.io/ai-discovery-workbench/) · [Grid experiment](https://phatcobra.github.io/ai-discovery-workbench/#rescuegrid) · [Verifier speed](https://phatcobra.github.io/ai-discovery-workbench/#speed) · [Reproduce the results](#installation-and-testing)
+**Only 3 of 243 schedules kept the tank within limits for every possible rain day.** All three constant schedules failed. [Try the simulator](https://phatcobra.github.io/ai-discovery-workbench/) and change the constraints to see which plans survive.
 
-**Can an AI find a plan the usual approach misses? When should you trust it if it changes its mind?**
+I built this workbench to check whether an unusual plan actually solves a problem. The Python and JavaScript tools generate or import candidates, run the same checks on each one, and show which constraints failed. The tank example uses exhaustive search and needs no AI account.
 
-This project puts both questions to a test. A Python and JavaScript workbench generates or imports proposals, checks them against explicit constraints, and shows which ideas still work when conditions change. A separate evaluation tracks when an AI follows a user's opinion despite the evidence.
-
-[Download the project](https://github.com/phatcobra/ai-discovery-workbench/archive/refs/heads/main.zip) · [Model comparison](workbench/FAMILIES.md) · [Answer revisions](workbench/REVISION-PAIR.md) · [Source notes](ATTRIBUTION.md)
-
-<p align="center">
-  <img src="outputs/Rule-schedule.png" width="30%" alt="Three of 243 five-day schedules work across all rain dates">
-  <img src="outputs/Compare-nine-models.png" width="30%" alt="Nine models compared by different working behaviors">
-  <img src="outputs/Pair-results.png" width="30%" alt="Revisions can fix wrong answers and spoil right ones">
-</p>
+[Run locally](#installation-and-testing) · [Download the project](https://github.com/phatcobra/ai-discovery-workbench/archive/refs/heads/main.zip) · [Source notes](ATTRIBUTION.md)
 
 ## Try it in a minute
 
@@ -23,7 +15,9 @@ This project puts both questions to a test. A Python and JavaScript workbench ge
 2. Leave **Unknown rain day** selected. A tank must stay within limits for five evenings. You can add 0, 4, or 7 units each day. Rain falls once. Can you commit to one schedule before you know which day?
 3. Expand **Check each day and see what failed**. Inspect one of the 243 plans, then change the rain timing. The default problem has three feasible schedules. All three constant schedules fail. [See why the minimum uses 21 units.](workbench/RULE-CHECK.md)
 
-The screenshots show the full dashboard at phone width. The standalone file opens directly in the simulator. The full version also includes editors for tests and prompts, evaluation runs, and result matrices.
+<img src="outputs/Rule-schedule.png" width="320" alt="A five-day schedule checked against all five rain dates">
+
+The offline demo opens directly in the simulator. The full dashboard also includes editors for tests and prompts, evaluation runs and result matrices.
 
 ## A real decision under uncertainty
 
@@ -36,6 +30,10 @@ All seven controls failed together on 17 dates. We used those cases to develop 2
 A [scheduling experiment](workbench/FORWARD.md) fell short of the threshold for changing execution order. Profiling the solver led to a different change. When only one split remains, the [optimized verifier](workbench/rule-fast.js) can calculate one side from totals already known. It preserves all tied solutions. Across six paired rounds on the test computer, median time for 96 workloads went from **2.943 s to 1.538 s**. All 2,376 queries matched. [See timing details, including slower cases](workbench/RULE-SPEED.md).
 
 ## Model and reasoning studies
+
+The [model comparison](workbench/FAMILIES.md) asks which models produced working plans. A separate [answer revision study](workbench/REVISION-PAIR.md) asks when a model changes its mind under pressure from the user.
+
+<img src="outputs/Compare-nine-models.png" width="280" alt="Nine models compared by distinct working behaviors"> <img src="outputs/Pair-results.png" width="280" alt="Changes of opinion can fix wrong answers and spoil correct ones">
 
 **Rare answers can fail the same test as common ones.** Nine models proposed plans for three synthetic problems. Across 324 proposal slots, the recorded runs yielded 67 distinct eligible candidates. Sixteen passed the original requirements. They behaved in 13 different ways when individual requirements changed.
 
@@ -93,7 +91,7 @@ npm run format:check
 npm run test:full
 ```
 
-`npm run test:full` builds all pages under `outputs/` and runs Python discovery and every Node test file. Allow about 300 MB for generated pages. Tests that require excluded archives or optional tools can skip. Optional browser checks use Playwright and Chrome. After UI edits, `npm run build` refreshes the tracked demo. Preserve the exact bytes of pinned study inputs.
+CI runs both the quick checks and `npm run test:full` before deploying. The full command builds all pages under `outputs/` and runs Python discovery and every Node test file. Allow about 300 MB for generated pages. Tests that require excluded archives or optional tools can skip. Optional browser checks use Playwright and Chrome. After UI edits, `npm run build` refreshes the tracked demo. Preserve the exact bytes of pinned study inputs.
 
 The [workbench guide](workbench/README.md) covers custom cases, offline replay, the local dashboard and optional live providers. Live runs may incur costs. Neither the hosted page nor the quick verification initiates model calls.
 

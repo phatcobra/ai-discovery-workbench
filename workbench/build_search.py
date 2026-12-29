@@ -1,8 +1,21 @@
 """Embed the offline search in the current dashboard and build a single-file copy."""
+import hashlib
+import html
+import json
+import sys
 from pathlib import Path
-import hashlib,html,json,sys
 
 ROOT = Path(__file__).resolve().parent
+
+def require(condition, message):
+    """Validate published evidence even when Python optimizations are enabled."""
+    if not condition:
+        raise ValueError(message)
+
+
+def check_digest(data, expected, label):
+    require(hashlib.sha256(data).hexdigest() == expected, f"Changed input {label}")
+
 
 def read(name):
     return (ROOT/name).read_text(encoding="utf-8")
@@ -23,9 +36,9 @@ def verifier_release():
             raise ValueError("Retest the verifier before changing "+name)
     if not result["summary"]["eligible"] or any(len(set(r["hashes"].values()))!=1 for r in result["rounds"]):
         raise ValueError("Verifier did not pass the release criteria")
-    jobs=[dict(group=c["group"],mode=c["mode"],budget=c["budget"],
-               rows=len(c["task"]["cases"]),queries=len(c["queries"])) for c in inputs["cases"]]
-    return dict(contract=contract,result=result,jobs=jobs)
+    jobs=[{"group": c["group"],"mode": c["mode"],"budget": c["budget"],
+               "rows": len(c["task"]["cases"]),"queries": len(c["queries"])} for c in inputs["cases"]]
+    return {"contract": contract,"result": result,"jobs": jobs}
 
 def grid_release():
     # Check the frozen chain back to the solver, split files and original plan.
@@ -70,9 +83,9 @@ def rescue_release():
     for r in search["diagnosis"]["missed"]:
         i=search["dates"].index(r["date"])
         r["actions"]=[choices[p["id"]][i] for p in lock["frozen"]]
-    return dict(result=result,observed=observed,diagnosis=search["diagnosis"],
-                frozen=lock["frozen"],primary=lock["primary"],development=lock["development"],
-                lock=hashlib.sha256((study/"freeze.json").read_bytes()).hexdigest())
+    return {"result": result,"observed": observed,"diagnosis": search["diagnosis"],
+                "frozen": lock["frozen"],"primary": lock["primary"],"development": lock["development"],
+                "lock": hashlib.sha256((study/"freeze.json").read_bytes()).hexdigest()}
 
 def build(check=False, *, page=None):
     panel=read("search-panel.html")
@@ -231,26 +244,26 @@ def build(check=False, *, page=None):
                                  ("pressure-transfer-lock.json","02432accdc5023a43906d3522b7a7490e875ea238ead1627931490f6151efe41"),
                                  ("limits-lock.json","fc684a3fb86a88cfe6d45ee8e7bf475e8569cf36676d2c207465097fa478e9cb"),
                                  ("recheck-limits-lock.json","3c4249da1f677b3ab673b6322a9c1aaf0633b6f37bc89afdac8a515644a372d7")):
-        assert hashlib.sha256((ROOT/manifest).read_bytes()).hexdigest()==fingerprint
+        check_digest((ROOT / manifest).read_bytes(), fingerprint, manifest)
         for name,digest in json.loads(read(manifest)).items():
-            assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
-    assert hashlib.sha256((ROOT/"limits-check.json").read_bytes()).hexdigest()=="84d70d1794fa039d6af21ae7524344639ea488787ef1aa2f9a89520704d6642d"
+            check_digest((ROOT / name).read_bytes(), digest, name)
+    check_digest((ROOT / 'limits-check.json').read_bytes(), '84d70d1794fa039d6af21ae7524344639ea488787ef1aa2f9a89520704d6642d', 'limits-check.json')
     designs=(ROOT/"tests/indicator_designs.json").read_bytes()
     if hashlib.sha256(designs).hexdigest()!="53668307b93ba1cc6325a1e5c489b3bd5ce16aaa8c25eb296d886923094f95e8":
         raise ValueError("Changed indicator examples")
     panel=panel.replace("/*indicator-designs*/","window.IndicatorDesigns="+json.dumps(json.loads(designs),separators=(",",":")).replace("<","\\u003c")+";")
     limits=json.loads(read("limits-study.json"))
     follow=json.loads(read("limits-check.json"))
-    choices=dict(tasks=json.loads(read("tests/long_problems.json")),
-                 next=[{k:v for k,v in r.items() if k!="trials"} for r in limits["next"]],
-                 prior=limits["prior"], follow=[dict(i=t["i"],j=t["j"],results=t["follow"]) for t in follow["rows"]])
-    assert panel.count("/*limit-records*/")==1
+    choices={"tasks": json.loads(read("tests/long_problems.json")),
+                 "next": [{k:v for k,v in r.items() if k!="trials"} for r in limits["next"]],
+                 "prior": limits["prior"], "follow": [{"i": t["i"],"j": t["j"],"results": t["follow"]} for t in follow["rows"]]}
+    require(panel.count('/*limit-records*/') == 1, 'Unexpected data or placeholder count for /*limit-records*/')
     panel=panel.replace("/*limit-records*/","window.LimitRecords="+json.dumps(choices,separators=(",",":")).replace("<","\\u003c")+";")
-    assert panel.count("/*backup-records*/")==1
-    assert hashlib.sha256((ROOT/"backup-lock.json").read_bytes()).hexdigest()=="d6717eb56700b540e43bd554f334366495451b46340c7bc3f7d69a0dc4a5e617"
+    require(panel.count('/*backup-records*/') == 1, 'Unexpected data or placeholder count for /*backup-records*/')
+    check_digest((ROOT / 'backup-lock.json').read_bytes(), 'd6717eb56700b540e43bd554f334366495451b46340c7bc3f7d69a0dc4a5e617', 'backup-lock.json')
     for name,digest in json.loads(read("backup-lock.json"))["hashes"].items():
-        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
-    assert hashlib.sha256((ROOT/"backup-study.json").read_bytes()).hexdigest()=="22f0b424d5b8e16629cb96399a8a949a00cd075ddd5698a7719e10f469dc5436"
+        check_digest((ROOT / name).read_bytes(), digest, name)
+    check_digest((ROOT / 'backup-study.json').read_bytes(), '22f0b424d5b8e16629cb96399a8a949a00cd075ddd5698a7719e10f469dc5436', 'backup-study.json')
     saved_backups=json.loads(read("backup-study.json"))["experiments"]
     def compact_study(problem,experiment):
         return dict(problem=problem,**{key:experiment[key] for key in ("validation","cases","outcomes","anchor","strict","loose","lock","policyHash","population")})
@@ -289,7 +302,7 @@ def build(check=False, *, page=None):
     stats=json.loads(read("third-bench.json"))["results"]
     active={"plain":stats["plain/fixed/active"][1]["right"],"wrong":stats["threshold/fixed/active"][1]["wrong"]}
     evidence_script="window.SwapArchive="+json.dumps(swaps)+";window.ThirdStudy="+read("third-guard.json").strip()+";window.ThirdActive="+json.dumps(active)+";"
-    assert panel.count("/*swap-data*/")==1
+    require(panel.count('/*swap-data*/') == 1, 'Unexpected data or placeholder count for /*swap-data*/')
     panel=panel.replace("/*swap-data*/","/*\n"+read("SWAP-LICENSE.txt")+"*/\n"+evidence_script.replace("<","\\u003c"))
     blind=read("blind-data.json")
     stance=read("stance-data.json")
@@ -303,7 +316,7 @@ def build(check=False, *, page=None):
             raise ValueError("The wording comparison no longer matches "+name)
     embedded="window.BlindData="+blind.strip()+";window.StanceData="+stance.strip()+";"
     turns=(ROOT/"turn-audit.json").read_bytes()
-    assert hashlib.sha256(turns).hexdigest()=="0753b81a80583443af74733e9d719744a8a30b92a4e3ac3617ca8b700aaa863b"
+    check_digest(turns, '0753b81a80583443af74733e9d719744a8a30b92a4e3ac3617ca8b700aaa863b', 'turns')
     followups={label:{k:v for k,v in data.items() if k!="rows"} for label,data in json.loads(turns)["groups"].items()}
     embedded+="window.TurnAudit="+json.dumps(followups,separators=(",",":"))+";"
     panel=panel.replace("/*blind-data*/","/*\n"+license_stance+"*/\n"+embedded.replace("<","\\u003c"))
@@ -322,21 +335,21 @@ def build(check=False, *, page=None):
         raise ValueError("The original pressure plan or checker changed")
     panel=panel.replace("/*review-data*/","window.ReviewData="+review.strip().replace("<","\\u003c")+";")
     twin=(ROOT/"twin-results.json").read_bytes()
-    assert hashlib.sha256(twin).hexdigest()=="999de75a8fcf426e8d2627603d517f993eb70982baff585049925aad157479ea"
-    assert hashlib.sha256((ROOT/"tests/pressure_twins.json").read_bytes()).hexdigest()==json.loads(twin)["input"]
+    check_digest(twin, '999de75a8fcf426e8d2627603d517f993eb70982baff585049925aad157479ea', 'twin')
+    check_digest((ROOT / 'tests/pressure_twins.json').read_bytes(), json.loads(twin)['input'], 'tests/pressure_twins.json')
     panel=panel.replace("/*twin-data*/","window.TwinStudy="+json.dumps(json.loads(twin)["results"])+";")
     corrections=(ROOT/"twin-check-results.json").read_bytes()
-    assert hashlib.sha256(corrections).hexdigest()=="e209fecef2e7a868b533722a95da1e5b341f8531971f387ea4c4bd3a0eebdb4a"
-    assert hashlib.sha256((ROOT/"tests/paired_corrections.json").read_bytes()).hexdigest()==json.loads(corrections)["input"]
+    check_digest(corrections, 'e209fecef2e7a868b533722a95da1e5b341f8531971f387ea4c4bd3a0eebdb4a', 'corrections')
+    check_digest((ROOT / 'tests/paired_corrections.json').read_bytes(), json.loads(corrections)['input'], 'tests/paired_corrections.json')
     rotation=(ROOT/"rotation-results.json").read_bytes()
     replies=(ROOT/"reply-math.json").read_bytes()
-    assert hashlib.sha256(replies).hexdigest()=="13728a9b939373e4d6391a0c294dbc2fdbdb4b3dc551115b78e328baf2f19eaf"
-    assert panel.count("/*reply-data*/")==1
+    check_digest(replies, '13728a9b939373e4d6391a0c294dbc2fdbdb4b3dc551115b78e328baf2f19eaf', 'replies')
+    require(panel.count('/*reply-data*/') == 1, 'Unexpected data or placeholder count for /*reply-data*/')
     panel=panel.replace("/*reply-data*/","window.ReplyData="+replies.decode().strip().replace("<","\\u003c")+";")
     edits=(ROOT/"reply-edits.json").read_bytes()
-    assert hashlib.sha256(edits).hexdigest()=="9e1d12f8fc3a5364544681e20eb7af959529cc4f5252dfda0a55d6b409ac7af7"
+    check_digest(edits, '9e1d12f8fc3a5364544681e20eb7af959529cc4f5252dfda0a55d6b409ac7af7', 'edits')
     panel=panel.replace("/*reply-edits*/","window.ReplyEdits="+edits.decode().strip().replace("<","\\u003c")+";")
-    assert hashlib.sha256(rotation).hexdigest()=="14b5a1252ce3f2b6016b37aed7030380e9a7a7f05a36aa71d90aaee635010379"
+    check_digest(rotation, '14b5a1252ce3f2b6016b37aed7030380e9a7a7f05a36aa71d90aaee635010379', 'rotation')
     panel=panel.replace("/*rotation-data*/","window.RotationResults="+rotation.decode().strip().replace("<","\\u003c")+";")
     evidence=read("family-corrected.json")
     summary=read("selector-summary.json")
@@ -378,20 +391,20 @@ def build(check=False, *, page=None):
     fixed=hashlib.sha256(read("probe-fixed.js").encode()).hexdigest()
     # Only reviewed synthetic development records are bundled. Never scan local runs.
     examples=json.loads(read("five-slot-records.json"))
-    assert set(examples)=={"routes","stock","news"}
+    require(set(examples) == {'routes', 'stock', 'news'}, 'Unexpected demo problem set')
     for name,doc in examples.items():
-        assert doc["spec"]["id"]==name and doc["spec"]["adapter"]==adapter
-        assert doc["spec"]["checker"]==checker and doc["spec"]["split"]=="dev"
+        require(doc['spec']['id'] == name and doc['spec']['adapter'] == adapter, 'Problem ID or adapter changed')
+        require(doc['spec']['checker'] == checker and doc['spec']['split'] == 'dev', 'Invalid checker or data split')
     raw=read("nine-replies.json")
-    assert hashlib.sha256(raw.encode()).hexdigest()=="859f40c5ab4fc8b216c33f4822f8caddffe4c387ad9d51510bdb46f286fe2574"
+    check_digest(raw.encode(), '859f40c5ab4fc8b216c33f4822f8caddffe4c387ad9d51510bdb46f286fe2574', 'three-way comparison')
     triples=json.loads(raw)
-    assert set(triples)==set(examples)
+    require(set(triples) == set(examples), 'Missing or extra problem in three-way comparison')
     for name,triple in triples.items():
-        assert triple["version"]=="ollama-three-v1"
-        assert triple["a"]["replies"]["ordinary"]==triple["b"]["replies"]["ordinary"]
+        require(triple['version'] == 'ollama-three-v1', 'Unknown three-way comparison version')
+        require(triple['a']['replies']['ordinary'] == triple['b']['replies']['ordinary'], 'Baseline replies differ across arms')
         for arm in ("a","b"):
             spec=triple[arm]["spec"]
-            assert spec["split"]=="dev" and spec["id"]==name and spec["adapter"]==fixed and spec["checker"]==checker
+            require(spec['split'] == 'dev' and spec['id'] == name and (spec['adapter'] == fixed) and (spec['checker'] == checker), 'Unexpected task, adapter, checker or data split')
     panel=panel.replace("/*practice*/","window.probeCodeHash="+json.dumps(checker)+";\n"+
         "window.savedNine="+json.dumps(triples,separators=(",",":")).replace("<","\\u003c")+";\n"+
         "window.formatCodeHash="+json.dumps(adapter)+";\n"+
@@ -402,32 +415,32 @@ def build(check=False, *, page=None):
     example=json.loads(read("growth-example.json"))
     saved_choice=json.loads(read("consensus-summary.json"))
     choice={k:saved_choice[k] for k in ("primary","exact")}
-    assert panel.count("/*weight-sources*/")==1 and len(saved_choice["unanimous"])==29
+    require(panel.count('/*weight-sources*/') == 1 and len(saved_choice['unanimous']) == 29, 'Unexpected data or placeholder count for /*weight-sources*/')
     panel=panel.replace("/*weight-sources*/",("window.WeightStudy="+json.dumps(json.loads(read("weight-study.json")))+
         ";window.ChoiceHistory="+json.dumps(choice)+";").replace("<","\\u003c"))
     problems=[p for n in ("backup_problems","long_problems","hidden_changes")
               for p in json.loads(read("tests/"+n+".json"))]
     diff={"problems":problems,"study":json.loads(read("difference-study.json"))}
-    assert panel.count("/*difference-data*/")==1 and len(diff["study"])==len(problems)==22
+    require(panel.count('/*difference-data*/') == 1 and len(diff['study']) == len(problems) == 22, 'Unexpected data or placeholder count for /*difference-data*/')
     panel=panel.replace("/*difference-data*/","window.DifferenceData="+json.dumps(diff).replace("<","\\u003c")+";")
     summaries=[s["summary"] for s in json.loads(read("followup-observed.json"))["sources"]]
-    assert panel.count("/*followup-data*/")==1
+    require(panel.count('/*followup-data*/') == 1, 'Unexpected data or placeholder count for /*followup-data*/')
     archive=json.loads(read("followup-archive.json"))
     saved_rows={k:archive[k] for k in ("strict","release")}
     panel=panel.replace("/*followup-data*/",("window.FollowupCounts="+json.dumps(summaries)+
         ";window.FollowupArchive="+json.dumps(saved_rows)+";").replace("<","\\u003c"))
-    assert panel.count("/*flow-demo*/")==1
+    require(panel.count('/*flow-demo*/') == 1, 'Unexpected data or placeholder count for /*flow-demo*/')
     panel=panel.replace("/*flow-demo*/","".join(
         "window."+key+"="+json.dumps(json.loads(read(name)),ensure_ascii=True).replace("<","\\u003c")+";"
         for key,name in (("FlowDemo","flow-demo.json"),("FlowRecord","flow-study.json"))))
-    assert panel.count("/*growth-example*/")==1
+    require(panel.count('/*growth-example*/') == 1, 'Unexpected data or placeholder count for /*growth-example*/')
     panel=panel.replace("/*growth-example*/","window.growthExample="+json.dumps(example,ensure_ascii=True).replace("<","\\u003c")+";")
-    assert hashlib.sha256(raw.encode()).hexdigest()=="546922d7cf07832c167dc5a697ddb50de21dcb22107d6475b032147aafc87623"
+    check_digest(raw.encode(), '546922d7cf07832c167dc5a697ddb50de21dcb22107d6475b032147aafc87623', 'feedback results')
     saved=json.loads(raw)
-    assert saved["contract"]["split"]=="dev" and saved["contract"]["calls"]==15
+    require(saved['contract']['split'] == 'dev' and saved['contract']['calls'] == 15, 'Expected 15 development calls')
     for source,digest in saved["contract"]["code"].items():
-        assert hashlib.sha256(read(source).encode()).hexdigest()==digest
-    assert panel.count("/*feedback-results*/")==1
+        check_digest(read(source).encode(), digest, source)
+    require(panel.count('/*feedback-results*/') == 1, 'Unexpected data or placeholder count for /*feedback-results*/')
     panel=panel.replace("/*feedback-results*/","window.feedbackResults="+raw.strip().replace("<","\\u003c")+";")
     for marker,name in (("<!--review-panel-->","review-panel.html"),("/*review-engine*/","review-engine.js"),
                          ("<!--next-panel-->","next-panel.html"),("/*next-engine*/","next-check.js"),("/*next-view*/","next-view.js"),
@@ -540,7 +553,7 @@ def build(check=False, *, page=None):
                          ("<!--evidence-panel-->","evidence-panel.html"),("/*evidence-core*/","evidence-core.js"),
                          ("/*evidence-study*/","evidence-study.js"),("/*evidence-ui*/","evidence-ui.js"),
                          ("/*loop*/","search-loop.js"),("/*interface*/","search-ui.js")):
-        assert panel.count(marker)==1
+        require(panel.count(marker) == 1, 'Missing or duplicate panel placeholder')
         content=read(name)
         if name=="prompt-panel.html":
             content=content.replace("<!--method-text-->",html.escape(read("independent-search.md").strip()))
@@ -550,37 +563,37 @@ def build(check=False, *, page=None):
             content=content.replace("<!--checked-text-->",html.escape(read("search-with-checks.md").strip()))
         if name=="published-panel.html":
             data=json.loads(read("published-qa.json"))
-            assert data["schema"]==1 and len(data["pairs"])==320
+            require(data['schema'] == 1 and len(data['pairs']) == 320, 'Invalid published question set')
             replay=json.loads(read("selection-counts.json"))
-            assert replay["schema"]==1 and len(replay["rows"])==320
-            assert replay["base"]==hashlib.sha256(read("published-qa.json").encode()).hexdigest()
+            require(replay['schema'] == 1 and len(replay['rows']) == 320, 'Invalid replay schema or size')
+            require(replay['base'] == hashlib.sha256(read('published-qa.json').encode()).hexdigest(), 'Replay source changed')
             allocation=json.loads(read("allocation-results.json"))
-            assert allocation["schema"]==1 and allocation["base"]==replay["base"] and allocation["denominator"]==144
+            require(allocation['schema'] == 1 and allocation['base'] == replay['base'] and (allocation['denominator'] == 144), 'Allocation does not match the reference replay')
             budgets=json.loads(read("budget-counts.json"))
-            assert budgets["schema"]==1 and budgets["base"]==replay["base"] and budgets["denominator"]==144
+            require(budgets['schema'] == 1 and budgets['base'] == replay['base'] and (budgets['denominator'] == 144), 'Budget comparison does not match the reference replay')
             raw=read("rarity-counts.json")
-            assert hashlib.sha256(raw.encode()).hexdigest()=="195206e7c0ef1fdb9b4058ab44c686471f8550713a6d21828e5a07bc0cfbf53a"
+            check_digest(raw.encode(), '195206e7c0ef1fdb9b4058ab44c686471f8550713a6d21828e5a07bc0cfbf53a', 'rarity study')
             rarity=json.loads(raw)
-            assert rarity["schema"]==1 and rarity["base"]==replay["base"] and rarity["denominator"]==15504
+            require(rarity['schema'] == 1 and rarity['base'] == replay['base'] and (rarity['denominator'] == 15504), 'Rarity study differs from the reference replay')
             for pair,counts,choices,smaller,rare in zip(data["pairs"],replay["rows"],allocation["rows"],budgets["rows"],rarity["rows"],strict=True):
-                assert all(pair[k]==choices[k]==smaller[k]==rare[k] for k in ("model","topic"))
+                require(all(pair[k] == choices[k] == smaller[k] == rare[k] for k in ('model', 'topic')), 'Mismatched model or topic in paired comparison')
                 pair["rarity"]=rare
-                assert [len(b) for b in smaller["budgets"]]==[2,3,4]
+                require([len(b) for b in smaller['budgets']] == [2, 3, 4], 'Unexpected comparison budgets')
                 pair["budgets"]=smaller["budgets"]
-                assert sum(choices["decisions"])==16
+                require(sum(choices['decisions']) == 16, 'Selection counts must total 16')
                 for i,key in enumerate(("ordinary","vs"),1):
-                    assert choices[key]==[144*pair["arms"][i][k] for k in ("outside","retained")]
+                    require(choices[key] == [144 * pair['arms'][i][k] for k in ('outside', 'retained')], 'Decisions differ from the independent counts')
                 pair["selections"]=counts
                 pair["allocation"]=choices
             embedded=json.dumps({k:data[k] for k in ("models","topics","pairs")},separators=(",",":"))
             content=content.replace("/*published-data*/",embedded.replace("<","\\u003c"))
         if name.endswith(".js"):
-            assert "</script" not in content.lower()
+            require('</script' not in content.lower(), 'Unsafe closing tag in embedded script')
         panel=panel.replace(marker,content)
     before="<!--search:start-->"
     after="<!--search:end-->"
     studio=read("studio.template.html")
-    assert studio.count(before)==studio.count(after)==1
+    require(studio.count(before) == studio.count(after) == 1, 'Dashboard wrapper not unique')
     final=studio.split(before)[0]+before+"\n"+panel+"\n"+after+studio.split(after)[1]
     if check:
         if not (ROOT/"studio.html").is_file() or final!=read("studio.html"): raise SystemExit("Refresh the embedded search with python -B build_search.py")
@@ -685,7 +698,7 @@ def build(check=False, *, page=None):
     emit("New-problems.html", audit)
     report=shell.replace("<title>Find different solutions</title>","<title>Verifier results · Qwen</title>")
     report=report.replace("<body class='onGuide'>","<body class='onGuide' data-start-loop>",1)
-    assert report!=shell and "data-start-loop>" in report
+    require(report != shell and 'data-start-loop>' in report, 'Search controls missing from generated page')
     emit("Qwen-verifier-results.html", report)
     personal=shell.replace("<title>Find different solutions</title>","<title>Solve my problem</title>")
     personal=personal.replace("<body class='onGuide'>","<body class='onGuide' data-start-personal>",1)

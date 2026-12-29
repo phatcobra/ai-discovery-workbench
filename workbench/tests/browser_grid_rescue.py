@@ -1,8 +1,9 @@
 """Exercise the offline report, the Start button and direct links without any live inference."""
-from pathlib import Path
 import json
 import sys
 import threading
+from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]

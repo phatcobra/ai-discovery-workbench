@@ -1,9 +1,12 @@
 """Recount last-split work on temporary instrumented copies. This never retimes or changes the solvers."""
-from pathlib import Path
 import hashlib
 import json
-import subprocess
+import sys
 import tempfile
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 pins = json.loads((ROOT/"rule-speed-v1/contract.json").read_bytes())['pins']
@@ -27,7 +30,7 @@ with tempfile.TemporaryDirectory(dir=ROOT) as directory:
             change('compared+=cuts;', 'charged+=cuts;compared+=cuts;')
             change('if(left){','if(left){scored++;')
         (temp/(label+'-count.js')).write_text(t,encoding='utf8')
-    c=subprocess.run(['node','-e',"""
+    c=run_node(['-e',"""
     const [A,B]=['original','optimized'].map(s=>require('./'+s+'-count'));
     const assert=require('node:assert/strict'),tasks=require('../rule-speed-v1/input.json').cases;
     let hits=0,visits=0,charged=0,orig=0,opt=0;

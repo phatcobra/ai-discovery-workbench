@@ -1,5 +1,6 @@
 """Check the manual prompt builder offline with a fake clipboard and no real AI."""
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]

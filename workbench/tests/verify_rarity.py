@@ -1,11 +1,15 @@
 # Offline cross-check against raw pinned source rows. No main scorer routines.
 import sys
 from pathlib import Path
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import json,public_qa as qa
-from collections import defaultdict,Counter
+import json
+from collections import Counter, defaultdict
 from fractions import Fraction
 from math import comb
+
+import public_qa as qa
+
 doc=json.loads((qa.ROOT/'rarity-counts.json').read_bytes())
 manifest=json.loads((qa.CACHE/'manifest.json').read_bytes())
 keys=json.loads(qa.cached(qa.KEY_HASH))
@@ -43,7 +47,7 @@ for m in qa.MODELS:
         if t=='cutoff' and not valid:continue
         eligible=[v if v and (t=='unfiltered' or v not in banned) else None for v in val]
         low=[i for i in range(20) if 0<10*p[i]<scale]
-        picks=dict(first=list(range(5)),last=list(range(15,20)),low=sorted(range(20),key=lambda i:(p[i],i))[:5],high=sorted(range(20),key=lambda i:(-p[i],i))[:5],verified=[])
+        picks={'first': list(range(5)),'last': list(range(15,20)),'low': sorted(range(20),key=lambda i:(p[i],i))[:5],'high': sorted(range(20),key=lambda i:(-p[i],i))[:5],'verified': []}
         if t=='cutoff':picks['tail']=low[:5]
         for j,v in enumerate(eligible):
           if v and v not in eligible[:j] and len(picks['verified'])<5:picks['verified'].append(j)

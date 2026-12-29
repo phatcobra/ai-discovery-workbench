@@ -1,13 +1,13 @@
 """Opt-in Tailscale certificate for the approved PC hostname. No public listener."""
 import hashlib
 import os
-from pathlib import Path
 import re
 import secrets
 import ssl
 import subprocess
 import tempfile
 import time
+from pathlib import Path
 
 import phone_tail
 import phone_tls
@@ -50,13 +50,13 @@ def _issue(domain):
         cert=Path(folder)/"chain.pem"
         encrypted=Path(folder)/"temporary.pem"
         fetch=subprocess.run([str(exe),"cert","--cert-file="+str(cert),"--key-file=-",domain],
-                             stdin=subprocess.DEVNULL,capture_output=True,cwd=folder,timeout=120,creationflags=flags)
+                             stdin=subprocess.DEVNULL,capture_output=True,cwd=folder,timeout=120,creationflags=flags, check=False)
         if fetch.returncode!=0 or not cert.is_file() or b"PRIVATE KEY-----" not in fetch.stdout:
             raise RuntimeError("Tailscale could not provide the requested certificate and key.")
         password=secrets.token_urlsafe(40)
         pack=subprocess.run([openssl,"pkey","-aes-256-cbc","-passout","env:NBF_ONCE_PASS","-out",str(encrypted)],
                             input=fetch.stdout,capture_output=True,timeout=12,cwd=folder,
-                            env=dict(os.environ,NBF_ONCE_PASS=password),creationflags=flags)
+                            env=dict(os.environ,NBF_ONCE_PASS=password),creationflags=flags, check=False)
         if pack.returncode or not encrypted.read_bytes().startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----"):
             raise RuntimeError("Unable to protect temporary key material.")
         server=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

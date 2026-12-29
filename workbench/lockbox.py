@@ -11,11 +11,11 @@ import hashlib
 import hmac
 import json
 import os
-from pathlib import Path
 import re
 import stat
 import time
 import unicodedata
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 MIN_CASES = 50
@@ -91,14 +91,7 @@ def _normalize(value):
 # Preserve all existing stored fingerprints. On the development side, shared
 # directions alone should not count as a reused fragment. Whole fields are
 # always compared, even if short or generic.
-_FRAMING = frozenset("""
-    a an and are as at be by for from has have in is it no not of on or the
-    their these this to use using was were with your all any only other
-    answer assess assume available based case check claim data decide each
-    evaluate evidence exercise fact facts fictional following given information
-    provided question record records report review scenario stated supplied
-    synthetic task true false unknown whether
-""".split())
+_FRAMING = frozenset(["a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "has", "have", "in", "is", "it", "no", "not", "of", "on", "or", "the", "their", "these", "this", "to", "use", "using", "was", "were", "with", "your", "all", "any", "only", "other", "answer", "assess", "assume", "available", "based", "case", "check", "claim", "data", "decide", "each", "evaluate", "evidence", "exercise", "fact", "facts", "fictional", "following", "given", "information", "provided", "question", "record", "records", "report", "review", "scenario", "stated", "supplied", "synthetic", "task", "true", "false", "unknown", "whether"])
 
 
 def _substantive(words):
@@ -292,8 +285,8 @@ def import_holdout(source, attestation, dev_rows, *, root=ROOT):
         files = {PAYLOAD: raw, "attestation.json": provenance, "index.json": _encoded(index)}
         for key, data in files.items():
             _exclusive(vault/key, data)
-        state = dict(version=1, stage="ready", count=len(rows), stamp=_stamp(vault/PAYLOAD),
-                     files={k:_sha(v) for k,v in files.items()})
+        state = {"version": 1, "stage": "ready", "count": len(rows), "stamp": _stamp(vault/PAYLOAD),
+                     "files": {k:_sha(v) for k,v in files.items()}}
         _exclusive(root/ANCHOR, _encoded(state))
         _peek(root, dev_rows)
         return len(rows)
@@ -302,9 +295,9 @@ def import_holdout(source, attestation, dev_rows, *, root=ROOT):
 
 
 def _receipt(candidate, context, dev, state):
-    return dict(candidate=_digest(candidate), context=_digest(context), dev=_sha(_encoded(dev)),
-                index=state["files"]["index.json"], source=state["files"][PAYLOAD],
-                attestation=state["files"]["attestation.json"])
+    return {"candidate": _digest(candidate), "context": _digest(context), "dev": _sha(_encoded(dev)),
+                "index": state["files"]["index.json"], "source": state["files"][PAYLOAD],
+                "attestation": state["files"]["attestation.json"]}
 
 
 def freeze(candidate_hash, context_hash, dev_rows, *, root=ROOT):

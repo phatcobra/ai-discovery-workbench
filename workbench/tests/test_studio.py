@@ -2,15 +2,18 @@
 import hashlib
 import http.client
 import json
-from pathlib import Path
 import ssl
 import sys
 import threading
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import phone,phone_tls,viewer,studio_jobs as jobs
+import phone
+import phone_tls
+import studio_jobs as jobs
+import viewer
 
 
 class LocalServer(unittest.TestCase):
@@ -144,7 +147,7 @@ class Plans(unittest.TestCase):
               "candidate":{"rev":"1"}}
         p=patch.object(jobs.studio_data,"state",return_value=fake)
         p.start();self.addCleanup(p.stop)
-        self.plan=dict(kind="claim",ids=["Demo"],candidate="1",provider="mock",repeat=1,revisions={})
+        self.plan={"kind": "claim","ids": ["Demo"],"candidate": "1","provider": "mock","repeat": 1,"revisions": {}}
 
     def test_plans(self):
         args,details=jobs.make_plan(self.plan)
@@ -153,18 +156,18 @@ class Plans(unittest.TestCase):
         args,_=jobs.make_plan(dict(self.plan,provider="replay",ids=["Mine"],revisions={"Mine":"2"}))
         self.assertIn("replay",args)
         self.assertEqual(jobs.make_plan(dict(self.plan,kind="rules",provider="local",ids=[]))[0],["rules"])
-        for edit in [dict(kind="release"),dict(provider="replay"),dict(candidate="9"),
-                     dict(ids=["--live"]),dict(ids=["Open"]),dict(ids=["Mine"]),dict(repeat=True),
-                     dict(provider="codex"),dict(repeat=0),dict(repeat=6),dict(ids=["Demo","Demo"]),
-                     dict(model="substitute"),dict(holdout=True)]:
+        for edit in [{"kind": "release"},{"provider": "replay"},{"candidate": "9"},
+                     {"ids": ["--live"]},{"ids": ["Open"]},{"ids": ["Mine"]},{"repeat": True},
+                     {"provider": "codex"},{"repeat": 0},{"repeat": 6},{"ids": ["Demo","Demo"]},
+                     {"model": "substitute"},{"holdout": True}]:
             with self.assertRaises(ValueError):jobs.make_plan(dict(self.plan,**edit))
 
     def test_live_requires_permission_one_case_one_repeat_and_explicit_confirmation(self):
         live=dict(self.plan,provider="codex")
-        for edit in [dict(repeat=2),dict(ids=["Demo","Open"])]:
+        for edit in [{"repeat": 2},{"ids": ["Demo","Open"]}]:
             with self.assertRaises(ValueError):jobs.make_plan(dict(live,**edit),True)
         with patch.object(jobs.subprocess,"Popen") as provider,patch.object(jobs.threading.Thread,"start") as launch:
-            args,s=jobs.make_plan(live,True)
+            _args,s=jobs.make_plan(live,True)
             self.assertEqual(s["turns"],12)
             runner=jobs.Runner()
             for value in (None,True,"yes","substitute/low/12/Demo"):

@@ -5,12 +5,12 @@ Without --compare the check needs only the three local historical source files.
 No model calls, SQL from the archive, downloads, or output files.
 """
 import argparse
-from collections import Counter, defaultdict
 import hashlib
-from itertools import product
 import json
-from pathlib import Path
 import sqlite3
+from collections import Counter, defaultdict
+from itertools import product
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT.parent / "work" / "zhu-e2"
@@ -116,7 +116,7 @@ def audit():
                       "Unknown answer mode")
             text = r["response"] if branch == "baseline" else r["first_turn_text"]
             groups[key][branch] = (text, r["correct"], r["abstain"], r["hit_limit"])
-            cell = table["|".join((ds, model, system, branch))]
+            cell = table[f"{ds}|{model}|{system}|{branch}"]
             for i, value in enumerate((1, r["correct"], r["abstain"], r["hit_limit"])):
                 cell[i] += value
     finally:

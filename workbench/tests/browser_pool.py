@@ -1,8 +1,8 @@
 """Exercise complete proposal review and verified two-step orders offline."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -86,7 +86,7 @@ def exercise(page, url):
     data=dl.value.path().read_bytes()
     assert [e["type"] for e in json.loads(data)["events"]]==["round","trial","observe"]
     click("#psHome")
-    page.set_input_files("#psRead",dict(name="case.json",mimeType="application/json",buffer=data))
+    page.set_input_files("#psRead",{"name": "case.json","mimeType": "application/json","buffer": data})
     expect(card).to_be_visible()
     expect(card).to_have_attribute("data-check","pass")
     click("#psHome")
@@ -115,7 +115,7 @@ if __name__=="__main__":
             base=f"http://127.0.0.1:{server.server_port}/"
             for width,url in [(320,(ROOT.parent/"outputs"/"Check-every-order.html").as_uri()),
                               (390,base+"#pool"),(1240,base+"#solve")]:
-                page=browser.new_page(viewport=dict(width=width,height=880),
+                page=browser.new_page(viewport={"width": width,"height": 880},
                                       is_mobile=width<500,has_touch=width<500)
                 exercise(page,url)
                 page.close()

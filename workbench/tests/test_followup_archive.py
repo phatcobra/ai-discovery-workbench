@@ -1,10 +1,9 @@
 """Offline tests for the archived warning diagnostic. No models or cache needed."""
-from collections import Counter
 import json
-from pathlib import Path
 import sys
 import unittest
-
+from collections import Counter
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))

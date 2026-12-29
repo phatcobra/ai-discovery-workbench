@@ -1,10 +1,10 @@
 """Choose whole lists on other subjects. No network or generation."""
 import json
+import sys
 from collections import Counter
 from itertools import combinations_with_replacement
 from math import comb, prod
 from pathlib import Path
-import sys
 
 import public_qa as q
 from allocation_replay import FAMILIES
@@ -52,8 +52,8 @@ def read_counts():
                     hits[label][j] += 1
         # Joint frequencies only. Discard canonical group numbers and list order.
         hist = Counter((m,''.join(map(str,row))) for m,row in zip(marks,hits,strict=True))
-        yield dict(topic=i, groups=n, complete=complete, slots=slots,
-                   counts=[[m,row,num] for (m,row),num in sorted(hist.items())])
+        yield {'topic': i, 'groups': n, 'complete': complete, 'slots': slots,
+                   'counts': [[m,row,num] for (m,row),num in sorted(hist.items())]}
 
 
 def schedule(ids):
@@ -99,8 +99,8 @@ def calculate():
     plans = [schedule(ids) for ids in combinations_with_replacement(range(16),4)]
     q.require(len(plans)==3876,'Schedules')
     scores = [[score(p,plan) for plan in plans] for p in profiles]
-    out = dict(schema=1, denominator=DEN, base=BASE_HASH, plan=LOCK['POOL-PLAN.md'],
-               profiles=profiles, arms=list(q.MODELS), topics=list(q.TOPICS))
+    out = {'schema': 1, 'denominator': DEN, 'base': BASE_HASH, 'plan': LOCK['POOL-PLAN.md'],
+               'profiles': profiles, 'arms': list(q.MODELS), 'topics': list(q.TOPICS)}
     for axis,key in enumerate(REFS):
         rows = [None]*40
         for family, held in FAMILIES.items():
@@ -112,9 +112,9 @@ def calculate():
                 choices = {}
                 for label,j in methods.items():
                     s = scores[i][j]
-                    choices[label] = dict(arms=list(plans[j][0]),scores=[s[axis],*s[3:]])
-                rows[i] = dict(topic=i, family=family, groups=prof['groups'], panel=panel,
-                               reachable=reachable, methods=choices)
+                    choices[label] = {'arms': list(plans[j][0]),'scores': [s[axis],*s[3:]]}
+                rows[i] = {'topic': i, 'family': family, 'groups': prof['groups'], 'panel': panel,
+                               'reachable': reachable, 'methods': choices}
         out[key] = rows
     return out
 

@@ -1,9 +1,9 @@
 """Run the full suite against a specified unpacked skill with no third-party dependencies."""
 import json
 import os
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 SKILL = (Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "no-bullish-fluff").resolve(strict=True)

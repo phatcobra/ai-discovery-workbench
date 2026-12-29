@@ -1,6 +1,10 @@
 """Phone layout, user-authored plans, exact evidence gates and offline replay."""
-import json, sys, tempfile, threading
+import json
+import sys
+import tempfile
+import threading
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]

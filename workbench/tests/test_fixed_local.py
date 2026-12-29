@@ -1,8 +1,8 @@
 """Run the pinned local protocol with the real checker and an in-memory Ollama."""
 import json
+import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import patch
 
 import probe_run as trial
@@ -13,8 +13,8 @@ class FixedLocal(unittest.TestCase):
         self.folder = Path(self.enterContext(TemporaryDirectory()))
         self.enterContext(patch.object(trial, "LOG", self.folder))
         self.enterContext(patch.object(trial.ollama_local, "_request", self.rpc))
-        self.body = dict(task="routes", model="qwen3.5:4b", protocol="fixed",
-                         instructions="Try a different method.", confirm=None)
+        self.body = {"task": "routes", "model": "qwen3.5:4b", "protocol": "fixed",
+                         "instructions": "Try a different method.", "confirm": None}
         self.chats = []
         self.digest = "a" * 64
         self.change_after_first = False
@@ -31,8 +31,8 @@ class FixedLocal(unittest.TestCase):
         self.chats.append(body)
         if self.change_after_first:
             self.digest = "b" * 64
-        return dict(model=model, done=True, done_reason="stop", eval_count=15, prompt_eval_count=380,
-                    message=dict(role="assistant", content='{"codes":["SBET","SBFT","SCGT","-"]}'))
+        return {"model": model, "done": True, "done_reason": "stop", "eval_count": 15, "prompt_eval_count": 380,
+                    "message": {"role": "assistant", "content": '{"codes":["SBET","SBFT","SCGT","-"]}'}}
 
     def submit(self, **changes):
         return trial.action({**self.body, **changes}, lambda: True)
@@ -63,8 +63,8 @@ class FixedLocal(unittest.TestCase):
         self.assertEqual(len(self.chats), 2)
 
     def test_only_approved_fields_and_short_prompts(self):
-        for extra in (dict(protocol="other"), dict(protocol=None), dict(format={"type": "string"}),
-                      dict(task="holdout"), dict(instructions="漢" * 1500)):
+        for extra in ({"protocol": "other"}, {"protocol": None}, {"format": {"type": "string"}},
+                      {"task": "holdout"}, {"instructions": "漢" * 1500}):
             with self.subTest(extra=list(extra)), self.assertRaises(ValueError):
                 self.submit(**extra)
         self.assertFalse(self.chats)

@@ -1,17 +1,17 @@
 """Compare all minimal proof and withdrawal sets to a separate exhaustive algorithm.
 Existing PyArrow and cached pinned training Parquet required. No network.
 """
+import json
+import sys
 from collections import Counter
 from pathlib import Path
-import json
-import subprocess
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from facts_replay import parse
+from node_runner import run_node
 from premise_oracle import many
-from verify_rule_data import corpus, DIGEST
+from verify_rule_data import DIGEST, corpus
 
 DRIVER = """
 const P=require('./premise.js');
@@ -26,8 +26,7 @@ readline.on('line',line=>{
 
 def check(tasks, stats):
     data = ''.join(json.dumps(dto)+'\n' for dto, _ in tasks)
-    proc = subprocess.run(['node', '-e', DRIVER], input=data, text=True, cwd=ROOT,
-                          stdout=subprocess.PIPE, check=True, timeout=120)
+    proc = run_node(['-e', DRIVER], stdin_data=data, text=True, cwd=ROOT, check=True, timeout=120)
     for (dto, labels), line in zip(tasks, proc.stdout.splitlines(), strict=True):
         stats["theories"] += 1
         facts, rules, qs = (dto[k] for k in ('facts', 'rules', 'queries'))
@@ -69,7 +68,7 @@ def replay():
         check(tasks, stats)
     if len(seen) != 4816 or stats["questions"] != 69388:
         raise ValueError("Training coverage changed")
-    return dict(trainingSha256=DIGEST, counts=stats)
+    return {'trainingSha256': DIGEST, 'counts': stats}
 
 
 if __name__ == "__main__":

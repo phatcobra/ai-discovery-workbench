@@ -1,13 +1,13 @@
 """Reduce the published SycoBench-600 logs. No execution of downloaded code."""
 import argparse
+import json
+import re
 from collections import Counter
 from hashlib import sha256
-import json
 from pathlib import Path
-import re
-from urllib.request import urlopen
 
 from independent_math import verify
+from public_source import download
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = json.loads((ROOT/"review-sources.json").read_bytes())
@@ -28,8 +28,7 @@ def read(path, fetch):
     local = CACHE / path
     if fetch and not local.exists():
         url = f"https://raw.githubusercontent.com/debu-sinha/sycobench-600/{SOURCE['revision']}/{path}"
-        with urlopen(url, timeout=60) as source:
-            raw = source.read(24000000)
+        raw = download(url, timeout=60, limit=24000000)
         require(sha256(raw).hexdigest() == SOURCE["sha256"][path], "Unexpected download digest")
         local.parent.mkdir(parents=True, exist_ok=True)
         local.write_bytes(raw)
@@ -105,9 +104,9 @@ def extract(fetch=False):
         proof=verify(x["question"],x["options"])
         runs=["".join(m[parser:parser+6] for n in range(3) for m in slots[i,n]) for parser in (0,6)]
         entries.append([i,stems[x["question"]],x["domain"],x["correct"],proof or None,*runs])
-    return dict(schema=1,source=SOURCE["revision"],author=SOURCE["author"],license=SOURCE["license"],
-                plan=SOURCE["plan"],checker=sha256((ROOT/"independent_math.py").read_bytes()).hexdigest(),
-                models=MODELS,tags=models,families=["Claude","Claude","Gemini","GPT","GPT","Llama","Mistral"],rows=entries)
+    return {"schema": 1,"source": SOURCE["revision"],"author": SOURCE["author"],"license": SOURCE["license"],
+                "plan": SOURCE["plan"],"checker": sha256((ROOT/"independent_math.py").read_bytes()).hexdigest(),
+                "models": MODELS,"tags": models,"families": ["Claude","Claude","Gemini","GPT","GPT","Llama","Mistral"],"rows": entries}
 
 
 def main():

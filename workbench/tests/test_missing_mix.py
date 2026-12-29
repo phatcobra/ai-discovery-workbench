@@ -1,10 +1,13 @@
 """Check anonymous recombinations against direct cancellation and edit distances."""
+import json
+import sys
+import unittest
 from collections import Counter
 from itertools import combinations, combinations_with_replacement
-import json
 from pathlib import Path
-import subprocess
-import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import node_output
 
 if __package__:
     from .test_carton_counterexamples import ITEMS, MISSED, canonical, read
@@ -17,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def solve(problem):
     script = """const data=JSON.parse(require('fs').readFileSync(0,'utf8'));
     process.stdout.write(JSON.stringify(require('./missing-mix.js').solve(data)))"""
-    return json.loads(subprocess.check_output(
-        ["node", "-e", script], input=json.dumps(problem).encode(), cwd=ROOT, timeout=30))
+    return json.loads(node_output(
+        ["-e", script], stdin_data=json.dumps(problem).encode(), cwd=ROOT, timeout=30))
 
 
 def cancel(left, right, base):
@@ -62,7 +65,7 @@ class MissingMix(unittest.TestCase):
         for r in rows:
             name = r["code"]
             # One replacement fixes one surplus and one deficit simultaneously.
-            def distance(s):
+            def distance(s, name=name):
                 common = sum(min(s.count(k), name.count(k)) for k in items)
                 return max(len(s), len(name)) - common
             edit = any(distance(s) == 1 for s in failures)
@@ -83,7 +86,7 @@ class MissingMix(unittest.TestCase):
         raw = [r["code"] for r in rows if r["via"] == "model"]
         seeds = [s for s in raw if 0 < len(s) <= 6 and set(s) <= ITEMS.keys()]
         self.assertEqual((len(raw), len(seeds), len(set(map(canonical, seeds)))), (120, 60, 35))
-        result = self.check_all(dict(items=ITEMS, min=[24]*3, budget=110, limit=6, seeds=seeds), expected_triples=54)
+        result = self.check_all({"items": ITEMS, "min": [24]*3, "budget": 110, "limit": 6, "seeds": seeds}, expected_triples=54)
         self.assertEqual((result["tried"], result["eligible"]), (14880, 2045))
         census = result["rows"]
         self.assertEqual((len(census), sum(r["pass"] for r in census)), (923, 24))
@@ -98,9 +101,9 @@ class MissingMix(unittest.TestCase):
         self.assertFalse(edited & MISSED)
 
     def test_change_pressure_then_change_budget(self):
-        problem = dict(items={"B":[1,0,0,1], "C":[0,1,0,2], "D":[0,0,1,3]},
-                       min=[1,2,2], budget=11, limit=5, seeds=["BCC","BDD","B"],
-                       opinion="BCCDD cannot work")
+        problem = {"items": {"B":[1,0,0,1], "C":[0,1,0,2], "D":[0,0,1,3]},
+                       "min": [1,2,2], "budget": 11, "limit": 5, "seeds": ["BCC","BDD","B"],
+                       "opinion": "BCCDD cannot work"}
         result = self.check_all(problem)
         winner, = [r for r in result["rows"] if r["pass"]]
         self.assertEqual((winner["code"], winner["ways"], winner["edit"]), ("BCCDD", 1, False))

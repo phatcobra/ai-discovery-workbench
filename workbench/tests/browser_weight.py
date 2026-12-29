@@ -1,8 +1,8 @@
 """Only local GETs. Simulated replies, real evidence workflow and exported records."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -130,7 +130,7 @@ def main():
             for width, url in [(320, f"http://127.0.0.1:{server.server_port}/#tradeoffs"),
                                (390, (ROOT.parent / "outputs" / "Compare-measured-options.html").as_uri()),
                                (1220, (ROOT.parent / "outputs" / "Solve-my-problem.html").as_uri()+"#tradeoffs")]:
-                page = browser.new_page(viewport=dict(width=width, height=875),
+                page = browser.new_page(viewport={"width": width, "height": 875},
                                         has_touch=width < 500, is_mobile=width < 500)
                 exercise(page, url)
                 page.close()

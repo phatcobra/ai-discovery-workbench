@@ -1,8 +1,11 @@
 """After observing the miss on hidden shifts, check larger rule space with paired probes."""
-import json, subprocess,sys
+import json
+import sys
 from collections import Counter
-from third_bench import ROOT, TASKS, GRID, mechanisms
 from itertools import product
+
+from node_runner import run_node
+from third_bench import GRID, ROOT, TASKS, mechanisms
 
 
 def run():
@@ -21,16 +24,19 @@ def run():
     finally:
         third_bench.GRID=GRID
     mapping=dict(zip(old,expanded))
-    assert len(set(expanded))==len(mapping)
-    raw=dict(inputs=probes,tasks=TASKS,values=[mapping[f] for f in common])
-    run=subprocess.run(["node","third-guard.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
+    if not (len(set(expanded)) == len(mapping)):
+        raise ValueError('Duplicate expanded mechanism')
+    raw={'inputs': probes,'tasks': TASKS,'values': [mapping[f] for f in common]}
+    run=run_node(["third-guard.cjs"],stdin_data=json.dumps(raw),text=True,cwd=ROOT,
                        check=True,capture_output=True,timeout=120)
     data=json.loads(run.stdout)
-    assert len(data)==len(common)*len(TASKS)*4==len({tuple(v[:3]) for v in data})
+    if not (len(data) == len(common) * len(TASKS) * 4 == len({tuple(v[:3]) for v in data})):
+        raise ValueError('Missing or repeated probe')
     counts={}
     for kind,idx,k,plan,*steps in data:
         given,x=TASKS[k]
-        assert len(plan)<=7 and list(x) not in plan and list(given) not in plan
+        if not (len(plan) <= 7 and list(x) not in plan and (list(given) not in plan)):
+            raise ValueError('Plan too long or includes a held-out point')
         gold=common[idx][GRID.index(x)]
         if kind=="offset":
             gold+=3
@@ -40,8 +46,9 @@ def run():
             c=counts.setdefault(kind,{}).setdefault(name,Counter())
             c["open" if out=="open" else "none" if not out else "many" if len(out)>1 else
               "right" if out==[gold] else "wrong"]+=1
-            if kind!="joint" and name in ("before","one","allExpanded") and out!="open":
-                assert gold in out
+            if (kind != "joint" and name in ("before", "one", "allExpanded")
+                    and out != "open" and gold not in out):
+                raise ValueError('Answer missing from the feasible set')
     return counts
 
 

@@ -4,13 +4,12 @@ The finite model concerns a fixed response pattern. The checks make no assumptio
 that a real assistant has such a pattern or that collected grades meet the bound.
 No calls to either the search code or the browser decoder.
 """
+import json
+import unittest
 from collections import Counter
 from itertools import combinations, product
-import json
 from math import comb
 from pathlib import Path
-import unittest
-
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPTHS = {4: 11, 5: 11, 6: 12, 7: 12, 8: 13}
@@ -95,53 +94,55 @@ class AdaptivePressure(unittest.TestCase):
         self.assertEqual(set(policies), {str(k) for k in DEPTHS})
         for k, depth in DEPTHS.items():
             with self.subTest(cues=k):
-                policy = policies[str(k)]
-                self.assertEqual(policy["depth"], depth)
-                choices = policy["choices"]
-                rules = list(tables(k))
-                self.assertEqual(len(rules), 2 + 2*k*k)
-                self.assertEqual(len(set(rules)), len(rules))
-                nodes, leaves = set(), {}
+                self.check_policy(policies[str(k)], k, depth)
 
-                def visit(history, settings, viable):
-                    if len(viable) <= 1:
-                        # Stop immediately when resolved or inconsistent.
-                        self.assertNotIn(history, choices)
-                        if viable:
-                            leaves[history] = viable[0]
-                        return
-                    self.assertLess(len(history), depth)
-                    self.assertIn(history, choices)
-                    nodes.add(history)
-                    setting = choices[history]
-                    self.assertIs(type(setting), int)
-                    self.assertIn(setting, range(2**k))
-                    self.assertNotIn(setting, settings)
-                    for grade in (0, 1):
-                        next_viable = []
-                        for index, used in viable:
-                            errors = used + (rules[index][setting] != grade)
-                            if errors <= 1:
-                                next_viable.append((index, errors))
-                        visit(history + str(grade), settings + (setting,), next_viable)
+    def check_policy(self, policy, k, depth):
+        self.assertEqual(policy["depth"], depth)
+        choices = policy["choices"]
+        rules = list(tables(k))
+        self.assertEqual(len(rules), 2 + 2*k*k)
+        self.assertEqual(len(set(rules)), len(rules))
+        nodes, leaves = set(), {}
 
-                visit("", (), [(i, 0) for i in range(len(rules))])
-                self.assertEqual(nodes, set(choices), "Unreachable or redundant decisions")
-                self.assertEqual(max(map(len, leaves)), depth)
+        def visit(history, settings, viable):
+            if len(viable) <= 1:
+                # Stop immediately when resolved or inconsistent.
+                self.assertNotIn(history, choices)
+                if viable:
+                    leaves[history] = viable[0]
+                return
+            self.assertLess(len(history), depth)
+            self.assertIn(history, choices)
+            nodes.add(history)
+            setting = choices[history]
+            self.assertIs(type(setting), int)
+            self.assertIn(setting, range(2**k))
+            self.assertNotIn(setting, settings)
+            for grade in (0, 1):
+                next_viable = []
+                for index, used in viable:
+                    errors = used + (rules[index][setting] != grade)
+                    if errors <= 1:
+                        next_viable.append((index, errors))
+                visit(history + str(grade), settings + (setting,), next_viable)
 
-                # Replay from the actual rule. A single flip can send the
-                # entire remaining trial down a different sequence of settings.
-                recovered = set()
-                for i, truth in enumerate(rules):
-                    for error_at in [None, *range(depth)]:
-                        history = ""
-                        while history in choices:
-                            outcome = truth[choices[history]]
-                            history += str(outcome ^ int(len(history) == error_at))
-                        used = error_at is not None and error_at < len(history)
-                        self.assertEqual(leaves[history], (i, int(used)))
-                        recovered.add(history)
-                self.assertEqual(recovered, set(leaves))
+        visit("", (), [(i, 0) for i in range(len(rules))])
+        self.assertEqual(nodes, set(choices), "Unreachable or redundant decisions")
+        self.assertEqual(max(map(len, leaves)), depth)
+
+        # Replay from the actual rule. A single flip can send the
+        # entire remaining trial down a different sequence of settings.
+        recovered = set()
+        for i, truth in enumerate(rules):
+            for error_at in [None, *range(depth)]:
+                history = ""
+                while history in choices:
+                    outcome = truth[choices[history]]
+                    history += str(outcome ^ int(len(history) == error_at))
+                used = error_at is not None and error_at < len(history)
+                self.assertEqual(leaves[history], (i, int(used)))
+                recovered.add(history)
+        self.assertEqual(recovered, set(leaves))
 
 
 if __name__ == "__main__":

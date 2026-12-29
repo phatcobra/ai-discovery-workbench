@@ -1,13 +1,13 @@
 """Two independent local Ollama replies per explicit confirmation. No fallbacks."""
 import json
-import os
-from pathlib import Path
 import re
 import secrets
 import subprocess
 import threading
+from pathlib import Path
 
 import ollama_local
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parent
 LOG = ROOT / ".lab" / "paired-ollama"
@@ -16,14 +16,10 @@ mutex = threading.Lock()
 
 
 def bridge(action, **data):
-    env = dict(os.environ)
-    for key in ("NODE_OPTIONS", "NODE_PATH"):
-        env.pop(key, None)
     try:
-        res = subprocess.run(["node", "probe-bridge.cjs"], cwd=ROOT, env=env,
-                             input=json.dumps(dict(action=action, **data), allow_nan=False).encode(),
-                             capture_output=True, check=True, timeout=15,
-                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        res = run_node(["probe-bridge.cjs"], cwd=ROOT,
+                             stdin_data=json.dumps(dict(action=action, **data), allow_nan=False).encode(),
+                             capture_output=True, check=True, timeout=15)
         return json.loads(res.stdout)
     except (OSError, ValueError, subprocess.SubprocessError):
         raise ValueError("Could not validate this practice task with the local checker.") from None

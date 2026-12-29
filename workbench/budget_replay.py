@@ -1,12 +1,12 @@
 """Exact finite-population average for 1–4 archived lists, before inspecting any scores."""
+import argparse
+import json
 from collections import Counter
 from fractions import Fraction
 from math import comb
-import argparse
-import json
 
 import public_qa as qa
-from selection_replay import verified_batches, BASE_HASH
+from selection_replay import BASE_HASH, verified_batches
 
 OUT=qa.ROOT/"budget-counts.json"
 # At most four lists from each arm. Every product of denominators divides 144.
@@ -43,9 +43,9 @@ def calculate():
         for pair,key in zip(result[3],("vs","moreVS","split","moreOrdinary","ordinary"),strict=True):
             qa.require(pair==ref[key],"Four-list replay mismatch.")
         # The four-list scores are already in allocation-results.json.
-        rows.append(dict(model=ref["model"],topic=ref["topic"],budgets=result[:3]))
+        rows.append({"model": ref["model"],"topic": ref["topic"],"budgets": result[:3]})
     qa.require(len(rows)==320,"Expected 320 model-question pairs.")
-    return dict(schema=1,base=BASE_HASH,denominator=DEN,rows=rows)
+    return {"schema": 1,"base": BASE_HASH,"denominator": DEN,"rows": rows}
 
 
 def summary(data):

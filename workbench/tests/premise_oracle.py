@@ -10,9 +10,9 @@ previously decided verdict. Removing a fact does not assert the opposite.
 As a script, check the cached training data using verify_rule_data's own
 parser and a simultaneous powerset calculation. No network or writes.
 """
+import json
 from collections import Counter, defaultdict
 from itertools import combinations
-import json
 
 
 def opposite(x):
@@ -66,7 +66,7 @@ def solve(case):
     cuts = []
     if base in {"yes", "no"}:
         cuts = minimal(lambda s: verdict(q, table[all_facts-s]) == "open")
-    return dict(base=base, yes=yes, no=no, cuts=cuts)
+    return {"base": base, "yes": yes, "no": no, "cuts": cuts}
 
 
 def many(facts, rules, queries):
@@ -128,7 +128,7 @@ def many(facts, rules, queries):
         cuts = []
         if base in {"yes", "no"}:
             cuts = boundary(holds[q] | holds[opposite(q)], True)
-        out.append(dict(base=base, yes=yes, no=no, cuts=cuts))
+        out.append({"base": base, "yes": yes, "no": no, "cuts": cuts})
     return out
 
 
@@ -186,7 +186,7 @@ def training():
                 stats(row, facts, q)
     if len(seen) != 4816 or sum(summary["labels"].values()) != 69388:
         raise AssertionError("Unexpected training count")
-    return dict(theories=len(seen), summary=summary, hist=hist)
+    return {"theories": len(seen), "summary": summary, "hist": hist}
 
 
 if __name__ == "__main__":

@@ -15,6 +15,28 @@
 *.jpeg
 
 # Local results, inputs and credentials
+raw/
+raw-data/
+raw_data/
+local-data/
+private/
+transcripts/
+.aws/
+.ssh/
+.netrc
+.pypirc
+*.env
+*.env.local
+*.jks
+*.credentials
+*credentials*.csv
+*credentials*.json
+*secrets*.yml
+*secrets*.yaml
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
 .env*
 !/.env.example
 /.site/

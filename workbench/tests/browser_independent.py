@@ -204,16 +204,16 @@ def main():
         assert permitted()
         discovery_local._problem(body)
         records.append(body)
-        return dict(model=MODEL,digest="1"*64,version="0.32.6",seed=41+body["round"],
-                    ideas=[dict(action="Number each drawer" if len(records)==1 else "Use a tally sheet",
-                                signal="a tab is absent",response="Count by hand",test="Expert claims it works")])
+        return {"model": MODEL,"digest": "1"*64,"version": "0.32.6","seed": 41+body["round"],
+                    "ideas": [{"action": "Number each drawer" if len(records)==1 else "Use a tally sheet",
+                                "signal": "a tab is absent","response": "Count by hand","test": "Expert claims it works"}]}
     with patch.object(discovery_local,"models",return_value=[MODEL]),patch.object(discovery_local,"propose",side_effect=mock), viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI) as http, tempfile.TemporaryDirectory() as folder, sync_playwright() as pw:
         threading.Thread(target=http.serve_forever,daemon=True).start()
         browser=pw.chromium.launch(channel="chrome",headless=True)
         try:
             for width in [375,1220]:
                 records.clear()
-                page=browser.new_page(viewport=dict(width=width,height=852),is_mobile=width==375,has_touch=width==375)
+                page=browser.new_page(viewport={"width": width,"height": 852},is_mobile=width==375,has_touch=width==375)
                 exercise(page,f"http://127.0.0.1:{http.server_port}/",records,folder)
                 print(width,"px passed. Two blind requests and mocked replies, conflict, save, old and new replay, math and audit.")
                 page.close()

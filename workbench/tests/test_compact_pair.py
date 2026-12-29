@@ -1,10 +1,12 @@
 """Check the small-memory rule against the original facts, including discarded reports."""
-from itertools import combinations, combinations_with_replacement, product
 import json
-from pathlib import Path
-import subprocess
+import sys
 import unittest
+from itertools import combinations, combinations_with_replacement, product
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import node_output
 
 ROOT = Path(__file__).resolve().parents[1]
 PAIRS = tuple(product(range(3), range(3, 6)))
@@ -98,9 +100,9 @@ class CompactPairs(unittest.TestCase):
     def test_every_feasible_history(self):
         self.assertEqual((len(GRAPHS), len(CLOSURES)), (34, 22))
         limit = 5
-        payload = dict(graphs=GRAPHS, closures=CLOSURES, limit=limit)
-        result = subprocess.check_output(
-            ["node", "-e", WALK], input=json.dumps(payload).encode(),
+        payload = {"graphs": GRAPHS, "closures": CLOSURES, "limit": limit}
+        result = node_output(
+            ["-e", WALK], stdin_data=json.dumps(payload).encode(),
             cwd=ROOT, timeout=30)
         stats = json.loads(result)
         self.assertEqual(sum(row[2] for row in stats), 1701795)

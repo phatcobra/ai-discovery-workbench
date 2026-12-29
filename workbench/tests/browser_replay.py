@@ -1,13 +1,13 @@
 """Run after replay_walkthrough.py, a 16-case mock dialogue demo and bench.py view."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
-import json
+
+from browser_runs import dashboard_runs
 from playwright.sync_api import sync_playwright
 
 base="http://127.0.0.1:15503/"
-with urlopen(base+"runs",timeout=5) as f:
-    runs=json.load(f)
+runs = dashboard_runs()
 def latest(key):
     two=[r for r in runs if r["provider"]=="replay" and list(r["case_hashes"])==[key]][:2]
     assert len(two)==2 and two[0]["replay_hashes"]!=two[1]["replay_hashes"]

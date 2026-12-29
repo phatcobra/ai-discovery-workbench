@@ -157,7 +157,7 @@ def main():
                 (375, f"http://127.0.0.1:{http.server_port}/"),
                 (1220, (ROOT.parent / "outputs" / "Independent-idea-search.html").as_uri()),
             ]:
-                page = browser.new_page(viewport=dict(width=width, height=880),
+                page = browser.new_page(viewport={"width": width, "height": 880},
                                         is_mobile=width < 500, has_touch=width < 500)
                 exercise(page, url)
                 page.close()

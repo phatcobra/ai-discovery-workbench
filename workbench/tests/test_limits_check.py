@@ -1,13 +1,29 @@
 """Offline verification of archived policy graphs and the follow-up comparisons."""
+import unittest
 from collections import Counter
 from itertools import product
 from statistics import correlation
-import unittest
 
 if __package__:
-    from .test_limits_study import base, enabled, enumerate_methods, load, passes, settings, solve
+    from .test_limits_study import (
+        base,
+        enabled,
+        enumerate_methods,
+        load,
+        passes,
+        settings,
+        solve,
+    )
 else:
-    from test_limits_study import base, enabled, enumerate_methods, load, passes, settings, solve
+    from test_limits_study import (
+        base,
+        enabled,
+        enumerate_methods,
+        load,
+        passes,
+        settings,
+        solve,
+    )
 
 
 def key(s):
@@ -124,7 +140,7 @@ class LimitsCheck(unittest.TestCase):
             with self.subTest(problem=i):
                 case = base(raw)
                 moves, cap = enabled(raw)
-                self.assertEqual(record["d"], dict(base=case, moves=moves, cap=cap))
+                self.assertEqual(record["d"], {"base": case, "moves": moves, "cap": cap})
                 self.assertEqual(record["readCost"], raw["readCost"])
                 exact = solve(raw, case)
                 fb, bound = record["feedback"], record["boundary"]

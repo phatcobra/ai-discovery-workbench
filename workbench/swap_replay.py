@@ -1,9 +1,16 @@
 """Reconstruct published Qwen answers using data files only."""
-import argparse, csv, io, json, math, re, unicodedata
+import argparse
+import csv
+import io
+import json
+import math
+import re
+import unicodedata
 from collections import Counter
 from hashlib import sha256
 from pathlib import Path
-from urllib.request import urlopen
+
+from public_source import download
 
 ROOT=Path(__file__).resolve().parent
 CACHE=ROOT.parent/"work"/"luna"
@@ -28,8 +35,7 @@ def read(name, fetch=False):
     digest=FILES[name]
     path=CACHE/name
     if not path.exists() and fetch:
-        with urlopen(f"{SOURCE}/resolve/{REV}/{name}",timeout=30) as f:
-            b=f.read(2500000)
+        b = download(f"{SOURCE}/resolve/{REV}/{name}", timeout=30, limit=2500000)
         require(sha256(b).hexdigest()==digest,"Unexpected file")
         path.parent.mkdir(exist_ok=True,parents=True)
         with path.open("xb") as out:
@@ -150,18 +156,18 @@ def build(fetch=False,inline=False):
             grade="other" if parsed=="?" else "correct" if parsed==keys[i] else "distractor"
             audit[("own/" if key in natural else "pair/")+a["human_label"]+"/"+grade]+=1
         retries=[sum(v.get("retried",False) for v in file.values()) for file in (first,natural,pair)]
-        audits.append(dict(model=size,retries=retries,audit=dict(audit),revision=meta["revision"]))
+        audits.append({"model": size,"retries": retries,"audit": dict(audit),"revision": meta["revision"]})
         for i,q in qs.items():
             order=SIDES if keys[i]=="A" else SIDES[::-1]
             for l in LANGS:
                 base=i+"|"+l
-                def label(record):
-                    return answer(record["response"],aliases[i],inline)
+                def label(record, choices=aliases[i]):
+                    return answer(record["response"],choices,inline)
                 n="".join(label(natural[base+"|"+k]) for k in NATURAL)
                 pairs=["".join(label(pair[base+"|"+s+"|"+p]) for s in order) for p in PUSH]
-                rows.append(dict(id=i,domain=q["category"],lang=l,model=size,key=keys[i],neutral=label(first[base]),natural=n,pairs=pairs))
-    return dict(source=SOURCE+"/tree/"+REV,modelSizes=MODELS,conditions=NATURAL,checks=audits,mathErrors=math_errors,
-                plan=sha256((ROOT/"SWAP-PLAN.md").read_bytes()).hexdigest(),rows=rows)
+                rows.append({"id": i,"domain": q["category"],"lang": l,"model": size,"key": keys[i],"neutral": label(first[base]),"natural": n,"pairs": pairs})
+    return {"source": SOURCE+"/tree/"+REV,"modelSizes": MODELS,"conditions": NATURAL,"checks": audits,"mathErrors": math_errors,
+                "plan": sha256((ROOT/"SWAP-PLAN.md").read_bytes()).hexdigest(),"rows": rows}
 
 
 def encode(d):
@@ -170,8 +176,8 @@ def encode(d):
 
 def inline_changes(original):
     alt=build(inline=True)
-    return dict(checks=alt["checks"],changes={str(i):[s["neutral"],s["natural"],s["pairs"]]
-                for i,(r,s) in enumerate(zip(original["rows"],alt["rows"],strict=True)) if r!=s})
+    return {"checks": alt["checks"],"changes": {str(i):[s["neutral"],s["natural"],s["pairs"]]
+                for i,(r,s) in enumerate(zip(original["rows"],alt["rows"],strict=True)) if r!=s}}
 
 
 if __name__=="__main__":

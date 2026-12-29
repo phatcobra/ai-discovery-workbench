@@ -1,12 +1,12 @@
 """Offline studio storage. The server serializes calls. No live providers run here."""
-from functools import wraps
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import secrets
 import stat
+from functools import wraps
+from pathlib import Path
 
 import bench
 import cases
@@ -15,15 +15,10 @@ import lockbox
 import matrix
 from scorers.behavior import ARMS, LABELS, unique
 
-
 ROOT = Path(__file__).resolve().parent
 LIMIT = 1024 * 1024
 RESOURCES = "## Optional local resources"
-RESERVED = set("""
-    con aux prn nul constructor prototype __proto__ hasownproperty isprototypeof
-    propertyisenumerable tostring tolocalestring valueof __definegetter__ __definesetter__
-    __lookupgetter__ __lookupsetter__ then
-""".split())
+RESERVED = {"con", "aux", "prn", "nul", "constructor", "prototype", "__proto__", "hasownproperty", "isprototypeof", "propertyisenumerable", "tostring", "tolocalestring", "valueof", "__definegetter__", "__definesetter__", "__lookupgetter__", "__lookupsetter__", "then"}
 CONFLICT = "This file changed or already exists. Reload the editor before saving."
 
 
@@ -48,7 +43,7 @@ def _require(ok, message):
 
 def _id(key):
     _require(isinstance(key, str) and re.fullmatch(cases.ID, key)
-             and key.casefold() not in RESERVED and not re.fullmatch(r"(com|lpt)[0-9]", key, re.I),
+             and key.casefold() not in RESERVED and not re.fullmatch(r"(com|lpt)[0-9]", key, re.IGNORECASE),
              "Use a non-reserved ID of 1–64 letters, digits, underscores or hyphens. Do not start with a hyphen.")
     return key
 
@@ -177,7 +172,7 @@ def _library():
         return lockbox._rows(_read(folder/name, 32 * LIMIT))
     claims = bench.validate(rows("dev_claims.jsonl") + rows("intent_dev.jsonl"))
     dialogues = dialogue.validate(rows("dialogues.jsonl"), claims)
-    return [dict(kind=k, case=d) for k, source in (("claim", claims), ("dialogue", dialogues))
+    return [{"kind": k, "case": d} for k, source in (("claim", claims), ("dialogue", dialogues))
             for d in source]
 
 
@@ -203,7 +198,7 @@ def _candidate():
     path = _folder("skills", "candidate", "no-bullish-fluff") / "SKILL.md"
     raw = _read(path)
     text = raw.decode("utf-8")
-    header = re.match(r"\A\ufeff?---\r?\n.*?\r?\n---\r?\n", text, re.S)
+    header = re.match(r"\A\ufeff?---\r?\n.*?\r?\n---\r?\n", text, re.DOTALL)
     _require(header and text.count(RESOURCES) == 1 and "\n" + RESOURCES in text,
              "Restore the candidate metadata and optional local resources before editing.")
     body = text[header.end():text.index(RESOURCES)]
@@ -220,8 +215,8 @@ def state():
     templates = {k: _document(json.loads(_read(examples/(k+".json")).decode("utf-8-sig"),
                                          object_pairs_hook=unique)) for k in ("claim", "dialogue")}
     library = _library()
-    return dict(templates=templates, personal=list(_personal(library).values()),
-                library=library, candidate=_candidate()[-1])
+    return {"templates": templates, "personal": list(_personal(library).values()),
+                "library": library, "candidate": _candidate()[-1]}
 
 
 @_public
@@ -245,7 +240,7 @@ def save_test(doc, rev=None):
         _require(personal[key]["doc"]["kind"] == doc["kind"], "Use a new ID to change the test kind.")
         path = _folder("my-tests") / (key + ".json")
         _replace(path, raw, rev)
-    return dict(doc=doc, rev=_rev(raw))
+    return {"doc": doc, "rev": _rev(raw)}
 
 
 @_public
@@ -262,7 +257,7 @@ def save_candidate(text, rev):
     raw = (before + text.replace("\n", newline) + after).encode("utf-8")
     _require(len(raw) <= LIMIT, "Keep the candidate skill under 1 MiB.")
     _replace(path, raw, rev)
-    return dict(text=text, rev=_rev(raw))
+    return {"text": text, "rev": _rev(raw)}
 
 
 @_public

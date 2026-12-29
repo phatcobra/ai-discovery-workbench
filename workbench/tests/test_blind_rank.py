@@ -1,12 +1,15 @@
 """Retrospective shortlist audit of the nine individual runs, entirely offline."""
+import json
+import sys
+import unittest
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
-import json
 from pathlib import Path
-import subprocess
-import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import node_output, run_node
 
 if __package__:
     from .verify_feedback import CONTROL, _score, submissions
@@ -114,8 +117,8 @@ class BlindRank(unittest.TestCase):
                 });
             })));
         """
-        run = subprocess.run(["node", "-e", script], cwd=ROOT,
-                             input=json.dumps([METHODS, jobs]), capture_output=True,
+        run = run_node(["-e", script], cwd=ROOT,
+                             stdin_data=json.dumps([METHODS, jobs]), capture_output=True,
                              text=True, check=False, timeout=60)
         self.assertEqual(run.returncode, 0, run.stderr)
         actual = json.loads(run.stdout)
@@ -140,7 +143,7 @@ class BlindRank(unittest.TestCase):
             const s=b.study(d,Object.keys(d.plan.models),'stock');
             console.log(JSON.stringify(b.challenge(d,'stock',s)));
         """
-        result = json.loads(subprocess.check_output(["node", "-e", script], cwd=ROOT))
+        result = json.loads(node_output(["-e", script], cwd=ROOT))
         all_codes = ["".join(c) for size in range(1, 7)
                      for c in combinations_with_replacement("BCDEFG", size)]
         valid = {code: _score("stock", code)["passes"] for code in all_codes

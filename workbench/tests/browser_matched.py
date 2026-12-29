@@ -1,7 +1,8 @@
 """Check both entry points, data edits and the pressure-test transfer. Deny external traffic."""
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]

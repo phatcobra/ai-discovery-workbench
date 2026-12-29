@@ -1,8 +1,8 @@
 """No local source data needed for these regression checks."""
-import unittest
 import json
-from pathlib import Path
 import sys
+import unittest
+from pathlib import Path
 
 W = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(W))

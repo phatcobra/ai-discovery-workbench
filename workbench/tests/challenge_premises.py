@@ -1,13 +1,15 @@
 """Seeded development checks. No model. Two opinion fields, one untrusted target,
 random copied reports, positive and negative facts, and cyclic rules.
 """
+import json
+import random
+import sys
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
-import json
-import random
-import subprocess
-import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 DRIVER = """
@@ -46,7 +48,7 @@ def sample(rng):
     for _ in range(rng.randint(1, 14)):
         body = [rng.choice([2*x+1,2*x+2]) for x in rng.sample(range(n),rng.randint(1,3))]
         rules.append(body+[rng.randint(1,n*2)])
-    return dict(claims=labels,observed=obs,checkable=[False]*n,query=2*q+1,rules=rules,links=links)
+    return {"claims": labels,"observed": obs,"checkable": [False]*n,"query": 2*q+1,"rules": rules,"links": links}
 
 
 def exhaustive(d):
@@ -88,8 +90,8 @@ def exhaustive(d):
 def main():
     rng = random.Random(107307)
     docs = [sample(rng) for _ in range(1000)]
-    proc = subprocess.run(["node","-e",DRIVER],cwd=ROOT,text=True,check=True,timeout=120,
-                          input="".join(json.dumps(d)+"\n" for d in docs),stdout=subprocess.PIPE)
+    proc = run_node(["-e",DRIVER],cwd=ROOT,text=True,check=True,timeout=120,
+                          stdin_data="".join(json.dumps(d)+"\n" for d in docs))
     counts = Counter()
     for d,line in zip(docs,proc.stdout.splitlines(),strict=True):
         expected = exhaustive(d)
@@ -116,7 +118,7 @@ def main():
             if update is not None:
                 raise ValueError("Unexpected update")
     counts["pairs"] = len(docs)
-    raw = json.dumps(dict(seed=107307, counts=counts),sort_keys=True,indent=2)+"\n"
+    raw = json.dumps({"seed": 107307, "counts": counts},sort_keys=True,indent=2)+"\n"
     path = ROOT/"premise-challenge.json"
     if "--record" in sys.argv:
         with path.open("xb") as out:

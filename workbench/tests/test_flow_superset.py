@@ -1,10 +1,13 @@
 """Compare full plan coverage against independent exhaustive forward simulations."""
-from itertools import product
 import json
-from pathlib import Path
 import random
-import subprocess
+import sys
 import unittest
+from itertools import product
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,8 +21,8 @@ process.stdout.write(JSON.stringify(tasks.map(([d,words]) => {
     return [result, result.map(a => result.map(b => contains(a,b)))];
 })));
 """
-    run = subprocess.run(["node", "-e", script], cwd=ROOT, input=json.dumps(tasks),
-                         text=True, encoding="utf8", capture_output=True, timeout=30)
+    run = run_node(["-e", script], cwd=ROOT, stdin_data=json.dumps(tasks),
+                         text=True, encoding="utf8", capture_output=True, timeout=30, check=False)
     if run.returncode:
         raise AssertionError(run.stderr)
     return json.loads(run.stdout)

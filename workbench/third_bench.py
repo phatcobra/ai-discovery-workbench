@@ -1,8 +1,12 @@
 """Enumerate synthetic mechanisms separately from the JS search. No model or test holdout."""
+import json
+import operator
+import sys
 from collections import Counter
-from itertools import permutations,product
-import json,operator,subprocess,sys
+from itertools import permutations, product
 from pathlib import Path
+
+from node_runner import run_node
 
 ROOT=Path(__file__).resolve().parent
 # Full grid covers every witness the search can query plus the prediction tasks.
@@ -20,12 +24,12 @@ def mechanisms():
 
 def dataset():
     signals=sorted(set(mechanisms()))
-    return dict(inputs=GRID,tasks=TASKS,values=signals)
+    return {"inputs": GRID,"tasks": TASKS,"values": signals}
 
 
 def run():
     raw=dataset()
-    result=subprocess.run(["node","third-bench.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
+    result=run_node(["third-bench.cjs"],stdin_data=json.dumps(raw),text=True,cwd=ROOT,
                           check=True,capture_output=True,timeout=180)
     cases=json.loads(result.stdout)
     by_group={}
@@ -35,11 +39,13 @@ def run():
         gold=raw["values"][idx][GRID.index(x)]+(3 if group=="offset" else 7*int(group=="threshold" and x[0]>=6))
         key="/".join([group,"free" if offset else "fixed","active" if active else "ordinary"])
         score=by_group.setdefault(key,[Counter() for _ in range(3)])
-        assert len(steps)==3
+        if not (len(steps) == 3):
+            raise ValueError('Expected three steps')
         for i,answers in enumerate(steps):
             score[i]["none" if not answers else "many" if len(answers)>1 else "right" if answers==[gold] else "wrong"]+=1
-    assert len(set(tuple(r[:5]) for r in cases))==len(cases)==len(raw["values"])*len(TASKS)*12
-    return dict(behaviors=len(raw["values"]),tasks=TASKS,results=by_group)
+    if not (len({tuple(r[:5]) for r in cases}) == len(cases) == len(raw['values']) * len(TASKS) * 12):
+        raise ValueError('Missing or duplicate benchmark case')
+    return {"behaviors": len(raw["values"]),"tasks": TASKS,"results": by_group}
 
 
 if __name__=="__main__":

@@ -1,13 +1,14 @@
 """No network or model access."""
 import unittest
-from tempfile import TemporaryDirectory
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
+
 import probe_run as p
 
-PROFILE=dict(model="qwen3.5:4b", version="0.32.6",digest="a"*64,think=False,
-             options=dict(seed=42,temperature=0.3,num_ctx=4096,num_predict=192))
-ANSWER=dict(text="SAET\nSBET\n-\n-\n-",done_reason="stop",eval_count=11,prompt_eval_count=205)
+PROFILE={"model": "qwen3.5:4b", "version": "0.32.6","digest": "a"*64,"think": False,
+             "options": {"seed": 42,"temperature": 0.3,"num_ctx": 4096,"num_predict": 192}}
+ANSWER={"text": "SAET\nSBET\n-\n-\n-","done_reason": "stop","eval_count": 11,"prompt_eval_count": 205}
 
 
 class Trial(unittest.TestCase):
@@ -21,7 +22,7 @@ class Trial(unittest.TestCase):
         start(patch.object(p,"LOG",self.root))
         start(patch.object(p.ollama_local,"profile",return_value=PROFILE))
         self.reply=start(patch.object(p.ollama_local,"reply",return_value=ANSWER))
-        self.body=dict(task="routes",instructions="Try different plans.",model=PROFILE["model"],confirm=None)
+        self.body={"task": "routes","instructions": "Try different plans.","model": PROFILE["model"],"confirm": None}
     def request(self,**kw):
         return p.action({**self.body,**kw},lambda:True)
     def test_exactly_two_after_preview(self):
@@ -38,8 +39,8 @@ class Trial(unittest.TestCase):
         with self.assertRaises(ValueError):self.request(confirm=token)
         self.assertEqual(self.reply.call_count,2)
     def test_access_errors(self):
-        for kw in [dict(task="holdout"),dict(instructions="x"*3751),dict(instructions="漢"*1800),
-                   dict(confirm="invalid"),dict(provider="cloud")]:
+        for kw in [{"task": "holdout"},{"instructions": "x"*3751},{"instructions": "漢"*1800},
+                   {"confirm": "invalid"},{"provider": "cloud"}]:
             with self.assertRaises(ValueError):self.request(**kw)
         with self.assertRaises(ValueError):p.action(self.body,lambda:False)
         self.reply.assert_not_called()

@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +60,7 @@ def exercise(p, temp):
     p.click("#brBlank")
     p.click("#brLoad summary")
     data["runs"][0]["kept"][0]["tree"] = "location.href='http://invalid.test'"
-    p.set_input_files("#brFile", dict(name="changed.json", mimeType="application/json", buffer=json.dumps(data).encode()))
+    p.set_input_files("#brFile", {"name": "changed.json", "mimeType": "application/json", "buffer": json.dumps(data).encode()})
     expect(el("#brError")).to_contain_text("Could not verify")
     p.set_input_files("#brFile", str(path))
     expect(el("#brHeadline")).to_have_text("Worked on all 5 situations")
@@ -111,11 +112,11 @@ def main():
             errors = []
             p = browser.new_page(viewport={"width": width, "height": 800}, has_touch=width < 500, is_mobile=width < 500)
             p.set_default_timeout(5000)
-            p.on("pageerror", lambda e: errors.append(str(e)))
-            def restrict(route):
+            p.on("pageerror", lambda e, report=errors.append: report(str(e)))
+            def restrict(route, *, report=errors.append):
                 if route.request.url == url:
                     return route.continue_()
-                errors.append("Unexpected request")
+                report("Unexpected request")
                 route.abort()
             p.route("**/*", restrict)
             p.goto(url)
