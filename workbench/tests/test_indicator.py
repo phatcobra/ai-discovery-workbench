@@ -7,6 +7,7 @@ from pathlib import Path
 from random import Random
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import indicator_oracle as oracle
 import indicator_stress as stress
