@@ -45,6 +45,8 @@ test("changing the optional key cannot change proposals, order or evidence of or
 test("unusual keys, missing numbers and invalid seeds cannot enter the order search",()=>{
  const q={items:{B:[1,0,0,1],C:[0,1,1,2]},budget:4,limit:2,min:[1,1,1],seeds:["B","C"]};
  assert.equal(M.solve(q).eligible,0);
- for(const change of [{items:{"":[1,0,0,1],B:[1,0,0,1],CD:[0,1,1,2]}},{min:[1,,3]},{seeds:["A"]},{seeds:["BBBC"]},{budget:-1},{limit:0}])
+ const min=[1,2,3];
+ delete min[1]; // Keep the length and leave the middle constraint absent.
+ for(const change of [{items:{"":[1,0,0,1],B:[1,0,0,1],CD:[0,1,1,2]}},{min},{seeds:["A"]},{seeds:["BBBC"]},{budget:-1},{limit:0}])
    assert.throws(()=>M.solve({...q,...change}))
 });

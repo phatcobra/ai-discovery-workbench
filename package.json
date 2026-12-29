@@ -3,6 +3,13 @@
   "version": "1.1.0",
   "private": true,
   "description": "Test plans and AI revisions against reproducible evidence in an offline dashboard.",
+  "keywords": [
+    "ai-evaluation",
+    "sycophancy",
+    "hypothesis-testing",
+    "decision-support",
+    "reproducible-research"
+  ],
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",

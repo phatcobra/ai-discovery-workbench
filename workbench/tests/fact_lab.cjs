@@ -60,7 +60,9 @@ test("invalid and duplicate labels, repeated premises, missing facts and cycles"
  assert.throws(()=>F.build({...fixture(),claims:["X"," x ","other"]}));
  assert.throws(()=>F.build({...fixture(),rules:[[3,4,1]]}));
  assert.throws(()=>F.build({...fixture(),rules:[[7,1]]}));
- assert.throws(()=>F.build({...fixture(),observed:["yes",,"no"]}));
+ const observed=["yes","unknown","no"];
+ delete observed[1]; // A missing slot must fail even when the length matches.
+ assert.throws(()=>F.build({...fixture(),observed}));
  const t=L.prepare({facts:[],rules:[[1,3],[3,1]]});
  assert.equal(t.inspect(1).base,"open")
 });
