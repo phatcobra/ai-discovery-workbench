@@ -1,12 +1,12 @@
 """Compare full plan coverage against independent exhaustive forward simulations."""
 import json
-import random
 import sys
 import unittest
 from itertools import product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixture_stream import FixtureStream
 from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -120,7 +120,7 @@ class FlowSuperset(unittest.TestCase):
         self.assertEqual([i for i, v in enumerate(rows) if v is None], [3, 4, 8])
 
     def test_random_complete_domains(self):
-        rng = random.Random(938551)
+        rng = FixtureStream("superset")
         tasks = []
         for dim in [1, 2]:
             for _ in range(24):

@@ -1,6 +1,5 @@
 """Independent exact comparison of every line crossing, including endpoint ties."""
 import json
-import random
 import sys
 import unittest
 from fractions import Fraction
@@ -11,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tests"))
 import test_carton_counterexamples as cartons
+from fixture_stream import FixtureStream
 from node_runner import run_node
 
 
@@ -95,7 +95,7 @@ class WeightBlind(unittest.TestCase):
         self.assertEqual(out[5][1], [True, False])
 
     def test_relabel_reorder_and_scale(self):
-        rng = random.Random(481929)
+        rng = FixtureStream("weights")
         sets = []
         for _ in range(60):
             points = [[str(rng.randint(-8, 8)), str(rng.randint(-8, 8))]

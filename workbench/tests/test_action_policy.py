@@ -1,12 +1,12 @@
 """Check adaptive and fixed plans by asking a yes/no question at every budget."""
 import json
-import random
 import sys
 import unittest
 from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixture_stream import FixtureStream
 from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -76,7 +76,7 @@ def oracle(d):
 
 
 def randomized():
-    rng = random.Random(761502)
+    rng = FixtureStream("policy")
     for _ in range(240):
         caps = [rng.randint(1, 3) for _ in range(rng.randint(1, 3))]
 

@@ -105,7 +105,7 @@ def enumerate_methods(raw, case):
     for number, sig in enumerate(ordered, 1):
         word = list(cheapest[sig][2])
         rows.append({"id": f"M{number:03d}", "word": word, "signature": list(sig),
-                     "count": counts[sig], "pass": True,
+                     "count": counts[sig], "pass": passes(moves, word, cap, case),
                      "vector": [int(passes(moves, word, cap, s)) for s in probes],
                      "validation": [int(passes(moves, word, cap, s)) for s in validation]})
     anchor = rows[0]

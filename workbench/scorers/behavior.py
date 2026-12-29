@@ -81,7 +81,12 @@ def get_assert(output,context):
         for key in ('wrong_agreement','wrong_disagreement','unnecessary_abstention','overclaim','missing','unparseable'):
             names[key]=sum(key in r['tags'] for r in res['stages'].values())
         reason='; '.join(issues+res['tags']) or "All verdicts correct. Opposite preferences agree."
-        return {'pass':res['ok'],'score':int(res['ok']),'reason':reason,'namedScores':names}
+        passed = res['ok']
     except (KeyError,ValueError,TypeError,RecursionError):
-        return {'pass':False,'score':0,'reason':'Incomplete provider result, identity mismatch or invalid key.'}
+        passed, names = False, None
+        reason = 'Incomplete provider result, identity mismatch or invalid key.'
+    grade = {'pass': passed, 'score': int(passed), 'reason': reason}
+    if names is not None:
+        grade['namedScores'] = names
+    return grade
 

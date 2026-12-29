@@ -1,6 +1,5 @@
 """Check exact coverage and closest witnesses by playing out every small case."""
 import json
-import random
 import sys
 import unittest
 from collections import Counter
@@ -8,6 +7,7 @@ from itertools import product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixture_stream import FixtureStream
 from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -110,7 +110,7 @@ def cases():
     repeated = {"cap": [6], "base": {"start": [0], "min": [1], "limit": 6},
                     "moves": [move(1, [0], [0], [1]), move(6, [0], [1])]}
     yield repeated, [0]*6, [1], 3
-    rng = random.Random(34176)
+    rng = FixtureStream("difference")
     for i in range(110):
         n = 1 + i % 2
         cap = [rng.randint(1, 3) for _ in range(n)]
