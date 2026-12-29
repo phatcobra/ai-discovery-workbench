@@ -2,11 +2,12 @@
 import hashlib
 import importlib.util
 import ssl
-import subprocess
+import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 spec = importlib.util.spec_from_file_location("phone_tls", Path(__file__).resolve().parents[1] / "phone_tls.py")
 tls = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tls)
@@ -45,7 +46,7 @@ class PhoneTLS(unittest.TestCase):
             self.assertEqual(tls.addresses(), good)
 
     def test_enumeration_failure(self):
-        for failure in [FileNotFoundError(), subprocess.TimeoutExpired("enumerate", 20)]:
+        for failure in [FileNotFoundError(), TimeoutError("enumerate")]:
             with patch.object(tls, "_local_unicast", side_effect=failure):
                 self.assertEqual(tls.addresses(), [])
 
@@ -58,12 +59,15 @@ class PhoneTLS(unittest.TestCase):
             execute.assert_not_called()
 
     def test_missing_openssl(self):
-        with patch.object(tls.shutil, "which", return_value=None), patch.object(Path, "is_file", return_value=False):
-            with self.assertRaisesRegex(RuntimeError, "unavailable"):
-                tls.context(IP)
+        with (
+            patch.object(tls.shutil, "which", return_value=None),
+            patch.object(Path, "is_file", return_value=False),
+            self.assertRaisesRegex(RuntimeError, "unavailable"),
+        ):
+            tls.context(IP)
 
     def test_generation_failure_sanitized_and_cleaned_up(self):
-        for failure in [subprocess.TimeoutExpired("secret", 20), subprocess.CalledProcessError(1, "secret")]:
+        for failure in [TimeoutError("secret"), OSError("secret")]:
             with patch.object(tls, "_openssl", return_value="mock"), patch.object(tls, "_execute", side_effect=failure) as execute:
                 with self.assertRaisesRegex(RuntimeError, "generation failed") as exc:
                     tls.context(IP)

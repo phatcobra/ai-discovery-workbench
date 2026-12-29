@@ -2,22 +2,25 @@
 import ipaddress
 import json
 import os
-import subprocess
 from dataclasses import dataclass
 from pathlib import Path
+
+from local_tools import run_tool
 
 NET=ipaddress.ip_network("100.64.0.0/10")
 
 
 def query(*args):
+    if not (args == ("status", "--json") or
+            (len(args) == 3 and args[:2] == ("whois", "--json") and addr(args[2]))):
+        return {}
     exe=Path(os.environ.get("ProgramFiles",r"C:\Program Files"))/"Tailscale"/"tailscale.exe"
     try:
         if not exe.is_file():return {}
-        data=subprocess.run([str(exe),*args],check=True,capture_output=True,timeout=5,
-                            creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+        data = run_tool([str(exe), *args], cwd=exe.parent, timeout=5, limit=4 * 1024 * 1024)
         record=json.loads(data.stdout)
         return record if isinstance(record,dict) else {}
-    except (ValueError,OSError,subprocess.SubprocessError):
+    except (ValueError,OSError):
         return {}
 
 

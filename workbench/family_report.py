@@ -1,12 +1,12 @@
 """Build or independently replay the frozen tournament. No cloud calls."""
 import json
-import subprocess
 import sys
 from collections import Counter
 
 import family_repair as patch
 import family_trial as f
 from family_trial import check, h, raw
+from local_tools import run_tool
 
 OUT=f.ROOT/"family-results.json"
 MODELS=list(f.MODELS)
@@ -110,6 +110,7 @@ def main():
     else:raise ValueError("Use --collect once after both jobs close or no flags to replay.")
     for k in (*ARMS,"pool"):
         print(k,r["scores"][k],sum(int(q["invalid"]) for rounds in r["runs"].get(k,{}).values() for q in rounds),"invalid")
-    subprocess.run([sys.executable,"-B","tests/verify_families.py"],cwd=f.ROOT,check=True)
+    verification = run_tool([sys.executable,"-B","tests/verify_families.py"], cwd=f.ROOT, timeout=120)
+    print(verification.stdout.decode("utf8"), end="")
 
 if __name__=="__main__":main()
