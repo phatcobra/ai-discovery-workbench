@@ -1,15 +1,10 @@
 """Portable and served copies. Only local GETs, including a new personal comparison."""
 import json
-import sys
 import tempfile
-import threading
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import ROOT, run_views
+from playwright.sync_api import expect
 
 
 def exercise(p, url):
@@ -126,19 +121,4 @@ def exercise(p, url):
 
 
 if __name__ == "__main__":
-    server = viewer.ThreadingHTTPServer(("127.0.0.1", 0), viewer.UI)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    base = f"http://127.0.0.1:{server.server_port}/"
-    try:
-        with sync_playwright() as pw:
-            browser = pw.chromium.launch(channel="chrome", headless=True)
-            for width, url in [(320, (ROOT.parent/"outputs"/"Compare-backup-plans.html").as_uri()),
-                               (390, base+"#rotation"), (1240, base+"#families")]:
-                page = browser.new_page(viewport={"width":width, "height":880},
-                                        is_mobile=width<500, has_touch=width<500)
-                exercise(page, url)
-                page.close()
-            browser.close()
-    finally:
-        server.shutdown()
-        server.server_close()
+    run_views(exercise, "Compare-backup-plans.html", "#rotation", "#families")

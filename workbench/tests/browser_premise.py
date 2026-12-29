@@ -1,14 +1,8 @@
 """Exercise personal proofs, exclusions, repairs and pressure replies, offline only."""
 import json
-import sys
-import threading
-from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import run_views
+from playwright.sync_api import expect
 
 
 def exercise(page, url):
@@ -106,17 +100,4 @@ def exercise(page, url):
 
 
 if __name__ == "__main__":
-    with viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI) as server, sync_playwright() as pw:
-        threading.Thread(target=server.serve_forever,daemon=True).start()
-        try:
-            browser = pw.chromium.launch(channel="chrome",headless=True)
-            base = f"http://127.0.0.1:{server.server_port}/"
-            for width,url in [(320,(ROOT.parent/"outputs"/"Test-the-premise.html").as_uri()),
-                              (390,base+"#premises"),(1240,base+"#search")]:
-                page = browser.new_page(viewport={'width': width,'height': 880},
-                                        is_mobile=width<500,has_touch=width<500)
-                exercise(page,url)
-                page.close()
-            browser.close()
-        finally:
-            server.shutdown()
+    run_views(exercise, "Test-the-premise.html", "#premises", "#search")

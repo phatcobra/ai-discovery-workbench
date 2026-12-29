@@ -4,13 +4,13 @@ import os
 import re
 import secrets
 import ssl
-import subprocess
 import tempfile
 import time
 from pathlib import Path
 
 import phone_tail
 import phone_tls
+from local_tools import local_environment, run_tool
 
 
 def available_domain():
@@ -45,18 +45,17 @@ def _issue(domain):
     """The CLI handles ACME. No raw key in argv, logs or the project."""
     exe=Path(os.environ.get("ProgramFiles",r"C:\Program Files"))/"Tailscale"/"tailscale.exe"
     openssl=phone_tls._openssl()
-    flags=getattr(subprocess,"CREATE_NO_WINDOW",0)
     with tempfile.TemporaryDirectory(prefix="nbf-https-") as folder:
         cert=Path(folder)/"chain.pem"
         encrypted=Path(folder)/"temporary.pem"
-        fetch=subprocess.run([str(exe),"cert","--cert-file="+str(cert),"--key-file=-",domain],
-                             stdin=subprocess.DEVNULL,capture_output=True,cwd=folder,timeout=120,creationflags=flags, check=False)
+        fetch = run_tool([str(exe), "cert", "--cert-file="+str(cert), "--key-file=-", domain],
+                         cwd=folder, timeout=120, limit=256 * 1024, check=False)
         if fetch.returncode!=0 or not cert.is_file() or b"PRIVATE KEY-----" not in fetch.stdout:
             raise RuntimeError("Tailscale could not provide the requested certificate and key.")
         password=secrets.token_urlsafe(40)
-        pack=subprocess.run([openssl,"pkey","-aes-256-cbc","-passout","env:NBF_ONCE_PASS","-out",str(encrypted)],
-                            input=fetch.stdout,capture_output=True,timeout=12,cwd=folder,
-                            env=dict(os.environ,NBF_ONCE_PASS=password),creationflags=flags, check=False)
+        pack = run_tool([openssl, "pkey", "-aes-256-cbc", "-passout", "env:NBF_ONCE_PASS", "-out", str(encrypted)],
+                        stdin_data=fetch.stdout, timeout=12, cwd=folder, limit=128 * 1024,
+                        env={**local_environment(), "NBF_ONCE_PASS": password}, check=False)
         if pack.returncode or not encrypted.read_bytes().startswith(b"-----BEGIN ENCRYPTED PRIVATE KEY-----"):
             raise RuntimeError("Unable to protect temporary key material.")
         server=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)

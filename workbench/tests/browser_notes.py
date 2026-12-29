@@ -1,29 +1,12 @@
 """Exercise the note replay and personal assessment with all model calls blocked."""
 import json
-import sys
-import threading
-from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import open_report, run_views
+from playwright.sync_api import expect
 
 
 def exercise(page,url):
-    faults=[]
-    page.set_default_timeout(7000)
-    page.on("pageerror", lambda e:faults.append(str(e)))
-    page.on("dialog", lambda d:d.accept())
-    def block(route):
-        r=route.request
-        if r.method=="GET" and r.url.startswith(url.split("#")[0]) and "/api/discovery" not in r.url:
-            return route.continue_()
-        faults.append(r.method)
-        route.abort()
-    page.route("**/*",block)
-    page.goto(url)
+    faults = open_report(page, url)
     get=lambda key:page.locator("#refNote"+key)
     fits=lambda:page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
     if url.endswith("#search"):
@@ -96,20 +79,5 @@ def exercise(page,url):
     print(page.viewport_size["width"], "px · historical filters, decoys, contradiction, opinion reversal, custom match and download passed")
 
 
-if __name__=="__main__":
-    with viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI) as server,sync_playwright() as pw:
-        threading.Thread(target=server.serve_forever,daemon=True).start()
-        try:
-            browser=pw.chromium.launch(channel="chrome",headless=True)
-            base=f"http://127.0.0.1:{server.server_port}/"
-            for width,url in [(320,(ROOT.parent/"outputs"/"Check-the-note.html").as_uri()),
-                              (390,base+"#notes"),(1240,base+"#search")]:
-                page=browser.new_page(viewport={"width": width,"height": 880},
-                                      is_mobile=width<500,has_touch=width<500)
-                exercise(page,url)
-                page.close()
-            browser.close()
-        finally:
-            server.shutdown()
-
-
+if __name__ == "__main__":
+    run_views(exercise, "Check-the-note.html", "#notes", "#search")

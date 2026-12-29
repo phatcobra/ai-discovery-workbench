@@ -3,13 +3,15 @@ import json
 import os
 import random
 import re
-import subprocess
 import sys
 import unittest
 from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from local_tools import run_tool
 
 SKILL = Path(os.environ.get("NBF_TEST_ROOT", Path(__file__).resolve().parents[1] / "no-bullish-fluff"))
 CLI = SKILL / "scripts" / "audit.py"
@@ -39,8 +41,8 @@ class Cli(unittest.TestCase):
         self.output = self.root / "private alias map.json"
 
     def launch(self, *args, data=b"", code=0):
-        proc = subprocess.run([sys.executable, "-I", "-B", str(CLI), *map(str, args)],
-                              input=data, capture_output=True, cwd=self.root, timeout=15, check=False)
+        proc = run_tool([sys.executable, "-I", "-B", str(CLI), *map(str, args)],
+                        stdin_data=data, cwd=self.root, timeout=15, check=False)
         self.assertEqual(proc.returncode, code, (args, proc.stdout[:320], proc.stderr[:320]))
         self.assertNotIn(b"Traceback", proc.stderr)
         return proc

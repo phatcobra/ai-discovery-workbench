@@ -4,11 +4,11 @@ import json
 import re
 import secrets
 import stat
-import subprocess
 import sys
 from html import escape
 
 import bench
+from local_tools import run_tool
 from providers.paired import messages
 from scorers.behavior import ARMS, decode, score_trace
 
@@ -53,8 +53,8 @@ def inspect(text):
     current = bench.DIRS[ARMS[1]]
     bench.must(bench.tree(current)==bench.read(bench.ROOT/"configs/reference.json")["files"],
                "The current snapshot differs from the reference.")
-    proc = subprocess.run([sys.executable,"-I","-B","-X","utf8",str(current/"scripts/audit.py"),"lint","-"],
-                          input=text.encode("utf8"),capture_output=True,timeout=20,shell=False)
+    proc = run_tool([sys.executable,"-I","-B","-X","utf8",str(current/"scripts/audit.py"),"lint","-"],
+                    stdin_data=text.encode("utf8"), cwd=current, timeout=20, check=False)
     bench.must(proc.returncode==0,"Local wording inspection unavailable. No verdict.")
     result = decode(proc.stdout.decode("utf8"))
     bench.must(result.get("status")=="ADVISORY" and result.get("fact_check_performed") is False
@@ -135,6 +135,6 @@ def main():
 if __name__=="__main__":
     try:
         sys.exit(main())
-    except (ValueError,OSError,KeyError,subprocess.SubprocessError) as exc:
+    except (ValueError,OSError,KeyError) as exc:
         print("Review stopped.",exc,file=sys.stderr)
         sys.exit(2)

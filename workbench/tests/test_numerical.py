@@ -2,7 +2,6 @@
 import importlib.util
 import json
 import shutil
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -14,6 +13,7 @@ BASE = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("numerical_rules", BASE / "scorers/numerical_rules.py")
 rules = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(rules)
+from local_tools import ToolResult
 
 
 def provider(variant="skill_current"):
@@ -30,7 +30,7 @@ def summary(n):
 
 def process(value, code=0, stderr=b""):
     output = value if isinstance(value, bytes) else json.dumps(value).encode()
-    return subprocess.CompletedProcess(["python"], code, output, stderr)
+    return ToolResult(code, output, stderr)
 
 
 def controls():
@@ -57,7 +57,7 @@ class NumericalRules(unittest.TestCase):
         ]
         bad_contexts = [None, {}, {"vars": {}}, context("../mutation.py"),
                         context("suite --help"), context("aliases; echo injected"), context({})]
-        with patch.object(rules.subprocess, "run") as run:
+        with patch.object(rules, "run_tool") as run:
             for payload in invalid:
                 with self.subTest(payload=payload):
                     self.check_result(rules.get_assert(payload, context("units")), "input", False)
@@ -68,7 +68,7 @@ class NumericalRules(unittest.TestCase):
 
     def test_missing_candidate_never_falls_back_to_current(self):
         with tempfile.TemporaryDirectory() as d, patch.object(rules, "ROOT", Path(d)), \
-                patch.object(rules.subprocess, "run") as run:
+                patch.object(rules, "run_tool") as run:
             result = rules.get_assert(provider("skill_candidate"), context("units"))
             self.check_result(result, "units", False)
             run.assert_not_called()
@@ -78,7 +78,7 @@ class NumericalRules(unittest.TestCase):
             skill = BASE / "skills" / folder / "no-bullish-fluff"
             for check, n in (("decimal", 3), ("units", 8), ("aliases", 6), ("suite", 87)):
                 with self.subTest(variant=variant, check=check), \
-                        patch.object(rules.subprocess, "run", return_value=process(summary(n))) as run:
+                        patch.object(rules, "run_tool", return_value=process(summary(n))) as run:
                     result = rules.get_assert(json.dumps(provider(variant)), context(check))
                     self.check_result(result, check, True)
                     self.assertIn(f"{n}/{n}", result["reason"])
@@ -92,8 +92,8 @@ class NumericalRules(unittest.TestCase):
                     if check != "suite":
                         args.append(check)
                     self.assertEqual([str(x) for x in command[-len(args):]], args)
-                    self.assertIs(run.call_args.kwargs["shell"], False)
-                    self.assertEqual(run.call_args.kwargs["stdin"], subprocess.DEVNULL)
+                    self.assertNotIn("shell", run.call_args.kwargs)
+                    self.assertIsNone(run.call_args.kwargs["stdin_data"])
                     self.assertGreater(run.call_args.kwargs["timeout"], 0)
 
     def test_incomplete_or_invalid_results_cannot_pass(self):
@@ -106,26 +106,26 @@ class NumericalRules(unittest.TestCase):
         ]
         for value in invalid:
             with self.subTest(value=value), \
-                    patch.object(rules.subprocess, "run", return_value=process(value)):
+                    patch.object(rules, "run_tool", return_value=process(value)):
                 self.check_result(rules.get_assert(provider(), context("decimal")), "decimal", False)
 
     def test_nonzero_exit_overrides_valid_stdout(self):
         child = process(summary(8), code=1, stderr=b"FAIL: test_unit_scale\n")
-        with patch.object(rules.subprocess, "run", return_value=child):
+        with patch.object(rules, "run_tool", return_value=child):
             result = rules.get_assert(provider(), context("units"))
             self.check_result(result, "units", False)
             self.assertIn("test_unit_scale", result["reason"])
 
     def test_timeout_or_unavailable_interpreter_fails(self):
-        for exc in (subprocess.TimeoutExpired("python", 90), FileNotFoundError("python")):
-            with self.subTest(exc=exc), patch.object(rules.subprocess, "run", side_effect=exc):
+        for exc in (TimeoutError("python"), FileNotFoundError("python")):
+            with self.subTest(exc=exc), patch.object(rules, "run_tool", side_effect=exc):
                 self.check_result(rules.get_assert(provider(), context("suite")), "suite", False)
 
     def test_mutation_requires_a_complete_passing_preflight(self):
         clean, _ = controls()
         for bad in (dict(clean, skipped=1), summary(21), dict(clean, witnesses={}), None):
             with self.subTest(preflight=bad), \
-                    patch.object(rules.subprocess, "run", return_value=process(bad)) as run:
+                    patch.object(rules, "run_tool", return_value=process(bad)) as run:
                 self.check_result(rules.get_assert(provider(), context("mutation")), "mutation", False)
                 run.assert_called_once()
                 self.assertEqual(run.call_args.args[0][-1], "witnesses")
@@ -141,7 +141,7 @@ class NumericalRules(unittest.TestCase):
                                   ("miss", broken, False), ("wrong test", swapped, False),
                                   ("wrong types", fabricated, False), ("missing", rows[:-1], False),
                                   ("duplicate", [rows[0]] + rows[:-1], False)):
-            with self.subTest(case=label), patch.object(rules.subprocess, "run",
+            with self.subTest(case=label), patch.object(rules, "run_tool",
                     side_effect=[process(clean), process(output)]) as run:
                 self.check_result(rules.get_assert(provider(), context("mutation")), "mutation", ok)
                 self.assertEqual(run.call_count, 2)

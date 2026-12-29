@@ -5,9 +5,9 @@ import operator
 import sys
 import unittest
 from pathlib import Path
-from random import Random
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixture_stream import FixtureStream
 from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -84,7 +84,7 @@ def suite():
             "query": permute(base["query"]),
             "rows": [{"x": permute(r["x"]), "y": r["y"]} for r in base["rows"]],
         }
-    rng = Random(81574)
+    rng = FixtureStream("third_answer")
     for width in (2, 3):
         trees = list(expressions(width))
         for i in range(36):

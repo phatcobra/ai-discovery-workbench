@@ -1,14 +1,8 @@
 """Exercise the pressure planner and historical replay without inference."""
 import json
-import sys
-import threading
-from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-import viewer
+from browser_views import run_views
+from playwright.sync_api import expect
 
 
 def exercise(p,url):
@@ -103,18 +97,5 @@ def exercise(p,url):
     print(p.viewport_size["width"],"px · pressure tests, contradictions, custom inputs, archive, restore and no network writes")
 
 
-if __name__=="__main__":
-    server=viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI)
-    threading.Thread(target=server.serve_forever,daemon=True).start()
-    try:
-        base=f"http://127.0.0.1:{server.server_port}/"
-        with sync_playwright() as pw:
-            browser=pw.chromium.launch(channel="chrome",headless=True)
-            for width,url in [(320,(ROOT.parent/"outputs"/"Find-what-sways-the-AI.html").as_uri()),(390,base),(1240,base+"#profiles")]:
-                p=browser.new_page(viewport={"width":width,"height":920},has_touch=width<500,is_mobile=width<500)
-                exercise(p,url)
-                p.close()
-            browser.close()
-    finally:
-        server.shutdown()
-        server.server_close()
+if __name__ == "__main__":
+    run_views(exercise, "Find-what-sways-the-AI.html", "", "#profiles", height=920)

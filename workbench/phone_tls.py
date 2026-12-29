@@ -5,9 +5,10 @@ import os
 import secrets
 import shutil
 import ssl
-import subprocess
 import tempfile
 from pathlib import Path
+
+from local_tools import run_tool
 
 _PRIVATE = tuple(ipaddress.IPv4Network(net) for net in
                  ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"))
@@ -37,11 +38,8 @@ def _private(ip):
 
 
 def _execute(command, *, stdin=b"", cwd=None):
-    return subprocess.run(
-        command, input=stdin, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-        check=True, timeout=20, shell=False, cwd=cwd,
-        creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-    ).stdout
+    return run_tool(command, stdin_data=stdin, timeout=20, limit=128 * 1024,
+                    cwd=cwd or Path(command[0]).parent).stdout
 
 
 def _local_unicast():
@@ -56,7 +54,7 @@ def addresses() -> list[str]:
     """Query active local interfaces only. No DNS lookup or outbound network probe."""
     try:
         return sorted({ip for ip in _local_unicast() if _private(ip)}, key=ipaddress.IPv4Address)
-    except (OSError, subprocess.SubprocessError, UnicodeError):
+    except (OSError, ValueError):
         return []
 
 
@@ -114,5 +112,5 @@ def _leaf(ip):
             der = ssl.PEM_cert_to_DER_cert(cert.read_text("ascii"))
             fingerprint = hashlib.sha256(der).digest().hex(":").upper()
         return server, fingerprint
-    except (OSError, subprocess.SubprocessError, ValueError, AttributeError, NotImplementedError):
+    except (OSError, ValueError, AttributeError, NotImplementedError):
         raise RuntimeError("Phone HTTPS is unavailable. Certificate generation failed.") from None

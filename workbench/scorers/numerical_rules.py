@@ -6,11 +6,13 @@ Example from the workbench root:
 import argparse
 import json
 import os
-import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from local_tools import run_tool
+
 REGRESSION = ROOT / "regression"
 VARIANTS = {"skill_current": "current", "skill_candidate": "candidate"}
 COUNTS = {"decimal": 3, "units": 8, "aliases": 6, "wording": 6, "backtest": 6, "news": 6,
@@ -25,10 +27,11 @@ def _unique(pairs):
 
 
 def _run(script, *args, timeout=90):
-    proc = subprocess.run(
+    if script not in {"groups.py", "suite.py", "mutation.py"}:
+        raise ValueError("Unsupported regression script")
+    proc = run_tool(
         [sys.executable, "-I", "-B", "-X", "utf8", str(REGRESSION / script), *args],
-        cwd=REGRESSION, stdin=subprocess.DEVNULL, capture_output=True,
-        timeout=timeout, shell=False, check=False)
+        cwd=REGRESSION, stdin_data=None, timeout=timeout, limit=2 * 1024 * 1024, check=False)
     if proc.returncode:
         lines = proc.stderr.decode("utf8", "replace").splitlines()
         details = [line for line in lines if line.startswith(("FAIL:", "ERROR:", "FAILED (", "AssertionError:"))]
@@ -91,9 +94,9 @@ def get_assert(output, context):
         metric = "deterministic_" + check
         reason = f"{variant} / {check} / " + evaluate(variant, check)
         ok = True
-    except subprocess.TimeoutExpired:
+    except TimeoutError:
         ok, reason = False, "Test deadline expired. No completed evaluation."
-    except (OSError, ValueError, TypeError, KeyError, RecursionError, subprocess.SubprocessError) as error:
+    except (OSError, ValueError, TypeError, KeyError, RecursionError) as error:
         ok, reason = False, "Regression check failed. " + str(error)[:800]
     return {"pass": ok, "score": int(ok), "reason": reason, "namedScores": {metric: int(ok)}}
 

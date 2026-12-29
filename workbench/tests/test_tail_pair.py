@@ -6,6 +6,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 spec = importlib.util.spec_from_file_location("_tail_pair_fixture", Path(__file__).resolve().parents[1] / "phone_tail.py")
 tail = importlib.util.module_from_spec(spec)
 with patch.dict(sys.modules, {spec.name: tail}):
@@ -103,3 +104,25 @@ class TailPair(unittest.TestCase):
         self.assertIs(selected.matches(PHONE), False)
         with self.assertRaises(ValueError):
             tail.select(PHONE)
+
+
+class QueryBoundary(unittest.TestCase):
+    def test_unexpected_subcommands_never_start_a_tool(self):
+        with patch.object(tail, "run_tool") as launch:
+            for args in ((), ("status",), ("up", "--json"), ("status", "--json", "extra"),
+                         ("whois", "--json", "--help"), ("whois", "--json", "127.0.0.1")):
+                with self.subTest(args=args):
+                    self.assertEqual(tail.query(*args), {})
+            launch.assert_not_called()
+
+    def test_status_and_peer_lookup_use_the_installed_binary(self):
+        with patch.object(Path, "is_file", return_value=True), patch.object(tail, "run_tool") as launch:
+            launch.return_value.stdout = b'{"ok":true}'
+            for args in (("status", "--json"), ("whois", "--json", PHONE)):
+                self.assertEqual(tail.query(*args), {"ok": True})
+                program, *options = launch.call_args.args[0]
+                self.assertEqual(Path(program).name, "tailscale.exe")
+                self.assertEqual(options, list(args))
+                self.assertEqual(launch.call_args.kwargs["cwd"], Path(program).parent)
+                self.assertGreater(launch.call_args.kwargs["timeout"], 0)
+                self.assertGreater(launch.call_args.kwargs["limit"], 0)

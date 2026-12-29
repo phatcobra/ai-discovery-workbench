@@ -2,13 +2,13 @@
 random copied reports, positive and negative facts, and cyclic rules.
 """
 import json
-import random
 import sys
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixture_stream import FixtureStream
 from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -88,7 +88,7 @@ def exhaustive(d):
 
 
 def main():
-    rng = random.Random(107307)
+    rng = FixtureStream("premises")
     docs = [sample(rng) for _ in range(1000)]
     proc = run_node(["-e",DRIVER],cwd=ROOT,text=True,check=True,timeout=120,
                           stdin_data="".join(json.dumps(d)+"\n" for d in docs))

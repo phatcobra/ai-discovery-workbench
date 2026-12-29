@@ -1,6 +1,5 @@
 """Independent finite transcript checks of personal decisions, offline."""
 import json
-import random
 import sys
 import unittest
 from functools import lru_cache
@@ -8,6 +7,7 @@ from itertools import combinations, combinations_with_replacement
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixture_stream import FixtureStream
 from node_runner import node_output
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,7 +153,7 @@ class NextCheck(unittest.TestCase):
         self.assertEqual(results[2]["after"]["obstacle"], [1])
 
     def test_seeded_personal_tables(self):
-        rng = random.Random(872993)
+        rng = FixtureStream("next_check")
         cases = []
         for i in range(60):
             n, m = rng.randint(2, 6), rng.randint(2, 5)

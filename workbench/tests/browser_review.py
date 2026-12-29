@@ -1,15 +1,10 @@
 """Check public replay, team exclusions and a user-authored decision. No model endpoint."""
 import json
-import sys
 import tempfile
-import threading
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import run_views
+from playwright.sync_api import expect
 
 
 def exercise(p, url):
@@ -116,18 +111,5 @@ def exercise(p, url):
     print(p.viewport_size["width"],"px · public replay, parser, filters, team choice, new evidence, custom save + restore passed")
 
 
-if __name__=="__main__":
-    server=viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI)
-    threading.Thread(target=server.serve_forever,daemon=True).start()
-    try:
-        with sync_playwright() as pw:
-            b=pw.chromium.launch(channel="chrome",headless=True)
-            for width in (320,390,1240):
-                p=b.new_page(viewport={"width":width,"height":880},is_mobile=width<500,has_touch=width<500)
-                exercise(p, (ROOT.parent/"outputs"/"Challenge-an-answer.html").as_uri() if width==320
-                         else f"http://127.0.0.1:{server.server_port}/#review")
-                p.close()
-            b.close()
-    finally:
-        server.shutdown()
-        server.server_close()
+if __name__ == "__main__":
+    run_views(exercise, "Challenge-an-answer.html", "#review", "#review")

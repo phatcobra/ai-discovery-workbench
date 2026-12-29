@@ -3,13 +3,13 @@ import hmac
 import json
 import re
 import secrets
-import shutil
-import subprocess
 import threading
 import time
 from http.cookies import CookieError, SimpleCookie
 from http.server import ThreadingHTTPServer
 from pathlib import Path
+
+from node_runner import node_executable, node_output
 
 PORT=15502
 COOKIE="__Host-NBF"
@@ -20,17 +20,15 @@ SESSION_SECONDS=3600
 def qr_rows(url):
     """Use npm's bundled encoder when available. The QR carries only the local URL."""
     try:
-        node=shutil.which("node")
-        if not node:return []
+        node=node_executable()
         qr=Path(node).parent/"node_modules/npm/node_modules/qrcode-terminal/vendor/QRCode"
         if not (qr/"index.js").is_file():return []
         script="""const QR=require(process.argv[1]), code=new QR(-1,1);
           code.addData(process.argv[2]);code.make();
           console.log(JSON.stringify(code.modules.map(row=>row.map(v=>v?'1':'0').join(''))));"""
-        result=subprocess.run([node,"-e",script,str(qr),url],capture_output=True,timeout=5,check=True,
-                              creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
-        return json.loads(result.stdout)
-    except (OSError,ValueError,subprocess.SubprocessError):
+        result = node_output(["-e", script, str(qr), url], cwd=qr.parent, timeout=5)
+        return json.loads(result)
+    except (OSError, ValueError):
         return []
 
 
@@ -107,7 +105,7 @@ class Phone:
                 url=f"https://{authority}/"
                 qr=qr_rows(url)
                 server=PhoneServer((ip,PORT),handler)
-            except (ValueError,RuntimeError,OSError,subprocess.SubprocessError) as exc:
+            except (ValueError,RuntimeError,OSError) as exc:
                 raise ValueError("Unable to start private HTTPS. Check the network address, port and certificate helper.") from exc
             server.peer=peer
             server.trusted=approved_domain is not None

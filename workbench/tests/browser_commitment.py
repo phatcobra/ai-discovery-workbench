@@ -1,15 +1,10 @@
 """Drive the portable and served planner without sending inputs to a provider."""
 import json
-import sys
 import tempfile
-import threading
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import ROOT, run_views
+from playwright.sync_api import expect
 
 
 def exercise(p, url):
@@ -105,18 +100,4 @@ def exercise(p, url):
 
 
 if __name__ == "__main__":
-    srv = viewer.ThreadingHTTPServer(("127.0.0.1", 0), viewer.UI)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
-    try:
-        with sync_playwright() as pw:
-            browser=pw.chromium.launch(channel="chrome",headless=True)
-            for width,url in [(320,(ROOT.parent/"outputs"/"Compare-nine-models.html").as_uri()),
-                              (390,f"http://127.0.0.1:{srv.server_port}/"),
-                              (1240,f"http://127.0.0.1:{srv.server_port}/")]:
-                p=browser.new_page(viewport={"width":width,"height":894},is_mobile=width<500,has_touch=width<500)
-                exercise(p,url)
-                p.close()
-            browser.close()
-    finally:
-        srv.shutdown()
-        srv.server_close()
+    run_views(exercise, "Compare-nine-models.html", "", "", height=894)

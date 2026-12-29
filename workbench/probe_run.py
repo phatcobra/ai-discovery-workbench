@@ -2,7 +2,6 @@
 import json
 import re
 import secrets
-import subprocess
 import threading
 from pathlib import Path
 
@@ -21,7 +20,7 @@ def bridge(action, **data):
                              stdin_data=json.dumps(dict(action=action, **data), allow_nan=False).encode(),
                              capture_output=True, check=True, timeout=15)
         return json.loads(res.stdout)
-    except (OSError, ValueError, subprocess.SubprocessError):
+    except (OSError, ValueError):
         raise ValueError("Could not validate this practice task with the local checker.") from None
 
 

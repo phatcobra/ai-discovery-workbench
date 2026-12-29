@@ -1,13 +1,7 @@
 """Offline-only checks for the approved question, native copy and domain handoffs."""
-import sys
-import threading
-from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import run_views
+from playwright.sync_api import expect
 
 
 def exercise(page, url):
@@ -112,18 +106,4 @@ def exercise(page, url):
 
 
 if __name__ == "__main__":
-    with viewer.ThreadingHTTPServer(("127.0.0.1", 0), viewer.UI) as server, sync_playwright() as pw:
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        try:
-            dashboard = f"http://127.0.0.1:{server.server_port}/#blind"
-            standalone = (ROOT.parent/"outputs"/"Ask-without-leading.html").as_uri()
-            browser = pw.chromium.launch(channel="chrome", headless=True)
-            for width, url in ((320, standalone), (390, dashboard), (1240, dashboard)):
-                p = browser.new_page(viewport={"width": width, "height": 880},
-                                     is_mobile=width < 500, has_touch=width < 500)
-                exercise(p, url)
-                p.close()
-            browser.close()
-        finally:
-            server.shutdown()
-
+    run_views(exercise, "Ask-without-leading.html", "#blind", "#blind")

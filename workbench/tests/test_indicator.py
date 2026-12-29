@@ -4,13 +4,13 @@ import sys
 import unittest
 from itertools import pairwise, product
 from pathlib import Path
-from random import Random
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import indicator_oracle as oracle
 import indicator_stress as stress
+from fixture_stream import FixtureStream
 from node_runner import run_node
 
 BATCH = """
@@ -30,7 +30,7 @@ def examples():
 
 
 def small(seed=71):
-    rng = Random(seed)
+    rng = FixtureStream("indicators", seed=seed)
     for _ in range(90):
         n = rng.randint(1, 3)
         cap = [rng.randint(1, 4) for _ in range(n)]

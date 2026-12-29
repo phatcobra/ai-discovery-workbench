@@ -95,6 +95,12 @@ CI runs both the quick checks and `npm run test:full` before deploying. The full
 
 The [workbench guide](workbench/README.md) covers custom cases, offline replay, the local dashboard and optional live providers. Live runs may incur costs. Neither the hosted page nor the quick verification initiates model calls.
 
+### What the offline checks protect
+
+- [Fixture streams](workbench/fixture_stream.py) record the original seed and a reference draw for eight development generators. The check resets the stream before building cases. The predictability behind Bandit B311 is intentional. Never use these streams for secrets or authentication.
+- [Local tool tests](workbench/tests/test_local_tools.py) reject relative executables and verify that example provider settings stay out of the default child environment. Interactive integrations use separate launchers and need their own review. [Node tests](workbench/tests/test_node_runner.py) exercise time and output limits.
+- [Dashboard assembly tests](workbench/tests/test_build_sections.py) check unique data markers and all 39 preview destinations. Hash-pinned source files and skill snapshots stay in the analysis scope. A passing build does not clear their static analysis findings.
+
 ## Contributing
 
 See the [contribution guide](CONTRIBUTING.md) for setup, style and pull requests. Follow our [code of conduct](CODE_OF_CONDUCT.md) and [security reporting guidance](SECURITY.md). Use synthetic examples when sharing results.

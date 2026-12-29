@@ -82,6 +82,7 @@ class Paired(unittest.TestCase):
              patch.object(viewer,"phone",session):
             self.addCleanup(session.close)
             with self.assertRaises(ValueError): session.start("0.0.0.0",False,viewer.UI)
+            with self.assertRaises(ValueError): session.start("::",False,viewer.UI)
             p=session.start(ip,False,viewer.UI)
             host=session.server.authority
             ctx=ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)

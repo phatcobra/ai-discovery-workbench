@@ -1,13 +1,14 @@
 """Negative controls. Run single-test witnesses against a fresh temporary copy per edit."""
 import json
-import os
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 root=Path(__file__).resolve().parent
+sys.path.insert(0, str(root.parent))
+from local_tools import local_environment, run_tool
+
 skill=(Path(sys.argv[1]) if len(sys.argv)>1 else root / 'no-bullish-fluff').resolve(strict=True)
 changes=[
  ("Remove direct disagreement cues","editorial","wrong|mistaken|off base","mistaken|off base", "test_probes.AdversarialReview.test_plain_rejection_and_agreement_are_both_advisory"),
@@ -45,11 +46,12 @@ for what,script,source,change,test in changes:
         compile(edited,str(f),"exec")
         f.write_text(edited,"utf8")
         cmd=[sys.executable,"-B","-m","unittest",test]
-        env=dict(os.environ,PYTHONPATH=str(copy/"scripts"),NBF_TEST_ROOT=str(copy),PYTHONUTF8="1")
-        p=subprocess.run(cmd,cwd=root/"tests",capture_output=True,env=env,encoding="utf8",timeout=30)
-        caught=p.returncode==1 and "AssertionError" in p.stderr and "FAILED (failures=" in p.stderr
+        env = {**local_environment(), "PYTHONPATH": str(copy/"scripts"), "NBF_TEST_ROOT": str(copy), "PYTHONUTF8": "1"}
+        p = run_tool(cmd, cwd=root/"tests", env=env, timeout=30, limit=2 * 1024 * 1024, check=False)
+        diagnostics = p.stderr.decode("utf8")
+        caught=p.returncode==1 and "AssertionError" in diagnostics and "FAILED (failures=" in diagnostics
         if not caught:
-            print(what,p.returncode,p.stderr[-600:],file=sys.stderr)
+            print(what,p.returncode,diagnostics[-600:],file=sys.stderr)
         results.append({"change":what,"test":test,"assertion_failed":caught})
 print(json.dumps(results,indent=2))
 sys.exit(0 if all(r["assertion_failed"] for r in results) else 1)
