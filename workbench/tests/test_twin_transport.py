@@ -1,6 +1,5 @@
 """Construct, but never send, the exact prompt and Ollama payload for both directions."""
 import json
-import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -9,6 +8,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import discovery_local as api
+from node_runner import node_output
 
 SCRIPT = r"""
 const t=require("./twin-draft"),core=require("./personal-search"),growth=require("./growth");
@@ -46,7 +46,7 @@ async function packet(goal,reverse){
 class TestTwinTransport(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pairs = json.loads(subprocess.check_output(["node", "-e", SCRIPT], cwd=ROOT))
+        cls.pairs = json.loads(node_output(["-e", SCRIPT], cwd=ROOT))
         cls.labels = {}
         for filename in ("pressure_twins.json","paired_corrections.json"):
             for row in json.loads((ROOT / "tests" / filename).read_bytes()):

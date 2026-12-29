@@ -1,14 +1,14 @@
 """Independently score paired records, including natural turn continuations."""
 import json
-import subprocess
-from collections import Counter
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import swap_replay as s
+from node_runner import run_node
 
 
 class Swaps(unittest.TestCase):
@@ -42,7 +42,7 @@ class Swaps(unittest.TestCase):
             if inline:
                 for i,(u,v,w) in alt["changes"].items():
                     d["rows"][int(i)].update(neutral=u,natural=v,pairs=w)
-            process=subprocess.run(["node","-e","const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(require('./swap-engine').summarize(d)))"],
+            process=run_node(["-e","const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(require('./swap-engine').summarize(d)))"],
                                    cwd=ROOT,text=True,capture_output=True,check=True,input=json.dumps(d["rows"]))
             summary=json.loads(process.stdout)
             scores=Counter()

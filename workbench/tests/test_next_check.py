@@ -1,12 +1,14 @@
 """Independent finite transcript checks of personal decisions, offline."""
+import json
+import random
+import sys
+import unittest
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
-import json
 from pathlib import Path
-import random
-import subprocess
-import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import node_output
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -93,8 +95,8 @@ def run_node(tables, *, kits=False):
     });
     process.stdout.write(JSON.stringify(results));
     """
-    return json.loads(subprocess.check_output(
-        ["node", "-e", script, "kits" if kits else "personal"], cwd=ROOT,
+    return json.loads(node_output(
+        ["-e", script, "kits" if kits else "personal"], cwd=ROOT,
         input=json.dumps(tables).encode("utf-8"), timeout=10))
 
 

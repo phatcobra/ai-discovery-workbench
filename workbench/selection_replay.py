@@ -1,9 +1,10 @@
 """Offline replay of a fixed-size shortlist. Only summary counts leave the cache."""
-from collections import Counter
 import argparse
 import json
-import subprocess
+from collections import Counter
+
 import public_qa as qa
+from node_runner import run_node
 
 OUT = qa.ROOT / "selection-counts.json"
 BASE_HASH = "ad4fe3b7bb77dc106cea63407789194a034848e26e0d876670d2b6bd3466585b"
@@ -58,7 +59,7 @@ def verified_batches():
 
 def calculate():
     masked=verified_batches()
-    proc = subprocess.run(["node","-e",DRIVER],input=json.dumps(masked).encode(),cwd=qa.ROOT,
+    proc = run_node(["-e",DRIVER],input=json.dumps(masked).encode(),cwd=qa.ROOT,
                           capture_output=True,check=True,timeout=30)
     return {"schema":1,"base":BASE_HASH,"rows":json.loads(proc.stdout)}
 

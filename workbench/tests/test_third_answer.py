@@ -2,11 +2,13 @@
 import itertools
 import json
 import operator
+import sys
+import unittest
 from pathlib import Path
 from random import Random
-import subprocess
-import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -110,9 +112,8 @@ class ThirdAnswer(unittest.TestCase):
                 return {possible, test};
             })));
         """
-        result = subprocess.run(["node", "-e", js], cwd=ROOT, text=True,
-                                input=json.dumps(list(cls.cases.values())),
-                                stdout=subprocess.PIPE, check=True, timeout=60)
+        result = run_node(["-e", js], cwd=ROOT, text=True,
+                                input=json.dumps(list(cls.cases.values())), check=True, timeout=60)
         cls.results = dict(zip(cls.cases, json.loads(result.stdout), strict=True))
 
     def test_third_answer_and_limits(self):

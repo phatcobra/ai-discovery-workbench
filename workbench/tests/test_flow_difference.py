@@ -1,11 +1,14 @@
 """Check exact coverage and closest witnesses by playing out every small case."""
 import json
 import random
-import subprocess
+import sys
 import unittest
 from collections import Counter
 from itertools import product
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,8 +19,8 @@ const {compare} = require("./flow-difference");
 const tasks = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
 process.stdout.write(JSON.stringify(tasks.map(([d,a,b,r]) => compare(d,a,b,r))));
 """
-    result = subprocess.run(["node", "-e", driver], cwd=ROOT, input=json.dumps(experiments),
-                            text=True, encoding="utf8", capture_output=True, timeout=25)
+    result = run_node(["-e", driver], cwd=ROOT, input=json.dumps(experiments),
+                            text=True, encoding="utf8", capture_output=True, timeout=25, check=False)
     if result.returncode:
         raise AssertionError(result.stderr)
     return json.loads(result.stdout)

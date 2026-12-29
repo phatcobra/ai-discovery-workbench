@@ -1,12 +1,14 @@
 """Verify the pressure plans independently, including the minimum row counts."""
-from itertools import combinations, permutations, product
-from fractions import Fraction
-from math import comb, factorial, perm
 import json
-from pathlib import Path
-import subprocess
+import sys
 import unittest
+from fractions import Fraction
+from itertools import combinations, permutations, product
+from math import comb, factorial, perm
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTHS = range(4, 9)
@@ -119,8 +121,7 @@ class ProfilePlans(unittest.TestCase):
             const {rows} = require('./profiles.js');
             process.stdout.write(JSON.stringify([4,5,6,7,8].map(k => rows(k))));
         """
-        proc = subprocess.run(["node", "-e", script], cwd=ROOT, check=True,
-                              stdout=subprocess.PIPE, timeout=30)
+        proc = run_node(["-e", script], cwd=ROOT, check=True, timeout=30)
         cls.plans = dict(zip(WIDTHS, json.loads(proc.stdout), strict=True))
 
     def test_minimal_sizes_and_separation(self):

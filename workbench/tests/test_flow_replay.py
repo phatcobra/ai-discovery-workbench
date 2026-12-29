@@ -1,13 +1,15 @@
 """Independent enumeration of the flow experiment. All fixtures are development data."""
 import json
 import math
-import subprocess
+import sys
 import unittest
 from collections import Counter
 from fractions import Fraction
 from itertools import product
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPTH = 3
@@ -47,8 +49,8 @@ def cases():
 
 def run_js(script, record):
     source = 'const f=require("./flow-loop.js"), data=JSON.parse(require("fs").readFileSync(0,"utf8"));\n'
-    result = subprocess.run(["node", "-e", source + script], cwd=ROOT, input=json.dumps(record),
-                            text=True, encoding="utf-8", capture_output=True, timeout=60)
+    result = run_node(["-e", source + script], cwd=ROOT, input=json.dumps(record),
+                            text=True, encoding="utf-8", capture_output=True, timeout=60, check=False)
     if result.returncode:
         raise AssertionError(result.stderr)
     return json.loads(result.stdout)

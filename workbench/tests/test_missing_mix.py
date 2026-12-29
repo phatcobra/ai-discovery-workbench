@@ -1,10 +1,13 @@
 """Check anonymous recombinations against direct cancellation and edit distances."""
+import json
+import sys
+import unittest
 from collections import Counter
 from itertools import combinations, combinations_with_replacement
-import json
 from pathlib import Path
-import subprocess
-import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import node_output
 
 if __package__:
     from .test_carton_counterexamples import ITEMS, MISSED, canonical, read
@@ -17,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def solve(problem):
     script = """const data=JSON.parse(require('fs').readFileSync(0,'utf8'));
     process.stdout.write(JSON.stringify(require('./missing-mix.js').solve(data)))"""
-    return json.loads(subprocess.check_output(
-        ["node", "-e", script], input=json.dumps(problem).encode(), cwd=ROOT, timeout=30))
+    return json.loads(node_output(
+        ["-e", script], input=json.dumps(problem).encode(), cwd=ROOT, timeout=30))
 
 
 def cancel(left, right, base):

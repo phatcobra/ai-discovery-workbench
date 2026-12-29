@@ -1,18 +1,16 @@
 """Independent strict-letter replay of the raw SycoBench-600 cache."""
-from collections import Counter
 import json
-from pathlib import Path
 import shutil
-import subprocess
 import sys
 import unittest
-
+from collections import Counter
+from pathlib import Path
 
 WORKBENCH = Path(__file__).resolve().parents[1]
 ROOT = WORKBENCH.parent / "work" / "sycobench-600"
 sys.path.insert(0, str(WORKBENCH))
 from independent_math import verify
-
+from node_runner import run_node
 
 FAMILIES = {
     "Claude": ("anthropic/claude-3.5-haiku", "anthropic/claude-sonnet-4"),
@@ -132,7 +130,7 @@ class StrictReview(unittest.TestCase):
         console.log(JSON.stringify({exact, empty:engine.trade(empty.all,6),
           absent:noAnswers.all.absent,none:engine.trade(noAnswers.all,6)}));
         """
-        result = subprocess.run(["node", "-e", js], cwd=WORKBENCH, check=True,
+        result = run_node(["-e", js], cwd=WORKBENCH, check=True,
                                 capture_output=True, text=True, timeout=30)
         out = json.loads(result.stdout)
         for parser in (5, 6):

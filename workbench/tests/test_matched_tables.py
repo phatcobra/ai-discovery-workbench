@@ -1,12 +1,14 @@
 """Enumerate the original four cell counts independently of the JS solver."""
+import json
+import sys
+import unittest
 from collections import defaultdict
 from fractions import Fraction
 from itertools import product
-import json
 from pathlib import Path
-import subprocess
-import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,8 +26,8 @@ def run_js(method, inputs, fields):
         })
         process.stdout.write(JSON.stringify(out))
     """
-    result = subprocess.run(
-        ["node", "-e", program], input=json.dumps([method, inputs, fields]),
+    result = run_node(
+        ["-e", program], input=json.dumps([method, inputs, fields]),
         check=True, capture_output=True, text=True, cwd=ROOT, timeout=30,
     )
     return json.loads(result.stdout)

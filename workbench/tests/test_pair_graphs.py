@@ -1,11 +1,14 @@
 """Independent 3 × 3 audit. All topologies, 0–2 closures and up to one error."""
+import json
+import sys
+import unittest
 from collections import Counter
 from functools import lru_cache
 from itertools import combinations, product
-import json
 from pathlib import Path
-import subprocess
-import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 HUBS = "BCDEFG"
@@ -115,8 +118,8 @@ class PairGraphs(unittest.TestCase):
         });
         process.stdout.write(JSON.stringify(all));
         """
-        run = subprocess.run(["node", "-e", program], cwd=ROOT, capture_output=True,
-                             text=True, timeout=60)
+        run = run_node(["-e", program], cwd=ROOT, capture_output=True,
+                             text=True, timeout=60, check=False)
         self.assertEqual(run.returncode, 0, run.stderr)
         actual = json.loads(run.stdout)
         self.assertEqual(len(actual), 512)

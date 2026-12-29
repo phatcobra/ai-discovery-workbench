@@ -1,12 +1,15 @@
 """Independent oracle for the two-closure delivery simulations. No live services."""
+import json
+import re
+import sys
+import unittest
 from functools import lru_cache
 from itertools import combinations, product
-import json
 from math import comb
 from pathlib import Path
-import re
-import subprocess
-import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 HUBS = "BCDEFG"
@@ -247,8 +250,8 @@ class TestSwitchboard(unittest.TestCase):
           return {input,depth,size:fixed.size,count:fixed.count,tree,rarity,
               batch:batch&&{tried:batch.tried,count:batch.count,tree:batch.tree}}
         }); process.stdout.write(JSON.stringify(out))"""
-        run = subprocess.run(["node", "-e", src], cwd=ROOT, text=True, encoding="utf-8",
-                             capture_output=True, timeout=45, input=json.dumps(list(EXPECTED)))
+        run = run_node(["-e", src], cwd=ROOT, text=True, encoding="utf-8",
+                             capture_output=True, timeout=45, input=json.dumps(list(EXPECTED)), check=False)
         self.assertEqual(run.returncode, 0, run.stderr[:1000])
         results = json.loads(run.stdout)
         self.assertEqual(len(results), len(EXPECTED))

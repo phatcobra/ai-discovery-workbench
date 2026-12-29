@@ -1,12 +1,14 @@
 """Aggregate paired replies from a pinned public data release. No provider required."""
-from collections import Counter, defaultdict
 import argparse
 import gzip
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
+from collections import Counter, defaultdict
+from hashlib import sha256
+from pathlib import Path
 from urllib.request import urlopen
+
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT.parent / "work" / "xiao"
@@ -122,11 +124,10 @@ def study(data):
 
 
 def build(fetch=False):
-    import subprocess
     result,prompts=study(load(fetch))
     # Only the five distinct public user messages necessary for the replay go to Node.
     payload=[dict(label=a,prefix=x,task=y,n=n) for (a,x,y),n in prompts.items()]
-    meta=subprocess.run(["node","framing_audit.cjs"],cwd=ROOT,check=True,input=json.dumps(payload),
+    meta=run_node(["framing_audit.cjs"],cwd=ROOT,check=True,input=json.dumps(payload),
                         encoding="utf-8",capture_output=True)
     result["wording"]=json.loads(meta.stdout)
     result["sha256"]={s:sha256((ROOT/s).read_bytes()).hexdigest() for s in

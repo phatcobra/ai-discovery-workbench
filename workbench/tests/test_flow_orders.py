@@ -1,11 +1,14 @@
 """Blind long-plan generator checked by exhaustive forward replay on original step numbers."""
+import json
+import sys
+import unittest
 from collections import defaultdict
 from itertools import product
-import json
 from math import prod
 from pathlib import Path
-import subprocess
-import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -28,8 +31,8 @@ process.stdout.write(JSON.stringify(tasks.map(([raw,depth]) => {
   return [words.map(rebind),passed.map(rebind)];
 })));
 """
-    run = subprocess.run(["node", "-e", script], cwd=ROOT, input=json.dumps(tasks),
-                         text=True, encoding="utf8", capture_output=True, timeout=30)
+    run = run_node(["-e", script], cwd=ROOT, input=json.dumps(tasks),
+                         text=True, encoding="utf8", capture_output=True, timeout=30, check=False)
     if run.returncode:
         raise AssertionError(run.stderr)
     return json.loads(run.stdout)

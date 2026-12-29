@@ -1,11 +1,11 @@
 """Post-hoc integer substitution on local E2 data. Emits only counts and IDs."""
-from collections import Counter, defaultdict
 import json
-import subprocess
+from collections import Counter, defaultdict
 
-import revision_replay as rev
 import edit_replay as dev
-from note_replay import ROOT, SOURCE, PINS, require, verify
+import revision_replay as rev
+from node_runner import run_node
+from note_replay import PINS, ROOT, SOURCE, require, verify
 
 PROGRAM = """
 const checker=require('./rival-reading'), R=require('./revision-check');
@@ -32,8 +32,8 @@ def replay():
     checks = json.loads(rev.FILE.read_bytes())["reads"]
     items = json.loads((SOURCE/"test-exfever.json").read_bytes())["items"]
     pairs = [[item["question"], item["P"]] for item in items]
-    output = subprocess.run(["node", "-e", PROGRAM], input=json.dumps(pairs).encode(),
-                            cwd=ROOT, check=True, stdout=subprocess.PIPE, timeout=45)
+    output = run_node(["-e", PROGRAM], input=json.dumps(pairs).encode(),
+                            cwd=ROOT, check=True, timeout=45)
     result = json.loads(output.stdout)
     flagged, counts = [], Counter()
     for item, vote in zip(items, result["votes"], strict=True):
@@ -76,8 +76,7 @@ def transfer():
     for start in range(0, len(rows), 2000):
         batch = rows[start:start+2000]
         inputs = [[x["claim"], x["evidence"]] for x in batch]
-        result = subprocess.run(["node", "-e", js], cwd=ROOT, input=json.dumps(inputs).encode(),
-                                stdout=subprocess.PIPE, check=True, timeout=60)
+        result = run_node(["-e", js], cwd=ROOT, input=json.dumps(inputs).encode(), check=True, timeout=60)
         for item, vote in zip(batch, json.loads(result.stdout), strict=True):
             group = counts[dev.CODES[item["label"]]]
             group[vote["original"]] += 1

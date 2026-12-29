@@ -1,6 +1,5 @@
 """Independent forward checks for two whole neighborhoods and the frozen study."""
 import json
-import subprocess
 import sys
 import unittest
 from itertools import product
@@ -8,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tests"))
+from node_runner import node_output
 from test_flow_difference import succeeds
 
 
@@ -26,7 +26,7 @@ for (const group of ['backup_problems','long_problems','hidden_changes']){
 }
 console.log(JSON.stringify(rows))
 """
-    return json.loads(subprocess.check_output(["node", "-e", js], cwd=ROOT))
+    return json.loads(node_output(["-e", js], cwd=ROOT))
 
 
 def inputs(d, r):

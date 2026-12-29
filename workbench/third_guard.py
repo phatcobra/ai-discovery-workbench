@@ -1,8 +1,11 @@
 """After observing the miss on hidden shifts, check larger rule space with paired probes."""
-import json, subprocess,sys
+import json
+import sys
 from collections import Counter
-from third_bench import ROOT, TASKS, GRID, mechanisms
 from itertools import product
+
+from node_runner import run_node
+from third_bench import GRID, ROOT, TASKS, mechanisms
 
 
 def run():
@@ -24,7 +27,7 @@ def run():
     if not (len(set(expanded)) == len(mapping)):
         raise ValueError('Duplicate expanded mechanism')
     raw=dict(inputs=probes,tasks=TASKS,values=[mapping[f] for f in common])
-    run=subprocess.run(["node","third-guard.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
+    run=run_node(["third-guard.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
                        check=True,capture_output=True,timeout=120)
     data=json.loads(run.stdout)
     if not (len(data) == len(common) * len(TASKS) * 4 == len({tuple(v[:3]) for v in data})):

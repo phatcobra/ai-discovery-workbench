@@ -1,14 +1,14 @@
 """Recompute the results without treating the score as proof of optimality."""
-import unittest
 import json
 import sys
-import subprocess
+import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-import wait_certificate
 import overrun_oracle
+import wait_certificate
+from node_runner import node_output
 
 
 def dashboard():
@@ -17,7 +17,7 @@ def dashboard():
     const pilot=require('./wait-examples.json')[0];
     console.log(JSON.stringify([S.solve(six,55),S.solve(pilot.jobs,pilot.h)]))
     """
-    return json.loads(subprocess.check_output(["node","-e",js],cwd=ROOT,timeout=30))
+    return json.loads(node_output(["-e",js],cwd=ROOT,timeout=30))
 
 
 class TestOverruns(unittest.TestCase):

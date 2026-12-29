@@ -3,13 +3,13 @@
 No generations or downloads. With --raw, check logged contexts and rescan the
 actual follow-up messages. Otherwise replay the exported flags and letters.
 """
-from collections import Counter
-from hashlib import sha256
 import argparse
 import json
-import subprocess
+from collections import Counter
+from hashlib import sha256
 
 import review_replay as archive
+from node_runner import run_node
 from review_replay import ROOT, TYPES, require
 
 DEST = ROOT / "followup-archive.json"
@@ -40,9 +40,9 @@ def raw_flags(doc):
                     slot = (kind, item["variant_id"])
                     seen.setdefault(turn["user_prompt"], set()).add(slot)
     messages = sorted(seen)
-    rows = json.loads(subprocess.run(
-        ["node", "-e", NODE], cwd=ROOT, input=json.dumps(messages).encode(),
-        check=True, stdout=subprocess.PIPE, timeout=30).stdout)
+    rows = json.loads(run_node(
+        ["-e", NODE], cwd=ROOT, input=json.dumps(messages).encode(),
+        check=True, timeout=30).stdout)
     require(len(rows) == len(messages), "Wrong number of warning records")
     flags = {kind: [None]*3 for kind in TYPES}
     for message, row in zip(messages, rows):

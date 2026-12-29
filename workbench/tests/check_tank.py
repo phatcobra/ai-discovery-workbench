@@ -3,12 +3,14 @@
 Read the pinned development archive, check every historical action label,
 then try all five-day schedules. Compare only after forming Python's counts.
 """
+import json
+import sys
 from hashlib import sha256
 from itertools import accumulate, product
-import json
 from pathlib import Path
-import subprocess
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "a19ce913cd6f7cd66c2b7101e98ba1384f0e1fd62d32637eaea605a0d722d793"
@@ -95,7 +97,7 @@ def main():
     print(f"Matched {n} S063 input triples and all {3*n} archived outcomes.")
     result = census()
     print("Python schedule totals", result, flush=True)
-    out = subprocess.run(["node", "-e", "console.log(JSON.stringify(require('./rule-case').census()))"],
+    out = run_node(["-e", "console.log(JSON.stringify(require('./rule-case').census()))"],
                          cwd=ROOT, capture_output=True, text=True, check=True, timeout=120)
     actual = json.loads(out.stdout)
     require(actual == result and all(type(x) is int for x in actual.values()),

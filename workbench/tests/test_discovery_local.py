@@ -1,14 +1,13 @@
 """Stub every Ollama request, including model discovery and identity checks."""
 import json
-from pathlib import Path
-import subprocess
 import sys
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import discovery_local as local
-
+from node_runner import run_node
 
 MODEL = "qwen3.5:4b"
 PLAN = dict(action="Stage books by floor", signal="Any shelf is full",
@@ -174,7 +173,7 @@ const batch = JSON.parse(require("fs").readFileSync(0, "utf8"));
   console.log(JSON.stringify(results.map(x=>[x.plan[0].action,x.plan[1].signal,x.plan[1].action,x.status])));
 })().catch(e=>{console.error(e);process.exitCode=1});
 """
-        output = subprocess.run(["node", "-e", program], cwd=Path(__file__).resolve().parents[1],
+        output = run_node(["-e", program], cwd=Path(__file__).resolve().parents[1],
                                 input=json.dumps(batch), capture_output=True, text=True, check=True)
         rows = json.loads(output.stdout)
         self.assertCountEqual([row[:3] for row in rows],

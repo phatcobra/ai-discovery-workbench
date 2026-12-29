@@ -1,16 +1,16 @@
 """Cross-check all indicator costs via independent Python budget feasibility."""
 import json
+import sys
+import unittest
 from itertools import product
 from pathlib import Path
 from random import Random
-import subprocess
-import sys
-import unittest
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import indicator_oracle as oracle
 import indicator_stress as stress
+from node_runner import run_node
 
 BATCH = """
 const F=require('./flow-loop'),I=require('./indicator-search');
@@ -47,8 +47,8 @@ def small(seed=71):
 
 
 def compare(tasks):
-    call = subprocess.run(["node", "-e", BATCH], cwd=HERE.parent, check=True, timeout=95,
-                          input=json.dumps(tasks).encode(), stdout=subprocess.PIPE)
+    call = run_node(["-e", BATCH], cwd=HERE.parent, check=True, timeout=95,
+                          input=json.dumps(tasks).encode())
     totals = [0, 0]
     for index, (raw, rows) in enumerate(zip(tasks, json.loads(call.stdout), strict=True)):
         tested = set()

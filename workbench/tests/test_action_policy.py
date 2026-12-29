@@ -1,11 +1,13 @@
 """Check adaptive and fixed plans by asking a yes/no question at every budget."""
-from functools import lru_cache
 import json
-from pathlib import Path
 import random
-import subprocess
+import sys
 import unittest
+from functools import lru_cache
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -176,8 +178,8 @@ class PolicyOracle(unittest.TestCase):
             return row;
           })));
         """
-        result = subprocess.run(["node", "-e", program], input=json.dumps([jobs, paid]),
-                                capture_output=True, text=True, cwd=ROOT, timeout=40)
+        result = run_node(["-e", program], input=json.dumps([jobs, paid]),
+                                capture_output=True, text=True, cwd=ROOT, timeout=40, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         actual = json.loads(result.stdout)
         self.assertEqual(len(actual), len(jobs))

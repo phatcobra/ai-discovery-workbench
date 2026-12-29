@@ -1,9 +1,12 @@
 """Cross-check every fixed, conditional and extra control simulation with a second interpreter."""
 import json
+import sys
 from pathlib import Path
-import subprocess
 
 import pool_oracle as O
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -18,7 +21,7 @@ def verify():
 const problems = ["backup","long"].flatMap(k=>require("./tests/"+k+"_problems.json"));
 require("./pool-check").replay(problems).then(x=>process.stdout.write(JSON.stringify(x)))
 """
-    got = json.loads(subprocess.run(["node","-e",driver],cwd=ROOT,capture_output=True,
+    got = json.loads(run_node(["-e",driver],cwd=ROOT,capture_output=True,
                                     check=True,timeout=60).stdout)
     oracle = O.study()
     checked, paths, controls = 0, 0, 0

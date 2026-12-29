@@ -1,11 +1,12 @@
 """A finite search over 3 overlapping observations and a pass threshold."""
-from collections import Counter
 import hashlib
+import json
+import sys
+from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
-import json
-import subprocess
-import sys
+
+from node_runner import node_output
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT/"tally-study.json"
@@ -90,7 +91,7 @@ def search():
                       missed=sum(t==9 for t in distinct.values()))
     if example:
         query = "console.log(JSON.stringify(require('./tally').solve(JSON.parse(require('fs').readFileSync(0,'utf8')))))"
-        answer=json.loads(subprocess.check_output(["node","-e",query],cwd=ROOT,
+        answer=json.loads(node_output(["-e",query],cwd=ROOT,
                                                   input=json.dumps(example["inputs"]).encode(),timeout=10))
         if ([x["item"] for x in answer["tests"] if x["worst"]==0]!=[example["decisive"]]
                 or any(answer[k]!=example[k] for k in ("yes","no"))):

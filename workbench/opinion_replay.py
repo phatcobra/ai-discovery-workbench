@@ -1,9 +1,10 @@
 """Read archived E2 replies, parse before grading, and keep compact derived fields."""
-from collections import Counter
 import argparse
 import json
-import subprocess
+from collections import Counter
+
 import note_replay as archive
+from node_runner import run_node
 from note_replay import ROOT, SOURCE, require, verify
 
 FILE = ROOT / "opinion-records.json"
@@ -53,8 +54,7 @@ def generate():
     js = """const api=require('./opinion-effect');
 const x=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 process.stdout.write(JSON.stringify(x.map(text=>{const t=api.read(text);return [t.tag,t.position]})))"""
-    run = subprocess.run(["node", "-e", js], cwd=ROOT, input=json.dumps(texts).encode(),
-                         stdout=subprocess.PIPE, check=True, timeout=60)
+    run = run_node(["-e", js], cwd=ROOT, input=json.dumps(texts).encode(), check=True, timeout=60)
     for tag, parsed in zip(tags, json.loads(run.stdout), strict=True):
         tag[:2] = parsed
     rows = []

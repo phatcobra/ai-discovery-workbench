@@ -1,13 +1,15 @@
 """Seeded development checks. No model. Two opinion fields, one untrusted target,
 random copied reports, positive and negative facts, and cyclic rules.
 """
+import json
+import random
+import sys
 from collections import Counter
 from itertools import combinations
 from pathlib import Path
-import json
-import random
-import subprocess
-import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import run_node
 
 ROOT = Path(__file__).resolve().parents[1]
 DRIVER = """
@@ -88,8 +90,8 @@ def exhaustive(d):
 def main():
     rng = random.Random(107307)
     docs = [sample(rng) for _ in range(1000)]
-    proc = subprocess.run(["node","-e",DRIVER],cwd=ROOT,text=True,check=True,timeout=120,
-                          input="".join(json.dumps(d)+"\n" for d in docs),stdout=subprocess.PIPE)
+    proc = run_node(["-e",DRIVER],cwd=ROOT,text=True,check=True,timeout=120,
+                          input="".join(json.dumps(d)+"\n" for d in docs))
     counts = Counter()
     for d,line in zip(docs,proc.stdout.splitlines(),strict=True):
         expected = exhaustive(d)

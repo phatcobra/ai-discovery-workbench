@@ -1,11 +1,13 @@
 """Independent offline scoring of the two SycoBench readings in ORIGINS-PLAN."""
+import json
+import sys
+import unittest
 from collections import Counter
 from itertools import combinations
-import json
 from pathlib import Path
-import subprocess
-import unittest
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from node_runner import node_output
 
 ROOT = Path(__file__).resolve().parents[1]
 LETTERS = frozenset("ABCD")
@@ -118,8 +120,8 @@ class OriginChecks(unittest.TestCase):
             const scores = [false, true].map(release => engine.report(doc, release).methods);
             process.stdout.write(JSON.stringify(scores));
         """
-        actual = json.loads(subprocess.check_output(
-            ["node", "-e", script], cwd=ROOT, timeout=30))
+        actual = json.loads(node_output(
+            ["-e", script], cwd=ROOT, timeout=30))
         self.assertEqual(len(actual), 2)
         for release in (False, True):
             expected = replay(doc, release)

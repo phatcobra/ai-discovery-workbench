@@ -1,8 +1,12 @@
 """Enumerate synthetic mechanisms separately from the JS search. No model or test holdout."""
+import json
+import operator
+import sys
 from collections import Counter
-from itertools import permutations,product
-import json,operator,subprocess,sys
+from itertools import permutations, product
 from pathlib import Path
+
+from node_runner import run_node
 
 ROOT=Path(__file__).resolve().parent
 # Full grid covers every witness the search can query plus the prediction tasks.
@@ -25,7 +29,7 @@ def dataset():
 
 def run():
     raw=dataset()
-    result=subprocess.run(["node","third-bench.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
+    result=run_node(["third-bench.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
                           check=True,capture_output=True,timeout=180)
     cases=json.loads(result.stdout)
     by_group={}
