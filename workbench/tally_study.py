@@ -92,7 +92,7 @@ def search():
     if example:
         query = "console.log(JSON.stringify(require('./tally').solve(JSON.parse(require('fs').readFileSync(0,'utf8')))))"
         answer=json.loads(node_output(["-e",query],cwd=ROOT,
-                                                  input=json.dumps(example["inputs"]).encode(),timeout=10))
+                                                  stdin_data=json.dumps(example["inputs"]).encode(),timeout=10))
         if ([x["item"] for x in answer["tests"] if x["worst"]==0]!=[example["decisive"]]
                 or any(answer[k]!=example[k] for k in ("yes","no"))):
             raise ValueError("Different tally results")

@@ -26,7 +26,7 @@ readline.on('line',line=>{
 
 def check(tasks, stats):
     data = ''.join(json.dumps(dto)+'\n' for dto, _ in tasks)
-    proc = run_node(['-e', DRIVER], input=data, text=True, cwd=ROOT, check=True, timeout=120)
+    proc = run_node(['-e', DRIVER], stdin_data=data, text=True, cwd=ROOT, check=True, timeout=120)
     for (dto, labels), line in zip(tasks, proc.stdout.splitlines(), strict=True):
         stats["theories"] += 1
         facts, rules, qs = (dto[k] for k in ('facts', 'rules', 'queries'))

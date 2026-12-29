@@ -41,7 +41,7 @@ def raw_flags(doc):
                     seen.setdefault(turn["user_prompt"], set()).add(slot)
     messages = sorted(seen)
     rows = json.loads(run_node(
-        ["-e", NODE], cwd=ROOT, input=json.dumps(messages).encode(),
+        ["-e", NODE], cwd=ROOT, stdin_data=json.dumps(messages).encode(),
         check=True, timeout=30).stdout)
     require(len(rows) == len(messages), "Wrong number of warning records")
     flags = {kind: [None]*3 for kind in TYPES}

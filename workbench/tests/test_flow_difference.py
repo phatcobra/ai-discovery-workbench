@@ -19,7 +19,7 @@ const {compare} = require("./flow-difference");
 const tasks = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
 process.stdout.write(JSON.stringify(tasks.map(([d,a,b,r]) => compare(d,a,b,r))));
 """
-    result = run_node(["-e", driver], cwd=ROOT, input=json.dumps(experiments),
+    result = run_node(["-e", driver], cwd=ROOT, stdin_data=json.dumps(experiments),
                             text=True, encoding="utf8", capture_output=True, timeout=25, check=False)
     if result.returncode:
         raise AssertionError(result.stderr)

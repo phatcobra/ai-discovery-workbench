@@ -97,7 +97,7 @@ def run_node(tables, *, kits=False):
     """
     return json.loads(node_output(
         ["-e", script, "kits" if kits else "personal"], cwd=ROOT,
-        input=json.dumps(tables).encode("utf-8"), timeout=10))
+        stdin_data=json.dumps(tables).encode("utf-8"), timeout=10))
 
 
 class NextCheck(unittest.TestCase):

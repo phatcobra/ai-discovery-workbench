@@ -18,7 +18,7 @@ mutex = threading.Lock()
 def bridge(action, **data):
     try:
         res = run_node(["probe-bridge.cjs"], cwd=ROOT,
-                             input=json.dumps(dict(action=action, **data), allow_nan=False).encode(),
+                             stdin_data=json.dumps(dict(action=action, **data), allow_nan=False).encode(),
                              capture_output=True, check=True, timeout=15)
         return json.loads(res.stdout)
     except (OSError, ValueError, subprocess.SubprocessError):

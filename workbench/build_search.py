@@ -576,7 +576,7 @@ def build(check=False, *, page=None):
             rarity=json.loads(raw)
             require(rarity['schema'] == 1 and rarity['base'] == replay['base'] and (rarity['denominator'] == 15504), 'Rarity study differs from the reference replay')
             for pair,counts,choices,smaller,rare in zip(data["pairs"],replay["rows"],allocation["rows"],budgets["rows"],rarity["rows"],strict=True):
-                require(all((pair[k] == choices[k] == smaller[k] == rare[k] for k in ('model', 'topic'))), 'Mismatched model or topic in paired comparison')
+                require(all(pair[k] == choices[k] == smaller[k] == rare[k] for k in ('model', 'topic')), 'Mismatched model or topic in paired comparison')
                 pair["rarity"]=rare
                 require([len(b) for b in smaller['budgets']] == [2, 3, 4], 'Unexpected comparison budgets')
                 pair["budgets"]=smaller["budgets"]

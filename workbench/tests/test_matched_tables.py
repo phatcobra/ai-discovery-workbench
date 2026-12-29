@@ -27,7 +27,7 @@ def run_js(method, inputs, fields):
         process.stdout.write(JSON.stringify(out))
     """
     result = run_node(
-        ["-e", program], input=json.dumps([method, inputs, fields]),
+        ["-e", program], stdin_data=json.dumps([method, inputs, fields]),
         check=True, capture_output=True, text=True, cwd=ROOT, timeout=30,
     )
     return json.loads(result.stdout)

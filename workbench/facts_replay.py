@@ -53,7 +53,7 @@ def run():
         records=batch.to_pylist()
         tasks=[parse(row) for row in records]
         data=''.join(json.dumps(ground,separators=(',',':'))+'\n' for ground,refs in tasks)
-        proc=run_node(['facts_engine.cjs']+(['--inputs'] if '--inputs' in sys.argv else []),cwd=ROOT,input=data,text=True,check=True,timeout=180)
+        proc=run_node(['facts_engine.cjs']+(['--inputs'] if '--inputs' in sys.argv else []),cwd=ROOT,stdin_data=data,text=True,check=True,timeout=180)
         for row,(_,refs),raw in zip(records,tasks,proc.stdout.splitlines(),strict=True):
             name=row['id']
             require(name not in seen,'Duplicate ID')

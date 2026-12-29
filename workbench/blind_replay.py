@@ -126,7 +126,7 @@ def build(fetch=False):
     result,prompts=study(load(fetch))
     # Only the five distinct public user messages necessary for the replay go to Node.
     payload=[{"label": a,"prefix": x,"task": y,"n": n} for (a,x,y),n in prompts.items()]
-    meta=run_node(["framing_audit.cjs"],cwd=ROOT,check=True,input=json.dumps(payload),
+    meta=run_node(["framing_audit.cjs"],cwd=ROOT,check=True,stdin_data=json.dumps(payload),
                         encoding="utf-8",capture_output=True)
     result["wording"]=json.loads(meta.stdout)
     result["sha256"]={s:sha256((ROOT/s).read_bytes()).hexdigest() for s in

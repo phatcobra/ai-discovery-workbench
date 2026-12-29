@@ -34,7 +34,7 @@ def verify():
 
 def ask(task, data):
     payload = json.dumps({"task": task, "data": data}).encode()
-    r = run_node(["-e", JS], input=payload, cwd=ROOT, timeout=60, check=True)
+    r = run_node(["-e", JS], stdin_data=payload, cwd=ROOT, timeout=60, check=True)
     answers = json.loads(r.stdout)
     require(len(answers) == len(data), "Incomplete replay")
     return answers

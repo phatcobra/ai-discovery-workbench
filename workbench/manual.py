@@ -54,7 +54,7 @@ def inspect(text):
     bench.must(bench.tree(current)==bench.read(bench.ROOT/"configs/reference.json")["files"],
                "The current snapshot differs from the reference.")
     proc = subprocess.run([sys.executable,"-I","-B","-X","utf8",str(current/"scripts/audit.py"),"lint","-"],
-                          input=text.encode("utf8"),capture_output=True,timeout=20,shell=False, check=False)
+                          input=text.encode("utf8"),capture_output=True,timeout=20,shell=False)
     bench.must(proc.returncode==0,"Local wording inspection unavailable. No verdict.")
     result = decode(proc.stdout.decode("utf8"))
     bench.must(result.get("status")=="ADVISORY" and result.get("fact_check_performed") is False

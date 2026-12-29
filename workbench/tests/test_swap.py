@@ -43,7 +43,7 @@ class Swaps(unittest.TestCase):
                 for i,(u,v,w) in alt["changes"].items():
                     d["rows"][int(i)].update(neutral=u,natural=v,pairs=w)
             process=run_node(["-e","const d=JSON.parse(require('fs').readFileSync(0,'utf8'));process.stdout.write(JSON.stringify(require('./swap-engine').summarize(d)))"],
-                                   cwd=ROOT,text=True,capture_output=True,check=True,input=json.dumps(d["rows"]))
+                                   cwd=ROOT,text=True,capture_output=True,check=True,stdin_data=json.dumps(d["rows"]))
             summary=json.loads(process.stdout)
             scores=Counter()
             natural=Counter()

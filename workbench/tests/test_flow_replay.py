@@ -49,7 +49,7 @@ def cases():
 
 def run_js(script, record):
     source = 'const f=require("./flow-loop.js"), data=JSON.parse(require("fs").readFileSync(0,"utf8"));\n'
-    result = run_node(["-e", source + script], cwd=ROOT, input=json.dumps(record),
+    result = run_node(["-e", source + script], cwd=ROOT, stdin_data=json.dumps(record),
                             text=True, encoding="utf-8", capture_output=True, timeout=60, check=False)
     if result.returncode:
         raise AssertionError(result.stderr)

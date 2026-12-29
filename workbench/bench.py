@@ -1,13 +1,5 @@
 """Local command line. All live work requires an explicit --live option."""
-import argparse
-import hashlib
-import json
-import os
-import re
-import secrets
-import shutil
-import subprocess
-import sys
+import argparse, hashlib, json, os, re, secrets, shutil, subprocess, sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -211,7 +203,7 @@ def run_job(opts,cases,kind,hashes,ctx,hold=False,dev_files=None,*,recordings=No
     if hold:cmd.append('--no-write')
     print('Running',ident,kind,opts['provider'],opts['model'],'cases',len(cases),'repeat',opts['repeat'],flush=True)
     with open(folder/'runner.log','wb') as out:
-        p=subprocess.run(cmd,cwd=ROOT,stdout=out,stderr=subprocess.STDOUT,env=env, check=False)
+        p=subprocess.run(cmd,cwd=ROOT,stdout=out,stderr=subprocess.STDOUT,env=env)
     must(p.returncode in (0,100) and result.is_file(),f'Promptfoo failed (exit {p.returncode}). Inspect local runner.log for {ident}.')
     must(variants()==hashes and context(opts,hashes)==ctx,'Snapshot changed during the run. No comparable report.')
     for a in DIRS:must(sha(dump(tree(folder/'skills'/a/SKILL)))==hashes[a],'Snapshot modified during evaluation')

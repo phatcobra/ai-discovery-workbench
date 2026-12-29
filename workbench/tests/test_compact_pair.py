@@ -102,7 +102,7 @@ class CompactPairs(unittest.TestCase):
         limit = 5
         payload = {"graphs": GRAPHS, "closures": CLOSURES, "limit": limit}
         result = node_output(
-            ["-e", WALK], input=json.dumps(payload).encode(),
+            ["-e", WALK], stdin_data=json.dumps(payload).encode(),
             cwd=ROOT, timeout=30)
         stats = json.loads(result)
         self.assertEqual(sum(row[2] for row in stats), 1701795)

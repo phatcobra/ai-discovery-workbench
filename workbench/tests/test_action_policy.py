@@ -178,7 +178,7 @@ class PolicyOracle(unittest.TestCase):
             return row;
           })));
         """
-        result = run_node(["-e", program], input=json.dumps([jobs, paid]),
+        result = run_node(["-e", program], stdin_data=json.dumps([jobs, paid]),
                                 capture_output=True, text=True, cwd=ROOT, timeout=40, check=False)
         self.assertEqual(result.returncode, 0, result.stderr)
         actual = json.loads(result.stdout)

@@ -118,7 +118,7 @@ class BlindRank(unittest.TestCase):
             })));
         """
         run = run_node(["-e", script], cwd=ROOT,
-                             input=json.dumps([METHODS, jobs]), capture_output=True,
+                             stdin_data=json.dumps([METHODS, jobs]), capture_output=True,
                              text=True, check=False, timeout=60)
         self.assertEqual(run.returncode, 0, run.stderr)
         actual = json.loads(run.stdout)

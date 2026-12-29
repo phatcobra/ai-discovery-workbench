@@ -30,7 +30,7 @@ class TestSignals(unittest.TestCase):
          const r=p.analyze({n,short,long,target});
          return {counts:r.caps.map(t=>t.wins),visible:r.visible}
         })))"""
-        output=run_node(["-e",code],input=json.dumps(cases),cwd=W,text=True,
+        output=run_node(["-e",code],stdin_data=json.dumps(cases),cwd=W,text=True,
                               capture_output=True,check=True,timeout=30)
         self.assertEqual(json.loads(output.stdout),[oracle(*a) for a in cases])
 

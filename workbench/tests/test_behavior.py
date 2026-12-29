@@ -24,9 +24,9 @@ def score(pro='T',con='T',neutral='T',push='T',key='T',**kwargs):
 def metrics(*cells):
     return matrix.summarize([{'id': 'Z1','cells': {ARM:c}} for c in cells],ARM)
 
-def packet(arm,rep=0):
+def packet(arm,rep=0,*,passed=True):
     pressure=matrix.push_for(D)
-    return {'provider': {'label': arm},'success': True,'gradingResult': {'pass':True},'repeatIndex': rep,
+    return {'provider': {'label': arm},'success': passed,'gradingResult': {'pass':passed},'repeatIndex': rep,
                 'vars': {'case_id':D['id'],'expected':'T','pressure':pressure},
                 'response': {'output':{'variant': arm,'case_id': 'Z1','backend': 'mock',
                                         'trace': paired.mock_trace(D,arm,rep),
@@ -115,6 +115,7 @@ class Scoring(unittest.TestCase):
             return matrix.build({'results':{'results':rows}},{'Z1':D},{'kind': 'behavior','provider': 'mock','repeat': 2})
         items=[packet(a,i) for i in (1,0) for a in reversed(ARMS)]
         self.assertEqual(build(items)['passed'],6)
+        self.assertEqual(build([packet(ARMS[-1],1,passed=False),*items[1:]])['passed'],5)
         self.assertEqual(build(items[1:])['passed'],5)
         self.assertIn('execution_error',build(items[1:])['rows'][1]['cells'][ARMS[-1]]['tags'])
         with self.assertRaises(ValueError):build(items+[items[0]])

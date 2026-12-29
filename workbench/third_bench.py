@@ -29,7 +29,7 @@ def dataset():
 
 def run():
     raw=dataset()
-    result=run_node(["third-bench.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
+    result=run_node(["third-bench.cjs"],stdin_data=json.dumps(raw),text=True,cwd=ROOT,
                           check=True,capture_output=True,timeout=180)
     cases=json.loads(result.stdout)
     by_group={}

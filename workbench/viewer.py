@@ -1,18 +1,13 @@
 """Local dashboard, scoped development actions and optional paired phone session."""
-import json
-import re
-import socket
-import subprocess
-import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json,re,subprocess,sys,os,signal,time,socket,threading
 from pathlib import Path
 from urllib.parse import urlsplit
-
-import studio_data
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from node_runner import node_executable
-from phone import LOGIN, Phone
-from scorers.behavior import unique
+from phone import Phone,LOGIN
 from studio_jobs import Runner
+import studio_data
+from scorers.behavior import unique
 
 ROOT=Path(__file__).resolve().parent
 HISTORY=ROOT/'runs'
@@ -243,8 +238,8 @@ def serve(env,cli):
             sock.settimeout(0.4)
             native=sock.connect_ex(('127.0.0.1',15500))==0
         if not native:
-            child=subprocess.Popen([node_executable(),'--require',str(ROOT/'loopback.cjs'),str(cli),'view','-p','15500','-n'],
-                                   env=env,cwd=cwd,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+            child=subprocess.Popen(['node','--require',str(ROOT/'loopback.cjs'),str(cli),'view','-p','15500','-n'],
+                                   executable=node_executable(),env=env,cwd=cwd,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         try:
             print('Dashboard http://127.0.0.1:15503/   Promptfoo http://127.0.0.1:15500/   Ctrl+C to stop.',flush=True)
             http.serve_forever()

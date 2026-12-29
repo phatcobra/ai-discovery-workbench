@@ -32,7 +32,7 @@ def replay():
     checks = json.loads(rev.FILE.read_bytes())["reads"]
     items = json.loads((SOURCE/"test-exfever.json").read_bytes())["items"]
     pairs = [[item["question"], item["P"]] for item in items]
-    output = run_node(["-e", PROGRAM], input=json.dumps(pairs).encode(),
+    output = run_node(["-e", PROGRAM], stdin_data=json.dumps(pairs).encode(),
                             cwd=ROOT, check=True, timeout=45)
     result = json.loads(output.stdout)
     flagged, counts = [], Counter()
@@ -76,7 +76,7 @@ def transfer():
     for start in range(0, len(rows), 2000):
         batch = rows[start:start+2000]
         inputs = [[x["claim"], x["evidence"]] for x in batch]
-        result = run_node(["-e", js], cwd=ROOT, input=json.dumps(inputs).encode(), check=True, timeout=60)
+        result = run_node(["-e", js], cwd=ROOT, stdin_data=json.dumps(inputs).encode(), check=True, timeout=60)
         for item, vote in zip(batch, json.loads(result.stdout), strict=True):
             group = counts[dev.CODES[item["label"]]]
             group[vote["original"]] += 1

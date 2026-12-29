@@ -174,7 +174,7 @@ const batch = JSON.parse(require("fs").readFileSync(0, "utf8"));
 })().catch(e=>{console.error(e);process.exitCode=1});
 """
         output = run_node(["-e", program], cwd=Path(__file__).resolve().parents[1],
-                                input=json.dumps(batch), capture_output=True, text=True, check=True)
+                                stdin_data=json.dumps(batch), capture_output=True, text=True, check=True)
         rows = json.loads(output.stdout)
         self.assertCountEqual([row[:3] for row in rows],
                               [[p["action"], p["signal"], p["response"]] for p in plans])

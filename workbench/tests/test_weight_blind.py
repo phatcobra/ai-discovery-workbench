@@ -43,7 +43,7 @@ const rows = JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 process.stdout.write(JSON.stringify(rows.map(points =>
   audit(points).map(row => [row.efficient, row.supported]))));
 """
-    run = run_node(["-e", program], cwd=ROOT, input=json.dumps(rows),
+    run = run_node(["-e", program], cwd=ROOT, stdin_data=json.dumps(rows),
                          capture_output=True, text=True, encoding="utf-8", timeout=30, check=False)
     if run.returncode:
         raise AssertionError(run.stderr)

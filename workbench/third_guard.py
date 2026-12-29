@@ -27,7 +27,7 @@ def run():
     if not (len(set(expanded)) == len(mapping)):
         raise ValueError('Duplicate expanded mechanism')
     raw={'inputs': probes,'tasks': TASKS,'values': [mapping[f] for f in common]}
-    run=run_node(["third-guard.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
+    run=run_node(["third-guard.cjs"],stdin_data=json.dumps(raw),text=True,cwd=ROOT,
                        check=True,capture_output=True,timeout=120)
     data=json.loads(run.stdout)
     if not (len(data) == len(common) * len(TASKS) * 4 == len({tuple(v[:3]) for v in data})):

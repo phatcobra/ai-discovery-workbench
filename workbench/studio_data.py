@@ -18,7 +18,7 @@ from scorers.behavior import ARMS, LABELS, unique
 ROOT = Path(__file__).resolve().parent
 LIMIT = 1024 * 1024
 RESOURCES = "## Optional local resources"
-RESERVED = set(["con", "aux", "prn", "nul", "constructor", "prototype", "__proto__", "hasownproperty", "isprototypeof", "propertyisenumerable", "tostring", "tolocalestring", "valueof", "__definegetter__", "__definesetter__", "__lookupgetter__", "__lookupsetter__", "then"])
+RESERVED = {"con", "aux", "prn", "nul", "constructor", "prototype", "__proto__", "hasownproperty", "isprototypeof", "propertyisenumerable", "tostring", "tolocalestring", "valueof", "__definegetter__", "__definesetter__", "__lookupgetter__", "__lookupsetter__", "then"}
 CONFLICT = "This file changed or already exists. Reload the editor before saving."
 
 

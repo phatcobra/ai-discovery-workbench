@@ -24,10 +24,10 @@ def main():
             for url,width in ((home+"#loop",390),(standalone,320)):
                 p=browser.new_page(viewport={"width": width,"height": 830},has_touch=True,is_mobile=True)
                 errors=[];forbidden=[]
-                def limit(route, *, forbidden=forbidden):
+                def limit(route, *, report=forbidden.append):
                     if route.request.method=="GET" and (route.request.url==standalone or route.request.url.startswith(home)):
                         return route.continue_()
-                    forbidden.append(route.request.method)
+                    report(route.request.method)
                     route.abort()
                 p.route("**/*",limit)
                 p.on("pageerror",lambda e, report=errors.append: report(str(e)))

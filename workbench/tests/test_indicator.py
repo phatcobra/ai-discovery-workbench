@@ -48,7 +48,7 @@ def small(seed=71):
 
 def compare(tasks):
     call = run_node(["-e", BATCH], cwd=HERE.parent, check=True, timeout=95,
-                          input=json.dumps(tasks).encode())
+                          stdin_data=json.dumps(tasks).encode())
     totals = [0, 0]
     for index, (raw, rows) in enumerate(zip(tasks, json.loads(call.stdout), strict=True)):
         tested = set()

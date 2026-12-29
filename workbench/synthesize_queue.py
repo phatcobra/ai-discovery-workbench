@@ -215,26 +215,28 @@ def compile_band(n, winners, follow=False):
                       "1":solve(high,b) if side=="A" else solve(a,high)}
     return {"stats":stats,"extra":rank[0],"A":encoder_map(p,m),"B":encoder_map(q,m),"plans":plans}
 
+def common(groups, test):
+    return frozenset.intersection(*(g for r, g in groups.items() if test(r)))
+
+
 def build():
     data = {}
     s = Fraction(3,2)
     h = Fraction(5,2)
     for n in range(4,13,2):
         groups = classify(n)
-        def common(test, groups=groups):
-            return frozenset.intersection(*(g for r,g in groups.items() if test(r)))
         if n<=8:
-            bands = {str(n):common(lambda r: True)}
+            bands = {str(n):common(groups, lambda r: True)}
         elif n==10:
-            bands = {"10a":common(lambda r:r<=2), "10b":common(lambda r:r>=2)}
+            bands = {"10a":common(groups, lambda r:r<=2), "10b":common(groups, lambda r:r>=2)}
         else:
             # Analyze the failed transfer first, allowing no extra reply.
-            low = compile_band(12,common(lambda r:r<=2))
+            low = compile_band(12,common(groups, lambda r:r<=2))
             if low.get("plans"):
                 raise ValueError("Unexpected universal rule at low ratios")
             data["failed12"] = low["stats"]
-            bands = {"12a":common(lambda r:r<=s), "12b":common(lambda r:s<=r<=2),
-                     "12c":groups[2], "12d":common(lambda r:2<=r<=h), "12e":common(lambda r:r>=h)}
+            bands = {"12a":common(groups, lambda r:r<=s), "12b":common(groups, lambda r:s<=r<=2),
+                     "12c":groups[2], "12d":common(groups, lambda r:2<=r<=h), "12e":common(groups, lambda r:r>=h)}
         for name,winners in bands.items():
             protocol = compile_band(n, winners, n==12 and name in ("12b","12d"))
             if "plans" not in protocol:

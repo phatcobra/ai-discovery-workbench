@@ -91,7 +91,7 @@ def main():
     rng = random.Random(107307)
     docs = [sample(rng) for _ in range(1000)]
     proc = run_node(["-e",DRIVER],cwd=ROOT,text=True,check=True,timeout=120,
-                          input="".join(json.dumps(d)+"\n" for d in docs))
+                          stdin_data="".join(json.dumps(d)+"\n" for d in docs))
     counts = Counter()
     for d,line in zip(docs,proc.stdout.splitlines(),strict=True):
         expected = exhaustive(d)

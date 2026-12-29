@@ -29,7 +29,7 @@ process.stdout.write(JSON.stringify(pairs.map(([claim, note]) => ({
 def blind(pairs):
     """One proposal per pair, shared across all starts."""
     safe = [[row["claim"], row["note"]] for row in pairs]
-    result = run_node(["-e", JS], cwd=ROOT, input=json.dumps(safe).encode(), timeout=45, check=True)
+    result = run_node(["-e", JS], cwd=ROOT, stdin_data=json.dumps(safe).encode(), timeout=45, check=True)
     rows = json.loads(result.stdout)
     require(len(rows) == len(safe) and all(
         type(row["shortcut"]) is bool and all(row[k] is None or type(row[k]) is bool

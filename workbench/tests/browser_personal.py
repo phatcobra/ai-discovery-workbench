@@ -165,10 +165,10 @@ def main():
             for url,width in ((home+"#solve",390),(offline,320)):
                 errors=[]
                 p=browser.new_page(viewport={"width": width,"height": 830},has_touch=True,is_mobile=True)
-                def limit(route, *, errors=errors):
+                def limit(route, *, report=errors.append):
                     if route.request.method=="GET" and (route.request.url==offline or route.request.url.startswith(home)):
                         return route.continue_()
-                    errors.append(route.request.method)
+                    report(route.request.method)
                     route.abort()
                 p.route("**/*",limit)
                 p.on("pageerror",lambda e, report=errors.append: report(str(e)))

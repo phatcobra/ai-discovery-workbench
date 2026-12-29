@@ -46,7 +46,7 @@ for what,script,source,change,test in changes:
         f.write_text(edited,"utf8")
         cmd=[sys.executable,"-B","-m","unittest",test]
         env=dict(os.environ,PYTHONPATH=str(copy/"scripts"),NBF_TEST_ROOT=str(copy),PYTHONUTF8="1")
-        p=subprocess.run(cmd,cwd=root/"tests",capture_output=True,env=env,encoding="utf8",timeout=30, check=False)
+        p=subprocess.run(cmd,cwd=root/"tests",capture_output=True,env=env,encoding="utf8",timeout=30)
         caught=p.returncode==1 and "AssertionError" in p.stderr and "FAILED (failures=" in p.stderr
         if not caught:
             print(what,p.returncode,p.stderr[-600:],file=sys.stderr)

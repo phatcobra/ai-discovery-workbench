@@ -31,7 +31,7 @@ process.stdout.write(JSON.stringify(tasks.map(([raw,depth]) => {
   return [words.map(rebind),passed.map(rebind)];
 })));
 """
-    run = run_node(["-e", script], cwd=ROOT, input=json.dumps(tasks),
+    run = run_node(["-e", script], cwd=ROOT, stdin_data=json.dumps(tasks),
                          text=True, encoding="utf8", capture_output=True, timeout=30, check=False)
     if run.returncode:
         raise AssertionError(run.stderr)

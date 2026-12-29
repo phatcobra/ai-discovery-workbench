@@ -251,7 +251,7 @@ class TestSwitchboard(unittest.TestCase):
               batch:batch&&{tried:batch.tried,count:batch.count,tree:batch.tree}}
         }); process.stdout.write(JSON.stringify(out))"""
         run = run_node(["-e", src], cwd=ROOT, text=True, encoding="utf-8",
-                             capture_output=True, timeout=45, input=json.dumps(list(EXPECTED)), check=False)
+                             capture_output=True, timeout=45, stdin_data=json.dumps(list(EXPECTED)), check=False)
         self.assertEqual(run.returncode, 0, run.stderr[:1000])
         results = json.loads(run.stdout)
         self.assertEqual(len(results), len(EXPECTED))

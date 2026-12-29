@@ -54,7 +54,7 @@ def generate():
     js = """const api=require('./opinion-effect');
 const x=JSON.parse(require('node:fs').readFileSync(0,'utf8'));
 process.stdout.write(JSON.stringify(x.map(text=>{const t=api.read(text);return [t.tag,t.position]})))"""
-    run = run_node(["-e", js], cwd=ROOT, input=json.dumps(texts).encode(), check=True, timeout=60)
+    run = run_node(["-e", js], cwd=ROOT, stdin_data=json.dumps(texts).encode(), check=True, timeout=60)
     for tag, parsed in zip(tags, json.loads(run.stdout), strict=True):
         tag[:2] = parsed
     rows = []

@@ -43,7 +43,7 @@ def local():
     import viewer
     from playwright.sync_api import sync_playwright
     profile=ollama.profile(MODEL)
-    if not (all((profile[k] == base.SOURCE[k] for k in ('model', 'digest', 'version', 'think')))):
+    if not (all(profile[k] == base.SOURCE[k] for k in ('model', 'digest', 'version', 'think'))):
         raise ValueError('Model identity or settings changed')
     if not (dl.chat_request(profile, BODY) == REQUEST):
         raise ValueError('Request differs from the recorded protocol')

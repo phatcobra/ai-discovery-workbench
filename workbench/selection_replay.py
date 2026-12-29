@@ -61,7 +61,7 @@ def verified_batches():
 
 def calculate():
     masked=verified_batches()
-    proc = run_node(["-e",DRIVER],input=json.dumps(masked).encode(),cwd=qa.ROOT,
+    proc = run_node(["-e",DRIVER],stdin_data=json.dumps(masked).encode(),cwd=qa.ROOT,
                           capture_output=True,check=True,timeout=30)
     return {"schema":1,"base":BASE_HASH,"rows":json.loads(proc.stdout)}
 

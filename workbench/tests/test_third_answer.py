@@ -113,7 +113,7 @@ class ThirdAnswer(unittest.TestCase):
             })));
         """
         result = run_node(["-e", js], cwd=ROOT, text=True,
-                                input=json.dumps(list(cls.cases.values())), check=True, timeout=60)
+                                stdin_data=json.dumps(list(cls.cases.values())), check=True, timeout=60)
         cls.results = dict(zip(cls.cases, json.loads(result.stdout), strict=True))
 
     def test_third_answer_and_limits(self):

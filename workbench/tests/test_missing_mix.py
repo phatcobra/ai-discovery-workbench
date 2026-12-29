@@ -21,7 +21,7 @@ def solve(problem):
     script = """const data=JSON.parse(require('fs').readFileSync(0,'utf8'));
     process.stdout.write(JSON.stringify(require('./missing-mix.js').solve(data)))"""
     return json.loads(node_output(
-        ["-e", script], input=json.dumps(problem).encode(), cwd=ROOT, timeout=30))
+        ["-e", script], stdin_data=json.dumps(problem).encode(), cwd=ROOT, timeout=30))
 
 
 def cancel(left, right, base):
