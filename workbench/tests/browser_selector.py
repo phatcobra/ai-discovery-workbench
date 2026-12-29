@@ -16,7 +16,7 @@ def main():
         for width in [320,390]:
             p=browser.new_page(viewport=dict(width=width,height=800),is_mobile=True,has_touch=True)
             errors=[]
-            p.on("pageerror",lambda e:errors.append(str(e)))
+            p.on("pageerror",lambda e, report=errors.append: report(str(e)))
             p.route("**/*",lambda route:route.abort())
             p.set_default_timeout(3000)
             p.set_content(html)

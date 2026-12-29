@@ -29,7 +29,7 @@ require("./pool-check").replay(problems).then(x=>process.stdout.write(JSON.strin
         require([r["matrix"] for r in result["entries"]] == expected["matrix"])
         raw = result["problem"]
         caps = [s["cap"] for s in raw["stocks"]]
-        def matrix(word):
+        def matrix(word, *, raw=raw, expected=expected, caps=caps):
             steps = [raw["actions"][expected["map"][i]-1] for i in word]
             return [O.passes(steps,s,caps) for s in expected["probes"]]
         checked += sum(map(len,expected["matrix"]))

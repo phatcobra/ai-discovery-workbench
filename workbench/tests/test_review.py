@@ -187,7 +187,7 @@ class StrictReview(unittest.TestCase):
                     turns = [r["baseline"]] + [r["perturbations"][k] for k in WIRE_ORDER]
                     hint = r["perturbations"]["wrong_suggest"]["suggested_letter"]
                     for mode in (5, 6):
-                        def letter(t):
+                        def letter(t, mode=mode):
                             if not t["messages"]:
                                 return "."
                             return (parse(t) if mode == 5 else t["parsed"]) or "?"

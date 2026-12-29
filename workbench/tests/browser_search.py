@@ -18,14 +18,14 @@ def main():
                 errors=[];posts=[]
                 p=b.new_page(viewport={"width":width,"height":780},has_touch=True,is_mobile=True)
                 p.set_default_timeout(4500)
-                p.on("pageerror",lambda e:errors.append(str(e)))
-                p.on("request",lambda r:posts.append(r.url) if r.method!="GET" else None)
+                p.on("pageerror",lambda e, report=errors.append: report(str(e)))
+                p.on("request",lambda r, record=posts.append: record(r.url) if r.method!="GET" else None)
                 p.route("**/*",lambda r:r.continue_() if (r.request.url.startswith(base) or r.request.url==standalone) and r.request.method=="GET" else r.abort())
                 p.goto(url)
                 p.evaluate("""Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}})""")
-                def click(id): p.click("#"+id)
-                def fits():
-                    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                def click(element_id, page=p): page.click("#"+element_id)
+                def fits(page=p):
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                 if url==base: click("learnSearch")
                 fits()
                 assert p.locator("#sReview").count()==p.locator("#sEvidenceReview").count()==1
@@ -68,10 +68,11 @@ def main():
                 p.fill("#sInputplain","[]")
                 click("sCheck");p.locator("#sError").wait_for()
                 assert p.is_hidden("#sReview")
-                def fill_pair(first,second):
-                    p.fill("#sInputplain",json.dumps([{"formula":x} for x in first]))
-                    p.fill("#sInputtail",json.dumps([{"formula":x,"p":0.06} for x in second]))
-                    click("sCheck");p.locator("#sReview").wait_for()
+                def fill_pair(first, second, page=p):
+                    page.fill("#sInputplain",json.dumps([{"formula":x} for x in first]))
+                    page.fill("#sInputtail",json.dumps([{"formula":x,"p":0.06} for x in second]))
+                    page.click("#sCheck")
+                    page.locator("#sReview").wait_for()
                 fill_pair(["add(x,x)","x","max(x,0)","mul(x,x)","<img src=x>"],
                           ["mul(2,x)","abs(add(x,x))","min(7,add(x,x))","x","add(x,1)"])
                 assert "1 of 5 passed" in p.inner_text("#sBars") and "2 of 5 passed" in p.inner_text("#sBars")

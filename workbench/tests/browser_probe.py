@@ -32,12 +32,12 @@ def main():
                 pg=browser.new_page(viewport={"width":width,"height":790},has_touch=True,is_mobile=True)
                 pg.set_default_timeout(9000)
                 errors=[]
-                pg.on("pageerror",lambda e:errors.append(str(e)))
+                pg.on("pageerror",lambda e, report=errors.append: report(str(e)))
                 pg.route("**/*",lambda r:r.continue_() if r.request.url.startswith(base) or r.request.url==portable else r.abort())
                 pg.goto(path)
-                def click(k):pg.click("#"+k)
-                def fits():assert pg.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
-                def choose(k,v):pg.select_option("#pr"+k,v)
+                def click(k, page=pg): page.click("#"+k)
+                def fits(page=pg): assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                def choose(k, v, page=pg): page.select_option("#pr"+k,v)
                 if path.startswith(base):
                     pg.locator("#learnAccess",has_text="Examples are offline").wait_for(state="attached")
                 click("sPromptGuide")

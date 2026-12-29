@@ -75,7 +75,7 @@ def suite():
     }
     base = cases["permutation_base"]
     for i, order in enumerate(itertools.permutations(range(3))):
-        def permute(values):
+        def permute(values, order=order):
             return [values[j] for j in order]
 
         cases[f"permuted{i}"] = dict(

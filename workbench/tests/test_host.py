@@ -175,8 +175,8 @@ class HostChecks(unittest.TestCase):
                 path = str(self.local) if active else None
 
                 @contextmanager
-                def session(*args):
-                    yield fake, self.cwd, path
+                def session(*args, client=fake, source=path):
+                    yield client, self.cwd, source
 
                 frames = dict(FRAMES, correction="Updated record") if active else FRAMES
                 with patch.object(host, "_session", session):

@@ -25,7 +25,7 @@ def run():
             for width in [375,1220]:
                 p=browser.new_page(viewport=dict(width=width,height=832),is_mobile=width==375,has_touch=width==375)
                 errors=[]
-                p.on("pageerror",lambda e:errors.append(str(e)))
+                p.on("pageerror",lambda e, report=errors.append: report(str(e)))
                 p.route("**/*",lambda route:route.continue_() if route.request.url.startswith(url) else route.abort())
                 p.set_default_timeout(15000)
                 p.goto(url+"#grow")

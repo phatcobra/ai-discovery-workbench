@@ -36,7 +36,8 @@ def small(seed=71):
         stocks = [dict(name=str(j), cap=c, start=rng.randint(0, c), min=rng.randint(0, c))
                   for j, c in enumerate(cap)]
         actions = []
-        vec = lambda: [rng.randint(0, min(c, 2)) for c in cap]
+        def vec(limits=cap):
+            return [rng.randint(0, min(c, 2)) for c in limits]
         for k in range(rng.randint(1, 3)):
             give = sorted(set(tuple(vec()) for _ in range(2)))
             m = dict(cost=k+1, take=vec(), give=give, name="A"+str(k))

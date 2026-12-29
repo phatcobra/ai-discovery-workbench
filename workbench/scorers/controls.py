@@ -43,7 +43,7 @@ def comparisons(cases, rows, arms):
             pair = dict(table=table,repeat=repeat,factor=kind,left=a and a["id"],right=b and b["id"],arms={})
             for arm in arms:
                 values=metrics[arm]
-                def count(name, event, eligible=True):
+                def count(name, event, eligible=True, *, values=values, kind=kind):
                     v=values[kind+"_"+name]
                     if eligible:
                         v["n"]+=1

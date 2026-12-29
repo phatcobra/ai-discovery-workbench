@@ -62,7 +62,7 @@ class MissingMix(unittest.TestCase):
         for r in rows:
             name = r["code"]
             # One replacement fixes one surplus and one deficit simultaneously.
-            def distance(s):
+            def distance(s, name=name):
                 common = sum(min(s.count(k), name.count(k)) for k in items)
                 return max(len(s), len(name)) - common
             edit = any(distance(s) == 1 for s in failures)

@@ -205,8 +205,8 @@ class TestSwitchboard(unittest.TestCase):
         dispatch = {}
         for i, pair in enumerate(CLOSED):
             for wrong in (None, *LIBRARY["route"]):
-                def received(q):
-                    return bool(set(pair).intersection(q)) ^ (q == wrong)
+                def received(q, active=frozenset(pair), wrong=wrong):
+                    return bool(active.intersection(q)) ^ (q == wrong)
                 bits = "".join(str(int(received(q))) for q in first)
                 extra = "CG" if bits.count("1") == 3 else tail.get(bits)
                 key = (bits, received(extra) if extra else None)

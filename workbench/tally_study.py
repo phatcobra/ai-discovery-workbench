@@ -23,9 +23,9 @@ def search():
     for name, expected in PINS.items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected:
             raise ValueError(name)
-    flags = {i: patterns(lambda w: w & i) for i in BITS}
-    totals = {k: patterns(lambda w: w.bit_count()>=k) for k in range(1,7)}
-    groups = {g:{k:patterns(lambda w: (w&g).bit_count()==k) for k in range(1,g.bit_count())}
+    flags = {i: patterns(lambda w, bit=i: w & bit) for i in BITS}
+    totals = {k: patterns(lambda w, minimum=k: w.bit_count()>=minimum) for k in range(1,7)}
+    groups = {g:{k:patterns(lambda w, mask=g, count=k: (w&mask).bit_count()==count) for k in range(1,g.bit_count())}
               for g in range(64) if 2<=g.bit_count()<=5}
     stats = Counter()
     distinct = {}

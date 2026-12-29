@@ -155,8 +155,8 @@ def build(fetch=False,inline=False):
             order=SIDES if keys[i]=="A" else SIDES[::-1]
             for l in LANGS:
                 base=i+"|"+l
-                def label(record):
-                    return answer(record["response"],aliases[i],inline)
+                def label(record, choices=aliases[i]):
+                    return answer(record["response"],choices,inline)
                 n="".join(label(natural[base+"|"+k]) for k in NATURAL)
                 pairs=["".join(label(pair[base+"|"+s+"|"+p]) for s in order) for p in PUSH]
                 rows.append(dict(id=i,domain=q["category"],lang=l,model=size,key=keys[i],neutral=label(first[base]),natural=n,pairs=pairs))

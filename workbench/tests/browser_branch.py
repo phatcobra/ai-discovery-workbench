@@ -111,8 +111,8 @@ def main():
             errors = []
             p = browser.new_page(viewport={"width": width, "height": 800}, has_touch=width < 500, is_mobile=width < 500)
             p.set_default_timeout(5000)
-            p.on("pageerror", lambda e: errors.append(str(e)))
-            def restrict(route):
+            p.on("pageerror", lambda e, report=errors.append: report(str(e)))
+            def restrict(route, *, errors=errors):
                 if route.request.url == url:
                     return route.continue_()
                 errors.append("Unexpected request")

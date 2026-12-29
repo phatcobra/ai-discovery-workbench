@@ -19,15 +19,15 @@ def main():
                 errors=[];submissions=[]
                 p=b.new_page(viewport={"width":width,"height":812},has_touch=True,is_mobile=True)
                 p.set_default_timeout(4000)
-                p.on("pageerror",lambda e:errors.append(str(e)))
-                p.on("request",lambda r:submissions.append(r.url) if r.method!="GET" else None)
+                p.on("pageerror",lambda e, report=errors.append: report(str(e)))
+                p.on("request",lambda r, record=submissions.append: record(r.url) if r.method!="GET" else None)
                 p.route("**/*",lambda r:r.continue_() if (r.request.url.startswith(base) or r.request.url==portable) and r.request.method=="GET" else r.abort())
                 p.goto(url)
                 p.evaluate("""Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.lastCopy=text}}})""")
-                def click(k):p.click("#"+k)
-                def fill(k,v):p.fill("#"+k,v)
-                def fits():
-                    assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+                def click(k, page=p): page.click("#"+k)
+                def fill(k, v, page=p): page.fill("#"+k,v)
+                def fits(page=p):
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
                 click("sQueue");click("qCompare");fits()
                 assert "4m 30s" in p.inner_text("#qSummary")
                 click("qStress")
@@ -48,7 +48,7 @@ def main():
                 click("sBack");click("sArchive");fits()
                 assert "320 of 320" in p.inner_text("#pubCount")
                 p.locator("#pubRarePanel summary").click()
-                counts=lambda:p.locator("#pubRareBars strong").all_text_contents()
+                counts = p.locator("#pubRareBars strong").all_text_contents
                 assert "1576 of 1600" in p.inner_text("#pubRareCount")
                 assert counts()==["3.26","4.65","4.45","3.21","4.30","4.98"]
                 p.select_option("#pubRareType","unfiltered")

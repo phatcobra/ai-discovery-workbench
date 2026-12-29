@@ -24,8 +24,8 @@ def main():
                 p = browser.new_page(viewport={"width":width, "height":844}, is_mobile=True, has_touch=True)
                 p.set_default_timeout(4500)
                 errors, writes = [], []
-                p.on("pageerror", lambda e: errors.append(str(e)))
-                p.on("request", lambda r: writes.append(r.url) if r.method != "GET" else None)
+                p.on("pageerror", lambda e, report=errors.append: report(str(e)))
+                p.on("request", lambda r, record=writes.append: record(r.url) if r.method != "GET" else None)
                 p.route("**/*", lambda r: r.continue_() if (r.request.url.startswith(base) or r.request.url == portable)
                         and r.request.method == "GET" else r.abort())
                 p.goto(url)

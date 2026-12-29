@@ -112,8 +112,8 @@ def cases():
         n = 1 + i % 2
         cap = [rng.randint(1, 3) for _ in range(n)]
 
-        def amounts():
-            return [rng.randint(0, k) for k in cap]
+        def amounts(limits=cap):
+            return [rng.randint(0, k) for k in limits]
 
         def word():
             return rng.choices(range(3), k=rng.choice((0, 1, 1, 2, 3, 4, 5, 6)))

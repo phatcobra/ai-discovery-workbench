@@ -36,10 +36,10 @@ http.serve_forever()"""
                 page.goto(base)
                 def fits():
                     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),page.evaluate("document.documentElement.scrollWidth")
-                def click(id):
-                    page.locator("#"+id).click()
-                def fill(id,value):
-                    page.locator("#"+id).fill(value)
+                def click(element_id):
+                    page.locator("#"+element_id).click()
+                def fill(element_id,value):
+                    page.locator("#"+element_id).fill(value)
                 def run(key,count):
                     assert page.input_value("#runProvider")=="replay"
                     assert page.locator("#runList input:checked").input_value()==key

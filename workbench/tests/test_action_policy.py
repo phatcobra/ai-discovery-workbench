@@ -78,8 +78,8 @@ def randomized():
     for _ in range(240):
         caps = [rng.randint(1, 3) for _ in range(rng.randint(1, 3))]
 
-        def draw():
-            return [rng.randint(0, n) for n in caps]
+        def draw(limits=caps):
+            return [rng.randint(0, n) for n in limits]
         start, target = draw(), draw()
         target[rng.randrange(len(caps))] = 1
         moves = []

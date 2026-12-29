@@ -217,11 +217,11 @@ def compile_band(n, winners, follow=False):
 
 def build():
     data = {}
+    s = Fraction(3,2)
+    h = Fraction(5,2)
     for n in range(4,13,2):
         groups = classify(n)
-        s = Fraction(3,2)
-        h = Fraction(5,2)
-        def common(test):
+        def common(test, groups=groups):
             return frozenset.intersection(*(g for r,g in groups.items() if test(r)))
         if n<=8:
             bands = {str(n):common(lambda r: True)}
