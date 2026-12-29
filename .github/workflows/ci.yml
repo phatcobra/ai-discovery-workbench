@@ -13,7 +13,8 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # The pinned Python build has a published binary on Ubuntu 24.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       # actions/checkout v7.0.1
@@ -28,10 +29,13 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
           node-version-file: .nvmrc
-      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - id: dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run lint
-      - run: npm run format:check
-      - run: npm test
+      - if: always() && steps.dependencies.outcome == 'success'
+        run: npm run format:check
+      - if: always() && steps.dependencies.outcome == 'success'
+        run: npm test
       - name: Stage the verified standalone demo only
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
@@ -45,7 +49,7 @@ jobs:
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: verify
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       pages: write
