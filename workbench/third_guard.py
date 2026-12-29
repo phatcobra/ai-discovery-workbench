@@ -21,16 +21,19 @@ def run():
     finally:
         third_bench.GRID=GRID
     mapping=dict(zip(old,expanded))
-    assert len(set(expanded))==len(mapping)
+    if not (len(set(expanded)) == len(mapping)):
+        raise ValueError('Duplicate expanded mechanism')
     raw=dict(inputs=probes,tasks=TASKS,values=[mapping[f] for f in common])
     run=subprocess.run(["node","third-guard.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
                        check=True,capture_output=True,timeout=120)
     data=json.loads(run.stdout)
-    assert len(data)==len(common)*len(TASKS)*4==len({tuple(v[:3]) for v in data})
+    if not (len(data) == len(common) * len(TASKS) * 4 == len({tuple(v[:3]) for v in data})):
+        raise ValueError('Missing or repeated probe')
     counts={}
     for kind,idx,k,plan,*steps in data:
         given,x=TASKS[k]
-        assert len(plan)<=7 and list(x) not in plan and list(given) not in plan
+        if not (len(plan) <= 7 and list(x) not in plan and (list(given) not in plan)):
+            raise ValueError('Plan too long or includes a held-out point')
         gold=common[idx][GRID.index(x)]
         if kind=="offset":
             gold+=3
@@ -41,7 +44,8 @@ def run():
             c["open" if out=="open" else "none" if not out else "many" if len(out)>1 else
               "right" if out==[gold] else "wrong"]+=1
             if kind!="joint" and name in ("before","one","allExpanded") and out!="open":
-                assert gold in out
+                if not (gold in out):
+                    raise ValueError('Answer missing from the feasible set')
     return counts
 
 

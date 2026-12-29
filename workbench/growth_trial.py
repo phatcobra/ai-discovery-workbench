@@ -38,8 +38,10 @@ def local():
     from playwright.sync_api import sync_playwright
     import threading, viewer
     profile=ollama.profile(MODEL)
-    assert all(profile[k]==base.SOURCE[k] for k in ("model","digest","version","think"))
-    assert dl.chat_request(profile,BODY)==REQUEST
+    if not (all((profile[k] == base.SOURCE[k] for k in ('model', 'digest', 'version', 'think')))):
+        raise ValueError('Model identity or settings changed')
+    if not (dl.chat_request(profile, BODY) == REQUEST):
+        raise ValueError('Request differs from the recorded protocol')
     old=ollama._request
     def observe(path,body=None):
         if path!="/api/chat":return old(path,body)
@@ -75,7 +77,8 @@ def local():
                 batch=response.json()
                 record("local",batch)
                 page.locator("#psHeadline").wait_for()
-                assert page.locator(".psCard[data-check=pass]").count()==0
+                if not (page.locator('.psCard[data-check=pass]').count() == 0):
+                    raise ValueError('Unexpected pass before verification')
                 print("One local reply through dashboard.",len(batch["ideas"]),"proposals. No real-world credit.")
                 browser.close()
         finally:

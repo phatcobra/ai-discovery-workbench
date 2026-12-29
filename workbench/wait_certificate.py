@@ -148,7 +148,8 @@ def split(order, low, high, cut):
     increases in the forward pass are bounded by the old feasible high.
     """
     j, t = cut
-    assert low[j] < t <= high[j]
+    if not (low[j] < t <= high[j]):
+        raise ValueError('Certificate threshold is outside its interval')
     later = list(low)
     later[j] = t
     for i in order.topo:

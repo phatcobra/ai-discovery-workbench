@@ -37,7 +37,8 @@ for what,script,source,change,test in changes:
         shutil.copytree(skill,copy)
         f=copy/"scripts"/(script+".py")
         src=f.read_text("utf8")
-        assert src.count(source)==1, (what, source,src.count(source))
+        if not (src.count(source) == 1):
+            raise ValueError('Mutation target must occur exactly once', (what, source, src.count(source)))
         edited=src.replace(source,change)
         compile(edited,str(f),"exec")
         f.write_text(edited,"utf8")

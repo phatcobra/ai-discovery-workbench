@@ -35,10 +35,12 @@ def run():
         gold=raw["values"][idx][GRID.index(x)]+(3 if group=="offset" else 7*int(group=="threshold" and x[0]>=6))
         key="/".join([group,"free" if offset else "fixed","active" if active else "ordinary"])
         score=by_group.setdefault(key,[Counter() for _ in range(3)])
-        assert len(steps)==3
+        if not (len(steps) == 3):
+            raise ValueError('Expected three steps')
         for i,answers in enumerate(steps):
             score[i]["none" if not answers else "many" if len(answers)>1 else "right" if answers==[gold] else "wrong"]+=1
-    assert len(set(tuple(r[:5]) for r in cases))==len(cases)==len(raw["values"])*len(TASKS)*12
+    if not (len(set((tuple(r[:5]) for r in cases))) == len(cases) == len(raw['values']) * len(TASKS) * 12):
+        raise ValueError('Missing or duplicate benchmark case')
     return dict(behaviors=len(raw["values"]),tasks=TASKS,results=by_group)
 
 

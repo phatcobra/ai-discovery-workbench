@@ -157,7 +157,9 @@ def normalized(move):
     return (move["cost"], tuple(move["take"]), tuple(sorted(tuple(g) for g in move["give"])))
 
 
-def experiment(raw, validation, submissions=SUBMISSIONS):
+def experiment(raw, validation, submissions=None):
+    if submissions is None:
+        submissions = SUBMISSIONS
     script = """
         (async()=>{
             const settings={depth:data.depth, threshold:data.threshold, submissions:data.submissions};

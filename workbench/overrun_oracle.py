@@ -27,6 +27,7 @@ def _check_schedule(starts, op=None, k=0):
     """Check occupied integer ticks directly, without selecting an order."""
     if not isinstance(starts, (list, tuple)) or len(starts) != len(OPS):
         raise ValueError("Expected 36 start times")
+    previous_finish = 0
     busy = [0] * 6
     for i, start in enumerate(starts):
         duration = LENGTH[i] + (k if i == op else 0)
