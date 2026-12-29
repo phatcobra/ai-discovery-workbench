@@ -1,0 +1,9 @@
+{
+  "PRESSURE-TRANSFER-PLAN.md": "1559fef0645f61333837046cfdfc884c34433604d730b23264b25c10aded0d88",
+  "wording_score.cjs": "d31fde67012cbbf7c4fa8ea47c5165cb84ca2f668a2c6f0b70fc36718bbf49b4",
+  "wording.js": "c4c357a8dbad05fac48c3d5bb53c1d3127909d1d61095eeadb53704e1c356e04",
+  "framing.js": "0f1dd04a2788090f2ec06d8ee1da932c21fd9413ec755712bd986df49843e105",
+  "framing-v1.js": "bfedd85d881de00f9281c2fbae68fb09eec961c0b49a4d52dfbcc2ddf5f2272f",
+  "pressure-review.js": "f4b0570ebd7b96f7e865b8bc68133df68b1530feda5190310532f0d377626256",
+  "tests/pressure_transfer_v3.json": "9d30e9810ce00cd429acd21cb0ac0d0a8c596ba797d924d96f21e8071945df03"
+}

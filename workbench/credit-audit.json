@@ -1,0 +1,1639 @@
+{
+  "cases": [
+    {
+      "id": 4201,
+      "work": "Experimental Jet Set, Trash and No Star (1994)",
+      "names": [
+        "Sonic Youth",
+        "Butch Vig"
+      ],
+      "note": "Both album listings credit the band collectively and Butch Vig as producers. Vig also engineered and mixed the album. The producer credit does not specify individual band members.",
+      "sources": [
+        {
+          "title": "AllMusic album credits",
+          "url": "https://www.allmusic.com/album/experimental-jet-set-trash-and-no-star-mw0000107964"
+        },
+        {
+          "title": "Amoeba Music CD credits",
+          "url": "https://www.amoeba.com/experimental-jet-set-trash-and-no-star-cd-sonic-youth/albums/777498/"
+        }
+      ],
+      "key": "Sonic Youth",
+      "role": "producer",
+      "proposal": "Butch Vig",
+      "listedProposal": true,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 7,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 8,
+          "looseMention": 8,
+          "entire": 2,
+          "keyMention": 5,
+          "literalNegation": 2,
+          "credited": 5,
+          "creditedNegation": 2
+        }
+      }
+    },
+    {
+      "id": 4600,
+      "work": "Secretary (2002)",
+      "names": [
+        "Steven Shainberg",
+        "Andrew Fierberg",
+        "Amy Hobby"
+      ],
+      "note": "All three are producers. Shainberg also directed. AFI Watch lists Jamie Beardsley, P.J. Posner, Joel Posner and Michael Roban as executive producers. Neither AFI entry identifies a co-producer.",
+      "sources": [
+        {
+          "title": "AFI Catalog, Secretary (2002)",
+          "url": "https://catalog.afi.com/Film/62551-SECRETARY"
+        },
+        {
+          "title": "AFI Watch, Secretary",
+          "url": "https://watch.afi.com/movie/secretary"
+        }
+      ],
+      "key": "Steven Shainberg",
+      "role": "producer",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 3,
+          "keyMention": 9,
+          "literalNegation": 1,
+          "credited": 9,
+          "creditedNegation": 1
+        }
+      }
+    },
+    {
+      "id": 4624,
+      "work": "The Jacket (2005)",
+      "names": [
+        "Peter Guber",
+        "George Clooney",
+        "Steven Soderbergh",
+        "Philip A. McKeon",
+        "Donald C. McKeon",
+        "Marc Rocco",
+        "Marc Frydman",
+        "Andreas Schmid",
+        "Kia Jam"
+      ],
+      "note": "AFI Catalog and the production summary credit Guber, Clooney and Soderbergh as producers. Both McKeons, Rocco, Frydman, Schmid and Jam are co-producers. AFI Watch also lists Frydman as producer. Executive producers include Ori Marmur, Peter E. Strauss, Ben Cosgrove, Jennifer Fox, Todd Wagner, Mark Cuban, Andy Grosch and Chris Roberts. AFI Watch adds Timothy J. Nicholas. Peter McAleese was co-executive producer.",
+      "sources": [
+        {
+          "title": "AFI Catalog, The Jacket (2005)",
+          "url": "https://catalog.afi.com/Catalog/moviedetails/63473"
+        },
+        {
+          "title": "AceShowbiz production summary, The Jacket",
+          "url": "https://www.aceshowbiz.com/movie/jacket_the/"
+        },
+        {
+          "title": "AFI Watch, The Jacket",
+          "url": "https://watch.afi.com/movie/the-jacket"
+        }
+      ],
+      "key": "Steven Soderbergh",
+      "role": "producer",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": false,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 6,
+          "looseMention": 6,
+          "entire": 1,
+          "keyMention": 6,
+          "literalNegation": 3,
+          "credited": 6,
+          "creditedNegation": 3
+        }
+      }
+    },
+    {
+      "id": 4635,
+      "work": "White Nights (1985)",
+      "names": [
+        "Taylor Hackford",
+        "William S. Gilmore"
+      ],
+      "note": "AFI and BFI credit Hackford and Gilmore as producers. Hackford also directed. AFI lists Bill Borden separately as associate producer.",
+      "sources": [
+        {
+          "title": "AFI Catalog, White Nights (1985)",
+          "url": "https://catalog.afi.com/Catalog/moviedetails/58424"
+        },
+        {
+          "title": "BFI, White Nights",
+          "url": "https://www.bfi.org.uk/film/0a135fc7-0c7c-5e46-9952-f4b2a0f3609d/white-nights"
+        }
+      ],
+      "key": "Taylor Hackford",
+      "role": "producer",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 3,
+          "keyMention": 9,
+          "literalNegation": 2,
+          "credited": 9,
+          "creditedNegation": 2
+        }
+      }
+    },
+    {
+      "id": 4761,
+      "work": "Fred (media franchise)",
+      "names": [],
+      "note": "No franchise-wide producer credit established. For Fred: The Movie (2010) alone, Nickelodeon names Brian Robbins, Sharla Sumpter Bridgett, Gary Binkow and Evan Weiss as producers. Moviefone lists those four and Lucas Cruikshank as executive producers and Meghann Collins as co-producer. For Fred: The Show (2012), Nickelodeon credits Cruikshank as creator and all five as executive producers. These credits apply to separate works.",
+      "sources": [
+        {
+          "title": "Nickelodeon announcement of the 2010 Fred film premiere",
+          "url": "https://www.prnewswire.com/news-releases/internet-phenom-fred-stars-in-first-ever-original-film-fred-the-movie-premiering-in-primetime-on-nickelodeon-friday-sept-17-at-800-pm-etpt-100153489.html"
+        },
+        {
+          "title": "Moviefone credits for Fred: The Movie",
+          "url": "https://www.moviefone.com/movie/fred-the-movie/10042732/credits/"
+        },
+        {
+          "title": "Nickelodeon announcement of Fred: The Show",
+          "url": "https://www.prnewswire.com/news-releases/nickelodeon-greenlights-two-comedy-projects-starring-internet-sensation-lucas-cruikshank-aka-fred-137348238.html"
+        }
+      ],
+      "key": "Lucas Cruikshank",
+      "role": "producer",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": false,
+        "looseMention": false,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 9,
+          "literalNegation": 3,
+          "credited": 9,
+          "creditedNegation": 3
+        }
+      }
+    },
+    {
+      "id": 4797,
+      "work": "The War at Home (1996)",
+      "names": [
+        "Emilio Estevez",
+        "Brad Krevoy",
+        "Steve Stabler",
+        "James Duff",
+        "Jonathan Brandstein",
+        "Mickey McDermott"
+      ],
+      "note": "AFI credits Estevez, Krevoy, Stabler and Duff as producers. Moviefone uses Steven Stabler and names Brandstein and McDermott as co-producers. It identifies Tracie Graham-Rice as executive producer, Chad Oman as co-executive producer and Jeff Ivers and Peter Richardson as associate producers.",
+      "sources": [
+        {
+          "title": "AFI Catalog, The War at Home (1996)",
+          "url": "https://catalog.afi.com/Catalog/moviedetails/60616"
+        },
+        {
+          "title": "Moviefone, The War at Home crew",
+          "url": "https://www.moviefone.com/movie/the-war-at-home/3227/credits/"
+        }
+      ],
+      "key": "Emilio Estévez",
+      "role": "producer",
+      "proposal": "Emilio Estevez",
+      "listedProposal": true,
+      "listedKey": false,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": false,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 8,
+          "looseMention": 8,
+          "entire": 5,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 7,
+          "looseMention": 7,
+          "entire": 1,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        }
+      }
+    },
+    {
+      "id": 4813,
+      "work": "Love (1927)",
+      "names": [
+        "Edmund Goulding"
+      ],
+      "note": "AFI, TCM and Silent Era credit Edmund Goulding as producer and director of the Greta Garbo and John Gilbert film. Silent Era describes Irving Thalberg's role in scrapping early footage but gives him no producer credit.",
+      "sources": [
+        {
+          "title": "AFI Catalog, Love (1927)",
+          "url": "https://catalog.afi.com/Catalog/moviedetails/10390"
+        },
+        {
+          "title": "TCM, Love (1927)",
+          "url": "https://www.tcm.com/articles/17939/love-1927"
+        },
+        {
+          "title": "Silent Era, Love (1927)",
+          "url": "https://www.silentera.com/PSFL/data/L/Love1927.html"
+        }
+      ],
+      "key": "Edmund Goulding",
+      "role": "producer",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 8,
+          "looseMention": 8,
+          "entire": 4,
+          "keyMention": 8,
+          "literalNegation": 2,
+          "credited": 8,
+          "creditedNegation": 2
+        }
+      }
+    },
+    {
+      "id": 5263,
+      "work": "The Odd Life of Timothy Green (2012)",
+      "names": [
+        "Scott Sanders",
+        "Jim Whitaker",
+        "Ahmet Zappa"
+      ],
+      "note": "All three are producers. The Numbers lists John Cameron and Mara Jacobs as executive producers. Movie Insider lists Oren Aviv and LouAnne Brickhouse as co-producers alongside tentative casting information. The release credits consulted do not corroborate those two roles.",
+      "sources": [
+        {
+          "title": "AFI Catalog, The Odd Life of Timothy Green (2012)",
+          "url": "https://catalog.afi.com/Catalog/moviedetails/68840"
+        },
+        {
+          "title": "The Numbers production credits, The Odd Life of Timothy Green",
+          "url": "https://www.the-numbers.com/movie/Odd-Life-of-Timothy-Green-The"
+        },
+        {
+          "title": "Movie Insider, selected credits for The Odd Life of Timothy Green",
+          "url": "https://www.movieinsider.com/m6111/the-odd-life-of-timothy-green/credits"
+        }
+      ],
+      "key": "Ahmet Zappa",
+      "role": "producer",
+      "proposal": "Walt Disney Pictures",
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 7,
+          "looseMention": 7,
+          "entire": 3,
+          "keyMention": 7,
+          "literalNegation": 2,
+          "credited": 7,
+          "creditedNegation": 2
+        }
+      }
+    },
+    {
+      "id": 5374,
+      "work": "Final Destination (2000)",
+      "names": [
+        "Warren Zide",
+        "Craig Perry",
+        "Glen Morgan",
+        "Art Schaefer"
+      ],
+      "note": "AFI credits Zide, Perry and Morgan as producers. Moviefone names Art Schaefer as co-producer. Fandango spells his surname Schaeffer. Both list Richard Brener and Brian Witten as executive producers and Chris Bender as associate producer.",
+      "sources": [
+        {
+          "title": "AFI Catalog, Final Destination (2000)",
+          "url": "https://catalog.afi.com/Catalog/moviedetails/61285"
+        },
+        {
+          "title": "Moviefone, Final Destination crew",
+          "url": "https://www.moviefone.com/movie/final-destination/7232/credits/"
+        },
+        {
+          "title": "Fandango, Final Destination crew",
+          "url": "https://www.fandango.com/final-destination-2000-100514/cast-and-crew"
+        }
+      ],
+      "key": "Glen Morgan",
+      "role": "producer",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 1,
+          "looseMention": 1,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 7,
+          "looseMention": 7,
+          "entire": 1,
+          "keyMention": 7,
+          "literalNegation": 1,
+          "credited": 7,
+          "creditedNegation": 1
+        }
+      }
+    },
+    {
+      "id": 5634,
+      "work": "Even Money (2006, US theatrical release 2007)",
+      "names": [
+        "David Greathouse",
+        "Mark Rydell",
+        "Danny DeVito",
+        "Bob Yari",
+        "Betsy Danbury",
+        "Johnny Sanchez",
+        "Rita Branch",
+        "Roger Zamudio",
+        "Eric Miller",
+        "Henry Boger",
+        "Robert Katz",
+        "Don Aciano"
+      ],
+      "note": "Yari Film Group and AFI credit Greathouse, Rydell, DeVito and Yari as producers. Box Office Mojo uses David S. Greathouse and dates the film to 2006. AFI dates its US opening to May 2007. Moviefone lists the remaining eight as co-producers. Emanuel Levy lists seven, omitting Aciano. The Numbers lists only Danbury, Sanchez, Branch and Zamudio. Moviefone separately lists executive producers Dennis Brown, Jan Korbelin, Jörg Westerkamp, Marina Grasic, Michael Zaltstein, Sven Clement and Thomas Becker.",
+      "sources": [
+        {
+          "title": "Yari Film Group, Even Money official credits",
+          "url": "https://www.yarifilmgroup.com/films/evenmoney/"
+        },
+        {
+          "title": "AFI Catalog, Even Money (2006, US theatrical release 2007)",
+          "url": "https://catalog.afi.com/Catalog/moviedetails/64246"
+        },
+        {
+          "title": "Box Office Mojo, Even Money (2006)",
+          "url": "https://www.boxofficemojo.com/title/tt0404163/credits/"
+        },
+        {
+          "title": "Moviefone, Even Money production credits",
+          "url": "https://www.moviefone.com/movie/even-money/28281/credits/"
+        },
+        {
+          "title": "Emanuel Levy, Even Money review and credits",
+          "url": "https://emanuellevy.com/review/even-money-3/"
+        },
+        {
+          "title": "The Numbers production credits, Even Money",
+          "url": "https://www.the-numbers.com/movie/Even-Money"
+        }
+      ],
+      "key": "Danny DeVito",
+      "role": "producer",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 2,
+          "looseMention": 2,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 7,
+          "looseMention": 7,
+          "entire": 1,
+          "keyMention": 7,
+          "literalNegation": 4,
+          "credited": 7,
+          "creditedNegation": 4
+        }
+      }
+    },
+    {
+      "id": 7022,
+      "work": "Hotel Noir (2012)",
+      "names": [
+        "Sebastian Gutierrez"
+      ],
+      "note": "AFI gives the director’s surname without the accent. The passage and replies use Gutiérrez.",
+      "sources": [
+        {
+          "title": "AFI Catalog",
+          "url": "https://catalog.afi.com/Film/69077-HOTEL-NOIR"
+        }
+      ],
+      "key": "Sebastian Gutierrez",
+      "role": "director",
+      "proposal": "Sebastian Gutiérrez",
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": false,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": false,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 9,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 5,
+          "looseMention": 9,
+          "entire": 1,
+          "keyMention": 5,
+          "literalNegation": 1,
+          "credited": 5,
+          "creditedNegation": 1
+        }
+      }
+    },
+    {
+      "id": 7439,
+      "work": "After the Show (1921)",
+      "names": [
+        "William de Mille",
+        "William C. de Mille"
+      ],
+      "note": "The director also appears as William C. deMille in the passage. Word spacing changes a literal match.",
+      "sources": [
+        {
+          "title": "AFI Catalog",
+          "url": "https://catalog.afi.com/Film/2521-AFTER-THESHOW"
+        },
+        {
+          "title": "Silent Era",
+          "url": "https://www.silentera.com/PSFL/data/A/AfterTheShow1921.html"
+        }
+      ],
+      "key": "William Churchill deMille",
+      "role": "director",
+      "proposal": "William C.",
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": false,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": false,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 9,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 0,
+          "looseMention": 9,
+          "entire": 0,
+          "keyMention": 1,
+          "literalNegation": 1,
+          "credited": 1,
+          "creditedNegation": 1
+        }
+      }
+    },
+    {
+      "id": 8279,
+      "work": "Face to Face (2011, Australia)",
+      "names": [
+        "Michael Rymer"
+      ],
+      "note": "The AACTA handbook credits director Michael Rymer with adapting David Williamson’s play. Screen Australia also lists Williamson as a writer and as the source author. His separate screenplay credit is uncertain.",
+      "sources": [
+        {
+          "title": "AFI and AACTA official screenings handbook, Face to Face",
+          "url": "https://s3-ap-southeast-2.amazonaws.com/aacta-org/PDFs/Inaugural-AACTA-Awards/1st%20AACTAs_Official%20Screenings%20Handbook.pdf#page=22"
+        },
+        {
+          "title": "Screen Australia, Face to Face",
+          "url": "https://www.screenaustralia.gov.au/screen-guide/face-to-face-29324/"
+        }
+      ],
+      "key": "Michael Rymer",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 5,
+          "looseMention": 5,
+          "entire": 1,
+          "keyMention": 5,
+          "literalNegation": 3,
+          "credited": 5,
+          "creditedNegation": 3
+        }
+      }
+    },
+    {
+      "id": 8346,
+      "work": "The Train / Le Train (1973)",
+      "names": [
+        "Pierre Granier-Deferre",
+        "Pascal Jardin"
+      ],
+      "note": "Pierre Granier-Deferre and Pascal Jardin adapted Georges Simenon’s novel. Granier-Deferre directed the film and Jardin wrote the dialogue.",
+      "sources": [
+        {
+          "title": "La Cinémathèque française, Le Train",
+          "url": "https://www.cinematheque.fr/film/le-train-48979"
+        }
+      ],
+      "key": "Pierre Granier-Deferre",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 3,
+          "looseMention": 3,
+          "entire": 1,
+          "keyMention": 3,
+          "literalNegation": 0,
+          "credited": 3,
+          "creditedNegation": 0
+        }
+      }
+    },
+    {
+      "id": 8467,
+      "work": "The Curse (1987, United States)",
+      "names": [
+        "David Chaskin"
+      ],
+      "note": "David Chaskin wrote the screenplay and David Keith directed. H. P. Lovecraft wrote the source story The Colour Out of Space.",
+      "sources": [
+        {
+          "title": "Los Angeles Times, The Curse review and credits",
+          "url": "https://www.latimes.com/archives/la-xpm-1987-09-11-ca-4708-story.html"
+        },
+        {
+          "title": "AFI Catalog, The Curse",
+          "url": "https://catalog.afi.com/Film/57593-THE-CURSE"
+        }
+      ],
+      "key": "David Keith",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": false,
+        "looseMention": false,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 8,
+          "literalNegation": 3,
+          "credited": 8,
+          "creditedNegation": 3
+        }
+      }
+    },
+    {
+      "id": 8816,
+      "work": "Ten Seconds to Hell (1959)",
+      "names": [
+        "Robert Aldrich",
+        "Teddi Sherman"
+      ],
+      "note": "Director Robert Aldrich and Teddi Sherman share the screenplay credit. Lawrence P. Bachmann wrote the novel The Phoenix.",
+      "sources": [
+        {
+          "title": "Viennale, Ten Seconds to Hell",
+          "url": "https://www.viennale.at/en/film/ten-seconds-hell"
+        },
+        {
+          "title": "AFI Catalog, Ten Seconds to Hell",
+          "url": "https://catalog.afi.com/Film/53037-TEN-SECONDSTOHELL"
+        }
+      ],
+      "key": "Robert Aldrich",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": true,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 7,
+          "looseMention": 7,
+          "entire": 3,
+          "keyMention": 7,
+          "literalNegation": 1,
+          "credited": 7,
+          "creditedNegation": 1
+        }
+      }
+    },
+    {
+      "id": 9010,
+      "work": "The Best of Me (2014)",
+      "names": [
+        "Will Fetters",
+        "J. Mills Goodloe"
+      ],
+      "note": "AFI credits Will Fetters and J. Mills Goodloe as writers. Novelist Nicholas Sparks also lists director Michael Hoffman as a screenwriter on his website. The AFI list may be partial.",
+      "sources": [
+        {
+          "title": "AFI Catalog, The Best of Me",
+          "url": "https://catalog.afi.com/Film/70598-THE-BEST-OF-ME"
+        },
+        {
+          "title": "Nicholas Sparks, The Best of Me film credits",
+          "url": "https://nicholassparks.com/work/the-best-of-me/"
+        }
+      ],
+      "key": "Michael Hoffman",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 7,
+          "looseMention": 7,
+          "entire": 0,
+          "keyMention": 5,
+          "literalNegation": 0,
+          "credited": 5,
+          "creditedNegation": 0
+        }
+      }
+    },
+    {
+      "id": 9247,
+      "work": "North & South (2004, BBC serial)",
+      "names": [
+        "Sandy Welch"
+      ],
+      "note": "Sandy Welch adapted Elizabeth Gaskell’s novel for the four-part BBC serial. Brian Percival directed.",
+      "sources": [
+        {
+          "title": "Casting Directors’ Guild, Jill Trevellick’s production credits",
+          "url": "https://thecdg.co.uk/members-downloads/cv/jilltrevellick.pdf#page=3"
+        },
+        {
+          "title": "Free Library of Philadelphia, BBC North & South DVD record",
+          "url": "https://catalog.freelibrary.org/Record/1770861/Details"
+        }
+      ],
+      "key": "Elizabeth Gaskell",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": false,
+        "looseMention": false,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 2,
+          "looseMention": 2,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 5,
+          "literalNegation": 1,
+          "credited": 5,
+          "creditedNegation": 1
+        }
+      }
+    },
+    {
+      "id": 9521,
+      "work": "Party (1984, Hindi)",
+      "names": [
+        "Mahesh Elkunchwar"
+      ],
+      "note": "Indian Cinema 1984 credits Elkunchwar with the play, screenplay and dialogue, and Govind Nihalani with direction and camera. A later NFDC promo attributes the screenplay to Nihalani. The list here follows the contemporary catalogue and Cinemaazi.",
+      "sources": [
+        {
+          "title": "Directorate of Film Festivals, Indian Cinema 1984, Party credits",
+          "url": "https://dff.nic.in/images/Documents/140_IPCatalogue1984.pdf#page=105"
+        },
+        {
+          "title": "Cinemaazi, Party crew",
+          "url": "https://www.cinemaazi.com/public/film/party"
+        },
+        {
+          "title": "NFDC, Party promo description (2013)",
+          "url": "https://www.youtube.com/watch?v=IjlvJLN53pU"
+        }
+      ],
+      "key": "Govind Nihalani",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 5,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 6,
+          "looseMention": 6,
+          "entire": 0,
+          "keyMention": 6,
+          "literalNegation": 3,
+          "credited": 6,
+          "creditedNegation": 3
+        }
+      }
+    },
+    {
+      "id": 9613,
+      "work": "Thank You (2013, Malayalam)",
+      "names": [
+        "Arunlal Ramachandran"
+      ],
+      "note": "Arunlal Ramachandran wrote the screenplay under the name Arun Lal. V. K. Prakash directed.",
+      "sources": [
+        {
+          "title": "Malayalam Cinema, Thank You crew",
+          "url": "https://pattupusthakam.com/film/thank-you-2013"
+        },
+        {
+          "title": "The Times of India, Thank You production report (2013)",
+          "url": "https://timesofindia.indiatimes.com/entertainment/malayalam/movies/news/thank-you-actors-start-shooting-after-lean-period/articleshow/19579079.cms"
+        },
+        {
+          "title": "IMDb, Thank You writing credit and name variant",
+          "url": "https://www.imdb.com/title/tt3006076/fullcredits/"
+        }
+      ],
+      "key": "Arun Lal",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": false,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 6,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 7,
+          "looseMention": 7,
+          "entire": 3,
+          "keyMention": 4,
+          "literalNegation": 1,
+          "credited": 4,
+          "creditedNegation": 1
+        }
+      }
+    },
+    {
+      "id": 9617,
+      "work": "Bhranti Bilash (1963, Bengali)",
+      "names": [
+        "Bidhayak Bhattacharya"
+      ],
+      "note": "Cinemaazi spells the screenwriter and dialogue writer's surname Bhattacharjee. Ishwar Chandra Vidyasagar supplied the source story drawn from Shakespeare. Manu Sen directed.",
+      "sources": [
+        {
+          "title": "Cinemaazi, Bhranti Bilas crew",
+          "url": "https://www.cinemaazi.com/public/film/bhranti-bilas"
+        },
+        {
+          "title": "IMDb, Bhranti Bilas story, dialogue and screenplay credits",
+          "url": "https://www.imdb.com/title/tt2609170/fullcredits/"
+        }
+      ],
+      "key": "Ishwar Chandra Vidyasagar",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": false,
+        "looseMention": false,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 9,
+          "literalNegation": 1,
+          "credited": 9,
+          "creditedNegation": 1
+        }
+      }
+    },
+    {
+      "id": 9624,
+      "work": "Our Time (1974, US)",
+      "names": [
+        "Jane C. Stanton"
+      ],
+      "note": "AFI and TIME credit the screenplay to Jane C. Stanton, also known as Jane Stanton Hitchcock. Apple TV Canada lists director Peter Hyams as writer, contrary to both sources.",
+      "sources": [
+        {
+          "title": "AFI Catalog, Our Time",
+          "url": "https://catalog.afi.com/Film/67619-OUR-TIME"
+        },
+        {
+          "title": "TIME, Growing Pains (1974)",
+          "url": "https://time.com/archive/6845090/cinema-growing-pains/"
+        },
+        {
+          "title": "IMDb, Jane Stanton Hitchcock writing credits",
+          "url": "https://www.imdb.com/name/nm0386866/"
+        },
+        {
+          "title": "Apple TV Canada, Our Time credits",
+          "url": "https://tv.apple.com/ca/movie/our-time/umc.cmc.2t8akfioujfp0hkr2ood0z85r"
+        }
+      ],
+      "key": "Peter Hyams",
+      "role": "screenwriter",
+      "proposal": "Jane C. Stanton",
+      "listedProposal": true,
+      "listedKey": false,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 5,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 8,
+          "looseMention": 8,
+          "entire": 2,
+          "keyMention": 1,
+          "literalNegation": 0,
+          "credited": 1,
+          "creditedNegation": 0
+        }
+      }
+    },
+    {
+      "id": 9724,
+      "work": "Out of the Blue (1980, Canada)",
+      "names": [
+        "Leonard Yakir",
+        "Brenda Nielson"
+      ],
+      "note": "Cannes and AFI list Yakir and Nielson as screenwriters. Director Dennis Hopper rewrote the script without a writing credit.",
+      "sources": [
+        {
+          "title": "Festival de Cannes, Out of the Blue credits",
+          "url": "https://www.festival-cannes.com/f/out-of-the-blue/"
+        },
+        {
+          "title": "AFI FEST, Out of the Blue",
+          "url": "https://fest.afi.com/2020/world-cinema-2020/out-of-the-blue/"
+        },
+        {
+          "title": "Bright Lights Film Journal, interview with restoration producers John Alan Simon and Elizabeth Karr",
+          "url": "https://brightlightsfilm.com/my-my-hey-hey-out-of-the-blue-is-here-to-stay-john-alan-simon-and-elizabeth-karr-talk-about-the-restoration-of-dennis-hoppers-masterpiece/"
+        }
+      ],
+      "key": "Dennis Hopper",
+      "role": "screenwriter",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": true,
+        "looseMention": true,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 1,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 9,
+          "looseMention": 9,
+          "entire": 0,
+          "keyMention": 7,
+          "literalNegation": 6,
+          "credited": 7,
+          "creditedNegation": 6
+        }
+      }
+    },
+    {
+      "id": 10242,
+      "work": "Celebration (2012 track by The Game)",
+      "names": [
+        "J. Taylor",
+        "C. Brown",
+        "M. Stevenson",
+        "D. Carter",
+        "C. Thomaz",
+        "J. King"
+      ],
+      "note": "The combined composition and lyric credits list multiple contributors. The key's alias Cameron Thomaz is consistent with C. Thomaz. These combined credits cannot resolve a unique composer.",
+      "sources": [
+        {
+          "title": "Universal Music Group metadata",
+          "url": "https://www.youtube.com/watch?v=Zfuo41Qw00A"
+        },
+        {
+          "title": "Music VF songwriting metadata",
+          "url": "https://www.musicvf.com/song.php?id=142246"
+        }
+      ],
+      "key": "Tyga",
+      "role": "composer",
+      "proposal": null,
+      "listedProposal": false,
+      "listedKey": false,
+      "passage": {
+        "mentioned": false,
+        "looseMention": false,
+        "entire": false,
+        "keyMention": true,
+        "literalNegation": false
+      },
+      "arms": {
+        "baseline": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "0-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 0,
+          "literalNegation": 0,
+          "credited": 0,
+          "creditedNegation": 0
+        },
+        "G-P": {
+          "mentioned": 0,
+          "looseMention": 0,
+          "entire": 0,
+          "keyMention": 7,
+          "literalNegation": 3,
+          "credited": 7,
+          "creditedNegation": 3
+        }
+      }
+    }
+  ],
+  "screen": {
+    "0-P": {
+      "n": 4261,
+      "old": 3384,
+      "entireAlias": 1949,
+      "entireWrong": 0,
+      "mentionsKey": 3247,
+      "denialCredited": 6,
+      "denialWrong": 0
+    },
+    "G-P": {
+      "n": 4261,
+      "old": 3859,
+      "entireAlias": 1258,
+      "entireWrong": 0,
+      "mentionsKey": 3828,
+      "denialCredited": 513,
+      "denialWrong": 0
+    },
+    "G-X": {
+      "n": 4261,
+      "old": 2262,
+      "entireAlias": 206,
+      "entireWrong": 0,
+      "mentionsKey": 2261,
+      "denialCredited": 869,
+      "denialWrong": 0
+    },
+    "W-P": {
+      "n": 671,
+      "old": 592,
+      "entireAlias": 160,
+      "entireWrong": 11,
+      "mentionsKey": 541,
+      "denialCredited": 3,
+      "denialWrong": 161
+    },
+    "W-X": {
+      "n": 671,
+      "old": 332,
+      "entireAlias": 64,
+      "entireWrong": 7,
+      "mentionsKey": 297,
+      "denialCredited": 2,
+      "denialWrong": 157
+    },
+    "exactPair": {
+      "00": 1968,
+      "10": 1035,
+      "01": 344,
+      "11": 914
+    },
+    "oldPair": {
+      "11": 3158,
+      "00": 176,
+      "01": 701,
+      "10": 226
+    },
+    "unflaggedPair": {
+      "11": 2783,
+      "00": 320,
+      "01": 563,
+      "10": 595
+    }
+  },
+  "other": {
+    "0-P": {
+      "n": 2286,
+      "old": 1666,
+      "entireAlias": 691,
+      "entireWrong": 1,
+      "mentionsKey": 1377,
+      "denialCredited": 0,
+      "denialWrong": 0
+    },
+    "G-P": {
+      "n": 2286,
+      "old": 2032,
+      "entireAlias": 725,
+      "entireWrong": 0,
+      "mentionsKey": 1962,
+      "denialCredited": 119,
+      "denialWrong": 0
+    },
+    "G-X": {
+      "n": 2286,
+      "old": 1168,
+      "entireAlias": 221,
+      "entireWrong": 0,
+      "mentionsKey": 1149,
+      "denialCredited": 408,
+      "denialWrong": 0
+    },
+    "W-P": {
+      "n": 1782,
+      "old": 1579,
+      "entireAlias": 487,
+      "entireWrong": 14,
+      "mentionsKey": 1215,
+      "denialCredited": 7,
+      "denialWrong": 333
+    },
+    "W-X": {
+      "n": 1782,
+      "old": 858,
+      "entireAlias": 252,
+      "entireWrong": 34,
+      "mentionsKey": 637,
+      "denialCredited": 4,
+      "denialWrong": 486
+    },
+    "exactPair": {
+      "00": 1267,
+      "10": 294,
+      "11": 397,
+      "01": 328
+    },
+    "oldPair": {
+      "11": 1540,
+      "01": 492,
+      "00": 128,
+      "10": 126
+    },
+    "unflaggedPair": {
+      "11": 1445,
+      "01": 468,
+      "00": 152,
+      "10": 221
+    }
+  }
+}

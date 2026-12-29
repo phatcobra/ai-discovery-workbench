@@ -1,0 +1,4 @@
+{
+  "sha256": "432d4e72503d0738801b7e41e999553858fdafed634d21f33fec11f1354f05ec",
+  "cost": "Offline replay. Live inference costs depend on the provider."
+}

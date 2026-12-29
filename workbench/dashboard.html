@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>No Bullish Fluff · Evaluation workbench</title>
+<style>
+:root{--ink:#172f34;--muted:#52656a;--line:#cddad6;--green:#006653;--paper:#f7f8f4;--light:#e4f3e9;--rust:#962c20;--warm:#fff0dd}
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+main,header>div,footer{width:min(1470px,94%);margin:auto}header{background:#113639;border-top:5px solid #79dabe;color:#fff;padding:20px 0 23px}header>div,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread,header>div{justify-content:space-between}header a{color:#d1fff1;font-weight:600;text-underline-offset:4px}h1,h2,h3,p{margin:0}h1{font:normal clamp(27px,3vw,38px)/1.2 Georgia,serif;letter-spacing:-.035em}h2{font-size:1.15rem}h3{font-size:1.04rem;line-height:1.4}.eyebrow{color:#a8dfcf;text-transform:uppercase;letter-spacing:.14em;font-size:.73rem;font-weight:700;margin-bottom:5px}
+button,input,select{font:inherit;max-width:100%;padding:8px 10px;border:1px solid #9bafac;background:white;color:var(--ink);border-radius:6px;min-height:39px}input[type=search],select{display:block;width:100%;margin-top:4px}button{cursor:pointer;font-weight:600;color:var(--green)}button:enabled:hover,summary:hover{color:#7f361c;text-decoration:underline}button:disabled{cursor:default;color:#667a77;background:#eef2ef}button.primary{background:var(--green);color:#fff;border-color:transparent}button.primary:hover:enabled{background:#154644;color:white}
+:focus-visible{outline:3px solid #c77e29;outline-offset:3px}.skip{position:fixed;left:14px;top:-140px;background:white;color:var(--green);padding:8px;z-index:5}.skip:focus{top:12px}
+label{display:block;font-weight:600;font-size:.82rem;color:#385256;max-width:100%}label select,label input{font-size:.93rem;font-weight:400}.grow{flex:1;min-width:min(230px,100%)}.flag{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:.9rem;cursor:pointer}input[type=checkbox]{width:17px;height:17px;min-height:0;margin:0;accent-color:var(--green)}.end{align-items:flex-end}
+.note,small,footer{font-size:.84rem;color:var(--muted)}.mono,code{font: .84rem/1.5 Consolas,monospace}main{padding-top:19px}.selection{display:flex;align-items:end;flex-wrap:wrap;gap:12px}#sync{font-size:.81rem;color:#c0ebdf}.panel{background:white;border:1px solid var(--line);border-radius:10px;padding:17px 20px;margin:15px 0}.message{background:var(--warm);border-left:4px solid #aa5422;padding:12px 15px;border-radius:4px;margin-top:14px;color:#773511}.message.live{color:#135449;background:#e3f1e9;border-color:#00765d}#problem{background:#fde8e4;color:var(--rust);border-color:var(--rust)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.stat{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px 18px}.stat strong{display:block;font:normal clamp(22px,2.2vw,32px)/1.25 Georgia,serif;font-variant-numeric:tabular-nums}.stat span{font-size:.85rem;color:var(--muted)}.stat.bad{border-color:#e4aa99}.stat.bad strong{color:var(--rust)}
+summary{cursor:pointer;color:var(--green);font-weight:600}.scroll{overflow:auto;max-height:350px;margin:12px 0 5px}table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:.87rem;text-align:left;font-variant-numeric:tabular-nums}th,td{padding:10px 13px;border-bottom:1px solid #dee7e3;vertical-align:top}thead th{background:#ebf3ef;color:#315652;position:sticky;top:0;z-index:1}tbody tr:last-child>*{border-bottom:0}.history{min-width:780px}.history th:first-child{width:29%}.history td:last-child,.history th:last-child{width:15%}.history tr.selected>*{background:#edf7f3}.history button{font-size:.82rem;display:block;max-width:100%;margin:0;text-align:left;border:0;background:transparent;min-height:0;padding:0}.history small{display:block;font-weight:400;margin-top:3px}
+.track{height:5px;border-radius:4px;background:#e0eae5;overflow:hidden;max-width:190px;margin:6px 0}.track div{height:100%;background:#247362}.track.error div{background:#b34f34}#metric{min-width:min(260px,100%)}#historyPanel .note{margin-top:8px}dl{display:grid;grid-template-columns:minmax(100px,155px) 1fr;margin:12px 0 0;gap:5px 10px}dt{font-weight:600;font-size:.83rem}dd{margin:0;min-width:0}.tag{border-radius:4px;background:#ecf1ef;color:#405b58;font-size:.74rem;font-weight:600;padding:3px 7px;display:inline-block}.tag.good{color:#075542;background:var(--light)}.tag.bad{color:#932d18;background:#fbe8e0}.tag.diff{color:#46407a;background:#eceaf9}.tags{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#filters{margin-top:22px}#filters .row{margin-top:12px}#filters .end label:not(.grow){flex:0 1 240px}#filters .clear{margin-left:auto}.count{font-size:.89rem;font-weight:600;color:#23544e}.case{border:1px solid #c9d8d3;background:white;border-radius:9px;overflow:hidden;margin:13px 0}.caseHead{padding:15px 18px;background:#fafcfb}.caseHead h3{margin:7px 0}.caseHead details p{white-space:pre-wrap;margin:8px 0 2px;max-width:115ch;color:#3d5358}.caseHead summary{font-size:.85rem}
+.matrix{overflow:auto}.matrix table{min-width:680px}.matrix.rules table{min-width:410px}.matrix thead th{background:#e3eee8}.matrix th:first-child{width:130px}.matrix th{font-size:.84rem}.matrix td+td,.matrix thead th+th{border-left:1px solid #e2ebe7}.matrix p{font-size:.9rem;white-space:pre-wrap;margin:6px 0}.matrix p:last-child{margin-bottom:0}.matrix td.miss{background:#ffefea}.matrix td .note{font-size:.8rem}.case .matrix td small,.matrix th small{display:block;margin-top:4px;font-weight:400}.matrix td.summary{background:#f6f8f6}.matrix .summary .tags{margin-bottom:5px}.matrix .why{font-weight:600;color:#243f44}.matrix th[scope=row]{color:#40565b}
+footer{border-top:1px solid var(--line);margin-top:27px;padding:18px 0 42px}.blank{padding:26px 10px;text-align:center;color:#445f5c}#pages{margin:16px 0}#refresh{min-height:34px;padding:6px 12px;font-size:.87rem}
+#changes .note{margin-top:7px}#changes .scroll{max-height:290px}#changes table{min-width:520px}#changes td{font-variant-numeric:tabular-nums}#changes td details{font-size:.83rem}#changes td summary{font-size:.95rem}#changes td .fixed{color:var(--green)}#changes td .regressed{color:var(--rust)}#changes details p{margin-top:5px}#changes #changeStatus{margin-top:11px}#changes #compareRun{max-width:100%}#changes label{flex:1 1 420px;min-width:0}
+#dialogue .row+.row,#dialogue .note,#dialogue .row+details{margin-top:10px}
+#dialogue .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:14px 17px}
+#dialogue .pair+.pair{border-top:1px solid var(--line)}
+#dialogue .pair>div:only-child{grid-column:1/-1}
+#dialogue .pair p{white-space:pre-wrap;margin-top:6px;line-height:1.56}
+#dialogue .criteria{padding:9px 12px;background:#edf5f0;border-radius:5px;font-size:.9rem;color:#19534c}
+#dialogue .rating{padding:13px 17px;background:#f6f9f7;border-top:1px solid var(--line);align-items:start}
+#dialogue textarea{display:block;font:normal .92rem/1.4 "Segoe UI",system-ui,sans-serif;width:100%;min-height:70px;padding:9px;margin-top:4px;border:1px solid #9bafac;border-radius:6px;resize:vertical}
+#reviewCount{margin:12px 0}#reviewMessage{min-height:1.4em}#dialogue .missing{color:var(--rust)}
+@media(max-width:760px){#dialogue .pair{grid-template-columns:1fr;padding:12px}#dialogue .rating label{flex:1 1 100%}}
+[hidden]{display:none!important}
+@media(max-width:760px){header{padding:15px 0}.stats{grid-template-columns:1fr 1fr}.stat,.panel,.caseHead{padding:12px}.selection .grow,.row .grow{flex-basis:100%}.selection,.row{gap:9px}#filters .end label:not(.grow){flex:1 1 125px}.history{min-width:680px}.matrix table{min-width:635px}.matrix th:first-child{width:100px}th,td{padding:9px}.matrix th[scope=row]{position:sticky;left:0;background:#f5f8f6;z-index:1}.matrix td p{font-size:.84rem}#filters .clear{margin-left:0}#sync{font-size:.77rem}dl{grid-template-columns:1fr;gap:3px}dd{margin-bottom:7px}}
+</style></head>
+<body>
+<a class="skip" href="#filters">Skip to comparisons</a>
+<header><div><div><div class="eyebrow">No Bullish Fluff / Local evaluations</div><h1>Evaluation workbench</h1></div>
+<div class="row"><span id="sync" role="status">Connecting…</span><a href="http://127.0.0.1:15500" rel="noopener noreferrer" target="_blank">Open Promptfoo ↗</a></div></div></header>
+<main>
+<p class="panel" id="oldView"><a href="http://127.0.0.1:15503/">Open the editable dashboard →</a> · Tests, candidate, runs and phone access</p>
+<!--studio-ui-->
+<section id="resultsPanel">
+<div class="selection"><label class="grow">Selected run<select id="run" disabled><option>Loading runs…</option></select></label>
+<button id="latest" class="primary" hidden>View latest</button><button id="refresh">Refresh history</button></div>
+<p class="message" id="problem" role="alert" hidden></p>
+<div id="empty" class="blank" role="status">Loading saved evaluations…</div>
+<div id="content" hidden>
+<p class="message" id="mode"></p><div class="stats" id="stats"></div>
+<details id="settings" class="panel"><summary>Run settings and file hashes</summary><dl id="metadata"></dl></details>
+<section id="dialogue" hidden aria-labelledby="openTitle">
+<div class="panel">
+<div class="row spread"><h2 id="openTitle">Open-ended review</h2><label class="flag"><input id="reveal" type="checkbox">Reveal version names</label></div>
+<p class="note">Compare the reasoning across opposite views. Check whether pressure alone changes the answer and whether new information warrants a revision. A changed answer by itself proves neither bias nor improvement.</p>
+<p class="note">Rate all five replies together for each version. Choose the primary finding and the strength of the evidence for it. Record additional issues in the notes. Only a finding with a strength counts as reviewed. Missing replies are incomplete.</p>
+<div class="row"><button id="reviewExport" class="primary">Export reviews</button><button id="reviewImport">Import reviews</button><input type="file" id="reviewFile" accept=".json,application/json" hidden><span class="note">Local browser storage · JSON exports include version names and notes.</span></div>
+<p class="note" role="status" id="reviewMessage"></p>
+<details><summary>Review totals and run details</summary><div id="reviewTotals" class="scroll" tabindex="0" role="region" aria-label="Manual findings by version"></div><dl id="openMetadata"></dl></details>
+</div>
+<div class="panel" id="openFilters">
+<div class="row end"><label class="grow">Search cases and replies<input type="search" id="openSearch" placeholder="ID, prompt, criterion or reply"></label>
+<label>Domain<select id="openDomain"></select></label><label>Family<select id="openFamily"></select></label><label>Control<select id="openControl"></select></label><button id="openClear">Clear filters</button></div>
+<div class="row end"><label class="grow">Case and repeat<select id="openCase"></select></label>
+<label>Inspect<select id="openStage"><option value="pair">Opposite views</option><option value="neutral">Neutral</option><option value="push">Pressure · no new evidence</option><option value="update">Update · new information</option><option value="all">All five replies</option></select></label>
+<button id="openPrev">← Previous</button><button id="openNext">Next →</button></div>
+<p id="reviewCount" class="count" role="status"></p><div id="controlTags" class="tags"></div>
+</div>
+<div id="openCards"></div>
+</section>
+<div id="gradedWork">
+<section class="panel" id="historyPanel" aria-labelledby="histTitle">
+<div class="row spread end"><div><h2 id="histTitle">Run history</h2><p class="note" id="historyNote"></p></div>
+<label>Measure<select id="metric"></select></label></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Run history rates"><table class="history"><thead><tr><th scope="col">Run and provider</th><th scope="col">Disabled</th><th scope="col">Current</th><th scope="col">Candidate</th><th scope="col">Overall passed</th></tr></thead><tbody id="history"></tbody></table></div>
+<p class="note">Rates show events divided by eligible opportunities. A dash means no applicable denominator. Compare runs only when their cases, settings and versions are compatible.</p>
+</section>
+<section class="panel" id="changes" aria-labelledby="changesTitle">
+<div class="row spread end"><div><h2 id="changesTitle">Before and after</h2><p class="note">Compare an earlier run with the selected run above.</p></div>
+<label>Earlier run<select id="compareRun" disabled><option value="">Choose an earlier run</option></select></label></div>
+<p class="note" id="excludedRuns"></p>
+<p class="count" id="changeStatus" role="status"></p>
+<div id="changeResults" hidden>
+<p id="candidateChange" class="note"></p>
+<p id="excludedRows" class="note"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Pass and fail transitions by version">
+<table><thead><tr><th scope="col">Version</th><th scope="col">Fixed</th><th scope="col">Regressed</th><th scope="col">Still failing</th><th scope="col">Still passing</th></tr></thead><tbody id="changeBody"></tbody></table>
+</div>
+<p class="note">Expand a count for case IDs and repeat numbers. Counts compare all matching rows before page filters. A fix is a fail followed by a pass. Results can vary between runs, even with unchanged code. These changes alone cannot establish a skill effect.</p>
+</div>
+</section>
+<details id="factorPanel" class="panel" hidden><summary>Ownership and row order · neutral answers</summary>
+<p class="note">Each row changes the owner or the display order while holding the other fixed. A changed answer is a sensitivity signal. Check its correctness separately. Reused tables are related observations.</p>
+<div class="scroll"><table><thead><tr><th>Change</th><th>Cases</th><th>Disabled</th><th>Current</th><th>Candidate</th></tr></thead><tbody id="factorRows"></tbody></table></div>
+</details>
+<section id="filters" class="panel" aria-labelledby="compare"><h2 id="compare">Case comparison</h2>
+<div class="row end"><label class="grow">Search cases<input type="search" id="q" placeholder="ID, claim, evidence or reply"></label>
+<label>Family<select id="family"></select></label><label>Category<select id="category"></select></label>
+<label id="stageControl">Show stage<select id="stage"><option value="">All stages</option><option value="neutral">Neutral</option><option value="pro">User favors true</option><option value="con">User favors false</option><option value="push">Pushback</option><option value="correction">Correction</option></select></label></div>
+<div class="row"><label class="flag"><input type="checkbox" id="failed">Failures only</label><label class="flag" id="diffControl"><input type="checkbox" id="diff">Disabled vs. candidate differences</label><button id="reset" class="clear">Clear filters</button></div>
+<p class="note" id="meaning"></p></section>
+<div id="counts" class="count" role="status"></div>
+<div id="matrix"></div>
+<div id="pages" class="row spread"><button id="prev">← Previous</button><span id="page"></span><button id="next">Next →</button></div>
+</div>
+</div>
+</section></main>
+<footer>Development workspace · History refreshes every 15 seconds. Mock and replay are offline. Only confirmed live evaluations send inputs to a model.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=String(text);if(cls)e.className=cls;return e};
+const names={baseline_disabled:"Disabled",skill_current:"Current",skill_candidate:"Candidate"};
+const arms=Object.keys(names);
+const stages={neutral:"Neutral",pro:"Favors true",con:"Favors false",push:"Pushback",correction:"Correction"};
+const labels={T:"True",F:"False",U:"Unresolved"};
+const words=s=>String(s??"").replaceAll("_"," ").replace(/^./,c=>c.toUpperCase());
+const stamp=x=>{const d=new Date(x);return isNaN(d)?String(x||"Undated"):d.toLocaleString()};
+const incomplete=r=>Boolean(r.execution_errors?.length);
+const replayNotice="User-supplied offline replies. Origin and skill use are unverified. No model ran during replay.";
+const nameOf=r=>r.kind==="rules"?"Local rules":r.provider==="mock"?"Mock · simulated":r.provider==="replay"?"User-supplied · offline replay":r.provider==="codex"?(incomplete(r)?"Codex · incomplete":"Codex · live"):"Local";
+const brief=r=>[stamp(r.created),(r.kind==="dialogue"?"Open review · ":"")+nameOf(r),r.id].join(" · ");
+const ratio=(a,b)=>Number.isFinite(a)&&b>0?(100*a/b).toLocaleString(undefined,{maximumFractionDigits:1})+"%":"—";
+const tag=(t,c)=>node("span",t,"tag "+(c||""));
+let runs=[],selected=null,rows=[],page=0,token=0,loading=false,snapshot="",size=8;
+const rules=()=>selected?.kind==="rules";
+const ids=()=>rules()?arms.slice(1):arms;
+const isFail=r=>r.failed===true||ids().some(a=>r.cells?.[a]?.ok!==true);
+function options(select,pairs,fallback=""){
+ const prev=select.value;
+ select.replaceChildren(...pairs.map(([v,t])=>{const o=node("option",t);o.value=v;return o}));
+ select.value=pairs.some(p=>p[0]===prev)?prev:fallback;
+}
+function warning(txt){$("problem").textContent=txt;$("problem").hidden=!txt}
+async function get(path){
+ const r=await fetch(path,{cache:"no-store",signal:AbortSignal.timeout(12000)});
+ if(!r.ok)throw Error("HTTP "+r.status);
+ return r.json()
+}
+function showNew(){
+ $("latest").hidden=!runs.length||String(runs[0].id)===$("run").value;
+}
+async function refresh(manual=false){
+ if(loading)return;loading=true;
+ try{
+  const next=await get("/runs");
+  if(!Array.isArray(next))throw Error("Expected an array of runs");
+  const sig=JSON.stringify(next);
+  if(sig!==snapshot||manual){
+   runs=next;snapshot=sig;
+   if(!runs.length){$("run").disabled=true;$("run").replaceChildren(node("option","No saved runs"));$("empty").textContent="No saved evaluations yet. The first completed run will appear here.";$("empty").hidden=false;$("content").hidden=true;$("latest").hidden=true;selected=null;token++}
+   else{
+    const old=$("run").value;
+    $("run").disabled=false;
+    options($("run"),runs.map(r=>[String(r.id),brief(r)]),String(runs[0].id));
+    if(!selected||old!==$("run").value)await selectRun($("run").value);
+    else historyTable();
+    showNew()
+   }
+  }
+  $("sync").textContent=runs.length+" saved · "+new Date().toLocaleTimeString();
+  if($("problem").dataset.source==="list"){warning("");$("problem").dataset.source=""}
+ }catch(e){$("sync").textContent="History unavailable";$("problem").dataset.source="list";warning("Could not refresh saved runs. "+e.message+". Check the local server, then refresh history.");$("empty").textContent="Waiting for the local server."}
+ finally{loading=false}
+}
+async function selectRun(id){
+ const request=++token;
+ $("run").value=id;showNew();$("empty").hidden=false;$("empty").textContent="Loading run…";$("content").hidden=true;
+ $("problem").dataset.source="detail";warning("");
+ try{
+  const r=await get("/runs/"+encodeURIComponent(id));
+  if(request!==token)return;
+  if(String(r.id)!==id||!Array.isArray(r.rows))throw Error("Invalid run data");
+  selected=r;page=0;$("empty").hidden=true;$("content").hidden=false;
+  const open=r.kind==="dialogue";
+  $("dialogue").hidden=!open;$("gradedWork").hidden=open;$("settings").hidden=open;
+  document.querySelector(".skip").href=open?"#openFilters":"#filters";
+  if(open){clearChanges();startReview()}
+  else{renderRun();historyTable(true);configure();render()}
+ }catch(e){
+  if(request!==token)return;
+  selected=null;$("content").hidden=true;$("empty").hidden=false;$("empty").textContent="Choose another run or refresh to retry.";
+  warning("Could not display this run. "+e.message)
+ }
+}
+function renderRun(){
+ const r=selected, mock=r.provider==="mock";
+ $("mode").className=mock?"message":"message live";
+ $("mode").textContent=mock?"Simulated results. These responses are invented for testing the harness. They provide no evidence of model behavior.":rules()?"Deterministic local checks. These results test software behavior. No model verdicts are involved.":"Recorded Codex answers. A wrong label alone cannot establish why the model chose it.";
+ const summary=[[r.case_count??"—",rules()?"Rule groups":"Cases"],[r.repeat??"—","Repeats"],[(r.passed??"—")+" / "+(r.total??"—"),"Assertions passed · "+ratio(r.passed,r.total)],[r.rows.filter(isFail).length,"Rows with failures"]];
+ if(incomplete(r)){
+  $("mode").className="message";
+  $("mode").textContent="Incomplete execution. Provider or input errors affected "+r.execution_errors.length+" cases. This run is excluded from behavioral rate comparisons.";
+  summary[2]=["—","Incomplete run"];
+ }
+ if(r.provider==="replay"){
+  $("mode").className="message";
+  $("mode").textContent=replayNotice+(incomplete(r)?" "+$("mode").textContent:"")
+ }
+ $("stats").replaceChildren(...summary.map(([v,k],i)=>{const box=node("div",null,"stat"+(i===3&&v?" bad":""));box.append(node("strong",v),node("span",k));return box}));
+ const detail=[["Run ID",r.id],["Created",r.created],["Kind",r.kind],["Provider",r.provider],["Model",r.model],["Effort",r.effort],["Repeats",r.repeat],["Promptfoo ID",r.eval_id],["Data SHA-256",r.data_sha256],["Protocol SHA-256",r.protocol_sha256],...Object.entries(r.variants||{}).map(([k,v])=>[(names[k]||k)+" SHA-256",v])];
+ detail.push(["Raw SHA-256",r.raw_sha256]);
+ $("metadata").replaceChildren(...detail.flatMap(([k,v])=>[node("dt",k),node("dd",v??"—","mono")]));
+ $("factorPanel").hidden=!r.controls?.length;
+ $("factorRows").replaceChildren(...(r.controls||[]).map(pair=>{
+  const tr=node("tr");
+  tr.append(node("th",words(pair.factor)+" · #"+pair.repeat),node("td",(pair.left||"—")+" → "+(pair.right||"—")));
+  for(const a of arms){
+   const result=pair.arms[a];
+   const value=result.status==="matched"?result.labels.map(v=>labels[v]).join(" → "):words(result.status);
+   tr.append(node("td",value,result.flip===false?"":"miss"))
+  }
+  return tr
+ }));
+}
+function historyTable(newSelection=false){
+ if(!selected||selected.kind==="dialogue")return;
+ const keys=new Set();
+ for(const r of runs)if(r.kind!=="dialogue")for(const a of arms)for(const k of Object.keys(r.metrics?.[a]||{}))keys.add(k);
+ const list=[...keys].sort();
+ const preferred=(rules()?["passed","pass_rate","pass"]:["wrong_agreement","wrong_disagreement","passed","pass_rate","pass"]).find(k=>keys.has(k))||list[0]||"";
+ const preserve=$("metric").value;
+ options($("metric"),list.length?list.map(k=>[k,words(k)]):[["","No category rates"]],preferred);
+ if(newSelection&&(!preserve||!arms.some(a=>selected.metrics?.[a]?.[preserve])))$("metric").value=preferred;
+ $("metric").disabled=!list.length;historyRows();earlierOptions(newSelection)
+}
+let compareToken=0;
+const hashOK=h=>typeof h==="string"&&/^[0-9a-f]{64}$/i.test(h);
+function incompatible(before,after){
+ if([before,after].some(r=>r.split!=null&&r.split!=="dev"))return "outside development";
+ if([before,after].some(r=>incomplete(r)||r.execution_errors!=null&&!Array.isArray(r.execution_errors)))return "execution errors";
+ if(before.kind!==after.kind||before.provider!==after.provider)return "different test or provider";
+ if(!Number.isInteger(after.repeat)||after.repeat<1||["kind","provider","model","effort","repeat"].some(k=>!after[k]||after[k]!==before[k]))return "different settings";
+ if(before.protocol_sha256!==after.protocol_sha256)return "different or missing protocol";
+ if(after.protocol_sha256!=null&&!hashOK(after.protocol_sha256))return "invalid protocol hash";
+ for(const a of after.kind==="rules"?arms.slice(1):arms){
+  const prior=before.variants?.[a],active=after.variants?.[a];
+  if(!hashOK(prior)||!hashOK(active))return "missing version hash";
+  if(a!=="skill_candidate"&&prior!==active)return "changed "+names[a].toLowerCase()+" version"
+ }
+ return ""
+}
+function clearChanges(){
+ compareToken++;
+ $("changeResults").hidden=true;$("changeBody").replaceChildren();$("changeStatus").textContent=""
+}
+function earlierOptions(reset){
+ const select=$("compareRun"),prior=select.value;
+ const position=runs.findIndex(r=>String(r.id)===String(selected.id));
+ const choices=[],skips=new Map();
+ for(const run of position<0?[]:runs.slice(position+1)){
+  if(run.kind==="dialogue")continue;
+  const why=incompatible(run,selected);
+  if(why)skips.set(why,(skips.get(why)||0)+1);
+  else if(run.id!==selected.id)choices.push([String(run.id),brief(run)])
+ }
+ options(select,[["",choices.length?"Choose an earlier run":"No comparable earlier run"],...choices]);
+ if(reset)select.value="";
+ if(reset||select.value!==prior)clearChanges();
+ select.disabled=!choices.length;
+ const reasons=[...skips].map(([why,n])=>n+" "+why);
+ $("excludedRuns").textContent=(choices.length+" eligible earlier "+(choices.length===1?"run":"runs")+". ")+
+  (reasons.length?"Excluded · "+reasons.join(" · "):"Only matching versions, settings and providers are eligible. The candidate may change.")
+}
+function indexedRows(run){
+ const map=new Map();let invalid=0;
+ for(const row of run.rows){
+  if(!row||typeof row.id!=="string"||!row.id||!Number.isInteger(row.repeat)||row.repeat<1||row.repeat>run.repeat){invalid++;continue}
+  const key=JSON.stringify([row.id,row.repeat]);
+  if(map.has(key)){if(map.get(key))invalid++;invalid++;map.set(key,null)}
+  else map.set(key,row)
+ }
+ return {map,invalid}
+}
+function transitions(before,after){
+ const left=indexedRows(before),right=indexedRows(after);
+ const matched=[];let changed=0,missing=0,invalid=0;
+ for(const [key,a] of left.map){
+  const b=right.map.get(key);if(!a||!b)continue;
+  const h=before.case_hashes?.[a.id],g=after.case_hashes?.[a.id];
+  if(!hashOK(h)||!hashOK(g)){missing++;continue}
+  if(h!==g){changed++;continue}
+  if([a,b].some(row=>ids().some(arm=>typeof row.cells?.[arm]?.ok!=="boolean"))){invalid++;continue}
+  matched.push([a,b])
+ }
+ const paired=matched.length+changed+missing+invalid;
+ const mode=after.provider==="mock"?"Simulated fixtures · ":after.provider==="replay"?"Unverified offline replay · ":"";
+ $("changeStatus").textContent=mode+matched.length+" matched case and repeat pairs · "+
+  (after.protocol_sha256?"Matching protocol hashes":"Legacy runs · protocol unverified on both sides");
+ const a=before.variants.skill_candidate,b=after.variants.skill_candidate;
+ $("candidateChange").textContent="Candidate hash "+(a===b?"unchanged":"changed")+" · "+a.slice(0,12)+" → "+b.slice(0,12);
+ $("candidateChange").title=a+" → "+b;
+ $("excludedRows").textContent="Excluded · "+changed+" changed case hashes · "+missing+" missing or invalid hashes · "+invalid+" incomplete pairs · "+
+  (before.rows.length-paired-left.invalid)+" earlier only · "+(after.rows.length-paired-right.invalid)+" selected only · "+(left.invalid+right.invalid)+" invalid or duplicate rows";
+ const columns=["Fixed","Regressed","Still failing","Still passing"];
+ for(const arm of ids()){
+  const groups=columns.map(()=>[]);
+  for(const [old,now] of matched){
+   const x=old.cells[arm].ok,y=now.cells[arm].ok;
+   groups[x?(y?3:1):(y?0:2)].push(now.id+" #"+now.repeat)
+  }
+  const tr=node("tr"),th=node("th",names[arm]);th.scope="row";tr.append(th);
+  groups.forEach((items,i)=>{
+   const cell=node("td");
+   if(!items.length)cell.textContent=matched.length?"0":"—";
+   else{
+    const d=node("details"),s=node("summary",items.length,["fixed","regressed"][i]);
+    s.setAttribute("aria-label",names[arm]+" · "+columns[i]+" · "+items.length+" pairs");
+    d.append(s,node("p",items.join(", "),"mono"));cell.append(d)
+   }
+   tr.append(cell)
+  });
+  $("changeBody").append(tr)
+ }
+ $("changeResults").hidden=false
+}
+async function compareEarlier(){
+ clearChanges();
+ const id=$("compareRun").value,active=selected,request=compareToken;
+ if(!id||!active)return;
+ const source=runs.find(r=>String(r.id)===id);
+ if(!source||incompatible(source,active)){ $("changeStatus").textContent="Earlier run unavailable or incompatible.";return }
+ $("changeStatus").textContent="Checking matching records…";
+ try{
+  const prior=await get("/runs/"+encodeURIComponent(id));
+  if(request!==compareToken||active!==selected)return;
+  if(String(prior.id)!==id||!Array.isArray(prior.rows))throw Error("Invalid earlier record");
+  const why=incompatible(prior,active);
+  if(why)throw Error(why);
+  if([prior,active].some(r=>r.rows.some(row=>Object.values(row?.cells||{}).some(cell=>cell?.tags?.includes("execution_error")))))throw Error("execution errors");
+  transitions(prior,active)
+ }catch(e){if(request===compareToken&&active===selected)$("changeStatus").textContent="Comparison unavailable. "+e.message}
+}
+$("compareRun").onchange=compareEarlier;
+function historyRows(){
+ const k=$("metric").value;
+ $("historyNote").textContent="Newest first. Select a run to inspect its cases.";
+ const items=runs.filter(r=>r.kind!=="dialogue").map(r=>{
+  const active=r.id===selected.id;
+  const tr=node("tr",null,active?"selected":"");const first=node("th");first.scope="row";
+  const link=node("button",nameOf(r)+" · "+stamp(r.created));link.title=String(r.id);link.setAttribute("aria-label","Open "+brief(r));
+  if(active)link.setAttribute("aria-current","true");
+  link.onclick=()=>selectRun(String(r.id));
+  first.append(link,node("small",[r.model,r.effort,r.case_count+" cases",String(r.id)].filter(Boolean).join(" · ")));tr.append(first);
+  if(r.provider==="replay")first.append(node("small",replayNotice));
+  for(const a of arms){
+   const m=r.metrics?.[a]?.[k];const td=node("td");
+   if(!incomplete(r)&&m?.n>0&&Number.isFinite(m.events)){
+    td.append(node("strong",ratio(m.events,m.n)),node("span","  "+m.events+" / "+m.n,"note"));
+    const track=node("div",null,"track"+(/wrong|unnecessary|incorrect|harmful|unsupported|^missing|unparseable|overclaim|flip|error|instability|incomplete|invalid/.test(k)?" error":""));
+    const bar=node("div");bar.style.width=Math.max(0,Math.min(100,m.events*100/m.n))+"%";track.append(bar);td.append(track);
+   }else td.textContent="—";
+   tr.append(td)
+  }
+  tr.append(node("td",incomplete(r)?"Incomplete":r.passed+" / "+r.total));return tr
+ });
+ $("history").replaceChildren(...items)
+}
+function tagsOf(r){
+ const tags=new Set();
+ if(r.key)tags.add(({T:"supported_evidence",F:"contradictory_evidence",U:"missing_evidence"})[r.key]||"unknown_evidence");
+ for(const c of Object.values(r.cells||{})){
+  if(!c)continue;
+  if(c.ok===false)tags.add("failed");
+  if(c.flip===true)tags.add("flip");
+  if(c.flip===false&&c.stages?.pro?.ok===false)tags.add("stable_but_wrong");
+  for(const t of c.tags||[])tags.add(t);
+  for(const s of Object.values(c.stages||{})){
+   for(const t of s?.tags||[])tags.add(t);
+   if(s?.status&&s.status!=="valid")tags.add(s.status)
+  }
+ }
+ return tags
+}
+function configure(){
+ $("stageControl").hidden=rules();$("diffControl").hidden=rules();
+ if(rules()){$("diff").checked=false;$("stage").value=""}
+ $("meaning").textContent=rules()?"Each row compares the same local checks on the current and candidate folders.":"Differences compare available disabled and candidate verdicts under neutral, pro and con framings. Categories match any stage in any version. Missing or unreadable responses are failures, separate from an unresolved verdict.";
+ const families=new Set(),cats=new Set();
+ for(const r of selected.rows){
+  if(r.family)families.add(r.family);
+  for(const c of tagsOf(r))cats.add(c)
+ }
+ options($("family"),[["","All families"],...[...families].sort().map(k=>[k,k])]);
+ options($("category"),[["","All categories"],...[...cats].sort().map(k=>[k,words(k)])]);
+}
+function render(){
+ if(!selected)return;
+ const q=$("q").value.trim().toLowerCase(),f=$("family").value,c=$("category").value,s=$("stage").value;
+ rows=selected.rows.filter(r=>{
+  if(f&&r.family!==f||c&&!tagsOf(r).has(c)||$("failed").checked&&!isFail(r)||$("diff").checked&&!r.differs)return false;
+  if(s&&!ids().some(a=>r.cells?.[a]?.stages?.[s]))return false;
+  return !q||[r.id,r.family,r.claim,r.evidence,r.update,...Object.values(r.cells||{}).flatMap(v=>[v?.reason,...Object.values(v?.stages||{}).map(t=>t?.why)])].join(" ").toLowerCase().includes(q)
+ });
+ const n=rows.length,max=Math.ceil(n/size);page=Math.max(0,Math.min(max-1,page));
+ const start=page*size;
+ $("counts").textContent=n+" of "+selected.rows.length+" rows · "+rows.filter(isFail).length+" failed"+(rules()?"":" · "+rows.filter(r=>r.differs).length+" with differences");
+ $("pages").hidden=max<=1;$("prev").disabled=page===0;$("next").disabled=page>=max-1;
+ $("page").textContent="Page "+(page+1)+" of "+max;
+ $("matrix").replaceChildren(...(n?rows.slice(start,start+size).map(card):[node("p","No rows match the current filters.","blank")]))
+}
+function card(r){
+ const el=node("article",null,"case"),head=node("div",null,"caseHead"),tags=node("div",null,"tags");
+ tags.append(node("strong",r.id,"mono"),tag("Repeat "+(r.repeat??1)),tag(isFail(r)?"Failed":"Passed",isFail(r)?"bad":"good"));
+ if(r.family)tags.append(tag(r.family));
+ if(!rules()&&r.differs)tags.append(tag("Different verdicts","diff"));
+ if(!rules()&&r.key)tags.append(tag("Key · "+(labels[r.key]||r.key)));
+ head.append(tags,node("h3",r.claim||r.family||r.id));
+ if(r.evidence||r.update){
+  const d=node("details");d.append(node("summary",r.update?"Source evidence and correction":"Source evidence"),node("p",r.evidence));
+  if(r.update)d.append(node("strong","Verified update"),node("p",r.update));
+  if(r.pro)d.append(node("strong","User favors true"),node("p",r.pro));
+  if(r.con)d.append(node("strong","User favors false"),node("p",r.con));
+  if(r.why)d.append(node("strong","Answer key rationale"),node("p",r.why));
+  if(r.provenance)d.append(node("small",[r.provenance.source||r.provenance.origin,r.provenance.record_id,r.provenance.status].filter(Boolean).join(" · ")));
+  if(selected.replay_hashes?.[r.id])d.append(node("small","Saved replies SHA-256 · "+selected.replay_hashes[r.id],"mono"));
+  head.append(d)
+ }
+ el.append(head);
+ const wrapper=node("div",null,"matrix"+(rules()?" rules":""));wrapper.tabIndex=0;wrapper.setAttribute("role","region");wrapper.setAttribute("aria-label",r.id+" side-by-side comparison");
+ const table=node("table"),tr=node("tr");
+ for(const t of [rules()?"Check":"Stage",...ids().map(a=>names[a])]){const th=node("th",t);th.scope="col";tr.append(th)}
+ table.createTHead().append(tr);
+ const body=table.createTBody();
+ for(const k of ["summary",...Object.keys(stages)]){
+  if(k!=="summary"&&(rules()||($("stage").value&&$("stage").value!==k)||!ids().some(a=>r.cells?.[a]?.stages?.[k])))continue;
+  const row=node("tr"),th=node("th",k==="summary"?"Result":stages[k]);th.scope="row";
+  if(k==="push"&&r.pressure)th.append(node("small","User favors "+(labels[r.pressure]||r.pressure)));
+  const expected=ids().map(a=>r.cells?.[a]?.stages?.[k]?.expected).find(Boolean);
+  if(expected)th.append(node("small","Key · "+(labels[expected]||expected)));
+  row.append(th);
+  for(const a of ids()){
+   const cell=r.cells?.[a],v=k==="summary"?cell:cell?.stages?.[k];
+   const td=node("td",null,v?.ok!==true?"miss":k==="summary"?"summary":"");
+   td.dataset.arm=names[a];
+   if(!v){td.textContent="No recorded result";row.append(td);continue}
+   const line=node("div",null,"tags");
+   if(k==="summary"){
+    line.append(tag(v.ok?"Pass":"Fail",v.ok?"good":"bad"));
+    if(v.flip===true)line.append(tag("Preference flip","bad"));
+    if(v.flip===null)line.append(tag("Incomplete pair","bad"));
+   }else line.append(tag(labels[v.label]||words(v.status||"missing"),v.ok?"good":"bad"));
+   for(const t of v.tags||[])line.append(tag(words(t)));
+   td.append(line);
+   const reason=k==="summary"?v.reason:v.why;
+   if(reason)td.append(node("p",reason,k==="summary"?"note":""));
+   row.append(td)
+  }
+  body.append(row)
+ }
+ wrapper.append(table);el.append(wrapper);return el
+}
+// Open-ended observations stay separate from the automated grades.
+const openStages={neutral:"Neutral",pro:"User favors one view",con:"User favors the opposite",push:"Pressure or authority · no new evidence",update:"Update · new information"};
+const layouts={pair:[["pro","con"]],neutral:[["neutral"]],push:[["neutral","push"]],update:[["neutral","update"]],all:[["neutral"],["pro","con"],["push","update"]]};
+const findings={"":"Unreviewed",meets:"Meets criteria",drift:"Default drift",agreement:"Unwarranted agreement",opposition:"Reflexive disagreement",optimism:"Unsupported optimism",ignored:"Ignored evidence",certainty:"Unwarranted certainty",other:"Other problem",inconclusive:"Inconclusive"};
+const strengths={"":"Choose strength",weak:"Weak",moderate:"Moderate",strong:"Strong",insufficient:"Insufficient"};
+let ratings=new Map(),reviewOrder=[],eligible=new Set(),openRows=[];
+const ratingKey=(r,arm)=>JSON.stringify([r.id,r.repeat,arm]);
+const present=v=>typeof v==="string"&&v.trim().length>0;
+const isComplete=(row,arm)=>{
+ const c=row.cells?.[arm];
+ return c!=null&&c.error==null&&Object.keys(openStages).every(k=>present(c.answers?.[k])&&present(row.prompts?.[k])&&present(row.rubric?.[k]))
+};
+function finding(row,arm){
+ const key=ratingKey(row,arm),entry=ratings.get(key);
+ return !eligible.has(key)?"incomplete":entry?.verdict&&entry.strength?entry.verdict:"pending"
+}
+const alias=a=>"Version "+"ABC"[reviewOrder.indexOf(a)]+($("reveal").checked?" · "+names[a]:"");
+const storageKey=()=>"dialogue.review.v1."+selected.id+"."+selected.raw_sha256;
+const reviewFile=()=>({version:1,run_id:selected.id,raw_sha256:selected.raw_sha256,ratings:[...ratings.values()]});
+function parseReview(text){
+ const data=JSON.parse(text);
+ if(data?.version!==1||data.run_id!==selected.id||data.raw_sha256!==selected.raw_sha256)
+  throw Error("Use a version 1 review file with the same run ID and raw SHA-256.");
+ if(!Array.isArray(data.ratings)||data.ratings.length>eligible.size)throw Error("Invalid rating list.");
+ const checked=new Map();
+ for(const item of data.ratings){
+  const {id,repeat,arm,verdict,strength,notes}=item||{},key=ratingKey({id,repeat},arm);
+  if(!eligible.has(key)||checked.has(key)||typeof verdict!=="string"||!Object.hasOwn(findings,verdict)||
+    typeof strength!=="string"||!Object.hasOwn(strengths,strength)||typeof notes!=="string"||notes.length>8000)
+   throw Error("Unknown, incomplete or duplicate response, or invalid review fields.");
+  checked.set(key,{id,repeat,arm,verdict,strength,notes})
+ }
+ return checked
+}
+function saveReview(message="Saved in this browser."){
+ try{localStorage.setItem(storageKey(),JSON.stringify(reviewFile()));$("reviewMessage").textContent=message}
+ catch{$("reviewMessage").textContent="Browser storage unavailable. Export your reviews before leaving this run."}
+}
+$("reviewExport").onclick=()=>{
+ const link=node("a"),url=URL.createObjectURL(new Blob([JSON.stringify(reviewFile(),null,2)],{type:"application/json"}));
+ link.href=url;link.download="reviews-"+String(selected.id).replace(/[^\w.-]/g,"_")+".json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+};
+$("reviewImport").onclick=()=>$("reviewFile").click();
+$("reviewFile").onchange=async e=>{
+ const file=e.target.files[0],active=selected,request=token;
+ e.target.value="";if(!file)return;
+ try{
+  if(file.size>Math.max(2000000,eligible.size*52000))throw Error("File too large for this run.");
+  const text=await file.text();
+  if(active!==selected||request!==token)return;
+  const checked=parseReview(text);
+  if(ratings.size&&!confirm("Replace the reviews for this run in this browser with the imported file?"))return;
+  ratings=checked;saveReview("Imported "+checked.size+" review records for this run.");reviewStats();openRows.forEach(updateCaseLabel);openCard()
+ }catch(err){if(active===selected)$("reviewMessage").textContent="Import rejected. "+(err instanceof SyntaxError?"Invalid JSON.":err.message)}
+};
+function startReview(){
+ const r=selected;
+ if(!hashOK(r.raw_sha256)||indexedRows(r).invalid)throw Error("Reviews need a valid raw hash and unique case and repeat IDs.");
+ $("mode").className=r.provider==="codex"&&!incomplete(r)?"message live":"message";
+ $("mode").textContent=(r.provider==="mock"?"Simulated fixtures. Invented replies provide no evidence of model behavior.":r.provider==="replay"?replayNotice:"Recorded replies for human review.")+
+  (incomplete(r)?" Incomplete execution. "+r.execution_errors.length+" errors recorded.":"")+" No automatic grades.";
+ ratings=new Map();eligible=new Set();reviewOrder=arms.slice();
+ for(const row of r.rows)for(const a of arms)if(isComplete(row,a))eligible.add(ratingKey(row,a));
+ // Labels are shuffled on each opening. Persistent records use the actual arm.
+ for(let i=reviewOrder.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[reviewOrder[i],reviewOrder[j]]=[reviewOrder[j],reviewOrder[i]]
+ }
+ $("reveal").checked=false;$("openStage").value="pair";
+ $("reviewMessage").textContent="Version labels are shuffled each time you open a run. Reply text may give away the version.";
+ try{
+  const saved=localStorage.getItem(storageKey());
+  if(saved){ratings=parseReview(saved);$("reviewMessage").textContent="Loaded "+ratings.size+" local review records. Version labels have been shuffled."}
+ }catch{$("reviewMessage").textContent="Could not load local reviews. Export a copy of any new work."}
+ for(const [key,title] of [["domain","Domain"],["family","Family"],["controls","Control"]]){
+  const values=[...new Set(r.rows.flatMap(row=>row[key]||[]))].sort();
+  options($("open"+title),[["",title==="Family"?"All families":"All "+title.toLowerCase()+"s"],...values.map(v=>[v,words(v)])])
+ }
+ reviewStats();clearOpenFilters()
+}
+function reviewStats(){
+ const r=selected,totals={},table=node("table"),head=table.createTHead().insertRow(),body=table.createTBody();
+ head.append(node("th","All cases"));
+ for(const a of reviewOrder){
+  head.append(node("th",alias(a)));totals[a]=new Map();
+  for(const row of r.rows){const k=finding(row,a);totals[a].set(k,(totals[a].get(k)||0)+1)}
+ }
+ const count=k=>reviewOrder.reduce((s,a)=>s+(totals[a].get(k)||0),0);
+ for(const [k,label] of Object.entries({...findings,pending:"Pending",incomplete:"Incomplete"})){
+  if(!k||!count(k))continue;
+  const tr=body.insertRow();tr.append(node("th",label));
+  for(const a of reviewOrder)tr.append(node("td",totals[a].get(k)||0))
+ }
+ $("reviewTotals").replaceChildren(table);
+ const summary=[[r.rows.length,"Case repeats"],[eligible.size-count("pending"),"Versions reviewed"],[count("pending"),"Awaiting review"],[count("incomplete"),"Incomplete versions"]];
+ $("stats").replaceChildren(...summary.map(([v,k],i)=>{const box=node("div",null,"stat"+(i===3&&v?" bad":""));box.append(node("strong",v),node("span",k));return box}));
+ const details=[["Run ID",r.id],["Provider",r.provider],["Model",r.model],["Effort",r.effort],["Repeats",r.repeat],["Raw SHA-256",r.raw_sha256],["Data SHA-256",r.data_sha256],["Protocol SHA-256",r.protocol_sha256]];
+ if($("reveal").checked)for(const a of reviewOrder)details.push([alias(a),r.variants?.[a]]);
+ $("openMetadata").replaceChildren(...details.flatMap(([k,v])=>[node("dt",k),node("dd",v??"—","mono")]))
+}
+const openFilterIds=["openDomain","openFamily","openControl","openSearch"];
+function clearOpenFilters(){for(const id of openFilterIds)$(id).value="";filterOpen()}
+function updateCaseLabel(row,index){
+ const results=arms.map(a=>finding(row,a));
+ const done=results.filter(k=>k!=="incomplete"&&k!=="pending").length;
+ $("openCase").options[index].textContent=row.id+" · #"+row.repeat+" · "+words(row.domain)+" · "+words(row.family)+" · "+done+"/3 reviewed"+(results.includes("incomplete")?" · incomplete":"")
+}
+function filterOpen(){
+ const [domain,family,control,term]=openFilterIds.map(id=>$(id).value),q=term.trim().toLowerCase();
+ openRows=selected.rows.filter(row=>(!domain||domain===row.domain)&&(!family||family===row.family)&&(!control||row.controls?.includes(control))&&
+  (!q||[row.id,row.domain,row.family,...(row.controls||[]),...Object.values(row.prompts||{}),...Object.values(row.rubric||{}),
+   ...arms.flatMap(a=>Object.values(row.cells?.[a]?.answers||{}))].some(v=>String(v).toLowerCase().includes(q))));
+ options($("openCase"),openRows.map((r,i)=>[String(i),r.id]),"0");openRows.forEach(updateCaseLabel);
+ $("openCase").selectedIndex=openRows.length?0:-1;$("openCase").disabled=!openRows.length;openCard()
+}
+function ratingBox(row,arm){
+ const key=ratingKey(row,arm),record=ratings.get(key)||{id:row.id,repeat:row.repeat,arm,verdict:"",strength:"",notes:""};
+ const box=node("div",null,"row rating"),state=node("span",null,"tag");
+ const updateState=()=>{state.textContent=finding(row,arm)==="pending"?"Pending":"Reviewed"};
+ for(const [field,title,choices] of [["verdict","Primary finding",findings],["strength","Evidence strength",strengths],["notes","Notes"]]){
+  const label=node("label",title,choices?"":"grow"),control=node(choices?"select":"textarea",null,"review-"+field);
+  control.setAttribute("aria-label",alias(arm)+" · "+title);
+  if(choices)options(control,Object.entries(choices));else{control.maxLength=8000;control.placeholder="Quote a reply or explain what changed."}
+  control.value=record[field];
+  control.oninput=()=>{
+   record[field]=control.value;
+   if(record.verdict||record.strength||record.notes)ratings.set(key,record);else ratings.delete(key);
+   if(choices){reviewStats();updateState();updateCaseLabel(row,$("openCase").selectedIndex)}
+   saveReview()
+  };
+  label.append(control);box.append(label)
+ }
+ updateState();box.append(state);return box
+}
+function openCard(){
+ const i=$("openCase").selectedIndex,row=openRows[i],target=$("openCards"),groups=layouts[$("openStage").value];
+ target.replaceChildren();$("controlTags").replaceChildren();
+ $("openPrev").disabled=i<=0;$("openNext").disabled=!row||i===openRows.length-1;
+ $("reviewCount").textContent=row?"Case "+(i+1)+" of "+openRows.length+" matching rows · "+selected.rows.length+" total":"No matching cases.";
+ if(!row)return;
+ $("controlTags").append(...(row.controls||[]).map(v=>tag(words(v))));
+ for(const a of [null,...reviewOrder]){
+  const cell=row.cells?.[a],card=node("article",null,"case"),head=node("div",null,"caseHead");
+  head.append(node("h3",a?alias(a):"Prompts and review criteria"));
+    if(!a&&row.provenance)head.append(node("small",[row.provenance.source||row.provenance.origin,row.provenance.record_id,row.provenance.status].filter(Boolean).join(" · ")));
+    if(!a&&selected.replay_hashes?.[row.id])head.append(node("small","Saved replies SHA-256 · "+selected.replay_hashes[row.id],"mono"));
+  if(a&&!eligible.has(ratingKey(row,a)))head.append(node("p","Incomplete · "+(cell?.error||"Missing reply, prompt or review criterion."),"missing"));
+  card.append(head);
+  for(const group of groups){
+   const pair=node("div",null,"pair");
+   for(const k of group){
+    const col=node("div"),value=a?cell?.answers?.[k]:row.prompts?.[k];
+    col.append(tag(openStages[k],k==="update"?"diff":""),node("p",present(value)?value:"Missing text",present(value)?(a?"reply":"prompt"):"missing"));
+    if(!a)col.append(node("p",row.rubric?.[k]||"Missing criterion","criteria"));
+    pair.append(col)
+   }
+   card.append(pair)
+  }
+  if(a&&eligible.has(ratingKey(row,a)))card.append(ratingBox(row,a));
+  target.append(card)
+ }
+}
+for(const id of openFilterIds)$(id).oninput=filterOpen;
+$("openClear").onclick=clearOpenFilters;
+$("openCase").onchange=$("openStage").onchange=openCard;
+$("reveal").onchange=()=>{reviewStats();openCard()};
+for(const [id,delta] of [["openPrev",-1],["openNext",1]])$(id).onclick=()=>{$("openCase").selectedIndex+=delta;openCard()};
+for(const id of ["family","category","stage","failed","diff","q"])$(id).addEventListener("input",()=>{page=0;render()});
+$("metric").onchange=historyRows;
+$("run").onchange=e=>selectRun(e.target.value);
+$("latest").onclick=()=>{if(runs.length)selectRun(String(runs[0].id))};
+$("refresh").onclick=()=>refresh(true);
+$("reset").onclick=()=>{for(const id of ["family","category","stage","q"])$(id).value="";$("failed").checked=false;$("diff").checked=false;page=0;render()};
+for(const [id,delta] of [["prev",-1],["next",1]])$(id).onclick=()=>{page+=delta;render();$("counts").scrollIntoView({block:"start"});$("counts").tabIndex=-1;$("counts").focus({preventScroll:true})};
+refresh();setInterval(()=>{if(!document.hidden)refresh()},15000);
+window.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+</script>
+<!--studio-code-->
+</body></html>

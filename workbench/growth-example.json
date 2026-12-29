@@ -1,0 +1,54 @@
+{
+  "local": {
+    "status": "One matching request started. No usable reply was captured. The local attempt ended after about ten minutes. No score or retry."
+  },
+  "request": {
+    "model": "qwen3.5:4b",
+    "round": 1,
+    "goal": "How can one volunteer get craft kits to all 24 guests within six minutes?",
+    "limits": "Six tables seat four guests each. Kits may be placed before guests arrive. Handing out one kit takes the volunteer 30 seconds. No extra staff.",
+    "checks": [
+      "Minutes until everyone has a kit <= 6",
+      "Did each guest get exactly one kit?"
+    ],
+    "avoid": [],
+    "tried": [
+      "Hand one kit to each guest at the entrance",
+      "Put four kits on each table",
+      "Let guests pick up their own kits",
+      "a table has too few kits"
+    ],
+    "failures": [],
+    "confirm": true
+  },
+  "lock": "c80a9988cd92091e134de3d0f48fc562139f0daee8e5d78858ff0e86956b7832",
+  "modal": {
+    "batch": {
+      "ideas": [
+        {
+          "action": "Place 24 pre-packed kits on a central cart, assign two volunteers (impossible per 'no extra staff', so: Place all 24 kits in one large box at the center of each table)",
+          "signal": "Guests arrive and immediately reach for multiple items from their own table",
+          "response": "Stop distribution; guests are confused by lack of individual boxes",
+          "test": "Observe if any guest attempts to take a kit not on their specific table"
+        },
+        {
+          "action": "Pre-place 4 kits per table, but hide them under the tablecloth so they cannot be grabbed early",
+          "signal": "A guest reaches for an empty spot or tries to pull from another's table before being served",
+          "response": "Immediately hand that specific guest one of the covered kits while covering others again",
+          "test": "Measure time taken if a single guest must wait 30s vs. 6 total seconds"
+        },
+        {
+          "action": "Place all 24 kits in one stack at the center, have guests form two lines and take turns grabbing from top (simultaneous grab)",
+          "signal": "More than 1 person grabs from the central pile within first 5 minutes",
+          "response": "Split into three groups of 8; assign each group to a different table corner for parallel distribution",
+          "test": "Check if any guest waits longer than 30 seconds after line formation"
+        }
+      ],
+      "model": "qwen3.5:4b",
+      "seed": 42,
+      "version": "0.32.6",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04"
+    },
+    "seconds": 101.067
+  }
+}

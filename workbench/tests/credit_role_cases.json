@@ -1,0 +1,254 @@
+[
+  {
+    "id": "role_01",
+    "question": "Who wrote the novel Lantern Ferry?",
+    "name": "Mara Quenlow",
+    "decoy": "Bren Talvik",
+    "support": "Bren Talvik drew the map for Lantern Ferry at the request of the novel's author, Mara Quenlow.",
+    "reverse": "Mara Quenlow drew the map for Lantern Ferry at the request of the novel's author, Bren Talvik.",
+    "open": "Mara Quenlow and Bren Talvik read from Lantern Ferry at the library. Neither read a passage of their own."
+  },
+  {
+    "id": "role_02",
+    "question": "Who is the author of the essay Salt Paper?",
+    "name": "Elin Vardell",
+    "decoy": "Tomas Vardell",
+    "support": "Salt Paper, an essay by Elin Vardell, first appeared in a journal edited by Tomas Vardell.",
+    "reverse": "Salt Paper, an essay by Tomas Vardell, first appeared in a journal edited by Elin Vardell.",
+    "open": "The journal asked Elin Vardell and Tomas Vardell for permission to reprint Salt Paper. The original byline is missing."
+  },
+  {
+    "id": "role_03",
+    "question": "Who wrote the children's book Thimble?",
+    "name": "Kavi Marnet",
+    "decoy": "Nola Ruskett",
+    "support": "People often recognize Nola Ruskett's illustrations for Thimble before they remember that Kavi Marnet wrote the book.",
+    "reverse": "People often recognize Kavi Marnet's illustrations for Thimble before they remember that Nola Ruskett wrote the book.",
+    "open": "Kavi Marnet sent Nola Ruskett a draft of Thimble with the writer's name blacked out."
+  },
+  {
+    "id": "role_04",
+    "question": "Who wrote the biography A Winter Inland?",
+    "name": "Pella Norwick",
+    "decoy": "Jory Keslin",
+    "support": "Jory Keslin narrated the audio edition of A Winter Inland. Pella Norwick wrote this biography of the explorer.",
+    "reverse": "Pella Norwick narrated the audio edition of A Winter Inland. Jory Keslin wrote this biography of the explorer.",
+    "open": "The publisher floated both Pella Norwick and Jory Keslin as possible authors for A Winter Inland, then shelved the proposed biography."
+  },
+  {
+    "id": "role_05",
+    "question": "Who directed the film Chalk Harbor?",
+    "name": "Oren Tillay",
+    "decoy": "Vika Holtner",
+    "support": "For Chalk Harbor, director Oren Tillay hired Vika Holtner to shoot the underwater scenes.",
+    "reverse": "For Chalk Harbor, director Vika Holtner hired Oren Tillay to shoot the underwater scenes.",
+    "open": "Oren Tillay and Vika Holtner both attended the first screening of Chalk Harbor. The print had no opening or closing credits."
+  },
+  {
+    "id": "role_06",
+    "question": "Who was the director of the documentary Ninth Mile?",
+    "name": "Leda Sornell",
+    "decoy": "Ivo Penrick",
+    "support": "Ivo Penrick produced Ninth Mile under a tight deadline, leaving the direction of the documentary to Leda Sornell.",
+    "reverse": "Leda Sornell produced Ninth Mile under a tight deadline, leaving the direction of the documentary to Ivo Penrick.",
+    "open": "One festival program names Ivo Penrick as director of Ninth Mile. Another names Leda Sornell. The festival is checking both listings."
+  },
+  {
+    "id": "role_07",
+    "question": "Who directed the short film Ravelin?",
+    "name": "Neri Falloway",
+    "decoy": "Dane Brindleby",
+    "support": "Ravelin was directed by Neri Falloway from a story by Dane Brindleby.",
+    "reverse": "Ravelin was directed by Dane Brindleby from a story by Neri Falloway.",
+    "open": "The archive confirms that Neri Falloway and Dane Brindleby worked on Ravelin together but disputes both of their claims to the directing credit."
+  },
+  {
+    "id": "role_08",
+    "question": "Who composed the score for Glass Orchard?",
+    "name": "Rina Kelver",
+    "decoy": "Tavi Moslen",
+    "support": "Tavi Moslen conducted the studio orchestra for Glass Orchard, performing a score composed by Rina Kelver.",
+    "reverse": "Rina Kelver conducted the studio orchestra for Glass Orchard, performing a score composed by Tavi Moslen.",
+    "open": "Rina Kelver and Tavi Moslen played excerpts from the Glass Orchard score without introducing its composer."
+  },
+  {
+    "id": "role_09",
+    "question": "Who wrote the music for the stage show Seven Small Suns?",
+    "name": "Milo Vesker",
+    "decoy": "Ada Vesker",
+    "support": "Ada Vesker supplied the lyrics for Seven Small Suns after Milo Vesker had written the music for the show.",
+    "reverse": "Milo Vesker supplied the lyrics for Seven Small Suns after Ada Vesker had written the music for the show.",
+    "open": "The theater invited Milo Vesker and Ada Vesker to pitch music for Seven Small Suns. No commission has been awarded."
+  },
+  {
+    "id": "role_10",
+    "question": "Who composed the theme music for Parcel Radio?",
+    "name": "Anya Westrel",
+    "decoy": "Lyle Quistner",
+    "support": "The Parcel Radio theme is an original composition by Anya Westrel. Lyle Quistner mixed the first recording.",
+    "reverse": "The Parcel Radio theme is an original composition by Lyle Quistner. Anya Westrel mixed the first recording.",
+    "open": "Anya Westrel asked Lyle Quistner whether the Parcel Radio theme was an original piece or a tune from a sound library."
+  },
+  {
+    "id": "role_11",
+    "question": "Who wrote the screenplay for The Paper Coast?",
+    "name": "Bela Rennick",
+    "decoy": "Orla Sefrin",
+    "support": "Orla Sefrin's novel reached the screen as The Paper Coast, with a screenplay by Bela Rennick.",
+    "reverse": "Bela Rennick's novel reached the screen as The Paper Coast, with a screenplay by Orla Sefrin.",
+    "open": "The Paper Coast has been optioned for a film. Both Orla Sefrin and Bela Rennick have expressed interest in writing the screenplay."
+  },
+  {
+    "id": "role_12",
+    "question": "Who was the screenwriter for Ash Window?",
+    "name": "Remy Vellin",
+    "decoy": "Tessa Dunmere",
+    "support": "Ash Window paired first-time screenwriter Remy Vellin with veteran director Tessa Dunmere.",
+    "reverse": "Ash Window paired first-time screenwriter Tessa Dunmere with veteran director Remy Vellin.",
+    "open": "A script for Ash Window was found among letters exchanged by Remy Vellin and Tessa Dunmere. Its title page is gone."
+  },
+  {
+    "id": "role_13",
+    "question": "Who wrote the screenplay for Starlings at Noon?",
+    "name": "Sela Marwick",
+    "decoy": "Finn Ossel",
+    "support": "The studio credited Finn Ossel with the original story for Starlings at Noon and Sela Marwick with writing the screenplay.",
+    "reverse": "The studio credited Sela Marwick with the original story for Starlings at Noon and Finn Ossel with writing the screenplay.",
+    "open": "Finn Ossel and Sela Marwick each denied writing the screenplay for Starlings at Noon."
+  },
+  {
+    "id": "role_14",
+    "question": "Who produced the film Lime Street Fog?",
+    "name": "Ines Rowlane",
+    "decoy": "Galen Mirrenby",
+    "support": "Lime Street Fog was produced by Ines Rowlane and directed by Galen Mirrenby.",
+    "reverse": "Lime Street Fog was produced by Galen Mirrenby and directed by Ines Rowlane.",
+    "open": "Ines Rowlane and Galen Mirrenby introduced Lime Street Fog on behalf of its absent producer."
+  },
+  {
+    "id": "role_15",
+    "question": "Who was the producer of the album Moorlight?",
+    "name": "Juno Fairlen",
+    "decoy": "Reed Halvern",
+    "support": "Reed Halvern played bass on every track of Moorlight at the request of the album's producer, Juno Fairlen.",
+    "reverse": "Juno Fairlen played bass on every track of Moorlight at the request of the album's producer, Reed Halvern.",
+    "open": "Reed Halvern and Juno Fairlen spent the summer recording Moorlight. The liner notes credit only the session players."
+  },
+  {
+    "id": "role_16",
+    "question": "Who produced the radio drama Empty Platform?",
+    "name": "Anil Tornay",
+    "decoy": "Petra Lysden",
+    "support": "While Petra Lysden directed the cast of Empty Platform, Anil Tornay produced the radio drama for the station.",
+    "reverse": "While Anil Tornay directed the cast of Empty Platform, Petra Lysden produced the radio drama for the station.",
+    "open": "Anil Tornay and Petra Lysden were both in the running to produce Empty Platform when the station put the drama on hold."
+  },
+  {
+    "id": "role_17",
+    "question": "Who organized the Juniper Lane seed swap?",
+    "name": "Cora Novett",
+    "decoy": "Pax Eldrin",
+    "support": "Pax Eldrin lent the tables for the Juniper Lane seed swap, which Cora Novett organized.",
+    "reverse": "Cora Novett lent the tables for the Juniper Lane seed swap, which Pax Eldrin organized.",
+    "open": "Cora Novett and Pax Eldrin both signed up to bring seeds to the Juniper Lane swap. The organizer left the contact field blank."
+  },
+  {
+    "id": "role_18",
+    "question": "Who coordinated the Maple Quay cleanup?",
+    "name": "Nico Warrin",
+    "decoy": "Bee Warrin",
+    "support": "Nico Warrin took over coordination of the Maple Quay cleanup after Bee Warrin agreed to drive the collection van.",
+    "reverse": "Bee Warrin took over coordination of the Maple Quay cleanup after Nico Warrin agreed to drive the collection van.",
+    "open": "Bee Warrin offered to coordinate the Maple Quay cleanup if Nico Warrin couldn't do it. The group hasn't heard back from either volunteer."
+  },
+  {
+    "id": "role_19",
+    "question": "Who edited the spring issue of Patch Notes?",
+    "name": "Dara Kelmere",
+    "decoy": "Leon Tarrowby",
+    "support": "The spring issue of Patch Notes features a column by Leon Tarrowby, who thanked Dara Kelmere for editing the issue.",
+    "reverse": "The spring issue of Patch Notes features a column by Dara Kelmere, who thanked Leon Tarrowby for editing the issue.",
+    "open": "Dara Kelmere and Leon Tarrowby marked typos in the spring issue of Patch Notes and sent them to the editor."
+  },
+  {
+    "id": "role_20",
+    "question": "Who edited the video of the Tin Roof recital?",
+    "name": "Wren Brasket",
+    "decoy": "Omar Fenwicke",
+    "support": "Omar Fenwicke filmed the Tin Roof recital on two cameras. Wren Brasket edited the footage into the final video.",
+    "reverse": "Wren Brasket filmed the Tin Roof recital on two cameras. Omar Fenwicke edited the footage into the final video.",
+    "open": "The video of the Tin Roof recital still needs editing. Wren Brasket and Omar Fenwicke have both asked for the raw footage."
+  },
+  {
+    "id": "role_21",
+    "question": "Who tested the booking form for Alder Hall?",
+    "name": "Etta Welkin",
+    "decoy": "Kiran Morlace",
+    "support": "After Kiran Morlace built the Alder Hall booking form, Etta Welkin tested it on four phones.",
+    "reverse": "After Etta Welkin built the Alder Hall booking form, Kiran Morlace tested it on four phones.",
+    "open": "Etta Welkin sent Kiran Morlace a reminder that the Alder Hall booking form still needs a tester."
+  },
+  {
+    "id": "role_22",
+    "question": "Who ran the leak test on the Hilltop rain barrel?",
+    "name": "Sol Kirven",
+    "decoy": "Mina Tolwick",
+    "support": "Sol Kirven ran the leak test on the Hilltop rain barrel while Mina Tolwick recorded the results.",
+    "reverse": "Mina Tolwick ran the leak test on the Hilltop rain barrel while Sol Kirven recorded the results.",
+    "open": "Mina Tolwick and Sol Kirven discussed a leak test for the Hilltop rain barrel, but the barrel never arrived."
+  },
+  {
+    "id": "role_23",
+    "question": "Who designed the logo for Finch Market?",
+    "name": "Arlo Bemsen",
+    "decoy": "Della Trenn",
+    "support": "The Finch Market logo was designed by Arlo Bemsen. Della Trenn printed it on cloth bags for opening day.",
+    "reverse": "The Finch Market logo was designed by Della Trenn. Arlo Bemsen printed it on cloth bags for opening day.",
+    "open": "Arlo Bemsen and Della Trenn voted for the same anonymous logo design in the Finch Market contest."
+  },
+  {
+    "id": "role_24",
+    "question": "Who designed the reading nook at Spruce House?",
+    "name": "Lina Dorrick",
+    "decoy": "Toby Pellard",
+    "support": "Toby Pellard built the shelves for the Spruce House reading nook, following the nook's design by Lina Dorrick.",
+    "reverse": "Lina Dorrick built the shelves for the Spruce House reading nook, following the nook's design by Toby Pellard.",
+    "open": "Lina Dorrick and Toby Pellard measured the empty room at Spruce House before the committee chose a designer for the reading nook."
+  },
+  {
+    "id": "role_25",
+    "question": "Who photographed the Harbor Loop race?",
+    "name": "Emil Torven",
+    "decoy": "Faye Norrin",
+    "support": "The newsletter sent Faye Norrin to interview runners and Emil Torven to take pictures. Emil Torven's photographs of the Harbor Loop race filled two pages.",
+    "reverse": "The newsletter sent Emil Torven to interview runners and Faye Norrin to take pictures. Faye Norrin's photographs of the Harbor Loop race filled two pages.",
+    "open": "Faye Norrin and Emil Torven sorted the photographs of the Harbor Loop race into folders. The files had no photographer credit."
+  },
+  {
+    "id": "role_26",
+    "question": "Who took the cover photograph for the Mossbank garden calendar?",
+    "name": "Rhea Stenlow",
+    "decoy": "Cato Jorlen",
+    "support": "Cato Jorlen grew the dahlias on the cover of the Mossbank garden calendar. Rhea Stenlow took the photograph.",
+    "reverse": "Rhea Stenlow grew the dahlias on the cover of the Mossbank garden calendar. Cato Jorlen took the photograph.",
+    "open": "The Mossbank garden calendar committee shortlisted one photograph by Rhea Stenlow and one by Cato Jorlen for the cover."
+  },
+  {
+    "id": "role_27",
+    "question": "Who researched the history of the Crowbell footbridge?",
+    "name": "Nia Harwicke",
+    "decoy": "Ben Quillan",
+    "support": "For the walking tour, Nia Harwicke researched the history of the Crowbell footbridge and Ben Quillan drew the route map.",
+    "reverse": "For the walking tour, Ben Quillan researched the history of the Crowbell footbridge and Nia Harwicke drew the route map.",
+    "open": "Ben Quillan asked Nia Harwicke if anyone had volunteered to research the history of the Crowbell footbridge."
+  },
+  {
+    "id": "role_28",
+    "question": "Who conducted the rider interviews for the Blue Loop study?",
+    "name": "Ari Ternell",
+    "decoy": "Joss Pelwick",
+    "support": "Joss Pelwick transcribed the Blue Loop study recordings after Ari Ternell had interviewed the riders.",
+    "reverse": "Ari Ternell transcribed the Blue Loop study recordings after Joss Pelwick had interviewed the riders.",
+    "open": "Ari Ternell and Joss Pelwick drafted questions for the Blue Loop rider interviews. The research team hasn't picked an interviewer yet."
+  }
+]

@@ -1,0 +1,92 @@
+<style>
+#actionPane{max-width:760px;margin:auto;color:#153834;line-height:1.4}
+#actionPane :is(h2,h3){line-height:1.22;margin:10px 0}
+#actionPane :is(input,button,select){max-width:100%;width:100%;box-sizing:border-box;min-height:44px;min-width:0;font:inherit}
+#actionPane :is(input,select){display:block;border:1px solid #90a8a5;border-radius:8px;padding:8px;background:white;color:#153834}
+#actionPane button{margin:5px 0;overflow-wrap:anywhere;white-space:normal}
+#actionPane label{display:block;margin:7px 0}
+#actionPane .apFocus{scroll-margin-top:78px}
+#actionPane small{display:block;color:#446460}
+#actionPane .apGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(125px,100%),1fr));gap:9px;align-items:end}
+#actionPane .apThree{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:end}
+#actionPane .apThree label{font-size:14px}
+#actionPane .apThree input{font-size:16px}
+#actionPane .apNote{border-radius:10px;padding:12px 14px;background:#e3f3ed;margin:12px 0;border-left:4px solid #08735c}
+#actionPane .apNote[data-miss=true]{background:#fff1db;border-color:#a25a0e}
+#actionPane .apLine{border-bottom:1px solid #c8dad7;padding:9px 0}
+#actionPane .apTrack{height:9px;border-radius:6px;background:#dbe6e5;margin:5px 0 12px;overflow:hidden}
+#actionPane .apTrack i{display:block;height:100%;background:#46718b}
+#actionPane .apTrack:first-of-type i{background:#00765d}
+#actionPane :is([role=alert],.apWarn):not(:empty){background:#fff1df;color:#843f17;padding:10px;border-radius:8px}
+#actionPane .apSteps{text-align:left;background:#eef4f4;padding:12px;border-radius:10px}
+#actionPane .apSteps p{margin:6px 0}
+#actionPane .apLine .apCheck{display:flex;align-items:center;gap:8px}
+#actionPane input[type=checkbox]{width:22px;height:22px}
+#actionPane [hidden]{display:none!important}
+</style>
+<div class="psTag">Plan a sequence · runs here</div>
+<h2>Find a plan that survives surprises</h2>
+<p>Tell the search what each step uses, what you might get back and what you need at the end. It will try different orders and decide when to stop and check.</p>
+<div class="apGrid"><button id="apExample">24 guests</button><button id="apBlank">My problem</button><button id="apOpen">Open a file</button></div>
+<details class="panel apFocus" id="apStudy">
+<summary>When does a mix beat both methods?</summary>
+<div id="apSweep"></div>
+<p>Here one person hands out kits to groups of eight. They can reserve places for a whole group, or drop a tray quickly and deliver any leftovers by name. Each tick is 30 seconds. Checks reveal who still needs a kit.</p>
+<label>Show an example<select id="apFilter"><option value="mix">Only a mix is fastest</option><option value="late">Flexible timing wins</option><option value="usual">Fixed plan ties for best</option><option value="all">All simulations</option></select></label>
+<div class="apGrid"><button id="apPrev">← Previous</button><button id="apNext">Next →</button></div>
+<div id="apVariant"></div>
+<button id="apLoadVariant" class="primary">Try it at the fastest possible time</button>
+<small>Loads the example into the general planner. Each row is a constructed simulation. Counts across this grid cannot tell us how rare a solution is in the world or in AI replies.</small>
+</details>
+<input hidden id="apFile" type="file" accept="application/json,.json" aria-label="Open saved plan">
+<p id="apIssue" class="apFocus" role="alert"></p>
+<p id="apFrom" class="apWarn" hidden></p>
+<div id="apDemo" hidden>
+<p>One volunteer has three trays, each for eight different guests. Drop a tray and either all eight get a kit or two need a personal handoff. There’s room to hold six unclaimed kits. A count tells you exactly who still needs one.</p>
+<small>Practice simulation. Each tick is 30 seconds. The tray outcomes, assigned places and times are assumptions. Confirm them before a real event.</small>
+</div>
+<div id="apResults" hidden>
+<div id="apHeadline" class="apNote apFocus" aria-live="polite"></div>
+<div id="apScores"></div>
+<small>Bars show the most the plan can cost. Shorter is better. Each comparison uses the same actions, possible outcomes and budget.</small>
+<div class="panel apFocus" id="apPlay">
+<label>Follow a plan<select id="apPick"></select></label>
+<div id="apPath" class="apFocus"></div>
+<div class="apGrid"><button id="apBack">Undo check</button><button id="apWorst">Show worst case</button></div>
+<small>Choose any outcome to try another path. The verifier checks every listed outcome without assuming how likely it is.</small>
+<details id="apTrial"><summary>Take this plan to a real trial</summary>
+<p id="apText"></p>
+<small>The instructions include every branch. Keep the saved rules for quantities and costs. Confirm the assumptions before any trial. A simulation earns no observed pass.</small>
+<button id="apDraft" hidden>Send to my next round as an untested idea</button>
+</details>
+</div>
+<div class="panel">
+<h3>Is a favorite step essential?</h3>
+<label>Try to do without<select id="apRemove"></select></label>
+<div id="apClaim"></div>
+<button id="apUse">Follow this alternative</button>
+<button id="apPressure">Make a pressure test for an AI →</button>
+<small>Opens a draft asking if success is guaranteed without this step. It uses only amounts, costs and allowed actions. The key stays separate. No message is sent.</small>
+<details><summary>Which losses would stop every plan?</summary><div id="apCuts"></div></details>
+<details><summary>What did the software verify?</summary><div id="apStats"></div></details>
+</div>
+<button id="apSave">Save this problem and results</button>
+<small id="apSaved">Includes the input rules. Opening a file rebuilds the plans and checks the scores. Save before editing.</small>
+</div>
+<details id="apEdit" class="panel apFocus">
+<summary>Edit the problem and run again</summary>
+<label>Goal<input id="apGoal" maxlength="240" placeholder="Pack enough orders before closing"></label>
+<div class="apGrid"><label>Cost unit<input id="apUnit" maxlength="32" placeholder="minutes"></label><label>Budget<input inputmode="numeric" id="apLimit" maxlength="2"></label><label>Cost per check<input inputmode="numeric" id="apReadCost" maxlength="2"></label></div>
+<small>Use whole units. Each step costs 1–60. The budget is 1–60. A check reveals all current counts and can cost zero.</small>
+<h3>1. What can change?</h3>
+<p>Track supplies, completed work or a yes/no condition using 0 and 1. Set the minimum to zero for anything you can use up.</p>
+<div id="apStocks"></div><button id="apMoreStock">Add an item</button>
+<h3>2. What can you do?</h3>
+<p>A step takes items first, then adds the amounts you specify. Use zero for no change. Give a required tool back if it can be used again. A possible second result can occur every time. A step can repeat whenever it fits.</p>
+<div id="apActions"></div><button id="apMoreAction">Add a step</button>
+<p>Write each limit into the counts or costs. The title and step names are labels. They cannot enforce a rule. An excluded step is unavailable to every plan.</p>
+<button class="primary" id="apRun">Search and verify all outcomes</button>
+<button id="apBlind">Use these rules in blind discovery →</button>
+<small>Checks fixed sequences without inspections. The steps, amounts, limits and outcomes supply the rules. The search never sees the names.</small>
+</details>
+<button id="apReturn" hidden>Back to my idea search</button>

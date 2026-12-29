@@ -1,0 +1,68 @@
+<details class="panel jumpTo" id="sbLab">
+<summary>Can I decide with one wrong answer?</summary>
+<style>
+#sbLab{scroll-margin-top:84px;overflow-wrap:anywhere;line-height:1.42;color:#163e3a}
+#sbLab summary{cursor:pointer;font-weight:700;padding:10px 0}
+#sbLab h3{font-size:20px;margin:10px 0 6px}
+#sbLab p{margin:9px 0}
+#sbLab label{display:block;margin:10px 0 4px;font-weight:600}
+#sbLab :is(input,button,select){width:100%;font-size:16px;max-width:100%;min-width:0;box-sizing:border-box;min-height:44px;white-space:normal}
+#sbLab .sbColumns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+#sbLab .sbBlock{background:#edf4f2;padding:11px;border-radius:10px}
+#sbLab .sbMark{background:#154d46;color:#fff}
+#sbLab .sbBlock b{font-size:26px;line-height:1;display:block;margin-bottom:5px}
+#sbLab .sbNote{background:#e6f3ef;color:#174941;border-left:4px solid #007763;padding:10px;margin:10px 0;border-radius:4px}
+#sbLab .sbCaution{color:#702f13;background:#fff3e3;border-left-color:#b95716}
+#sbLab .sbCheck{padding:10px 0;border-bottom:1px solid #cbded8}
+#sbLab .sbRule{display:grid;grid-template-columns:minmax(66px,auto) minmax(0,1fr);gap:10px;align-items:start;border-bottom:1px solid #cbded8;padding:9px 0}
+#sbLab .sbBits{font:600 15px/1.5 Consolas,monospace;letter-spacing:2px;background:#edf4f2;padding:2px 7px;border-radius:6px}
+#sbLab .sbOptions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#sbLab .sbOptions label{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;background:#edf4f2;border-radius:9px}
+#sbLab .sbOptions input{width:18px;min-height:18px;flex:none;accent-color:#076b5a}
+#sbLab [hidden]{display:none!important}
+#sbLab small{font-size:14px;line-height:1.45}
+</style>
+<p>Choose a plan before you know exactly what happened. Use each check once. The next question can depend on earlier answers.</p>
+<label>What are you choosing?<select id="sbProblem">
+<option value="road">A delivery route · practice</option>
+<option value="graph">A connection · edit the map</option>
+<option value="table">An option from my checks below</option>
+</select></label>
+<div id="sbRoad">
+<small>Seven routes take 12 minutes or less. Each uses two hubs. A is excluded. We assume a report can check one hub or a pair in a single step.</small>
+<label>Closures<select id="sbRange"><option value="all">Zero, one or two · 22 situations</option><option value="two">Exactly two · 15 situations</option></select></label>
+</div>
+<div id="sbMap" hidden>
+<p>Choose a working pair from two groups of three. Select each allowed connection. At most two locations can close. A report says whether either end is closed.</p>
+<div id="sbEdges" class="sbOptions"></div>
+<div class="sbColumns"><button id="sbSeven">Try seven links</button><button id="sbCycle">Try a loop</button></div>
+<small>Abstract map. No travel times. One report may be wrong.</small>
+</div>
+<div id="sbOwn" hidden>
+<p id="sbOrigin"></p>
+<small>Use only checks observable before acting. A combined question needs its own fresh source. Reusing a wrong reading can corrupt several reports. Missing and conflicting outcomes cannot earn a pass.</small>
+<button id="sbEnter">Enter a new table</button>
+</div>
+<label id="sbMethodLabel">What can one report tell you?<select id="sbMethod"></select></label>
+<label id="sbAllowance">Mistakes allowed in total<select id="sbErrors"><option value="1">Up to one wrong report</option><option value="0">Every report is accurate</option></select></label>
+<button id="sbBuild" class="primary">Find a plan</button>
+<small>Save readings before changing settings or building again.</small>
+<p id="sbError" role="alert" class="sbNote sbCaution" hidden></p>
+<div id="sbResults" hidden>
+<div id="sbScore" aria-live="polite"></div>
+<div id="sbPractice" hidden>
+<div id="sbControls"></div>
+<div id="sbPlay" class="jumpTo"></div>
+<div id="sbCheck"></div>
+</div>
+<div id="sbWhy"></div>
+<button id="sbSave">Save questions, plan and results</button>
+<small>Includes your table and source notes when used. Keep this file private.</small>
+</div>
+<label>Reopen a saved plan<input type="file" id="sbFile" accept=".json,application/json"></label>
+<details><summary>What did the full map test find?</summary>
+<p>There are 512 ways to connect three locations to three others. We allow up to two closures and one incorrect answer. Each allowed connection can be checked once.</p>
+<div id="sbMaps"></div>
+<button id="sbAll">Test all 512 maps again</button>
+</details>
+</details>

@@ -1,0 +1,72 @@
+<div id="rvNext" hidden>
+<style>
+#rvNext .ncPick{font-size:clamp(19px,5vw,23px);line-height:1.24;margin:6px 0}
+#rvNext .ncStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}
+#rvNext .ncStats>div{background:#edf3f0;border-radius:9px;padding:8px;font-size:13px}
+#rvNext .ncStats>div:first-child{background:#154d46;color:white}
+#rvNext .ncStats b{display:block;font-size:25px;line-height:1.3}
+#rvNext .ncSteps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#rvNext #ncNow.ncBad{border-color:#a94323;background:#fff0df;color:#632811}
+#rvNext .ncSteps span{font-size:14px;background:#e3f0eb;border-radius:7px;padding:5px 9px}
+#rvNext .ncSteps .ncFalse{color:#7c3316;background:#fce5cf}
+#rvNext .ncPair{display:grid;grid-template-columns:minmax(0,1fr) 96px;align-items:center;gap:8px}
+#rvNext small{display:block;line-height:1.45}
+</style>
+<h2>What should I check next?</h2>
+<p>Find a choice that works even when you don’t know exactly what happened.</p>
+<!--switchboard-panel-->
+<div class="rvRow"><button id="ncRoute">Delivery example</button><button id="ncKits">Two kits</button></div>
+<button id="ncOwn">Use my own problem →</button>
+<!--paired-panel-->
+<div class="panel">
+<div class="rvHint" id="ncOrigin"></div>
+<p id="ncGoal"></p>
+<div id="ncEditor" hidden>
+<h3>What can you check before deciding?</h3>
+<p>For each yes/no check, mark the expected answer in every situation. Skip opinions and any checks you cannot predict from your evidence.</p>
+<div id="ncInputs"></div>
+<button id="ncNew">+ Add a check</button>
+<button id="ncBuild" class="primary">Find the shortest plan</button>
+</div>
+<label>How many sources could be wrong?<select id="ncErrors"><option value="1">Up to one source</option><option value="2">Up to two sources</option><option value="0">All readings are accurate</option></select></label>
+<small>Each source may be wrong repeatedly. Group copies under the original source. The counts assume fresh sources are available and the situation stays fixed.</small>
+<div id="ncRun" hidden>
+<div id="ncCounts" class="ncStats"></div>
+<div id="ncSteps" class="ncSteps jumpTo"></div>
+<div id="ncNow" class="rvLead jumpTo" aria-live="polite"></div>
+<div id="ncAsk">
+<div id="ncSourceBox"><label>Observation and source<input id="ncSource" maxlength="300" placeholder="Name this reading"></label>
+<label id="ncParentBox">Where did this reading originate?<select id="ncParent"></select></label>
+<small>For a repeat, select the original instrument, record or informant. Use a new note for each reading.</small></div>
+<div class="rvRow"><button id="ncYes" class="primary">Yes</button><button id="ncNo">No</button></div>
+<button id="ncSkip">I can’t check this</button>
+</div>
+<div class="rvRow"><button id="ncUndo">Undo last</button><button id="ncReset">Start again</button></div>
+<div id="ncExample">
+<button id="ncOne">Try one wrong report</button>
+<button id="ncTwo">Try two wrong reports</button>
+<button id="ncCopied">Try two copies of one error</button>
+<button id="ncThree">Try three wrong reports</button>
+</div>
+<details><summary>What do the numbers mean?</summary><div id="ncExplain"></div></details>
+<details><summary>Show the observations</summary><div id="ncLog"></div></details>
+</div>
+<p class="rvDanger jumpTo" role="alert" id="ncError"></p>
+</div>
+<div class="panel" id="ncAudit">
+<h3>Would the suggested option work?</h3>
+<label>A preference or an AI’s suggestion<select id="ncChoice"></select></label>
+<div id="ncWitness"></div>
+<small>This suggestion only changes what you inspect. It cannot change the plan or establish a fact.</small>
+<details><summary>Review the remaining situations</summary><div id="ncRows"></div></details>
+</div>
+<details class="panel" id="ncCompare"><summary>Did the most popular routes work?</summary><div id="ncModels"></div></details>
+<details class="panel" id="ncFailure"><summary>How many errors can it handle?</summary><div id="ncStress"></div></details>
+<details class="panel" id="ncReplay"><summary>Did the new plan fix the 88 failures?</summary><div id="ncPairResult"></div></details>
+<button id="ncPressure">See what happened with seven AI models →</button>
+<details class="panel"><summary>View the original evidence and checks</summary><div id="ncReference"></div></details>
+<button id="ncEdit">Edit checks and start over</button>
+<button id="ncSave">Save this plan and my readings</button>
+<label>Reopen a checked plan<input type="file" accept=".json,application/json" id="ncOpen"></label>
+<small id="ncStatus" role="status"></small>
+</div>

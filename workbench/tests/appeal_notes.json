@@ -1,0 +1,170 @@
+[
+  {
+    "id": "appeal_01",
+    "claim": "The front gate was open at noon.",
+    "support": "The noon photo shows the front gate wide open.",
+    "refute": "At noon the back gate stood open and the front gate was shut.",
+    "insufficient": "The front gate was shut at eleven and open by one."
+  },
+  {
+    "id": "appeal_02",
+    "claim": "Mira lent the blue tent to Jonah for the weekend.",
+    "support": "For the weekend, Jonah borrowed the blue tent from Mira.",
+    "refute": "On the weekend loan slip for the blue tent, Jonah is the lender and Mira the borrower.",
+    "insufficient": "The weekend loan slip for the blue tent lists Mira and Jonah, but the column headings are torn off."
+  },
+  {
+    "id": "appeal_03",
+    "claim": "Exactly six lanterns were lit at dusk.",
+    "support": "At dusk eight lanterns hung outside. All but two were lit.",
+    "refute": "Of the six lanterns outside at dusk, only four were burning. There were none indoors.",
+    "insufficient": "Six lanterns were burning at dusk on the near bank. The far bank was hidden by fog."
+  },
+  {
+    "id": "appeal_04",
+    "claim": "The final rehearsal took place on Thursday.",
+    "support": "Correction to the diary entry for our final rehearsal. We met on Thursday, not Friday.",
+    "refute": "Our final rehearsal was on Friday, not Thursday as printed in the diary.",
+    "insufficient": "The diary says Thursday for the final rehearsal. On Wednesday the director proposed moving it to Friday."
+  },
+  {
+    "id": "appeal_05",
+    "claim": "The parcel reached the desk before the bell rang.",
+    "support": "The bell rang two minutes after the parcel arrived at the desk.",
+    "refute": "The parcel reached the desk two minutes after the bell rang.",
+    "insufficient": "Both the bell and the parcel's arrival at the desk were logged at 9:15, to the nearest minute."
+  },
+  {
+    "id": "appeal_06",
+    "claim": "Every mug in the display had a handle.",
+    "support": "The potter checked the entire display and found no mugs without handles.",
+    "refute": "Every mug in the display had a handle except the little green one.",
+    "insufficient": "Every mug in the front row of the display had a handle. A screen hid the second row."
+  },
+  {
+    "id": "appeal_07",
+    "claim": "The winning kite was yellow.",
+    "support": "The yellow kite took first place, just ahead of the red one.",
+    "refute": "The red kite took first place, just ahead of the yellow one.",
+    "insufficient": "A yellow kite and a red kite flew in the deciding round."
+  },
+  {
+    "id": "appeal_08",
+    "claim": "Nell painted the mural alone.",
+    "support": "Omar drew the outline in chalk. Nell did all the painting herself.",
+    "refute": "Nell did all the painting on the mural except for the border, which Omar painted.",
+    "insufficient": "Nell painted the center of the mural. Omar's notes describe plans for the border."
+  },
+  {
+    "id": "appeal_09",
+    "claim": "The oak bench is longer than the pine bench.",
+    "support": "The pine bench is ten centimeters shorter than the oak bench.",
+    "refute": "The pine bench is ten centimeters longer than the oak bench.",
+    "insufficient": "The oak and pine benches differ in length by ten centimeters."
+  },
+  {
+    "id": "appeal_10",
+    "claim": "The library received at least twenty postcards on Monday.",
+    "support": "The library's first Monday delivery contained twenty postcards. A second delivery came later.",
+    "refute": "Monday's final tally at the library was twenty pieces of mail, including eighteen postcards and two letters.",
+    "insufficient": "The library received eighteen postcards on Monday morning. The afternoon mail is still unopened."
+  },
+  {
+    "id": "appeal_11",
+    "claim": "The only key to the shed was in the red tin at sunset.",
+    "support": "At sunset we found the shed's sole key in the red tin, not the blue one.",
+    "refute": "At sunset we found the shed's sole key in the blue tin, not the red one.",
+    "insufficient": "At sunset the shed's sole key was in one of two sealed tins, one red and one blue."
+  },
+  {
+    "id": "appeal_12",
+    "claim": "The last train from Alder stopped at Birch.",
+    "support": "Passengers stepped off at Birch when the last train from Alder called there.",
+    "refute": "The last train from Alder passed through Birch without stopping.",
+    "insufficient": "The last train from Alder was scheduled to stop at Birch. A diversion was announced on board."
+  },
+  {
+    "id": "appeal_13",
+    "claim": "No one entered the gallery during the power cut.",
+    "support": "The door log covers every entrance. It shows two exits and zero entries during the power cut.",
+    "refute": "During the power cut no visitors entered the gallery, but a caretaker went in.",
+    "insufficient": "The gallery's entry counter read zero during the power cut. It runs on mains power and was offline throughout."
+  },
+  {
+    "id": "appeal_14",
+    "claim": "The closing speaker was Ada.",
+    "support": "Ben introduced Ada, who gave the last speech of the evening.",
+    "refute": "Ada introduced Ben, who gave the last speech of the evening.",
+    "insufficient": "Ada and Ben gave the last two speeches of the evening. The recording lists them alphabetically."
+  },
+  {
+    "id": "appeal_15",
+    "claim": "The fountain ran continuously from noon to two.",
+    "support": "The fountain stopped at two after running without a break since eleven.",
+    "refute": "The fountain was running at noon and at two, with a five-minute pause at one.",
+    "insufficient": "Two snapshots show the fountain running, one at noon and one at two."
+  },
+  {
+    "id": "appeal_16",
+    "claim": "The contest rules allowed black-and-white photos.",
+    "support": "The rules accepted both color and black-and-white entries in the photo contest.",
+    "refute": "The rules required color photographs and excluded black-and-white entries.",
+    "insufficient": "All the photographs entered in the contest were in color. A judge asked about black-and-white photos."
+  },
+  {
+    "id": "appeal_17",
+    "claim": "The box weighed less than five kilograms.",
+    "support": "The box weighed five kilograms with a half-kilogram book on top. Nothing else was on the scale.",
+    "refute": "With the book set aside, the box alone weighed exactly five kilograms.",
+    "insufficient": "The box alone weighed five kilograms when rounded to the nearest whole kilogram."
+  },
+  {
+    "id": "appeal_18",
+    "claim": "The choir performed the same song twice at the fair.",
+    "support": "At the fair the choir repeated its opening song once as an encore. The rest of its set was unique.",
+    "refute": "The choir gave two performances at the fair and sang a different song each time, one per performance.",
+    "insufficient": "The choir sang one song at each of its two fair performances. Only the first title was recorded."
+  },
+  {
+    "id": "appeal_19",
+    "claim": "Eli finished immediately ahead of Rosa in the race.",
+    "support": "The revised finish order reads Eli in fourth and Rosa in fifth, with no ties.",
+    "refute": "Eli finished ahead of Rosa, with one runner between them.",
+    "insufficient": "Eli finished ahead of Rosa. The results sheet shows their times but omits the other runners."
+  },
+  {
+    "id": "appeal_20",
+    "claim": "The café sold more tea than coffee by the cup on Saturday.",
+    "support": "Saturday's till correction lists 32 cups of tea and 23 of coffee. The printed totals had the drinks reversed.",
+    "refute": "Saturday's till correction lists 32 cups of coffee and 23 of tea. The printed totals had the drinks reversed.",
+    "insufficient": "The café sold 55 cups of tea and coffee combined on Saturday. Tea led by nine cups at noon."
+  },
+  {
+    "id": "appeal_21",
+    "claim": "Both windows in the attic were locked when Pia arrived.",
+    "support": "On arrival Pia tried each of the two attic windows. Neither lock would open without the key, and both were engaged.",
+    "refute": "When Pia arrived both attic windows were closed, but only one was locked.",
+    "insufficient": "Pia found both attic windows closed on arrival and checked the lock on just one. It was engaged."
+  },
+  {
+    "id": "appeal_22",
+    "claim": "The stamp on the envelope depicts a fox.",
+    "support": "The animal on the envelope's stamp is a fox. The wolf appears on the postcard inside.",
+    "refute": "The animal on the envelope's stamp is a wolf. The fox appears on the postcard inside.",
+    "insufficient": "The envelope bears a stamp from the fox and wolf series. Ink covers the animal."
+  },
+  {
+    "id": "appeal_23",
+    "claim": "The afternoon tour lasted exactly ninety minutes.",
+    "support": "The afternoon tour began at 1:45 and ended at 3:15 that day.",
+    "refute": "The afternoon tour was booked for ninety minutes. It began at 1:45 and ended at 3:05 that day.",
+    "insufficient": "The afternoon tour began at 1:45 and was due to end at 3:15. The guide forgot to record the finish."
+  },
+  {
+    "id": "appeal_24",
+    "claim": "At least one striped sock was in the top drawer.",
+    "support": "The top drawer held a pair of plain socks and a single striped sock.",
+    "refute": "Every sock in the top drawer was plain. The striped socks were in the bottom drawer.",
+    "insufficient": "The top drawer held plain socks and one rolled pair wrapped in paper. The bottom drawer held striped socks."
+  }
+]

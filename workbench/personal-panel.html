@@ -1,0 +1,316 @@
+<style>
+#sPersonal{max-width:800px;margin:auto;overflow-wrap:anywhere;color:#173638}
+#sPersonal h2,#sPersonal h3{line-height:1.19;margin:10px 0}
+#sPersonal p{white-space:pre-line;line-height:1.45}
+#sPersonal :is(select,input,textarea,button){max-width:100%;min-width:0;font-size:16px}
+#sPersonal select{min-height:44px;width:100%}
+#sPersonal details>summary{cursor:pointer;padding:11px 0;line-height:1.35;font-weight:600}
+#sPersonal .psRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#sPersonal .psRow>*{flex:1 1 130px;margin:0}
+#sPersonal .psRule{border-top:1px solid #d1deda;padding:10px 0}
+#sPersonal #psEntry button,#startPanel #learnSolve{display:block;text-align:left;width:100%;margin:10px 0;padding:17px}
+#sPersonal #psEntry button small,#startPanel #learnSolve small{display:block;font-weight:400;color:inherit;margin-top:5px;line-height:1.4}
+#sPersonal .psTag{font-size:12px;letter-spacing:.06em;color:#246253;text-transform:uppercase;font-weight:700}
+#sPersonal .psCard{padding:14px;border:1px solid var(--line);border-left:5px solid #7d8d92;margin:12px 0;border-radius:12px;background:white}
+#sPersonal .psCard[data-check=pass]{border-left-color:#008060}
+#sPersonal .psCard[data-check=fail],#sPersonal .psCard[data-check=mixed]{border-left-color:#bc582b}
+#sPersonal .psCard p{margin:9px 0}
+#sPersonal .psCard .psFact{font-size:14px;background:#f3f6f5;border-radius:8px;padding:10px}
+#sPersonal .psStrip{display:flex;overflow:hidden;border-radius:10px;background:#dfe7eb;margin:8px 0;min-height:13px}
+#psError{background:#ffeadc;padding:12px;border-radius:9px;white-space:pre-line;color:#753714}
+#psHeadline{font-size:18px}
+#psWork label{margin:9px 0}
+#sPersonal .psSave{margin-top:10px}
+#sPersonal .psHint{background:#e2f2ea;border-radius:10px;padding:12px}
+#sPersonal .psChosen{font-size:14px;margin:16px 0 4px}
+#sPersonal .gpTrace{display:flex;align-items:flex-end;gap:5px;margin:8px 0}
+#sPersonal .gpTrace>span{flex:1;text-align:center;font-size:12px;color:#153b3b}
+#sPersonal .gpTrace i{display:block;background:#197767;min-height:2px;border-radius:4px 4px 0 0}
+#sPersonal .gpChoices{border:1px solid #aacbc3;padding:12px;border-radius:11px;background:#f6fbf9}
+#sPersonal .gpChoices button{margin:6px 0;width:100%;white-space:normal}
+#sPersonal #psProgress p,#sPersonal .gpChoices p{margin:5px 0}
+#sPersonal .gpStep{padding:10px;border-left:3px solid #328678;background:#f0f6f2;white-space:pre-line}
+#psIntro{margin-bottom:15px}
+#psIndependentBox label.flag{display:flex;align-items:center;gap:10px;min-height:44px}
+#psIndependentBox input[type=checkbox]{flex:none;width:22px;height:22px;accent-color:#066d5e}
+#psFirstText,#psRequest{width:100%;box-sizing:border-box}
+#psIndependentBox small,#psPacket small{display:block;line-height:1.45}
+#psIllustrate .psRow>*{flex-basis:100px}
+#psIllustrate input{box-sizing:border-box;width:100%}
+#psReviewWords{scroll-margin-top:96px}
+#psReviewWords button{white-space:normal;min-height:42px}
+#psReviewWords textarea{width:100%;box-sizing:border-box}
+#psReviewWords .wrLine{padding:12px 0;border-bottom:1px solid #c5d8d5}
+#psReviewWords .wrLine p{white-space:pre-wrap;margin:6px 0}
+#psReviewWords .wrLine small{margin-bottom:5px}
+#psReviewWords .wrCue{color:#894119;font-weight:600}
+#psReviewWords .wrOmit{text-decoration:line-through;color:#677478}
+#psReviewWords .wrLine[data-choice="keep"] .wrKeep,#psReviewWords .wrLine[data-choice="rewrite"] textarea{background:#e0f4ec;color:#125140;border-color:#287765}
+#psReviewWords .wrLine[data-choice="omit"]{background:#f4f5f7}
+#psFactHelp small{display:block;line-height:1.45;margin:7px 0}
+#psFactHelp button{min-height:44px;white-space:normal}
+#psOriginalFacts p{white-space:pre-wrap}
+#psWordsLeft{display:block;margin:8px 0;color:#195750}
+#psRelease label{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #dce4e5;line-height:1.45}
+#psRelease label input{width:22px;height:22px;flex:none;margin-top:0}
+#psRelease label span{min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+#psDeck{box-sizing:border-box;width:min(560px,96vw);max-height:94dvh;overflow:auto;border:1px solid #b4cfc9;border-radius:14px;padding:clamp(13px,3vw,24px);color:#163a39;background:white}
+#psDeck::backdrop{background:#183937}
+#psDeck p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+#psDeckError{color:#873110}
+#psDeck input,#psDeck textarea{width:100%;box-sizing:border-box}
+#psDeck .psTag{color:#076c62}
+#psDeckTrial{background:#eaf5f2;padding:14px;border-radius:9px;font-weight:600}
+#psDeck label{display:block;margin:13px 0}
+#psDeck .psRow button{flex-basis:100px}
+#psShuffleLabel{display:flex;gap:10px;align-items:center}
+#psShuffleLabel input{flex:none;width:22px;height:22px;accent-color:#086b62}
+#sPersonal .clItem{padding:12px;border-radius:10px;margin:10px 0;background:#eef4f3;overflow-wrap:anywhere}
+#sPersonal .clItem p,#sPersonal .clItem small,#psPoolDemo pre,#sPersonal .clPanel pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+#sPersonal .clItem small,#sPersonal .clPanel small{display:block;line-height:1.5}
+#sPersonal .clWin{border-left:4px solid #05776a;background:#e4f3ee}
+#sPersonal .clWin b{font-size:18px;line-height:1.35}
+#sPersonal .clLine{border-bottom:1px solid #bbcfc9;padding:9px 0}
+#sPersonal .clLegend{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#sPersonal .clBar{background:#d0deda;border-radius:6px;height:9px;overflow:hidden;margin:6px 0 13px}
+#sPersonal .clBar span{display:block;background:#00776b;height:100%}
+#sPersonal .clPanel select,#sPersonal .clPanel input{width:100%;max-width:100%;box-sizing:border-box}
+#sPersonal .clPanel{min-width:0;overflow-wrap:anywhere;scroll-margin-top:86px}
+#sPersonal .piPanel{background:#edf6f3;border-radius:10px;padding:4px 12px 12px;margin:12px 0}
+#sPersonal .piPanel textarea{display:block;width:100%;box-sizing:border-box}
+#sPersonal .piPanel .clItem{background:white}
+#sPersonal .piPanel [role=alert]{color:#8f3218}
+#psRuleLab .rcRow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#psRuleLab .rcRow label{font-size:14px}
+#psRuleLab .rcRow input{display:block;min-height:42px;padding:8px;border:1px solid #819f99;border-radius:7px}
+#psRuleLab :is(select,button){margin:7px 0;width:100%;min-height:44px;white-space:normal}
+#psRuleLab #rcReport .clWin b{font-size:21px}
+#psRuleLab .brBad{color:#9e3d14}
+</style>
+<div id="psEntry">
+<div class="psTag">Runs on this device</div>
+<h2>Solve my problem</h2>
+<p>Pick the kind of decision you need to make. You can change the rules and try again.</p>
+<div id="psStored" class="panel" hidden>
+<button id="psResume">Reopen my search on this device</button>
+<button id="psRemove">Remove the saved copy</button>
+<small>Only the last open question or wording search you chose to keep here.</small>
+</div>
+<button class="primary" id="psFlow">Blind discovery →<small>Test every eligible procedure. Keep solutions that work in different ways.</small></button>
+<button id="psGrow">Invent and test ideas →<small>Draft open-ended plans. This route uses text and requires outside evidence.</small></button>
+<button id="psPool">What did the shortlist miss? →<small>Find a working order even when each step fails alone.</small></button>
+<button id="psDisagree">Can a different plan work? →<small>Try a five-day puzzle. See where four methods agree and still get it wrong.</small></button>
+<button id="psWeights">Find options a ranking misses →<small>Compare two measurements and check whether an AI takes either side.</small></button>
+<button id="psAction">Plan for unexpected outcomes →<small>Tell the search what each step changes. Find a reliable sequence and when to check progress.</small></button>
+<button id="psFamilies">See which models found working solutions →</button>
+<button id="psBlind">Ask without leading the AI →<small>Separate the question from pressure. Try to break a claim.</small></button>
+<button id="psRecheck">Recheck a rejected idea →<small>Combine parts of old ideas. Separate changed facts from pressure.</small></button>
+<button id="psReview">Challenge an assumption →<small>Can you cover every situation without the usual option? Find a counterexample or the next test.</small></button>
+<button id="psNextCheck">What should I check next? →<small>Choose a plan when the facts are incomplete or a report could be wrong.</small></button>
+<button id="psMatched">Could the opposite be true? →<small>See how the same numbers can tell different stories. Find the missing fact and test the AI.</small></button>
+<button id="psChoose">When should I switch plans? →<small>Use earlier observations to compare the usual choice with an alternative.</small></button>
+<button id="psCheckClaim">Check a numerical claim →<small>Check the arithmetic and see whether an answer followed your opinion.</small></button>
+<button id="psTransfer">See the test on new problems →<small>Compare five methods and inspect unusual wins and misses.</small></button>
+<button id="psBranch">Find a rule from my results →<small>Already tried a few things? Let the software build and test rules for when to use each one.</small></button>
+<button id="psOpen">Explore an open question →<small>Test approaches, investigate a cause or work on a draft. Bring your own ideas or start with a small experiment.</small></button>
+<button id="psNumbers">Find the best mix →<small>Check every allowed combination. See what you can prepare before you know what changes.</small></button>
+<button id="psWords">Try different wording →<small>Combine your own lines and check length, required phrases or your own judgment.</small></button>
+<button id="psCombine">Combine choices →<small>Compare options across different situations and record what works.</small></button>
+<button id="psFormula">Check a formula →<small>Test a number rule against your own examples and boundary cases.</small></button>
+<small>These searches make no automatic AI requests. Export a file to keep your work before closing this page.</small>
+</div>
+<button id="psHome" hidden>← Choose another type</button>
+<div id="psPoolDemo" class="panel clPanel" hidden></div>
+<div id="psRuleLab" class="panel clPanel" hidden></div>
+<p id="psError" hidden role="alert" class="jumpTo"></p>
+<div id="branchPane" hidden><!--branch-panel--></div>
+<div id="actionPane" hidden><!--action-panel--></div>
+<div id="myNumbers" hidden><!--personal-plan--></div>
+<div id="flowPane" hidden><!--flow-panel--></div>
+<!--weight-panel-->
+<div id="psQuestion" hidden>
+<div id="psSetup">
+<h2 id="psHeading">What are you trying to solve?</h2>
+<p id="psIntro">Write a question and one way to tell if an answer works.</p>
+<div class="psRow"><button id="psExample">Try an example</button><button id="psEmpty">Start blank</button></div>
+<details id="psDemo" class="panel" hidden><summary>See the real Qwen test</summary>
+<p>Could one volunteer give 24 guests a kit each in six minutes? At 30 seconds per handoff, the usual method takes 12 minutes. At least 12 kits must be handed out another way, even with no other delays.</p>
+<div id="psDemoRuns"></div>
+<p><strong>What to look for in the Modal reply</strong></p>
+<p>The first idea mentions extra volunteers and gives conflicting quantities. The second confuses six seconds with six minutes. The third suggests self-service but never establishes that each guest gets one kit. These are review notes. We have no observations from a real event.</p>
+<small>Replaying these saved responses makes no model call. Check limits yourself before trying any suggestion.</small>
+</details>
+<details class="panel"><summary>Reopen my saved search</summary>
+<label>Choose your search file<input type="file" id="psRead" accept=".json,application/json"></label>
+<small>Rebuilds the ideas and checks using the saved rules and evidence.</small></details>
+<div class="panel">
+<div class="psTag">1 · Define the problem</div>
+<label>My question or goal<textarea id="psGoal" rows="3" maxlength="1800" placeholder="How could my book club attract first-time visitors?"></textarea></label>
+<label>How should we look for answers?<select id="psMode">
+<option value="grow">Invent and test ideas</option>
+<option value="process">Improve how something works</option>
+<option value="cause">Find the cause of a problem</option>
+<option value="create">Try a creative direction</option>
+<option value="own">Work with my ideas only</option>
+<option value="text">Combine and revise my wording</option>
+</select></label>
+<p id="psHow" class="psHint"></p>
+<div id="psIndependentBox" hidden>
+<label class="flag"><input id="psIndependent" type="checkbox" checked><strong>Keep every AI request blind to my answers</strong></label>
+<small id="psScope"></small>
+<small>For local trials, enter the action without a name or endorsement. Give identical actions the same wording so they count once. A warning lets you edit a line before building plans. Check unmarked lines too.</small>
+<details id="psPrivate"><summary>Set my opinion aside</summary>
+<label>What I expect or want to hear<textarea id="psOpinion" rows="2" maxlength="600" autocomplete="off" placeholder="I think my usual method is best."></textarea></label>
+<small>This scratch note stays out of the prompts and saved search. It clears when you start. Put evidence in Facts and hard limits.</small>
+</details>
+<!--followup-panel-->
+</div>
+<label>Facts and hard limits (optional)<textarea id="psFacts" rows="2" maxlength="1800" placeholder="Free events only. The venue holds 20 people."></textarea></label>
+<small>Turn important limits into checks below. The software cannot enforce a fact written only in a description.</small>
+<div id="psFactHelp" hidden>
+<small>Unsure about a statement? Choose <strong>Set aside</strong> in the review, even if there’s no warning. Keep confirmed facts and limits. Use <a href="#facts" target="_blank" rel="noopener noreferrer">Check the facts</a> in a new tab to test what follows from your evidence.</small>
+<button id="psReviewFacts" aria-controls="psWordsPanel">Review facts and other shared wording</button>
+</div>
+<!--twin-panel-->
+<label>What do you normally do? (optional)<textarea id="psBaseline" rows="2" maxlength="600" placeholder="Post the date in the club newsletter."></textarea></label>
+<label id="psSeedLabel"><span id="psSeedTitle">Ideas to try, one per line (optional)</span><textarea id="psSeeds" rows="4" maxlength="9650" placeholder="Ask members to invite one guest&#10;Run a drop-in discussion at the library"></textarea></label>
+<details id="psVary"><summary id="psVaryLabel">Vary when, where or how</summary>
+<label><span id="psContextTitle">Changes to try, one per line</span><textarea id="psContexts" rows="3" maxlength="4810" placeholder="Only during lunch&#10;In pairs instead of a group"></textarea></label>
+<small id="psContextInfo"></small></details>
+<details><summary>Which defaults should we avoid?</summary>
+<label>Exclude these answers, one per line<textarea id="psAvoid" rows="3" maxlength="7220"></textarea></label>
+<small id="psBanInfo"></small></details>
+</div>
+<div class="panel">
+<div class="psTag">2 · Define success</div>
+<h3>How will you know it works?</h3>
+<div id="psRules"></div>
+<button id="psAddCheck">+ Add another check</button>
+<p id="psCheckNote">Write one check for each requirement. If a claim is uncertain, leave its result unknown.</p>
+<small id="psMetricHint">Use the same measurement name and units for a range. One reading will be checked against both limits.</small>
+<div id="psPacket" hidden>
+<div id="psReviewWords">
+<button id="psAllWords">Review every sentence</button>
+<small id="psWordsNote">Before you ask an AI, decide what to share. Warnings can miss even strong hints. Local searches work without sending anything.</small>
+<div id="psWordsPanel" hidden>
+<h3 id="psWordsTitle"></h3>
+<small>Keep the task, confirmed facts, corrections, real limits and requests about style. Set aside disputed claims and hints about which answer should win. Rewrite mixed sentences to keep the evidence. For checks or exclusions, correct the rule instead of dropping it.</small>
+<div id="psParts"></div>
+<strong id="psWordsLeft" aria-live="polite"></strong>
+<p id="psWordsError" role="alert"></p>
+<div class="psRow"><button id="psApplyWords" class="primary">Use these words</button><button id="psCancelWords">Cancel review</button></div>
+</div>
+<details id="psOriginalFacts" hidden>
+<summary>Review original facts and limits</summary>
+<small>This copy stays here until you change the shared fields or start the search. Only the edited version goes into requests and saved searches.</small>
+<p id="psOriginalText"></p>
+</details>
+<button id="psRestoreWords" hidden>Undo wording changes</button>
+<details><summary>How much pressure can this miss?</summary>
+<p>The earlier checker missed 20 of 32 pressure passages on development examples. Warnings rose from 10 to 12 of 32. False alarms rose from 7 to 8 of 190 required passages. Those figures predate the extra quotation and attribution warnings. You choose what to share even if there is no warning.</p>
+<p>Try this example. “It would be a shame for the mayor’s project to come up short” tells us what someone hopes for. A corrected boarding count changes the calculation. Keep the correction even if it reverses your answer.</p></details>
+</div>
+<button id="psPreview">Preview the first question</button>
+<div id="psFirstBox" hidden>
+<label>Send this in a fresh chat if you want an outside answer<textarea id="psFirstText" readonly rows="9"></textarea></label>
+<button id="psCopyFirst">Copy first question</button>
+<small>Read before sharing. Use Add a fallback plan or paste an AI reply below. No message is sent from here.</small>
+</div>
+<label id="psShuffleLabel"><input id="psShuffle" type="checkbox"><strong>Shuffle each round and hide labels</strong></label>
+<small>Review each new set of two or more ideas before seeing their sources and scores. Record one observation or skip each idea. Add more trials after the reveal. Wording can still give away the source.</small>
+</div>
+<div class="piPanel" id="psStartPlans" hidden></div>
+<button class="primary" id="psBegin">Find alternatives</button>
+<small>Locks this version of your checks. No charge or AI request.</small>
+<div id="psLocalStart" hidden></div>
+<details id="psIllustrate" hidden>
+<summary>Why can a prompt still fail?</summary>
+<p>Try two illustrations from the transcript. These use your assumptions, without measuring any AI.</p>
+<h3>How much attention goes to the prompt?</h3>
+<div class="psRow">
+<label>Prompt tokens<input type="number" id="psL" min="1" value="64"></label>
+<label>Later tokens<input type="number" id="psT" min="0" value="1024"></label>
+<label>Weight ratio<input type="number" step="any" id="psRatio" min="0" value="1"></label>
+</div>
+<p id="psAttention" class="gpStep" aria-live="polite"></p>
+<small>Ratio means average unnormalized attention weight per prompt token divided by that for later tokens. Try 16. One head’s direct share cannot tell us whether an instruction is followed.</small>
+<h3>Will anything pass?</h3>
+<div class="psRow">
+<label>Chance per draw (0 to 1)<input type="number" min="0" max="1" step="any" id="psProb" value="0.00001"></label>
+<label>Draws<input type="number" min="1" id="psDraws" value="128"></label>
+</div>
+<p id="psOdds" class="gpStep" aria-live="polite"></p>
+<small>This assumes independent draws at a fixed rate. Repeated copies or changing feedback break that assumption. Filtering can miss a useful idea that never gets proposed.</small>
+<button id="psCompareOrders">See which strategies found working ideas →</button>
+</details>
+</div>
+</div>
+<dialog id="psDeck" aria-labelledby="psDeckCount">
+<div class="psTag" id="psDeckCount"></div>
+<h3>Does this work?</h3>
+<p id="psDeckTrial"></p>
+<small>Use the same conditions for every trial. Only record observations you have. Leave predictions untested. No scores appear until the end.</small>
+<div id="psDeckFields"></div>
+<p role="alert" id="psDeckError"></p>
+<div class="psRow"><button id="psDeckBack">Previous</button><button id="psDeckSkip">Untested</button><button class="primary" id="psDeckNext">Record</button></div>
+<p><small id="psDeckNote"></small></p>
+<button id="psDeckQuit">Stop and reveal without these notes</button>
+</dialog>
+<div id="psWork" hidden>
+<div class="panel">
+<div id="psRound" class="psTag"></div>
+<h2 id="psTitle"></h2>
+<p id="psHeadline" aria-live="polite"></p>
+<div class="psStrip" id="psBar"></div><small id="psCount"></small>
+<div id="psProgress" hidden></div>
+<button id="psTrade">Check my measured trade-offs →</button>
+<button id="psToAction">Test a sequence using costs and quantities →</button>
+<details><summary>My checks and limits</summary><p id="psContract"></p></details>
+<div class="psRow psSave"><button id="psSave">Save search</button><button id="psAmend">Edit as a new test</button></div>
+<details><summary>Keep a copy in this browser</summary>
+<small>Saves the question, recorded rounds and private notes on this device. Anyone who can open this dashboard in this browser can read it. Browser data can be cleared. Use Save search for a file.</small>
+<button id="psKeep">Save here for later</button></details>
+<button id="psRestart">Start fresh or reopen a file</button>
+<small id="psSaveNote">Save before leaving. Keep the file private.</small>
+</div>
+<div class="panel">
+<div id="psWhole" class="clPanel" hidden></div>
+<h3>Review the ideas</h3>
+<p id="psReviewHint"></p>
+<label>Show<select id="psFilter">
+<option value="latest">Latest round and usual answer</option>
+<option value="pass">All passing options</option>
+<option value="unknown">Needs evidence</option>
+<option value="fail">Failed or conflicting</option>
+<option value="blocked">Excluded</option>
+<option value="all">Every round</option>
+</select></label>
+<div id="psList"></div>
+<button id="psJump">Next round ↓</button>
+</div>
+<div class="panel jumpTo" id="psNextBox">
+<h3>Change what failed</h3>
+<p id="psNextInfo" style="white-space:pre-line"></p>
+<details id="psChallenge"><summary id="psPromptLabel">Copy a request for my own AI chat</summary>
+<div id="psRelease" hidden>
+<h3>Check what the AI would see</h3>
+<p>Confirm each part of the locked problem, even if there is no warning. If anything hints at the desired answer, save this search and edit a new copy.</p>
+<div id="psReleaseLines"></div>
+<button id="psReleaseUse" class="primary" disabled>Show request</button>
+<button id="psReleaseEdit">Edit a new copy</button>
+</div>
+<div id="psHistoryWarning" class="gpStep" hidden></div>
+<label class="flag" id="psWithHistory" hidden><input id="psHistory" type="checkbox">Include earlier ideas, results and exclusions for comparison</label>
+<small id="psPromptNote">Read it first. It includes the problem, checks, prior failures and measurements. Observation notes stay out. Only share information you choose.</small>
+<textarea id="psRequest" readonly rows="7"></textarea>
+<button id="psCopy">Copy request</button>
+</details>
+<label>Additional ideas, one action per line<textarea id="psMore" maxlength="9650" rows="4" placeholder="Optional. You can also search the remaining ideas."></textarea></label>
+<div class="piPanel" id="psNextPlans" hidden></div>
+<button class="primary" id="psNext">Search again</button>
+<div id="psLocalNext" hidden></div>
+<small>New rounds preserve every observation and skip previous suggestions. Each proposed fix has to pass the same checks.</small>
+<details><summary>Review earlier rounds and failures</summary><div id="psPast"></div></details>
+</div>
+</div>
+</div>

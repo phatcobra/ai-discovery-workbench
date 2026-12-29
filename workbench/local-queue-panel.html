@@ -1,0 +1,60 @@
+<style>
+#localQueue {scroll-margin-top:80px;background:white;color:#173838;border:1px solid #afc8c2;border-radius:15px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+#localQueue [hidden]{display:none!important}
+#localQueue details{border-top:1px solid #cadbd6;padding-top:12px;margin-top:14px}
+#localQueue summary{cursor:pointer;color:#15544a;font-weight:700}
+#localQueue button{margin:5px 0;min-height:44px;white-space:normal}
+#localQueue input{min-width:0;display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #97b1ad;border-radius:9px;padding:10px;margin:6px 0;background:white;color:#133c39}
+#localQueue .lqPair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#localQueue .lqPair>*{min-width:0}
+#localQueue .lqPair article{border-radius:12px;background:#e3f3ee;color:#144e45;padding:10px}
+#localQueue .lqPair article+article{background:#eef0f4;color:#3c4c60}
+#localQueue small{display:block;font-size:14px;line-height:1.45;margin:7px 0}
+#localQueue .lqPair b{display:block;font-size:27px;line-height:1.2;margin:5px 0}
+#localQueue .lqOrder{background:#eaf6f2;padding:10px;border-radius:10px;color:#104a40;font-weight:650;word-spacing:2px}
+#localQueue .lqLine{display:flex;min-height:34px;margin-top:5px;border-radius:6px;overflow:hidden}
+#localQueue .lqLine span{display:flex;align-items:center;justify-content:center;color:white;background:#107466;border-right:1px solid white;min-width:0;overflow:hidden;font-size:14px}
+#localQueue .lqLine span.long{background:#375985}
+#localQueue .lqBar{background:#e5efec;border-radius:6px;height:8px;overflow:hidden;margin:5px 0 13px}
+#localQueue .lqBar div{background:#127768;height:100%}
+#localQueue .lqRow{margin-top:10px;border-bottom:1px solid #cbded9;padding:5px 0}
+#localQueue #lqError{color:#962e1b}
+#localQueue #lqResult{scroll-margin-top:80px}
+</style>
+<details id="localQueue">
+<summary>Can two teams cut the longest wait?</summary>
+<p>Two counters open at once. Everyone is ready. Each team knows its own jobs and can change its own order before service starts.</p>
+<div class="lqPair"><button id="lqDemo">Try 12 people</button><button id="lqExtra">When to ask again</button></div>
+<details id="lqEdit">
+<summary>Try my own queue or suggest an order</summary>
+<small>Use 4, 6, 8, 10 or 12 jobs. The first half is Team 1, the second half Team 2. Label them A, B, C and so on. S means short and L means long.</small>
+<label>Jobs in arrival order<input id="lqWorld" autocapitalize="characters" maxlength="40"></label>
+<div class="lqPair"><label>Short, sec<input id="lqS" inputmode="numeric" maxlength="4"></label><label>Long, sec<input id="lqL" inputmode="numeric" maxlength="4"></label></div>
+<label>Your order to check, optional<input id="lqIdea" autocapitalize="characters" maxlength="40" placeholder="ABCDEFGHIJKL"></label>
+<button class="primary" id="lqRun">Compare orders</button>
+</details>
+<p id="lqError" role="alert" hidden></p>
+<div id="lqResult" hidden>
+<p id="lqGiven"></p>
+<div class="lqPair"><article>Team plan<b id="lqLast"></b>last start</article><article>Shortest first<b id="lqSort"></b>last start</article></div>
+<p id="lqBest"></p>
+<small id="lqCost"></small>
+<details id="lqTrade">
+<summary>Can I save time without making others wait too long?</summary>
+<p>This separate check needs everyone’s job class in advance. Set how many extra seconds of combined waiting you’ll allow compared with shortest first.</p>
+<label>Extra seconds across everyone<input id="lqBudget" value="3" inputmode="numeric" maxlength="6"></label>
+<div id="lqChoice" aria-live="polite"></div>
+<div id="lqOptions"></div>
+<small>Choose the earliest last start within the limit. Break ties by the lowest combined wait. This does not protect each person from waiting longer.</small>
+</details>
+<small>Two-team order</small>
+<p id="lqCode" class="lqOrder"></p>
+<div id="lqChart"></div>
+<p id="lqMine"></p>
+<details id="lqReports"><summary>What did each team tell the other?</summary><div id="lqExplain"></div></details>
+<details><summary>Who waits longer?</summary><div id="lqWho"></div></details>
+<details id="lqStats"><summary>Test every arrangement</summary><div id="lqAll"></div></details>
+<small>The rule assumes accurate job classes and reports, identical counters, free communication and no obligation to serve in arrival order. It minimizes the last start. Individual waits can rise.</small>
+<button id="lqSave">Save my comparison</button>
+</div>
+</details>

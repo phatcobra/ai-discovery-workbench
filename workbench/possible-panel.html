@@ -1,0 +1,87 @@
+<style>
+#poMain .poBack{border:0;background:transparent;text-align:left;color:#00645c;padding:0}
+#poMain h2{font-size:clamp(24px,5vw,32px)}
+#poMain .poHead{display:flex;gap:7px;margin:12px 0}
+#poMain .poHead button{flex:1;padding:8px 3px}
+#poMain textarea,#poMain input,#poMain select{padding:9px;line-height:1.32;box-sizing:border-box;border-radius:9px;max-width:100%;border:1px solid #8ca6a3;color:#123634;background:white}
+#poMain .poBig{font-size:27px;line-height:1.2;color:#054c42}
+#poMain .poCall{margin-top:9px;padding:15px;background:#123f3f;color:white;border-radius:13px}
+#poMain .poCall strong{display:block;color:#86f0c7;font-size:24px;line-height:1.2}
+#poMain .poCall small{color:#e3f4f1}
+#poMain .poBar{display:grid;grid-template-columns:35px 1fr;gap:5px;align-items:center;margin:6px 0}
+#poMain .poTrack{height:28px;background:#dee9e7;position:relative;border-radius:5px;overflow:hidden}
+#poMain .poTrack span{position:absolute;height:28px;line-height:28px;top:0;overflow:hidden;color:white;text-align:center;font-size:13px;font-weight:bold;box-shadow:inset 0 0 0 .5px white}
+#poMain .poScale{display:flex;justify-content:space-between;font-size:14px}
+#poMain .poEntry{border-bottom:1px solid #c6d6d5;padding:9px 0;font-variant-numeric:tabular-nums}
+#poMain .poMono{font-family:ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+#poMain #poChart,#poMain #poReading,#poMain #poResults{scroll-margin-top:84px}
+#poMain .poWorld{border-left:4px solid #007964;padding:4px 10px;background:#eef6f3;border-radius:4px}
+#poMain .poWorld:last-child{border-color:#9a5627;background:#fff3e1}
+</style>
+<div id="poMain" hidden>
+<button class="poBack" id="poBack">← What would settle this?</button>
+<h2>Find a hidden option</h2>
+<div class="poHead"><button id="poJobsTab">Test a schedule</button><button id="poFactsTab">Check a claim</button></div>
+<div id="poJobs">
+<!--recovery-panel-->
+<div class="poCall"><strong>One order out of 53</strong>
+<p>Six jobs must finish by time 55. Can job A start at 26? All 22 orders from the usual search require it by time 7. One different order works.</p>
+<small>Public FT06 scheduling problem. One time unit means the same for every job.</small></div>
+<button id="poDemo" class="primary">Show the late start →</button>
+<details id="poExplanation"><summary>Why did the usual search miss it?</summary>
+<p>The usual search moves tasks earlier wherever it can. Here, leaving room for others before A can preserve the finish time. If A’s delay is known before planning, rerunning the usual search also finds this option.</p>
+<p>It comes with a cost. In this order job C must be ready by time 1 and D by 8. Other orders let C arrive at 3 or D at 11.</p>
+<p>The broader search checked both possible orders for jobs that share a station. A second method started with every station permutation. Both found zero orders by 54, 53 by 55 and 175 by 56. Different idle times under the same station order count once.</p>
+<div id="poReversals"></div>
+</details>
+<details id="poCustom" class="panel">
+<summary>Try my own jobs</summary>
+<p>Each line is one job, named A, B, C and so on. Use station number, a colon and duration for each step. For example, <b>0:3 1:2</b> uses station 0 for three units, then station 1 for two.</p>
+<button id="poSmall">Load a two-job example</button>
+<label>Jobs in step order<textarea spellcheck="false" id="poRows" rows="6" maxlength="1200"></textarea></label>
+<label>Finish by<input type="number" inputmode="numeric" min="1" max="100000" step="1" id="poEnd"></label>
+<small>Use 2–8 jobs and stations 0–7. A job can visit a station once. Steps run to completion. Each station serves one job at a time. Setups and travel are excluded.</small>
+<button id="poSolve" class="primary">Find every order</button>
+</details>
+<p role="alert" id="poError"></p>
+<div id="poResults" hidden>
+<div id="poSummary"></div>
+<div id="poExplorer">
+<div class="bdRow"><label>Delayed job<select id="poLate"></select></label><label>Ready at<input type="number" id="poTime" min="0" step="1" max="100000" inputmode="numeric"></label></div>
+<div id="poCount" aria-live="polite"></div>
+<div id="poDisplay">
+<label>Order to inspect<select id="poChoice"></select></label>
+<div id="poChart"></div>
+<details><summary>Read every start and finish time</summary><div id="poTable"></div></details>
+</div>
+<details id="poPair"><summary>Does one job have to come first?</summary>
+<label>Compare two jobs at one station<select id="poCompare"></select></label>
+<div id="poPairResult"></div></details>
+<button id="poExport">Save all orders and times</button>
+<small>The chart uses the latest possible start of every step. Earlier starts may also work. The download includes both extremes and every order at the deadline before the delay filter.</small>
+</div>
+</div>
+</div>
+<div id="poFacts" hidden>
+<h3>Can the opposite also be true?</h3>
+<p>Try making the claim true and false while keeping the same observations. Two valid examples mean we need more evidence.</p>
+<label>Example or my own check<select id="poExample"></select></label>
+<div id="poStory"></div>
+<details id="poEdit" class="panel">
+<summary>Edit the claim and evidence</summary>
+<p>Enter whole-number comparisons, one per line. Use a lowercase name for each thing. For example, <b>black &gt; yellow</b> and <b>yellow = red + 2</b>. Use | between alternatives on one line. Missing facts stay blank.</p>
+<label>Known facts and assumptions<textarea id="poLines" rows="6" maxlength="8000" spellcheck="false"></textarea></label>
+<label>One comparison to test<input id="poQuery" maxlength="180" spellcheck="false"></label>
+<small>Use =, !=, &lt;, &lt;=, &gt; or &gt;=. One unit per comparison. Add limits yourself, including zero or one for event flags. Example assumptions are included as editable lines.</small>
+</details>
+<details><summary>My expectation (ignored)</summary><input id="poOpinion" aria-label="Private expectation" maxlength="300"><small>Left out of the check and download.</small></details>
+<button id="poTry" class="primary">Test both answers</button>
+<button id="poFlip">Test the opposite claim</button>
+<p id="poErr" role="alert"></p>
+<div id="poReading" aria-live="polite"></div>
+<button id="poSave" hidden>Save this check</button>
+<details><summary>How were the examples checked?</summary>
+<p>The earlier automatic reader left all 24 examples open. Coding assistants separately translated 24 notes and eight claims. The verifier matched all 16 definite answers and left eight open. Their shared vocabulary was prepared after the original examples were known.</p>
+<p>Check each translation before trusting it. The program checks the comparisons you supply. It cannot interpret arbitrary prose. A possible example illustrates the numbers the rules allow. It makes no claim that those events took place.</p></details>
+</div>
+</div>

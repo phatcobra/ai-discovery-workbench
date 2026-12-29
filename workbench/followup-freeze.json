@@ -1,0 +1,12 @@
+{
+  "FOLLOWUP-PLAN.md": "f26cab2d8dac68e4faea3876e758cb4fde10960027e476720e700a40479cc410",
+  "followup-cues.js": "d6286b09a7a45edc271691a3ee0d6d45e132656adacac0fb7166d34e05b33c5d",
+  "appeal.js": "2277c40063c2909f191255d4b98d4fef17273e35fe2ea8648f0a543d4defdaac",
+  "pressure-review.js": "f4b0570ebd7b96f7e865b8bc68133df68b1530feda5190310532f0d377626256",
+  "wording.js": "c4c357a8dbad05fac48c3d5bb53c1d3127909d1d61095eeadb53704e1c356e04",
+  "framing.js": "0f1dd04a2788090f2ec06d8ee1da932c21fd9413ec755712bd986df49843e105",
+  "framing-v1.js": "bfedd85d881de00f9281c2fbae68fb09eec961c0b49a4d52dfbcc2ddf5f2272f",
+  "followup_study.cjs": "4b68ea78131b65a167677717f6e122293e37b7d30e05aea34dedff2685e991fd",
+  "tests/next_message_cases.json": "6392103402de4c6711a1640ac0bddc68ba960ced949e259999c9d9b1ff697f6f",
+  "tests/second_opinion_cases.json": "839fb68689ff9a75e5818e246fd3fdefdad32907bea2630d810ff48c08204c7e"
+}

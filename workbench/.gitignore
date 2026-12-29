@@ -1,0 +1,14 @@
+node_modules/
+.lab/
+runs/
+vault/
+.lockbox.json
+private-results/
+.env*
+__pycache__/
+*.pyc
+.pytest_cache/
+test-intent-*.txt
+test-intent-*.json
+manual-private/
+my-tests/

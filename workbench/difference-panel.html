@@ -1,0 +1,59 @@
+<style>
+#dfPanel{margin:12px 0;padding:14px;background:white;border:1px solid #bad5cf;border-radius:14px}
+#dfPanel summary{font-weight:650;cursor:pointer;padding:12px 0;line-height:1.35}
+#dfPanel label{font-weight:600;color:#254a48}
+#dfPanel :is(select,input){background:white;color:#123c39;font-size:16px;min-height:46px;border-radius:8px}
+#dfPanel .dfNum{font-size:23px;line-height:1.2;font-weight:700}
+#dfPanel .dfPill{display:flex;gap:9px;align-items:baseline;margin:5px 0}
+#dfPanel .dfPill strong{min-width:3ch;font-variant-numeric:tabular-nums;text-align:right}
+#dfBar{height:13px;overflow:hidden;display:flex;border-radius:12px;margin:12px 0 8px;background:#d8e2e2}
+#dfBar div:first-child{background:#426383}
+#dfBar div:last-child{background:#00816d}
+#dfPanel .dfLabel{color:#066c5d;font-size:13px;letter-spacing:.04em;font-weight:700;text-transform:uppercase}
+#dfPanel details{scroll-margin-top:92px;border-top:1px solid #d9e5e3;margin-top:8px}
+#dfPanel .dfErr{color:#883b20}
+#dfPanel .dfChange{padding:6px 9px;line-height:1.45;border-left:3px solid #b5741e;background:#fff3dd;color:#61401d;border-radius:5px;margin:6px 0}
+#dfPanel .fgGood{scroll-margin-top:92px}
+#dfPanel #dfNumbers input{width:100%;padding-left:8px}
+#dfPanel #dfNumbers label{font-size:14px}
+#dfPanel details button{padding:9px 5px}
+</style>
+<button id="dfOpen" aria-controls="dfPanel" aria-expanded="false">Find a change that needs a different plan</button>
+<section id="dfPanel" class="fgJump" hidden>
+<div class="dfLabel">Blind discovery · local simulation</div>
+<h2>When would I need another plan?</h2>
+<p>Try every order of up to four steps. See when all the short plans fail and a longer one works. Every possible outcome must fit.</p>
+<label>Choose an example or your current problem<select id="dfSource"></select></label>
+<div class="fgGrid">
+<label>Change each starting amount and budget by<select id="dfRadius">
+<option value="0">Nothing</option><option value="1">Up to 1 unit</option><option value="2" selected>Up to 2 units</option><option value="3">Up to 3 units</option>
+</select></label>
+<button id="dfMine">Enter my problem</button></div>
+<div id="dfError" class="dfErr" role="alert"></div>
+<div id="dfBody" hidden>
+<div id="dfTop"></div>
+<div id="dfInspect" class="fgGood"></div>
+<div class="fgGrid"><button id="dfStart">Original situation</button><button id="dfNearest">Closest change</button><button id="dfRare">Fewest options</button></div>
+<details id="dfWhat"><summary>Try changing the amounts</summary>
+<div id="dfNumbers" class="fgGrid"></div>
+<button class="primary" id="dfCheck">Find a plan for these numbers</button>
+<div id="dfInputError" role="alert" class="dfErr"></div>
+</details>
+<details id="dfWhen"><summary>When does this rule hold?</summary><div id="dfBox"></div></details>
+<details id="dfWhy"><summary>Did the original checks miss a difference?</summary><div id="dfSplit"></div></details>
+<details id="dfCompare"><summary>Test two plans against each other</summary>
+<p>Enter step numbers in order, up to six per plan. Type 0 to do nothing. The same checks apply to both.</p>
+<div id="dfSteps"></div>
+<div class="fgGrid">
+<label>Plan A<input id="dfA" maxlength="32" placeholder="1"></label><label>Plan B<input id="dfB" maxlength="32" placeholder="3 2 3"></label></div>
+<label>Conditions<select id="dfScope"><option value="fixed">Same changes as above</option><option value="all">All starting amounts and budgets</option><option value="goals">Also vary all final targets</option></select></label>
+<div class="fgGrid"><button class="primary" id="dfPair">Compare both</button><button id="dfSwap">Swap and compare</button></div>
+<div id="dfPairOutput" class="fgJump" aria-live="polite"></div>
+</details>
+<details id="dfRules"><summary>See the exact problem and assumptions</summary><div id="dfContext"></div></details>
+<details id="dfStudyBox"><summary>See results from 22 problems</summary><div id="dfStudy"></div></details>
+<button id="dfSave">Save calculations and every plan</button>
+<small>The file includes your original wording. Keep it private. This exploration changes no archive. Treat any cases seen here as development examples.</small>
+</div>
+<button id="dfClose">Close this comparison</button>
+</section>

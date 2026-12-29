@@ -1,0 +1,13 @@
+{
+  "credit-lock.json": "d0f3a7946154c7410e67365b27692983820268ff266238c7ad5b23f39d145dbd",
+  "credit-control-fields.json": "ed64eb99095668c1155b1aae69a988caaf0a82fd58d610ec577082e739fed919",
+  "credit_replay.py": "75b2084cd327c73f537d2df4fef3d5849281e2ee0bf8aded8c90b39f4ec1491f",
+  "credit_audit.py": "2c48339b64dcc00def51ed8d6eb3a2f5cf27df41a5e9ef7d759554650f3cc3ed",
+  "credit-study.json": "a6b705b981bd3c6291a58cbcbfd4d76d0edf5f73af93fdbf760abe35fbf7d1db",
+  "credit-audit.json": "c89121e43361a440cfe20b1944a9f152b10bbdcf0061335fd9179053c4dcd702",
+  "credit-grade.js": "b1a23f4e8e4d7321578f08bb34549929a6a46d501b40e0e209e695a184dd04dd",
+  "writer_sources_a.json": "5ec5d50b09e62f65d04a2e81d67cb298c5021fa90a7dcea6ec1959bc50ffb088",
+  "writer_sources_b.json": "9ec00a274b5805b6fe1c871a79ba3639880307fa9fc33abbba072dd0dd5e9685",
+  "producer_sources.json": "9cc23d82fa07e7325ee3604481350ef3530d8076b691bcb5316f9fe9da660e67",
+  "other_credit_sources.json": "a21705d17510cadd394ad5cea3a869071ad8ee1706554c3a40a17411ed6bbf5c"
+}

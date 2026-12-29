@@ -1,0 +1,34 @@
+<h2>Try a different approach</h2>
+<p class="intro">Paste these instructions into an AI chat, then add your problem and its limits. The AI should keep an ordinary solution for comparison and look for different ways to solve the problem.</p>
+<div class="panel">
+<label>Choose instructions<select id="methodVersion">
+<option value="original">My original wording</option>
+<option value="checked">Start small and check failures</option>
+<option value="decision">Find what changes the decision</option>
+</select></label>
+<textarea id="methodChecked" hidden readonly><!--checked-text--></textarea>
+<textarea id="methodDecision" hidden readonly><!--decision-text--></textarea>
+<p id="methodVersionHint">Your original text is preserved. See Test my prompt for the nine saved replies.</p>
+<label>Reusable instructions<textarea id="methodText" rows="8" maxlength="30000"><!--method-text--></textarea></label>
+<button id="methodCopy" class="primary">Copy instructions</button>
+<div><button id="methodSave">Download text</button> <button id="methodReset">Reset example</button></div>
+<p id="methodNotice" class="note" role="status"></p>
+<small>Edits stay in this tab. The prompt can ask for tests. You still need evidence that the proposed solutions work.</small>
+</div>
+<details class="panel"><summary>When is another answer worth asking for?</summary>
+<p>Start with one ordinary list. Stop if a checked solution settles the decision. For an unresolved failure, try one independent chat. Give it the same facts and limits. Add the request below if useful. You decide whether to run it.</p>
+<label>Optional follow-up<textarea id="methodAgain" readonly rows="5">Use verbalized sampling to find a different mechanism. Aim for options you estimate would occur in fewer than 10% of typical single replies. Say unknown if you cannot estimate. Exclude the failed approach and its synonyms from the alternatives. Preserve necessary facts. Predict a result on the same test and name what would falsify it. Avoid padding.</textarea></label>
+<button id="methodCopyAgain">Copy follow-up</button>
+<small id="methodAgainStatus">The follow-up still needs your problem, constraints and observed failure. Historical factual lists cannot establish the best approach for your own work.</small>
+</details>
+<div class="panel">
+<h3>Does it actually help?</h3>
+<button id="methodTrial">Test my prompt on a practice problem →</button>
+<p>Ask for an ordinary list in one chat. Give a second chat the same task with these instructions. Check both lists against the same requirements.</p>
+<button id="methodTry">Compare on my own problem →</button>
+<small>Enter your problem, facts and familiar approaches, then choose Compare measured results. The next screen lets you check the exact instructions before locking the test.</small>
+</div>
+<details class="panel"><summary>How to ask for less common solutions</summary>
+<p>For example, add “Give up to five different methods. Estimate how often each would appear in an ordinary reply. Avoid adding staff, extending the shift or buying equipment in the alternatives. Keep the same safety checks.”</p>
+<p>The estimates are guesses. If the usual answer passes, keep it as a comparison. For a factual question, let the evidence settle it.</p>
+</details>

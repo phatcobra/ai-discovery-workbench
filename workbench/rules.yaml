@@ -1,0 +1,27 @@
+description: "No Bullish Fluff | deterministic regressions"
+sharing: false
+prompts:
+  - "{{check}}"
+providers:
+  - id: file://providers/rules.py
+    label: skill_current
+    config:
+      variant: skill_current
+  - id: file://providers/rules.py
+    label: skill_candidate
+    config:
+      variant: skill_candidate
+defaultTest:
+  assert:
+    - type: python
+      value: file://scorers/numerical_rules.py
+      metric: verified_rule
+tests:
+  - vars: { check: decimal }
+  - vars: { check: units }
+  - vars: { check: aliases }
+  - vars: { check: wording }
+  - vars: { check: backtest }
+  - vars: { check: news }
+  - vars: { check: suite }
+  - vars: { check: mutation }

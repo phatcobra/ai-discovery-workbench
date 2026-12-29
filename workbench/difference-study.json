@@ -1,0 +1,725 @@
+[
+  {
+    "file": "tests/backup_problems.json",
+    "index": 0,
+    "signature": "fa8857ee1b95aadbd0b253728e92fb77fafd02b04cf79a2ed6c118ee8226a34b",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 9,
+    "patterns": 18,
+    "total": "108",
+    "ordinary": "75",
+    "additional": "18",
+    "unique": "0",
+    "uncovered": "15",
+    "basePassing": 6,
+    "probeGroups": 3,
+    "splitGroups": 0,
+    "start": 6,
+    "closest": {
+      "s": {
+        "start": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "min": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "limit": 7
+      },
+      "distance": 1,
+      "number": 3,
+      "word": [
+        1,
+        0,
+        2
+      ]
+    },
+    "rare": {
+      "s": {
+        "start": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "min": [
+          0,
+          0,
+          0,
+          4
+        ],
+        "limit": 7
+      },
+      "distance": 1,
+      "number": 3,
+      "word": [
+        1,
+        0,
+        2
+      ]
+    },
+    "hidden": null
+  },
+  {
+    "file": "tests/backup_problems.json",
+    "index": 1,
+    "signature": "cd132362b62194ae241b06898c36fb6e27e7e29b0983a4b66b400bb6b69267e3",
+    "radius": 1,
+    "programs": 121,
+    "short": 13,
+    "behaviors": 3,
+    "patterns": 6,
+    "total": "18",
+    "ordinary": "13",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "5",
+    "basePassing": 1,
+    "probeGroups": 1,
+    "splitGroups": 0,
+    "start": 1,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/backup_problems.json",
+    "index": 2,
+    "signature": "100d385cbc09af8ef41b5dbc107a48b05387a58b050b65f968f49bc92ea03cbf",
+    "radius": 1,
+    "programs": 1555,
+    "short": 43,
+    "behaviors": 31,
+    "patterns": 44,
+    "total": "216",
+    "ordinary": "210",
+    "additional": "2",
+    "unique": "0",
+    "uncovered": "4",
+    "basePassing": 10,
+    "probeGroups": 4,
+    "splitGroups": 0,
+    "start": 10,
+    "closest": {
+      "s": {
+        "start": [
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        "min": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "limit": 6
+      },
+      "distance": 3,
+      "number": 6,
+      "word": [
+        0,
+        3,
+        5
+      ]
+    },
+    "rare": {
+      "s": {
+        "start": [
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        "min": [
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "limit": 6
+      },
+      "distance": 3,
+      "number": 6,
+      "word": [
+        0,
+        3,
+        5
+      ]
+    },
+    "hidden": null
+  },
+  {
+    "file": "tests/backup_problems.json",
+    "index": 3,
+    "signature": "72b1144934f0c7d54fe37d28ea3ad3d3ffdcf5688adc483a06ecc4ab28adac41",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 5,
+    "patterns": 12,
+    "total": "54",
+    "ordinary": "51",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "3",
+    "basePassing": 4,
+    "probeGroups": 3,
+    "splitGroups": 0,
+    "start": 4,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/backup_problems.json",
+    "index": 4,
+    "signature": "25f065321ff3e14fb2ec9c519453dd99123f58f0ef231caadad9191249622303",
+    "radius": 1,
+    "programs": 121,
+    "short": 13,
+    "behaviors": 5,
+    "patterns": 11,
+    "total": "54",
+    "ordinary": "37",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "17",
+    "basePassing": 1,
+    "probeGroups": 1,
+    "splitGroups": 0,
+    "start": 1,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/backup_problems.json",
+    "index": 5,
+    "signature": "b8218bdf67e466fe11448d1d1cc1ef776e553d63673c5da40dd6920d3360cce9",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 3,
+    "patterns": 6,
+    "total": "54",
+    "ordinary": "48",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "6",
+    "basePassing": 2,
+    "probeGroups": 2,
+    "splitGroups": 0,
+    "start": 2,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/backup_problems.json",
+    "index": 6,
+    "signature": "d146e3d5ff08c6346352a233e40b8f6ea5e09b8ae2df57271f144dc16763d252",
+    "radius": 1,
+    "programs": 781,
+    "short": 31,
+    "behaviors": 17,
+    "patterns": 32,
+    "total": "108",
+    "ordinary": "99",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "9",
+    "basePassing": 1,
+    "probeGroups": 1,
+    "splitGroups": 0,
+    "start": 1,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/backup_problems.json",
+    "index": 7,
+    "signature": "79c9209721581b811e4a0ba93661fb5327a0caa73b6c5126540591697adc28ea",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 5,
+    "patterns": 8,
+    "total": "108",
+    "ordinary": "78",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "30",
+    "basePassing": 3,
+    "probeGroups": 1,
+    "splitGroups": 0,
+    "start": 3,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/long_problems.json",
+    "index": 0,
+    "signature": "499822cfa7111aacb4fb54d7dea430a560a0196bb16e9275741b30d50ac5e60c",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 3,
+    "patterns": 6,
+    "total": "72",
+    "ordinary": "0",
+    "additional": "32",
+    "unique": "8",
+    "uncovered": "40",
+    "basePassing": 0,
+    "probeGroups": 0,
+    "splitGroups": 0,
+    "start": 0,
+    "closest": {
+      "s": {
+        "start": [
+          3,
+          1,
+          0,
+          1
+        ],
+        "min": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "limit": 12
+      },
+      "distance": 1,
+      "number": 5,
+      "word": [
+        0,
+        3,
+        3,
+        3
+      ]
+    },
+    "rare": {
+      "s": {
+        "start": [
+          3,
+          0,
+          0,
+          1
+        ],
+        "min": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "limit": 12
+      },
+      "distance": 2,
+      "number": 1,
+      "word": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "hidden": null
+  },
+  {
+    "file": "tests/long_problems.json",
+    "index": 1,
+    "signature": "7c5519bea6ead765225928eea76cbbf4d1a2e4f154b6de979585c0b5297d9e70",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 0,
+    "patterns": 1,
+    "total": "108",
+    "ordinary": "0",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "108",
+    "basePassing": 0,
+    "probeGroups": 0,
+    "splitGroups": 0,
+    "start": 0,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/long_problems.json",
+    "index": 2,
+    "signature": "6404567e4c7c1fa3147000adbef31a1243110743c140d304c5d02ee14268dab8",
+    "radius": 1,
+    "programs": 781,
+    "short": 31,
+    "behaviors": 0,
+    "patterns": 1,
+    "total": "48",
+    "ordinary": "0",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "48",
+    "basePassing": 0,
+    "probeGroups": 0,
+    "splitGroups": 0,
+    "start": 0,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/long_problems.json",
+    "index": 3,
+    "signature": "9035543d0183e8449d7caa844b32085aee3e4f66e2985fa73d9c8c34af552d93",
+    "radius": 1,
+    "programs": 121,
+    "short": 13,
+    "behaviors": 0,
+    "patterns": 1,
+    "total": "48",
+    "ordinary": "0",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "48",
+    "basePassing": 0,
+    "probeGroups": 0,
+    "splitGroups": 0,
+    "start": 0,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/long_problems.json",
+    "index": 4,
+    "signature": "7a4ee92cb73269adef5c0570afb6eff895b09712b1415fb1dbe5cdc9c3441e37",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 0,
+    "patterns": 1,
+    "total": "144",
+    "ordinary": "0",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "144",
+    "basePassing": 0,
+    "probeGroups": 0,
+    "splitGroups": 0,
+    "start": 0,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/long_problems.json",
+    "index": 5,
+    "signature": "269fec5abde255914b64f561fac6d50f688ef02a14d15850dad0a9ad74f1f25d",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 0,
+    "patterns": 1,
+    "total": "72",
+    "ordinary": "0",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "72",
+    "basePassing": 0,
+    "probeGroups": 0,
+    "splitGroups": 0,
+    "start": 0,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/long_problems.json",
+    "index": 6,
+    "signature": "c7a8b70b05a44f3943ef95842112443a4f4e978b4bb1c21f126fbdafa287f31d",
+    "radius": 1,
+    "programs": 781,
+    "short": 31,
+    "behaviors": 11,
+    "patterns": 10,
+    "total": "48",
+    "ordinary": "12",
+    "additional": "30",
+    "unique": "0",
+    "uncovered": "6",
+    "basePassing": 0,
+    "probeGroups": 0,
+    "splitGroups": 0,
+    "start": 0,
+    "closest": {
+      "s": {
+        "start": [
+          6,
+          0,
+          0,
+          1
+        ],
+        "min": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "limit": 15
+      },
+      "distance": 1,
+      "number": 49,
+      "word": [
+        2,
+        4,
+        4
+      ]
+    },
+    "rare": {
+      "s": {
+        "start": [
+          6,
+          0,
+          1,
+          0
+        ],
+        "min": [
+          0,
+          1,
+          0,
+          3
+        ],
+        "limit": 15
+      },
+      "distance": 1,
+      "number": 6,
+      "word": [
+        2,
+        0,
+        4,
+        4
+      ]
+    },
+    "hidden": null
+  },
+  {
+    "file": "tests/long_problems.json",
+    "index": 7,
+    "signature": "35919e6fb4169383e9b6205d801890c903435d49a5a10281b093b255bce5ac97",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 4,
+    "patterns": 9,
+    "total": "48",
+    "ordinary": "0",
+    "additional": "18",
+    "unique": "2",
+    "uncovered": "30",
+    "basePassing": 0,
+    "probeGroups": 0,
+    "splitGroups": 0,
+    "start": 0,
+    "closest": {
+      "s": {
+        "start": [
+          5,
+          0,
+          0,
+          1
+        ],
+        "min": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "limit": 12
+      },
+      "distance": 2,
+      "number": 1,
+      "word": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "rare": {
+      "s": {
+        "start": [
+          5,
+          0,
+          0,
+          1
+        ],
+        "min": [
+          0,
+          0,
+          0,
+          5
+        ],
+        "limit": 12
+      },
+      "distance": 2,
+      "number": 1,
+      "word": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "hidden": null
+  },
+  {
+    "file": "tests/hidden_changes.json",
+    "index": 0,
+    "signature": "e059a90080bd97dc60bf94602c8cd3a8e39500226773e5c5fe3cc87b279383ab",
+    "radius": 1,
+    "programs": 31,
+    "short": 7,
+    "behaviors": 1,
+    "patterns": 1,
+    "total": "18",
+    "ordinary": "18",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "0",
+    "basePassing": 2,
+    "probeGroups": 1,
+    "splitGroups": 0,
+    "start": 2,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/hidden_changes.json",
+    "index": 1,
+    "signature": "74224e90c08cbb9c51c354dd6baed631c5fb3bbaa4b0fd819921a2a2fd864c2e",
+    "radius": 1,
+    "programs": 341,
+    "short": 21,
+    "behaviors": 15,
+    "patterns": 18,
+    "total": "54",
+    "ordinary": "54",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "0",
+    "basePassing": 4,
+    "probeGroups": 3,
+    "splitGroups": 0,
+    "start": 4,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/hidden_changes.json",
+    "index": 2,
+    "signature": "1b4f84d8389783fc157ad7fc031889e85dbf67b5db6d97c2f80e4a7585f56803",
+    "radius": 1,
+    "programs": 121,
+    "short": 13,
+    "behaviors": 2,
+    "patterns": 2,
+    "total": "54",
+    "ordinary": "54",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "0",
+    "basePassing": 5,
+    "probeGroups": 2,
+    "splitGroups": 0,
+    "start": 5,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/hidden_changes.json",
+    "index": 3,
+    "signature": "969ca386e80d6065a8ef9399423e20bf4797ed3484c6ca4b98bea4a383e50d0d",
+    "radius": 1,
+    "programs": 121,
+    "short": 13,
+    "behaviors": 8,
+    "patterns": 11,
+    "total": "54",
+    "ordinary": "54",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "0",
+    "basePassing": 5,
+    "probeGroups": 5,
+    "splitGroups": 0,
+    "start": 5,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/hidden_changes.json",
+    "index": 4,
+    "signature": "8a583c1fe898d623a2bea92285b8afc5d8a727d01ed9cf13db4853690fda0340",
+    "radius": 1,
+    "programs": 121,
+    "short": 13,
+    "behaviors": 5,
+    "patterns": 10,
+    "total": "54",
+    "ordinary": "54",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "0",
+    "basePassing": 4,
+    "probeGroups": 3,
+    "splitGroups": 0,
+    "start": 4,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  },
+  {
+    "file": "tests/hidden_changes.json",
+    "index": 5,
+    "signature": "7b7aa5acf2abf6efe494edb45f2cd029dc2c7748f4fb83e3f1ae5e856d1ebaad",
+    "radius": 1,
+    "programs": 31,
+    "short": 7,
+    "behaviors": 2,
+    "patterns": 2,
+    "total": "18",
+    "ordinary": "18",
+    "additional": "0",
+    "unique": "0",
+    "uncovered": "0",
+    "basePassing": 2,
+    "probeGroups": 2,
+    "splitGroups": 0,
+    "start": 2,
+    "closest": null,
+    "rare": null,
+    "hidden": null
+  }
+]

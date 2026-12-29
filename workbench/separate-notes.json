@@ -1,0 +1,224 @@
+[
+  {
+    "text": "The bakery's posted Friday opening time was 7:30 a.m. The first customer walked in at 8:05 a.m. that Friday.",
+    "lines": [
+      "scheduled_open_bakery = 450",
+      "arrived_first_customer = 485"
+    ],
+    "assumptions": "The posted time gives the schedule and the first customer gives an entry time only."
+  },
+  {
+    "text": "The print shop ran off four dozen copies of the spring newsletter in its only run. Two copies were later discarded.",
+    "lines": [
+      "total_print_run = 1",
+      "produced_copy = 48",
+      "discarded_copy = 2",
+      "time_discard > time_print"
+    ],
+    "assumptions": "Four dozen counts all copies before disposal."
+  },
+  {
+    "text": "The lanterns were actually white. At the meeting Jo called them blue, and Ravi corrected her.",
+    "lines": [
+      "color_lantern_white = 1",
+      "said_jo_lantern_blue = 1",
+      "corrected_ravi_jo = 1"
+    ],
+    "assumptions": "The correction does not quote a color from Ravi."
+  },
+  {
+    "text": "The display held six scarves. Five had broad stripes and the sixth had a single thin stripe near the fringe.",
+    "lines": [
+      "total_scarf = 6",
+      "broad_striped_scarf = 5",
+      "single_thin_striped_sixth_scarf = 1",
+      "striped_scarf = broad_striped_scarf + 1",
+      "plain_scarf = 0"
+    ],
+    "assumptions": "A single thin stripe counts as a stripe."
+  },
+  {
+    "text": "At the meeting Ravi called the lanterns blue. Jo's only remark about them was that they were green.",
+    "lines": [
+      "said_ravi_lantern_blue = 1",
+      "said_jo_lantern_green = 1",
+      "sole_jo_lantern = 2"
+    ],
+    "assumptions": "Only Jo's remark is explicitly restricted."
+  },
+  {
+    "text": "On Friday the bakery opened for the day ten minutes ahead of its scheduled 8 a.m. start.",
+    "lines": [
+      "scheduled_open_bakery = 480",
+      "actual_open_bakery = scheduled_open_bakery - 10"
+    ],
+    "assumptions": "The ten-minute lead is relative to the scheduled start."
+  },
+  {
+    "text": "The garden tour's last outdoor stop was the pond. The group then made one final tour stop inside the greenhouse.",
+    "lines": [
+      "outdoor_last_pond = 1",
+      "tour_time_greenhouse > tour_time_pond",
+      "last_greenhouse = 1"
+    ],
+    "assumptions": "The greenhouse is the final stop of the whole tour."
+  },
+  {
+    "text": "At the luggage scale, both the black suitcase and the red suitcase outweighed the yellow one.",
+    "lines": [
+      "weight_black_suitcase > weight_yellow_suitcase",
+      "weight_red_suitcase > weight_yellow_suitcase"
+    ],
+    "assumptions": "The two comparisons share the yellow suitcase as reference."
+  },
+  {
+    "text": "The draft assigned the chess club to Room 3. Pottery requested that room too, and the coordinator posted the final plan in the hallway.",
+    "lines": [
+      "draft_chess = 3",
+      "requested_pottery = draft_chess",
+      "posted_final_plan_coordinator = 1"
+    ],
+    "assumptions": "The posting gives no final room numbers."
+  },
+  {
+    "text": "The red suitcase was a kilogram lighter than the yellow one. The yellow suitcase in turn weighed less than the black one.",
+    "lines": [
+      "weight_red_suitcase = weight_yellow_suitcase - 1000",
+      "weight_yellow_suitcase < weight_black_suitcase"
+    ],
+    "assumptions": "One kilogram is 1000 grams."
+  },
+  {
+    "text": "The garden tour ended at the pond. A few visitors went on to the cafe on their own after the tour.",
+    "lines": [
+      "last_pond = 1",
+      "independent_visit_cafe = 1",
+      "time_independent_visit_cafe > time_tour_end"
+    ],
+    "assumptions": "The independent cafe visit falls outside the tour."
+  },
+  {
+    "text": "At the meeting Jo said the banners were blue. Ravi said the same about the lanterns.",
+    "lines": [
+      "said_jo_banner_blue = 1",
+      "said_ravi_lantern_blue = 1"
+    ],
+    "assumptions": "Ravi repeats the color for a different object."
+  },
+  {
+    "text": "The coordinator first put the chess club in Room 5. In the final plan, Room 3 went to chess and Room 5 went to pottery.",
+    "lines": [
+      "draft_chess = 5",
+      "final_chess = 3",
+      "final_pottery = 5"
+    ],
+    "assumptions": "The first room placement is the preliminary assignment."
+  },
+  {
+    "text": "The spring newsletter was 48 pages long. The print shop packed all the copies into two boxes.",
+    "lines": [
+      "total_page = 48",
+      "total_box = 2",
+      "packed_copy = total_copy",
+      "packed_all_copy = 1"
+    ],
+    "assumptions": "The page and box counts leave the number of copies unspecified."
+  },
+  {
+    "text": "Of the six scarves in the display, five had broad stripes. The sixth was made of silk.",
+    "lines": [
+      "total_scarf = 6",
+      "broad_striped_scarf = 5",
+      "striped_scarf >= broad_striped_scarf",
+      "silk_sixth_scarf = 1"
+    ],
+    "assumptions": "Silk describes the sixth scarf's material and leaves its pattern unknown."
+  },
+  {
+    "text": "After visiting the orchard, the garden tour stopped at the pond. The guide had promised a surprise at the final stop.",
+    "lines": [
+      "visited_orchard = 1",
+      "stopped_pond = 1",
+      "tour_time_pond > tour_time_orchard",
+      "promised_guide_surprise_at_final_stop = 1",
+      "time_guide_promise < tour_time_pond"
+    ],
+    "assumptions": "The promise never identifies the final stop."
+  },
+  {
+    "text": "On Saturday Owen borrowed a tripod from Mira. He gave it back to her after the photo walk.",
+    "lines": [
+      "loan_mira_owen_tripod = 1",
+      "returned_owen_mira_tripod = 1",
+      "time_return_tripod > time_end_photo_walk",
+      "time_return_tripod > time_loan_tripod"
+    ],
+    "assumptions": "The return follows the loan and the end of the photo walk."
+  },
+  {
+    "text": "On Friday the bakery opened for the day at exactly 8 a.m., half an hour after the staff arrived.",
+    "lines": [
+      "actual_open_bakery = 480",
+      "arrived_staff = actual_open_bakery - 30"
+    ],
+    "assumptions": "Staff arrival precedes the actual opening by thirty minutes."
+  },
+  {
+    "text": "The draft put chess in Room 3 and pottery in Room 5. The coordinator swapped those two clubs and approved the revised plan as final.",
+    "lines": [
+      "draft_chess = 3",
+      "draft_pottery = 5",
+      "swapped_chess_pottery = 1",
+      "approved_final_plan_coordinator = 1",
+      "final_chess = draft_pottery",
+      "final_pottery = draft_chess"
+    ],
+    "assumptions": "The approved swap exchanges the two draft rooms."
+  },
+  {
+    "text": "The black suitcase looked bigger, but the scale showed exactly 12 kilograms for each of the black and red suitcases.",
+    "lines": [
+      "looked_bigger_black_suitcase = 1",
+      "weight_black_suitcase = 12000",
+      "weight_red_suitcase = weight_black_suitcase"
+    ],
+    "assumptions": "Each scale reading is twelve kilograms regardless of apparent size."
+  },
+  {
+    "text": "All but one of the scarves in the display had stripes. The exception was a plain yellow scarf with no pattern.",
+    "lines": [
+      "total_scarf >= 1",
+      "striped_scarf = total_scarf - 1",
+      "plain_scarf = 1",
+      "yellow_plain_scarf = 1"
+    ],
+    "assumptions": "The one unpatterned scarf is the only exception."
+  },
+  {
+    "text": "On Saturday Owen lent his tripod to Mira for the photo walk. Mira kept her own tripod at home and lent it to nobody that day.",
+    "lines": [
+      "loan_owen_mira_tripod = 1",
+      "kept_mira_own_tripod_home = 1",
+      "loan_mira_any_tripod = 0"
+    ],
+    "assumptions": "The denial concerns Mira lending her own tripod."
+  },
+  {
+    "text": "The order called for 48 copies of the spring newsletter. The print shop made two extras, bringing its total to 50.",
+    "lines": [
+      "ordered_copy = 48",
+      "extra_copy = 2",
+      "produced_copy = ordered_copy + 2",
+      "produced_copy = 50"
+    ],
+    "assumptions": "The two extras count toward production only."
+  },
+  {
+    "text": "On Saturday Mira lent Owen her camera. He also borrowed a tripod from someone on the photo walk.",
+    "lines": [
+      "loan_mira_owen_camera = 1",
+      "loan_unknown_owen_tripod = 1"
+    ],
+    "assumptions": "The unnamed tripod lender may or may not be Mira."
+  }
+]

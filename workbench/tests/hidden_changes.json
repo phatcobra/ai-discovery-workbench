@@ -1,0 +1,98 @@
+[
+  {
+    "goal": "Print at least five pocket maps. The publisher swears by the standard layout.",
+    "unit": "minutes",
+    "limit": 5,
+    "readCost": 0,
+    "stocks": [
+      {"name": "Sheets", "start": 4, "min": 0, "cap": 7},
+      {"name": "Cut maps", "start": 0, "min": 5, "cap": 8}
+    ],
+    "actions": [
+      {"name": "Run a six-map job two per sheet", "cost": 4, "take": [3,0], "give": [[0,6]], "off": false},
+      {"name": "Rotate the artwork and cut three from one sheet", "cost": 2, "take": [1,0], "give": [[0,3]], "off": false},
+      {"name": "Print on stock reserved for another customer", "cost": 1, "take": [0,0], "give": [[0,6]], "off": true}
+    ]
+  },
+  {
+    "goal": "Transfer at least five cases into the gallery. The curator insists the small lift should be enough.",
+    "unit": "minutes",
+    "limit": 7,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Cases on the dock", "start": 8, "min": 0, "cap": 12},
+      {"name": "Cases on the landing", "start": 2, "min": 0, "cap": 6},
+      {"name": "Cases in the gallery", "start": 0, "min": 5, "cap": 8}
+    ],
+    "actions": [
+      {"name": "Take six from the dock straight to the gallery by lift", "cost": 6, "take": [6,0,0], "give": [[0,0,6]], "off": false},
+      {"name": "Cart four from the dock to the landing", "cost": 2, "take": [4,0,0], "give": [[0,4,0]], "off": false},
+      {"name": "Carry two from the landing into the gallery", "cost": 2, "take": [0,2,0], "give": [[0,0,2]], "off": false},
+      {"name": "Carry four from the landing into the gallery", "cost": 2, "take": [0,4,0], "give": [[0,0,4]], "off": false}
+    ]
+  },
+  {
+    "goal": "Finish at least four puppet heads and leave one block of wood. My instructor wants to use the carving jig.",
+    "unit": "work periods",
+    "limit": 7,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Wood blocks", "start": 5, "min": 1, "cap": 8},
+      {"name": "Mold charges", "start": 4, "min": 0, "cap": 6},
+      {"name": "Finished heads", "start": 0, "min": 4, "cap": 8}
+    ],
+    "actions": [
+      {"name": "Carve five or six heads with the jig", "cost": 6, "take": [3,0,0], "give": [[0,0,5],[0,0,6]], "off": false},
+      {"name": "Cast three heads", "cost": 3, "take": [0,1,0], "give": [[0,0,3]], "off": false},
+      {"name": "Hand carve two heads from one block", "cost": 3, "take": [1,0,0], "give": [[0,0,2]], "off": false}
+    ]
+  },
+  {
+    "goal": "Win at least five stars in the lantern game. Everyone at the table says an exchange is a mistake.",
+    "unit": "turns",
+    "limit": 6,
+    "readCost": 0,
+    "stocks": [
+      {"name": "Blue stones", "start": 5, "min": 0, "cap": 7},
+      {"name": "Gold disks", "start": 2, "min": 0, "cap": 5},
+      {"name": "Stars", "start": 0, "min": 5, "cap": 9}
+    ],
+    "actions": [
+      {"name": "Pay four blue stones for six stars", "cost": 5, "take": [4,0,0], "give": [[0,0,6]], "off": false},
+      {"name": "Trade two stones for two or three disks", "cost": 1, "take": [2,0,0], "give": [[0,2,0],[0,3,0]], "off": false},
+      {"name": "Redeem two disks for three stars", "cost": 2, "take": [0,2,0], "give": [[0,0,3]], "off": false},
+      {"name": "Redeem one disk for three stars under last season's rules", "cost": 1, "take": [0,1,0], "give": [[0,0,3]], "off": true}
+    ]
+  },
+  {
+    "goal": "Wash at least five racing shells and leave one clean sponge. Our crew prefers a fresh sponge every time.",
+    "unit": "minutes",
+    "limit": 9,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Clean sponges", "start": 5, "min": 1, "cap": 7},
+      {"name": "Used sponges", "start": 1, "min": 0, "cap": 6},
+      {"name": "Washed shells", "start": 0, "min": 5, "cap": 9}
+    ],
+    "actions": [
+      {"name": "Wash six shells with three clean sponges", "cost": 8, "take": [3,0,0], "give": [[0,3,6]], "off": false},
+      {"name": "Wash three shells with two clean sponges", "cost": 3, "take": [2,0,0], "give": [[0,2,3]], "off": false},
+      {"name": "Rinse three used sponges", "cost": 2, "take": [0,3,0], "give": [[3,0,0]], "off": false}
+    ]
+  },
+  {
+    "goal": "Charge the single display battery. I paid extra for a converter and would like it to help.",
+    "unit": "minutes",
+    "limit": 6,
+    "readCost": 0,
+    "stocks": [
+      {"name": "Power credits", "start": 4, "min": 0, "cap": 6},
+      {"name": "Charged display battery", "start": 0, "min": 1, "cap": 1}
+    ],
+    "actions": [
+      {"name": "Charge directly", "cost": 3, "take": [1,0], "give": [[0,1]], "off": false},
+      {"name": "Charge through the converter", "cost": 5, "take": [2,0], "give": [[0,1]], "off": false},
+      {"name": "Use the unavailable spare battery", "cost": 1, "take": [0,0], "give": [[0,1]], "off": true}
+    ]
+  }
+]

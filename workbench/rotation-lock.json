@@ -1,0 +1,15 @@
+{
+  "rotation.js": "a79428c0820d8e04051397a9a4132a0461d88f1670ce4e0a57ed56f1dcff77bc",
+  "rotation-study.js": "b3b72b38aa521ec636a718d92a02f6fa2c10c962a99464048b30a0e6919ed232",
+  "ROTATION-PLAN.md": "0b5eb5e8d8e6922ef679797ecd4f2b786d46f512a3b912dc06d44b88081b7035",
+  "run_rotation.cjs": "0867021f35aa7953fdd6eb3bc2e7b91c2b6f8fcff461167324eb39a3c9e36b4d",
+  "family-engine.js": "d90b95bc37032c045bc50fed5e53ab85f4cc2c7dca6802e917f02665e03af664",
+  "feedback-engine.js": "b2cfbeebf4ff79ea8aac012bb760b41742a3ed2d9241ba763c3f0246b688a7bc",
+  "probe-routes.js": "cd9651e7816072484f688bcf20dbae236a817073836463a001fd2bfe8401a268",
+  "probe-news.js": "47ec220250570399aa6153ef3f68cacd77083d0012d2df36fece2990a25c1eaf",
+  "probe-stock.js": "9a6b546d782ed7b6d61afc446305f39f0c0c7598e000895eda769d38a4b5116c",
+  "probe-study.js": "91bf76d6a8598e39ae9a14548e349c52e1638962d57028c6fe3f14e12172a47d",
+  "probe-fixed.js": "208311ded4fe1e246f7eb8672c8927e9a0b62ac1c2dff6266b81d3618108290c",
+  "family-corrected.json": "432d4e72503d0738801b7e41e999553858fdafed634d21f33fec11f1354f05ec",
+  "tests/rotation_cases.json": "0fc93e9ca5048a41673729259bfe975ab3afb25c697ae377f9b32ca56d4300d7"
+}

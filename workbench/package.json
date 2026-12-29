@@ -1,0 +1,13 @@
+{
+  "name": "evidence-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local matched Codex skill evaluation workbench",
+  "dependencies": {
+    "promptfoo": "0.128.0"
+  },
+  "scripts": {
+    "start": "python -B bench.py view",
+    "test": "python -B bench.py test"
+  }
+}

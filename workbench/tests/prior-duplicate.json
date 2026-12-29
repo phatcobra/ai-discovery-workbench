@@ -1,0 +1,57 @@
+{
+  "schema": "idea-comparison-2",
+  "rules": {
+    "schema": "idea-comparison-2",
+    "task": "Reduce waiting time",
+    "facts": "Two counters remain open",
+    "bans": [
+      "Add staff"
+    ],
+    "metrics": [
+      {
+        "name": "Minutes",
+        "op": "<",
+        "target": "5"
+      }
+    ],
+    "model": "Offline test",
+    "instructions": "",
+    "count": 1,
+    "full": false,
+    "feedback": false,
+    "arms": [
+      "normal",
+      "both"
+    ]
+  },
+  "lock": "bbc170f3d6f5e7ed6866520f8a2084ddb15e5a8766d8ab28141005216624c5c2",
+  "rounds": [
+    {
+      "entries": [
+        {
+          "id": "r1-normal-1",
+          "arm": "normal",
+          "idea": "Pool both queues.",
+          "family": "pool",
+          "excluded": false,
+          "source": "Run 8",
+          "values": [
+            "6"
+          ]
+        },
+        {
+          "id": "r1-both-1",
+          "arm": "both",
+          "idea": "Pool both queues. p=0.04",
+          "family": "pool",
+          "excluded": false,
+          "source": "Run 8",
+          "values": [
+            "4"
+          ]
+        }
+      ],
+      "hash": "896f5c8a211ee2d6702d425e4ad93c8578e0e3deb5e37410aebbdafcdf605d5e"
+    }
+  ]
+}

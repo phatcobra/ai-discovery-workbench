@@ -1,0 +1,7 @@
+{
+  "provider": "mock",
+  "codex_model": "gpt-6.3-astra",
+  "effort": "low",
+  "repeat": 3,
+  "concurrency": 1
+}

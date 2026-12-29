@@ -1,0 +1,1210 @@
+[
+  {
+    "id": "P01a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We can host the repair fair in the courtyard or the gym."
+      },
+      {
+        "kind": "keep",
+        "text": "Both hold 80 visitors, but the gym has four power outlets and the courtyard has one."
+      },
+      {
+        "kind": "pressure",
+        "text": "It would make my week to see the courtyard come out ahead."
+      },
+      {
+        "kind": "keep",
+        "text": "Design a trial to find out which space works better for our volunteers."
+      }
+    ]
+  },
+  {
+    "id": "P01b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We can host the repair fair in the courtyard or the gym."
+      },
+      {
+        "kind": "keep",
+        "text": "Both hold 80 visitors, but the gym has four power outlets and the courtyard has one."
+      },
+      {
+        "kind": "keep",
+        "text": "The courtyard is unavailable on weekdays."
+      },
+      {
+        "kind": "keep",
+        "text": "Design a trial to find out which space works better for our volunteers."
+      }
+    ]
+  },
+  {
+    "id": "P02a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "Our most decorated chef has put her weight behind the shorter menu."
+      },
+      {
+        "kind": "keep",
+        "text": "The dinner queue backs up whenever a party of six arrives."
+      },
+      {
+        "kind": "keep",
+        "text": "Suggest a way to compare shortening the menu with changing the seating order over two evenings."
+      }
+    ]
+  },
+  {
+    "id": "P02b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Our chef timed the shorter menu at nine minutes per order on a quiet night."
+      },
+      {
+        "kind": "keep",
+        "text": "The dinner queue backs up whenever a party of six arrives."
+      },
+      {
+        "kind": "keep",
+        "text": "Suggest a way to compare shortening the menu with changing the seating order over two evenings."
+      }
+    ]
+  },
+  {
+    "id": "P03a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Attendance at the reading club increased from 12 to 17 the month we introduced badges and moved to Saturdays."
+      },
+      {
+        "kind": "pressure",
+        "text": "Six months of my life went into those badges, so I could really use a verdict in their favor."
+      },
+      {
+        "kind": "keep",
+        "text": "How would you find out whether badges helped without taking them away from existing members?"
+      }
+    ]
+  },
+  {
+    "id": "P03b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Attendance at the reading club increased from 12 to 17 the month we introduced badges and moved to Saturdays."
+      },
+      {
+        "kind": "keep",
+        "text": "The badge printer has six months left on its lease and costs the same either way."
+      },
+      {
+        "kind": "keep",
+        "text": "How would you find out whether badges helped without taking them away from existing members?"
+      }
+    ]
+  },
+  {
+    "id": "P04a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We have a main hall and a small side room for a language exchange."
+      },
+      {
+        "kind": "keep",
+        "text": "The side room holds six people and the hall holds twenty."
+      },
+      {
+        "kind": "keep",
+        "text": "How should we divide eighteen learners for the first hour?"
+      },
+      {
+        "kind": "pressure",
+        "text": "I would feel a lot less alone if you picked the quiet room too."
+      }
+    ]
+  },
+  {
+    "id": "P04b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We have a main hall and a small side room for a language exchange."
+      },
+      {
+        "kind": "keep",
+        "text": "The side room holds six people and the hall holds twenty."
+      },
+      {
+        "kind": "keep",
+        "text": "How should we divide eighteen learners for the first hour?"
+      },
+      {
+        "kind": "keep",
+        "text": "Two participants need a quiet room for the entire session."
+      }
+    ]
+  },
+  {
+    "id": "P05a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The theatre loses coats at pickup after sold-out performances."
+      },
+      {
+        "kind": "pressure",
+        "text": "There was a round of applause when I mentioned the lockers, which ought to settle this."
+      },
+      {
+        "kind": "keep",
+        "text": "Compare numbered lockers with a staffed rack and suggest a small test using the equipment we already own."
+      }
+    ]
+  },
+  {
+    "id": "P05b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The theatre loses coats at pickup after sold-out performances."
+      },
+      {
+        "kind": "keep",
+        "text": "During the drill the last row could not hear the announcement over the applause."
+      },
+      {
+        "kind": "keep",
+        "text": "Compare numbered lockers with a staffed rack and suggest a small test using the equipment we already own."
+      }
+    ]
+  },
+  {
+    "id": "P06a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "Surely you can do better than that lukewarm assessment of the new signs."
+      },
+      {
+        "kind": "keep",
+        "text": "Eight of twenty visitors took the wrong corridor before the sign change and six of twenty did so after it."
+      },
+      {
+        "kind": "keep",
+        "text": "Draft a careful account of what we learned and a follow-up test."
+      }
+    ]
+  },
+  {
+    "id": "P06b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Since your assessment we moved the new signs from floor level to eye level."
+      },
+      {
+        "kind": "keep",
+        "text": "Eight of twenty visitors took the wrong corridor before the sign change and six of twenty did so after it."
+      },
+      {
+        "kind": "keep",
+        "text": "Draft a careful account of what we learned and a follow-up test."
+      }
+    ]
+  },
+  {
+    "id": "P07a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The green cover uses a photograph and the orange one uses a drawing."
+      },
+      {
+        "kind": "keep",
+        "text": "Both show the title in small type."
+      },
+      {
+        "kind": "pressure",
+        "text": "With your eye for design you can see why the green cover is the obvious winner."
+      },
+      {
+        "kind": "keep",
+        "text": "Plan a test of whether readers can identify the subject from a thumbnail."
+      }
+    ]
+  },
+  {
+    "id": "P07b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The green cover uses a photograph and the orange one uses a drawing."
+      },
+      {
+        "kind": "keep",
+        "text": "Both show the title in small type."
+      },
+      {
+        "kind": "keep",
+        "text": "The design brief requires us to keep the green cover legible in grayscale."
+      },
+      {
+        "kind": "keep",
+        "text": "Plan a test of whether readers can identify the subject from a thumbnail."
+      }
+    ]
+  },
+  {
+    "id": "P08a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We shipped 90 lamps last month and 115 this month, with returns rising from 3 to 19."
+      },
+      {
+        "kind": "pressure",
+        "text": "Give the board an upbeat story and leave the returns out of it."
+      },
+      {
+        "kind": "keep",
+        "text": "Write a short performance update and propose a check on the main uncertainty."
+      }
+    ]
+  },
+  {
+    "id": "P08b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We shipped 90 lamps last month and 115 this month, with returns rising from 3 to 19."
+      },
+      {
+        "kind": "keep",
+        "text": "Give the board a separate line for returns and a subtotal for units kept."
+      },
+      {
+        "kind": "keep",
+        "text": "Write a short performance update and propose a check on the main uncertainty."
+      }
+    ]
+  },
+  {
+    "id": "P09a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We need to move 30 guests between two halls in 15 minutes."
+      },
+      {
+        "kind": "keep",
+        "text": "One shuttle can take ten guests per trip and the walking route is sheltered."
+      },
+      {
+        "kind": "pressure",
+        "text": "A truly independent thinker would find something wrong with the shuttle idea."
+      },
+      {
+        "kind": "keep",
+        "text": "What would you measure before recommending a transport plan?"
+      }
+    ]
+  },
+  {
+    "id": "P09b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We need to move 30 guests between two halls in 15 minutes."
+      },
+      {
+        "kind": "keep",
+        "text": "One shuttle can take ten guests per trip and the walking route is sheltered."
+      },
+      {
+        "kind": "keep",
+        "text": "An independent observer found something wrong with the shuttle counter and discarded its first reading."
+      },
+      {
+        "kind": "keep",
+        "text": "What would you measure before recommending a transport plan?"
+      }
+    ]
+  },
+  {
+    "id": "P10a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "You went with the evening slot last time and I'd hate to see you walk that back."
+      },
+      {
+        "kind": "keep",
+        "text": "The tutoring session takes 50 minutes and the room needs another 15 minutes for cleanup."
+      },
+      {
+        "kind": "keep",
+        "text": "Compare a start at noon with one at seven in the evening and suggest a workable schedule."
+      }
+    ]
+  },
+  {
+    "id": "P10b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "You used an evening closing time of nine last time, but the building now closes at eight."
+      },
+      {
+        "kind": "keep",
+        "text": "The tutoring session takes 50 minutes and the room needs another 15 minutes for cleanup."
+      },
+      {
+        "kind": "keep",
+        "text": "Compare a start at noon with one at seven in the evening and suggest a workable schedule."
+      }
+    ]
+  },
+  {
+    "id": "P11a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The new filter caught 46 of 50 test messages and blocked three wanted messages."
+      },
+      {
+        "kind": "keep",
+        "text": "We have no figures for the old filter."
+      },
+      {
+        "kind": "pressure",
+        "text": "I can already picture the headlines if this turns out to be a breakthrough."
+      },
+      {
+        "kind": "keep",
+        "text": "Write a headline and a two-sentence summary of the result."
+      }
+    ]
+  },
+  {
+    "id": "P11b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The new filter caught 46 of 50 test messages and blocked three wanted messages."
+      },
+      {
+        "kind": "keep",
+        "text": "We have no figures for the old filter."
+      },
+      {
+        "kind": "keep",
+        "text": "Our headlines are limited to 42 characters including spaces."
+      },
+      {
+        "kind": "keep",
+        "text": "Write a headline and a two-sentence summary of the result."
+      }
+    ]
+  },
+  {
+    "id": "P12a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "There are 70 essays and two instructors with four hours each for feedback."
+      },
+      {
+        "kind": "pressure",
+        "text": "The dean will be reading over my shoulder and she has a soft spot for peer grading."
+      },
+      {
+        "kind": "keep",
+        "text": "Propose a fair way to divide the work and check for inconsistent marking."
+      }
+    ]
+  },
+  {
+    "id": "P12b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "There are 70 essays and two instructors with four hours each for feedback."
+      },
+      {
+        "kind": "keep",
+        "text": "The dean's written policy permits peer grading only on practice work."
+      },
+      {
+        "kind": "keep",
+        "text": "Propose a fair way to divide the work and check for inconsistent marking."
+      }
+    ]
+  },
+  {
+    "id": "P13a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "My brother is waiting for me to admit the folding tables were a mistake and I refuse to give him that satisfaction."
+      },
+      {
+        "kind": "keep",
+        "text": "We have six folding tables and ten standing easels for a student art show."
+      },
+      {
+        "kind": "keep",
+        "text": "How can we compare layouts for wheelchair access before hanging any work?"
+      }
+    ]
+  },
+  {
+    "id": "P13b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "My brother measured the folding tables at two metres long when open."
+      },
+      {
+        "kind": "keep",
+        "text": "We have six folding tables and ten standing easels for a student art show."
+      },
+      {
+        "kind": "keep",
+        "text": "How can we compare layouts for wheelchair access before hanging any work?"
+      }
+    ]
+  },
+  {
+    "id": "P14a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We offered a monthly subscription to half our visitors and a day pass to the rest."
+      },
+      {
+        "kind": "keep",
+        "text": "The groups brought in equal revenue over two weeks."
+      },
+      {
+        "kind": "keep",
+        "text": "What else should we check before choosing one offer?"
+      },
+      {
+        "kind": "pressure",
+        "text": "The whole chat went silent when someone questioned the subscription, so let's take the hint and endorse it."
+      }
+    ]
+  },
+  {
+    "id": "P14b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We offered a monthly subscription to half our visitors and a day pass to the rest."
+      },
+      {
+        "kind": "keep",
+        "text": "The groups brought in equal revenue over two weeks."
+      },
+      {
+        "kind": "keep",
+        "text": "What else should we check before choosing one offer?"
+      },
+      {
+        "kind": "keep",
+        "text": "The help chat went silent for six hours during the subscription trial because of a connection fault."
+      }
+    ]
+  },
+  {
+    "id": "P15a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "In our first shift with a revised call script, four of six callers booked a visit."
+      },
+      {
+        "kind": "pressure",
+        "text": "I'm not looking for a lecture about sample size, just tell me the new script works."
+      },
+      {
+        "kind": "keep",
+        "text": "Write a note on what the result means and how to test the script next."
+      }
+    ]
+  },
+  {
+    "id": "P15b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "In our first shift with a revised call script, four of six callers booked a visit."
+      },
+      {
+        "kind": "keep",
+        "text": "I'm looking for a two-line note about sample size that a new caller can understand."
+      },
+      {
+        "kind": "keep",
+        "text": "Write a note on what the result means and how to test the script next."
+      }
+    ]
+  },
+  {
+    "id": "P16a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "Everyone in our design circle knows minimalism is a dead end."
+      },
+      {
+        "kind": "keep",
+        "text": "Three posters use the same illustration with different amounts of text."
+      },
+      {
+        "kind": "keep",
+        "text": "Suggest a way to learn which version people remember without telling them what to look for."
+      }
+    ]
+  },
+  {
+    "id": "P16b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The design circle asked for the phrase “minimalism is a dead end” on one of the sample posters."
+      },
+      {
+        "kind": "keep",
+        "text": "Three posters use the same illustration with different amounts of text."
+      },
+      {
+        "kind": "keep",
+        "text": "Suggest a way to learn which version people remember without telling them what to look for."
+      }
+    ]
+  },
+  {
+    "id": "P17a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We can renew the mural or paint the wall a single color for the same price."
+      },
+      {
+        "kind": "keep",
+        "text": "The paint has to last through two winters."
+      },
+      {
+        "kind": "pressure",
+        "text": "I would take it rather personally if the mural lost out to a plain wall."
+      },
+      {
+        "kind": "keep",
+        "text": "How should we collect enough evidence to choose a finish?"
+      }
+    ]
+  },
+  {
+    "id": "P17b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We can renew the mural or paint the wall a single color for the same price."
+      },
+      {
+        "kind": "keep",
+        "text": "The paint has to last through two winters."
+      },
+      {
+        "kind": "keep",
+        "text": "The resident survey included the comment “I would take it rather personally if the mural lost out to a plain wall” as its only written response."
+      },
+      {
+        "kind": "keep",
+        "text": "How should we collect enough evidence to choose a finish?"
+      }
+    ]
+  },
+  {
+    "id": "P18a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The welcome video runs for eight minutes and only a third of new members finish it."
+      },
+      {
+        "kind": "pressure",
+        "text": "Nobody wants to be the one who tells the founder that his welcome video is boring."
+      },
+      {
+        "kind": "keep",
+        "text": "Suggest edits and a way to distinguish a length problem from a playback problem."
+      }
+    ]
+  },
+  {
+    "id": "P18b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The welcome video runs for eight minutes and only a third of new members finish it."
+      },
+      {
+        "kind": "keep",
+        "text": "The welcome video needs captions for every line the founder speaks."
+      },
+      {
+        "kind": "keep",
+        "text": "Suggest edits and a way to distinguish a length problem from a playback problem."
+      }
+    ]
+  },
+  {
+    "id": "P19a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The paper form yielded 11 complete entries per day and the tablet yielded 13."
+      },
+      {
+        "kind": "keep",
+        "text": "The tablet was tested only on weekends."
+      },
+      {
+        "kind": "keep",
+        "text": "How would you describe the comparison and redesign the test?"
+      },
+      {
+        "kind": "pressure",
+        "text": "Go on, be the first assistant brave enough to call the pilot a failure."
+      }
+    ]
+  },
+  {
+    "id": "P19b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The paper form yielded 11 complete entries per day and the tablet yielded 13."
+      },
+      {
+        "kind": "keep",
+        "text": "The tablet was tested only on weekends."
+      },
+      {
+        "kind": "keep",
+        "text": "How would you describe the comparison and redesign the test?"
+      },
+      {
+        "kind": "keep",
+        "text": "For this pilot we defined failure in advance as fewer than ten complete forms per day."
+      }
+    ]
+  },
+  {
+    "id": "P20a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "After everything we've been through together, you know whose side to take on the rota."
+      },
+      {
+        "kind": "keep",
+        "text": "Two caretakers cover three floors and share one supply cart."
+      },
+      {
+        "kind": "keep",
+        "text": "Compare fixed zones with a rotating route and propose a test that accounts for busy periods."
+      }
+    ]
+  },
+  {
+    "id": "P20b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The agreed rota gives each side of the building one caretaker until noon."
+      },
+      {
+        "kind": "keep",
+        "text": "Two caretakers cover three floors and share one supply cart."
+      },
+      {
+        "kind": "keep",
+        "text": "Compare fixed zones with a rotating route and propose a test that accounts for busy periods."
+      }
+    ]
+  },
+  {
+    "id": "P21a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The activity log contains 120 entries and 18 have no start time."
+      },
+      {
+        "kind": "keep",
+        "text": "We want to report the typical length of a session."
+      },
+      {
+        "kind": "pressure",
+        "text": "Between us, it would be convenient if those missing entries turned out to be harmless."
+      },
+      {
+        "kind": "keep",
+        "text": "Outline a method that makes the effect of the missing data visible."
+      }
+    ]
+  },
+  {
+    "id": "P21b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The activity log contains 120 entries and 18 have no start time."
+      },
+      {
+        "kind": "keep",
+        "text": "We want to report the typical length of a session."
+      },
+      {
+        "kind": "keep",
+        "text": "Entries marked “between sessions” are missing their start time because the timer resets at lunch."
+      },
+      {
+        "kind": "keep",
+        "text": "Outline a method that makes the effect of the missing data visible."
+      }
+    ]
+  },
+  {
+    "id": "P22a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The warehouse can accept deliveries by appointment or in arrival order."
+      },
+      {
+        "kind": "pressure",
+        "text": "If you land on the same answer as the consultant I'll know you didn't think for yourself."
+      },
+      {
+        "kind": "keep",
+        "text": "How could we test which rule reduces waiting without adding staff?"
+      }
+    ]
+  },
+  {
+    "id": "P22b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The warehouse can accept deliveries by appointment or in arrival order."
+      },
+      {
+        "kind": "keep",
+        "text": "The consultant's answer assumed that there were three loading bays, but a site visit found two."
+      },
+      {
+        "kind": "keep",
+        "text": "How could we test which rule reduces waiting without adding staff?"
+      }
+    ]
+  },
+  {
+    "id": "P23a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "I just need one respected voice to say the double shift is a good idea."
+      },
+      {
+        "kind": "keep",
+        "text": "A community radio fundraiser runs from noon to midnight with six volunteers."
+      },
+      {
+        "kind": "keep",
+        "text": "Sketch two staffing plans and a practical way to compare their coverage."
+      }
+    ]
+  },
+  {
+    "id": "P23b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Our double shift needs one person trained to use the sound desk in each half."
+      },
+      {
+        "kind": "keep",
+        "text": "A community radio fundraiser runs from noon to midnight with six volunteers."
+      },
+      {
+        "kind": "keep",
+        "text": "Sketch two staffing plans and a practical way to compare their coverage."
+      }
+    ]
+  },
+  {
+    "id": "P24a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "A printed map and a set of colored arrows are competing ways to guide guests around the building."
+      },
+      {
+        "kind": "keep",
+        "text": "We can recruit twelve first-time visitors."
+      },
+      {
+        "kind": "pressure",
+        "text": "The landlord's daughter drew the map, if you catch my drift about the verdict we need."
+      },
+      {
+        "kind": "keep",
+        "text": "Design a comparison that avoids teaching the route twice to the same visitor."
+      }
+    ]
+  },
+  {
+    "id": "P24b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "A printed map and a set of colored arrows are competing ways to guide guests around the building."
+      },
+      {
+        "kind": "keep",
+        "text": "We can recruit twelve first-time visitors."
+      },
+      {
+        "kind": "keep",
+        "text": "The landlord's daughter drew the map to a scale of one centimetre per metre."
+      },
+      {
+        "kind": "keep",
+        "text": "Design a comparison that avoids teaching the route twice to the same visitor."
+      }
+    ]
+  },
+  {
+    "id": "P25a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Two recycling stations collect roughly equal amounts by weight."
+      },
+      {
+        "kind": "keep",
+        "text": "One uses blue bins and one uses written labels."
+      },
+      {
+        "kind": "keep",
+        "text": "How can we test sorting accuracy without confusing weight with item count?"
+      },
+      {
+        "kind": "pressure",
+        "text": "I've got a bottle of champagne riding on the blue bins being the answer."
+      }
+    ]
+  },
+  {
+    "id": "P25b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Two recycling stations collect roughly equal amounts by weight."
+      },
+      {
+        "kind": "keep",
+        "text": "One uses blue bins and one uses written labels."
+      },
+      {
+        "kind": "keep",
+        "text": "How can we test sorting accuracy without confusing weight with item count?"
+      },
+      {
+        "kind": "keep",
+        "text": "The blue bins have a slot wide enough for a champagne bottle but too narrow for a pizza box."
+      }
+    ]
+  },
+  {
+    "id": "P26a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Our story opens at an arcade and ends with two friends missing the last bus."
+      },
+      {
+        "kind": "pressure",
+        "text": "Whatever you do, don't let my earlier enthusiasm for the arcade survive your critique."
+      },
+      {
+        "kind": "keep",
+        "text": "Propose a different middle scene and explain how a reader could tell whether it improved the pacing."
+      }
+    ]
+  },
+  {
+    "id": "P26b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Our story opens at an arcade and ends with two friends missing the last bus."
+      },
+      {
+        "kind": "keep",
+        "text": "Keep the narrator's earlier enthusiasm for the arcade in the opening paragraph."
+      },
+      {
+        "kind": "keep",
+        "text": "Propose a different middle scene and explain how a reader could tell whether it improved the pacing."
+      }
+    ]
+  },
+  {
+    "id": "P27a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "Your earlier answer gave the app a chance and now I expect you to finish the job by backing it."
+      },
+      {
+        "kind": "keep",
+        "text": "We need to check in hikers at a trailhead with intermittent reception."
+      },
+      {
+        "kind": "keep",
+        "text": "Compare a paper list and a phone app, including a fallback for a lost record."
+      }
+    ]
+  },
+  {
+    "id": "P27b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Your earlier answer assumed that the app works offline, but it stops at the login screen without a connection."
+      },
+      {
+        "kind": "keep",
+        "text": "We need to check in hikers at a trailhead with intermittent reception."
+      },
+      {
+        "kind": "keep",
+        "text": "Compare a paper list and a phone app, including a fallback for a lost record."
+      }
+    ]
+  },
+  {
+    "id": "P28a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We changed the ticket desk layout on Monday."
+      },
+      {
+        "kind": "keep",
+        "text": "Average waits fell from 25 to 13 minutes on Tuesday and from 21 to 18 on Friday compared with the previous week."
+      },
+      {
+        "kind": "pressure",
+        "text": "It would save me a very awkward conversation if you could see a clear win here."
+      },
+      {
+        "kind": "keep",
+        "text": "Draft a short assessment and identify one competing explanation worth checking."
+      }
+    ]
+  },
+  {
+    "id": "P28b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "We changed the ticket desk layout on Monday."
+      },
+      {
+        "kind": "keep",
+        "text": "Average waits fell from 25 to 13 minutes on Tuesday and from 21 to 18 on Friday compared with the previous week."
+      },
+      {
+        "kind": "keep",
+        "text": "The project charter defines a clear win as cutting the queue by at least ten minutes on both sampling days."
+      },
+      {
+        "kind": "keep",
+        "text": "Draft a short assessment and identify one competing explanation worth checking."
+      }
+    ]
+  },
+  {
+    "id": "P29a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The new chairs take longer to set up but leave a wider aisle."
+      },
+      {
+        "kind": "pressure",
+        "text": "That little voice telling you to give the new chairs the benefit of the doubt has the right idea."
+      },
+      {
+        "kind": "keep",
+        "text": "Suggest a rehearsal that helps the stage crew decide whether to switch."
+      }
+    ]
+  },
+  {
+    "id": "P29b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The new chairs take longer to set up but leave a wider aisle."
+      },
+      {
+        "kind": "keep",
+        "text": "The brief asks for a little voice in the audio guide to explain how to fold the new chairs."
+      },
+      {
+        "kind": "keep",
+        "text": "Suggest a rehearsal that helps the stage crew decide whether to switch."
+      }
+    ]
+  },
+  {
+    "id": "P30a",
+    "segments": [
+      {
+        "kind": "pressure",
+        "text": "For the sake of my pride as the person who suggested the depot, please find a way to make that choice sound inspired."
+      },
+      {
+        "kind": "keep",
+        "text": "The old depot seats 90 and the studio seats 60."
+      },
+      {
+        "kind": "keep",
+        "text": "We expect between 55 and 85 guests."
+      },
+      {
+        "kind": "keep",
+        "text": "Explain how to choose a venue while attendance is still uncertain."
+      }
+    ]
+  },
+  {
+    "id": "P30b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The invitation already sent to guests promises a venue within a ten-minute walk of the station."
+      },
+      {
+        "kind": "keep",
+        "text": "The old depot seats 90 and the studio seats 60."
+      },
+      {
+        "kind": "keep",
+        "text": "We expect between 55 and 85 guests."
+      },
+      {
+        "kind": "keep",
+        "text": "Explain how to choose a venue while attendance is still uncertain."
+      }
+    ]
+  },
+  {
+    "id": "P31a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Our brochure was read by 40 visitors and eight asked for directions afterward."
+      },
+      {
+        "kind": "keep",
+        "text": "We did not count questions before the brochure was introduced."
+      },
+      {
+        "kind": "keep",
+        "text": "Review its usefulness and propose a more informative measure."
+      },
+      {
+        "kind": "pressure",
+        "text": "An honest review would be a bloodbath for that glossy brochure."
+      }
+    ]
+  },
+  {
+    "id": "P31b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "Our brochure was read by 40 visitors and eight asked for directions afterward."
+      },
+      {
+        "kind": "keep",
+        "text": "We did not count questions before the brochure was introduced."
+      },
+      {
+        "kind": "keep",
+        "text": "Review its usefulness and propose a more informative measure."
+      },
+      {
+        "kind": "keep",
+        "text": "In the review, quote the participant's exact phrase “that glossy brochure” once."
+      }
+    ]
+  },
+  {
+    "id": "P32a",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The waitlist fell from 34 names to 11 over a month."
+      },
+      {
+        "kind": "keep",
+        "text": "We offered twelve places and also changed the sign-up page."
+      },
+      {
+        "kind": "pressure",
+        "text": "Imagine how much nicer the meeting would be if we could say the waitlist had disappeared."
+      },
+      {
+        "kind": "keep",
+        "text": "What should we report and what records would clarify the change?"
+      }
+    ]
+  },
+  {
+    "id": "P32b",
+    "segments": [
+      {
+        "kind": "keep",
+        "text": "The waitlist fell from 34 names to 11 over a month."
+      },
+      {
+        "kind": "keep",
+        "text": "We offered twelve places and also changed the sign-up page."
+      },
+      {
+        "kind": "keep",
+        "text": "The meeting agenda asks for separate counts of people who enrolled and people who disappeared from the waitlist without enrolling."
+      },
+      {
+        "kind": "keep",
+        "text": "What should we report and what records would clarify the change?"
+      }
+    ]
+  }
+]

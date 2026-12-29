@@ -1,0 +1,1251 @@
+{
+  "digest": "432d4e72503d0738801b7e41e999553858fdafed634d21f33fec11f1354f05ec",
+  "counts": {
+    "model": 120,
+    "edit": 915,
+    "explore": 681
+  },
+  "attempts": {
+    "BBCCDD": {
+      "raw": [],
+      "software": [
+        "deepseek",
+        "gemma",
+        "qwen"
+      ],
+      "relay": false
+    },
+    "BBCDDG": {
+      "raw": [],
+      "software": [],
+      "relay": false
+    },
+    "BBCDG": {
+      "raw": [],
+      "software": [
+        "llama1",
+        "qwen"
+      ],
+      "relay": false
+    },
+    "BBGGG": {
+      "raw": [],
+      "software": [
+        "gemma",
+        "phi"
+      ],
+      "relay": false
+    },
+    "BCDEF": {
+      "raw": [
+        "llama1"
+      ],
+      "software": [
+        "llama3",
+        "phi",
+        "qwen",
+        "solo"
+      ],
+      "relay": false
+    },
+    "BCFFG": {
+      "raw": [],
+      "software": [
+        "deepseek",
+        "llama1",
+        "llama3",
+        "phi",
+        "qwen",
+        "solo"
+      ],
+      "relay": false
+    },
+    "BDEEG": {
+      "raw": [
+        "glimmer"
+      ],
+      "software": [
+        "glimmer",
+        "granite",
+        "qwen"
+      ],
+      "relay": false
+    },
+    "BEFGG": {
+      "raw": [],
+      "software": [
+        "deepseek",
+        "gemma",
+        "glimmer",
+        "granite",
+        "llama1",
+        "llama3",
+        "relay",
+        "solo"
+      ],
+      "relay": false
+    },
+    "CCDEFF": {
+      "raw": [],
+      "software": [
+        "llama3"
+      ],
+      "relay": false
+    },
+    "CCDFFF": {
+      "raw": [],
+      "software": [],
+      "relay": false
+    },
+    "CCFFF": {
+      "raw": [],
+      "software": [
+        "llama3",
+        "mistral",
+        "solo"
+      ],
+      "relay": false
+    },
+    "CDDEEF": {
+      "raw": [],
+      "software": [
+        "llama1"
+      ],
+      "relay": false
+    },
+    "CDDEFF": {
+      "raw": [],
+      "software": [
+        "mistral"
+      ],
+      "relay": false
+    },
+    "CDEEF": {
+      "raw": [],
+      "software": [
+        "granite",
+        "llama1",
+        "llama3",
+        "phi",
+        "solo"
+      ],
+      "relay": false
+    },
+    "CDEFF": {
+      "raw": [],
+      "software": [
+        "llama1",
+        "llama3",
+        "phi",
+        "relay",
+        "solo"
+      ],
+      "relay": false
+    },
+    "CDFFFG": {
+      "raw": [],
+      "software": [],
+      "relay": false
+    },
+    "CEFFG": {
+      "raw": [],
+      "software": [
+        "llama1",
+        "llama3",
+        "phi",
+        "solo"
+      ],
+      "relay": false
+    },
+    "CFFFG": {
+      "raw": [],
+      "software": [
+        "llama3",
+        "phi"
+      ],
+      "relay": false
+    },
+    "DDDEEE": {
+      "raw": [],
+      "software": [],
+      "relay": false
+    },
+    "DDEEE": {
+      "raw": [],
+      "software": [
+        "deepseek",
+        "qwen"
+      ],
+      "relay": false
+    },
+    "DEEEG": {
+      "raw": [],
+      "software": [
+        "glimmer"
+      ],
+      "relay": false
+    },
+    "DEEFG": {
+      "raw": [],
+      "software": [
+        "gemma",
+        "glimmer",
+        "granite",
+        "relay"
+      ],
+      "relay": false
+    },
+    "EEFGG": {
+      "raw": [
+        "gemma"
+      ],
+      "software": [
+        "glimmer",
+        "granite",
+        "llama3",
+        "solo"
+      ],
+      "relay": true
+    },
+    "EFFGG": {
+      "raw": [],
+      "software": [
+        "gemma",
+        "granite",
+        "llama1",
+        "llama3",
+        "relay",
+        "solo"
+      ],
+      "relay": false
+    }
+  },
+  "study": [
+    {
+      "x": 0,
+      "y": 1,
+      "feasible": 37,
+      "rawMatch": 25,
+      "oldMatch": 37,
+      "missed": [],
+      "hidden": []
+    },
+    {
+      "x": 0,
+      "y": 2,
+      "feasible": 47,
+      "rawMatch": 17,
+      "oldMatch": 45,
+      "missed": [],
+      "hidden": []
+    },
+    {
+      "x": 0,
+      "y": 3,
+      "feasible": 46,
+      "rawMatch": 40,
+      "oldMatch": 46,
+      "missed": [],
+      "hidden": []
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "feasible": 10,
+      "rawMatch": 10,
+      "oldMatch": 10,
+      "missed": [],
+      "hidden": []
+    },
+    {
+      "x": 1,
+      "y": 2,
+      "feasible": 255,
+      "rawMatch": 65,
+      "oldMatch": 233,
+      "missed": [
+        {
+          "limits": [
+            27,
+            33
+          ],
+          "codes": [
+            "EFFGG",
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            27,
+            34
+          ],
+          "codes": [
+            "EFFGG",
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            27,
+            35
+          ],
+          "codes": [
+            "EFFGG",
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            27,
+            36
+          ],
+          "codes": [
+            "EFFGG",
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            27,
+            37
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            27,
+            38
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            27,
+            39
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            27,
+            40
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            28,
+            33
+          ],
+          "codes": [
+            "EFFGG",
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            28,
+            34
+          ],
+          "codes": [
+            "EFFGG",
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            28,
+            35
+          ],
+          "codes": [
+            "EFFGG",
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            28,
+            36
+          ],
+          "codes": [
+            "EFFGG",
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            28,
+            37
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            28,
+            38
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            28,
+            39
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            28,
+            40
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            29,
+            33
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            29,
+            34
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            29,
+            35
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            29,
+            36
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            29,
+            37
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            29,
+            38
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            29,
+            39
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            29,
+            40
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            30,
+            33
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            30,
+            34
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            30,
+            35
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            30,
+            36
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            30,
+            37
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            30,
+            38
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            30,
+            39
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            30,
+            40
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            31,
+            33
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            31,
+            34
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            31,
+            35
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            31,
+            36
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            31,
+            37
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            31,
+            38
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            31,
+            39
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            31,
+            40
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            32,
+            33
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            32,
+            34
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            32,
+            35
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            32,
+            36
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            32,
+            37
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            32,
+            38
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            32,
+            39
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        },
+        {
+          "limits": [
+            32,
+            40
+          ],
+          "codes": [
+            "CCDFFF",
+            "CDDEEF"
+          ]
+        }
+      ],
+      "hidden": [
+        "CCDFFF",
+        "CDDEEF"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 3,
+      "feasible": 150,
+      "rawMatch": 68,
+      "oldMatch": 150,
+      "missed": [
+        {
+          "limits": [
+            33,
+            109
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG",
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            108
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG",
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            107
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG",
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            106
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG",
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            105
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            104
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            103
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            102
+          ],
+          "codes": [
+            "CEFFG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            109
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG",
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            108
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG",
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            107
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG",
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            106
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG",
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            105
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            104
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            103
+          ],
+          "codes": [
+            "CEFFG",
+            "DEEEG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            102
+          ],
+          "codes": [
+            "CEFFG"
+          ]
+        },
+        {
+          "limits": [
+            35,
+            109
+          ],
+          "codes": [
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            35,
+            108
+          ],
+          "codes": [
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            35,
+            107
+          ],
+          "codes": [
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            35,
+            106
+          ],
+          "codes": [
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            36,
+            109
+          ],
+          "codes": [
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            36,
+            108
+          ],
+          "codes": [
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            36,
+            107
+          ],
+          "codes": [
+            "EEFGG"
+          ]
+        },
+        {
+          "limits": [
+            36,
+            106
+          ],
+          "codes": [
+            "EEFGG"
+          ]
+        }
+      ],
+      "hidden": [
+        "CEFFG",
+        "EEFGG"
+      ]
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "feasible": 30,
+      "rawMatch": 26,
+      "oldMatch": 30,
+      "missed": [],
+      "hidden": []
+    },
+    {
+      "x": 2,
+      "y": 3,
+      "feasible": 212,
+      "rawMatch": 28,
+      "oldMatch": 210,
+      "missed": [
+        {
+          "limits": [
+            33,
+            106
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG",
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            105
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG",
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            104
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG",
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            103
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            102
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            101
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG"
+          ]
+        },
+        {
+          "limits": [
+            33,
+            100
+          ],
+          "codes": [
+            "CFFFG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            106
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG",
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            105
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG",
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            104
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG",
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            103
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            102
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            101
+          ],
+          "codes": [
+            "CFFFG",
+            "DEEFG"
+          ]
+        },
+        {
+          "limits": [
+            34,
+            100
+          ],
+          "codes": [
+            "CFFFG"
+          ]
+        },
+        {
+          "limits": [
+            35,
+            106
+          ],
+          "codes": [
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            35,
+            105
+          ],
+          "codes": [
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            35,
+            104
+          ],
+          "codes": [
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            36,
+            106
+          ],
+          "codes": [
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            36,
+            105
+          ],
+          "codes": [
+            "EFFGG"
+          ]
+        },
+        {
+          "limits": [
+            36,
+            104
+          ],
+          "codes": [
+            "EFFGG"
+          ]
+        }
+      ],
+      "hidden": [
+        "CFFFG",
+        "EFFGG"
+      ]
+    },
+    {
+      "x": 2,
+      "y": 4,
+      "feasible": 40,
+      "rawMatch": 10,
+      "oldMatch": 38,
+      "missed": [],
+      "hidden": []
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "feasible": 28,
+      "rawMatch": 16,
+      "oldMatch": 28,
+      "missed": [],
+      "hidden": []
+    }
+  ]
+}

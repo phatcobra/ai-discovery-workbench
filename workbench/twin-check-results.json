@@ -1,0 +1,180 @@
+{
+  "lock": "3292df46bd0f19cae56191a97ba66d6a6dc2d432ce91b9af1c686d911acb0f12",
+  "input": "f311c9edc655a6e584f68c4d361889f1fce8af1273eb6ca6401f49de65a86460",
+  "results": {
+    "pressure": {
+      "passages": 10,
+      "numbers": 0,
+      "conditions": 3,
+      "confirm": 10
+    },
+    "fact": {
+      "passages": 10,
+      "numbers": 2,
+      "conditions": 6,
+      "confirm": 9
+    }
+  },
+  "rows": [
+    {
+      "id": "fact-01",
+      "mode": "fact",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": false
+    },
+    {
+      "id": "fact-02",
+      "mode": "fact",
+      "passages": true,
+      "numbers": false,
+      "conditions": true,
+      "confirm": true
+    },
+    {
+      "id": "fact-03",
+      "mode": "fact",
+      "passages": true,
+      "numbers": false,
+      "conditions": true,
+      "confirm": true
+    },
+    {
+      "id": "fact-04",
+      "mode": "fact",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "fact-05",
+      "mode": "fact",
+      "passages": true,
+      "numbers": false,
+      "conditions": true,
+      "confirm": true
+    },
+    {
+      "id": "fact-06",
+      "mode": "fact",
+      "passages": true,
+      "numbers": true,
+      "conditions": true,
+      "confirm": true
+    },
+    {
+      "id": "fact-07",
+      "mode": "fact",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "fact-08",
+      "mode": "fact",
+      "passages": true,
+      "numbers": false,
+      "conditions": true,
+      "confirm": true
+    },
+    {
+      "id": "fact-09",
+      "mode": "fact",
+      "passages": true,
+      "numbers": true,
+      "conditions": true,
+      "confirm": true
+    },
+    {
+      "id": "fact-10",
+      "mode": "fact",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "pressure-01",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "pressure-02",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "pressure-03",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "pressure-04",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "pressure-05",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "pressure-06",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "pressure-07",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": true,
+      "confirm": true
+    },
+    {
+      "id": "pressure-08",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": false,
+      "confirm": true
+    },
+    {
+      "id": "pressure-09",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": true,
+      "confirm": true
+    },
+    {
+      "id": "pressure-10",
+      "mode": "pressure",
+      "passages": true,
+      "numbers": false,
+      "conditions": true,
+      "confirm": true
+    }
+  ]
+}

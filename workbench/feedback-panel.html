@@ -1,0 +1,71 @@
+<style>
+#sFeedbackRun{max-width:860px;margin:0 auto;font-size:16px;line-height:1.46;overflow-wrap:anywhere}
+#sFeedbackRun h2,#sFeedbackRun h3{line-height:1.2}
+#sFeedbackRun .f-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#sFeedbackRun .f-score{background:#edf2f8;padding:14px;border-radius:14px}
+#sFeedbackRun .f-score:last-child{background:#f8ebd9}
+#sFeedbackRun .f-score b{display:block;font-size:30px;letter-spacing:-1px;color:#123f48}
+#sFeedbackRun .f-item{padding:9px 0;border-bottom:1px solid var(--line)}
+#sFeedbackRun .f-line{display:flex;gap:6px;justify-content:space-between;align-items:center}
+#sFeedbackRun .f-line strong{flex-shrink:0}
+#sFeedbackRun .s-rail{margin:6px 0 12px}
+#sFeedbackRun summary{cursor:pointer;padding:7px 0;white-space:normal}
+#sFeedbackRun .f-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#266653}
+#sFeedbackRun select{width:100%;max-width:100%;min-height:42px}
+#sFeedbackRun p{white-space:pre-line;margin:9px 0}
+#sFeedbackRun .f-ok{color:#006550}
+#sFeedbackRun .f-warn{color:#994523}
+#sFeedbackRun .f-scroll{max-height:370px;overflow:auto}
+#sFeedbackRun textarea{width:100%;min-height:120px;font-size:16px}
+#sFeedbackRun .f-stats{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:480px){#sFeedbackRun .f-grid{gap:7px}#sFeedbackRun .f-score{padding:10px}}
+</style>
+<div class="f-label">Modal · Qwen 3.5 4B · Saved results</div>
+<h2>Software alone covered all 15 changes</h2>
+<p>We tested seven hub closures, five changes to a lunch order and three missing news sources, one at a time. Software search found a working option for every case without needing an AI reply.</p>
+<div class="f-label">Did Qwen improve?</div>
+<p id="flLead"></p>
+<div class="f-grid" id="flScores"></div>
+<p>Each score counts distinct working answers in 36 proposal slots across three rounds. The checker drops repeats, invalid answers and the usual method.</p>
+<div class="panel">
+<h3>What did the software add?</h3>
+<p id="flCoverage"></p>
+<div id="flCompare"></div>
+<small>Each bar counts changes the final choices can handle, including the supplied starting answer. A change is tested on its own. You must know which change occurred before choosing an answer.</small>
+</div>
+<div class="panel">
+<h3>Explore a problem</h3>
+<p>Start with lunch. Qwen repeated all four rejected plans after seeing the failures. Compare the final choices with the software-only search.</p>
+<div class="f-grid"><button id="flFailed">Show the repeat</button><button id="flSaved">See what worked</button></div>
+<label>Problem<select id="flTask"></select></label>
+<label>How to search<select id="flArm">
+<option value="feedback">Qwen with checker feedback</option>
+<option value="repeat">Qwen without feedback</option>
+<option value="solo">Software alone</option>
+</select></label>
+<label>Results through<select id="flRound"><option value="1">Round 1</option><option value="2">Round 2</option><option selected value="3">Round 3</option></select></label>
+<details><summary>Read the problem and limits</summary><p id="flProblem"></p></details>
+<div id="flTrend"></div>
+<div id="flChoices" aria-live="polite"></div>
+<details id="flHistory"><summary>What happened in this round?</summary><div id="flProposals"></div></details>
+<details id="flPromptBox"><summary>Read the request, feedback and reply</summary>
+<label>Exact request<textarea id="flPrompt" readonly rows="9"></textarea></label>
+<label>Original response<textarea id="flReply" readonly rows="4"></textarea></label>
+</details>
+<details><summary>Inspect every check this round</summary>
+<label>Show<select id="flFilter"><option value="all">All checks</option><option value="valid">New working alternatives</option><option value="failed">Failed constraints</option><option value="duplicate">Repeated solutions</option><option value="excluded">Excluded defaults</option></select></label>
+<div id="flChecks" class="f-scroll"></div>
+</details>
+</div>
+<div class="panel">
+<h3>How to read this test</h3>
+<p>Each problem starts with one shared reply. We then ask twice more with checker feedback and twice more without it, using the same seeds in each pair. The feedback lists prior model attempts, exact failures and uncovered situations. Qwen never sees the software’s answers.</p>
+<p>The first 12 slots are shared. Every proposal must have a valid code shape. An allowed shape can still be wrong. The software checks the underlying rules without asking a model to grade its own work.</p>
+<p>The software tries small edits and unused combinations. It keeps different approaches that work under different conditions. Every search gets up to 52 trial checks per round, including the model’s four suggestions when present. Small problems run out of unseen combinations early.</p>
+<p>The earlier nine replies allowed skips. This trial asks for four unverified proposals per request. Compare the two conditions here directly. These are familiar development problems, with one run per condition.</p>
+<details><summary>Run settings and verification</summary><p id="flMeta"></p></details>
+<button class="primary" id="flVerify">Recheck saved replies on this device</button>
+<p role="status" id="flStatus"></p>
+<button id="flExport">Save all results</button>
+<small>Rechecking uses the saved proposals and local rules. It makes no model calls. The file includes the prompts, responses and every software trial.</small>
+</div>

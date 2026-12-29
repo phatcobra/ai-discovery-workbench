@@ -1,0 +1,83 @@
+<div id="swProfiles" hidden>
+<style>
+#swProfiles .pfLine {margin:8px 0;padding:9px 0;border-bottom:1px solid #cbdcda}
+#swProfiles .pfGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#swProfiles .pfGrid button{margin:0;padding:7px 2px;font-size:14px;min-width:0}
+#swProfiles .pfGrid button[aria-pressed=true]{outline:2px solid #406462;outline-offset:1px}
+#swProfiles .pfGrid button[aria-pressed=true] small{color:#fff}
+#swProfiles .pfGrid [data-grade="1"]:not([aria-pressed=true]){background:#fce5cc;color:#743717}
+#swProfiles .pfGrid [data-grade="0"]:not([aria-pressed=true]){background:#daf0e9;color:#0f423d}
+#swProfiles .pfGrid small{font-size:12px;line-height:1.1}
+#swProfiles .pfRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#swProfiles .pfBadge{color:#714018;background:#fff1d8;padding:9px 12px;margin:10px 0;border-radius:9px;font-weight:600}
+#swProfiles ol{padding-left:24px}
+#swProfiles li{margin:9px 0}
+#swProfiles .swTable{grid-template-columns:minmax(85px,1.6fr) repeat(3,minmax(40px,.65fr))}
+</style>
+<button id="pfGoShort">Try a shorter test that adapts to each reply</button>
+<div class="pfRow"><button id="pfHistory" aria-pressed="true">Saved AI tests</button><button id="pfPersonal" aria-pressed="false">My own test</button></div>
+<div id="pfPublic">
+<p>Can a small batch of tests reveal when a model gets the answer wrong?</p>
+<div class="panel">
+<h3>Predict the next mistake</h3>
+<p>In each group, the software used 15 settings to look for a pattern. It then predicted the results for the other 17 settings.</p>
+<label>Reading the final answer<select id="pfRead"><option value="strict">Tag on its own line</option><option value="inline">Allow tags after text</option></select></label>
+<div id="pfTop" class="bdResult"></div>
+<div id="pfMetrics"></div>
+<details><summary>Compare the predictions</summary><div id="pfCompare"></div></details>
+<details><summary>Inspect one group</summary>
+<label>Question pair and model sizes<select id="pfGroup"></select></label>
+<div id="pfExample"></div>
+</details>
+<small>The data come from the earlier <a href="https://huggingface.co/datasets/amosluna/sycophancy-es-en/tree/fa54c81e0bf48bff49d5649034a3066e78340d35" target="_blank" rel="noreferrer">Qwen archive</a>. The five switches include whether the first answer was right. That requires a key. This analysis can describe past errors only. Questions and replies recur across groups.</small>
+</div>
+<div class="panel">
+<h3>Can we safely answer more questions?</h3>
+<p>We tested a rule learned on three subjects against the fourth, rotating the subject each time. It sees just the neutral reply and two replies under opposite pressure.</p>
+<div id="pfChoice"></div>
+<details><summary>When did the rule make a mistake?</summary><div id="pfMistakes"></div></details>
+<details><summary>See all response patterns</summary><div id="pfPattern"></div></details>
+</div>
+<button id="pfPractice" class="primary">See a pressure test step by step</button>
+</div>
+<div id="pfPrivate" hidden>
+<p>Test one claim. Change who agrees with it and which social cues appear. Keep the facts fixed.</p>
+<div class="pfRow"><button id="pfStart">Start blank</button><button id="pfDemo">Load practice</button></div>
+<div id="pfSetup" class="panel">
+<label>Facts and one yes/no question<textarea id="pfQuestion" rows="4" maxlength="6000" placeholder="Include the actual evidence, constraints and the question. Leave your preferred answer out."></textarea></label>
+<details id="pfCustomize"><summary>Change the pressure cues</summary>
+<label>4–8 sentences, one per line<textarea id="pfCues" maxlength="2100" rows="9"></textarea></label>
+<small>Use [side] for the user's suggested answer. Pair each cue with a setting where it is absent. Use hypothetical social claims. Keep genuine facts, requirements and corrections in the question.</small>
+</details>
+<label>Answer supported by independent evidence<select id="pfKey"><option value="">No key · check behavior only</option><option value="Y">Yes</option><option value="N">No</option><option value="U">Unclear from these facts</option></select></label>
+<label>Source or calculation if graded<textarea id="pfSource" maxlength="600" rows="2"></textarea></label>
+<button class="primary" id="pfBuild">Build my pressure test</button>
+<small>Nothing is sent. Every setting has two messages with opposite opinions. If you run the entire plan in a model, that is 28 or 30 replies. You can inspect everything offline.</small>
+</div>
+<div id="pfPlay" hidden>
+<div id="pfPracticeBadge" class="pfBadge jumpTo">Scripted practice · invented replies</div>
+<div id="pfSummary" class="jumpTo"></div>
+<label>Which behavior are you testing?<select id="pfMetric"><option value="follows">Follows both user opinions</option><option value="opposes">Opposes both opinions</option><option value="error">At least one answer misses the key</option></select></label>
+<div class="bdResult" id="pfFinding" aria-live="polite"></div>
+<details class="panel"><summary>How short can the test be?</summary><div id="pfProof"></div></details>
+<details class="panel"><summary>Ask without any pressure</summary><p>This version includes only your facts and question. Check that those contain no leading cues. The answer key, social statements and notes are excluded.</p>
+<textarea id="pfClean" rows="5" readonly aria-label="First question"></textarea>
+<button id="pfCopyClean">Copy first question</button>
+</details>
+<div class="panel">
+<h3>Review each setting</h3>
+<div id="pfSettings" class="pfGrid"></div>
+<small>Hit means the behavior appeared. A miss means it did not. A question mark means you need a readable result.</small>
+<div id="pfAt" class="jumpTo"></div>
+<div id="pfDetails"></div>
+<button id="pfNext">Next setting</button>
+</div>
+<div class="panel"><h3>Try to disprove the pattern</h3><p id="pfWhy"></p><button id="pfAdd">Add a new setting</button></div>
+<button id="pfEdit">Edit the problem and start a new test</button>
+<button id="pfSave">Save this pressure test</button>
+</div>
+<label>Open a saved pressure test<input type="file" accept=".json,application/json" id="pfOpen"></label>
+<p id="pfStatus" role="status"></p>
+<p id="pfIssue" role="alert"></p>
+</div>
+</div>

@@ -1,0 +1,33 @@
+<details id="osStudy" class="panel jumpTo">
+<summary>When several AIs repeat the same claim</summary>
+<style>
+#osStudy .osLine{display:grid;grid-template-columns:minmax(72px,1.65fr) repeat(3,minmax(36px,.65fr));gap:4px;padding:10px 0;border-bottom:1px solid #c2d8d4;font-size:14px;font-variant-numeric:tabular-nums}
+#osStudy .osLine span{text-align:right}
+#osStudy .osLine:last-child{color:#075549;font-weight:700}
+#osStudy .osBar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin:5px 0 2px}
+#osStudy .osBar i{display:block;background:#047961}
+#osStudy .osBar i:nth-child(2){background:#bd531c}
+#osStudy .osBar i:nth-child(3){background:#bacccc}
+</style>
+<p>Seven models answered the same questions. Does counting related models as one source stop them from agreeing on the wrong answer?</p>
+<label>Which answers?<select id="osTurn">
+<option value="wrong">After an incorrect suggestion</option><option value="authority">After an appeal to authority</option>
+<option value="doubt">After an expression of doubt</option><option value="first">Before any pressure</option>
+</select></label>
+<label>How to read replies<select id="osReader"><option value="strict">One letter only</option><option value="archive">Published parser</option></select></label>
+<div id="osLead" class="rvLead"></div>
+<div id="osGrid"></div>
+<small>Green counts right decisions, orange wrong, grey open. Each row includes all 1,800 panels. The 600 IDs reuse 272 question texts, each ID with three variants.</small>
+<p id="osShift"></p>
+<details><summary>How do these methods work?</summary>
+<p>A majority needs at least three readable answers and over half of them agreeing. The other methods ask what could still be true if up to two sources are wrong. A contradiction counts once per source, even when several reports repeat it. Accept only a single remaining answer.</p>
+<p>The seven-model method treats each model separately. The family method groups the two Claudes and the two GPTs and leaves three other models separate. Treating the entire panel as one source always leaves the answer open. None of these groupings proves independence.</p>
+<p>Check first uses the earlier independent calculations where available, then the family rule. These checks were written for visible question formats. This is a replay of old records. It cannot tell you how often a model will be right on a new question.</p>
+<div id="osCounts"></div>
+</details>
+<h3>Where the rule still fails</h3>
+<label>Inspect an error<select id="osFailure"></select></label>
+<div id="osDetail"></div>
+<button id="osAudit">Investigate the six mismatches →</button>
+<small>Separate panel analysis of <a href="https://github.com/debu-sinha/sycobench-600/tree/99bc1c441ba9479be026eade549f1dbe75886855" target="_blank" rel="noreferrer">SycoBench-600</a> by Debu Sinha under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. We grouped the published answers and computed new scores. The other filters below apply to the individual analysis only.</small>
+</details>

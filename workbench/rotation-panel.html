@@ -1,0 +1,47 @@
+<style>
+#fmRotation{scroll-margin-top:90px}
+#fmRotation>summary{color:#075b51;font-weight:700}
+.rotPane{color:#183939;line-height:1.45;overflow-wrap:anywhere;min-width:0}
+.rotPane p{margin:9px 0}
+.rotPane small{display:block;line-height:1.5;margin:6px 0}
+.rotPane summary{cursor:pointer;padding:12px 0;font-weight:650}
+.rotPane .rotateBanner{background:#e4f3ef;border-left:4px solid #007560;border-radius:5px 12px 12px 5px;padding:14px;margin:12px 0}
+.rotPane .rotateWarn{background:#fff1de;border-left-color:#b26127}
+.rotPane .rotateHeadline{display:block;font-size:21px;line-height:1.2}
+.rotPane .rotateUnit{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #d2e0db}
+.rotPane .rotateUnit strong{flex:none;max-width:42%;text-align:right;font-variant-numeric:tabular-nums}
+.rotPane .rotateLab{font-size:13px;color:#375c61;letter-spacing:.04em;font-weight:650}
+.rotPane .rotateTrack{background:#e0ebe9;margin:4px 0 12px;border-radius:4px;height:8px;overflow:hidden}
+.rotPane .rotateTrack i{height:100%;display:block;background:#037561}
+.rotPane .rotateTrack i.rotateOther{background:#577491}
+.rotPane select,.rotPane button{width:100%;max-width:100%;min-width:0;box-sizing:border-box;font-size:16px;min-height:44px;white-space:normal}
+.rotPane label{display:block;margin:12px 0 6px;font-weight:600}
+.rotPane .rotateLine{background:#f2f6f8;border-radius:9px;padding:12px;margin:9px 0}
+.rotPane .rotateGood{color:#006552}
+.rotPane .rotateBad{color:#933a16}
+.rotPane .rotateTable{display:grid;grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr));gap:6px;border-bottom:1px solid #d3e3df;padding:10px 0;align-items:center}
+.rotPane .rotateTable>*{min-width:0;font-variant-numeric:tabular-nums}
+.rotPane .rotateTable>*:not(:first-child){text-align:right}
+.rotPane .rotateTable strong{font-size:14px}
+</style>
+<details class="panel rotPane" id="fmRotation">
+<summary>What if each group prepares a different backup?</summary>
+<p>Give each group a short list before learning what changes. Once the same change hits every group, each can use any working option on its list.</p>
+<label>Try a problem<select id="rotateProblem"></select></label>
+<label id="rotatePool">Available choices<select id="rotateScope"><option value="full">All verified alternatives</option><option value="archive">Only those the nine models submitted</option></select></label>
+<label>Options to reserve per group<select id="rotateSize"><option>1</option><option selected>2</option><option>3</option></select></label>
+<p id="rotateNote"></p>
+<div id="rotateResult" aria-live="polite"></div>
+<button id="rotateEdit">Edit this example</button>
+<button id="rotateMine">Try my own options</button>
+<details id="rotateTransfer">
+<summary>Which two models should I use?</summary>
+<div id="rotateCompare"></div>
+</details>
+<details><summary>Review the experiment</summary>
+<p>We replayed the earlier development tasks and the raw submissions from nine individual models. The software designed these schedules afterward. The six practice examples are synthetic. No new AI calls were made.</p>
+<p>A score describes only these listed conditions. If every group must succeed, only a 100% floor qualifies. If you can wait for the change before preparing your choices, use that information instead.</p>
+<button id="rotateSave">Download inputs, schedules and checks</button>
+<button id="rotateReplay">Recheck all 45 schedules</button><small id="rotateSuccess" role="status"></small>
+</details>
+</details>

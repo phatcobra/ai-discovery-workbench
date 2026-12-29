@@ -1,0 +1,25 @@
+<details id="duoBox" class="panel jumpTo">
+<summary>What if more than two sources are wrong?</summary>
+<h3>Find a working pair</h3>
+<p>Choose one resource from each of two groups. Each resource must work with at least two partners. Up to two of the six resources can be unavailable. Only use this procedure when those limits are justified.</p>
+<label>How many individual reports might be wrong?<input type="number" min="0" max="100" step="1" id="duoLimit" value="3"></label>
+<div id="duoBudget" class="rvLead"></div>
+<details id="duoSetup"><summary>Use my own names and connections</summary>
+<p>Enter names and check every compatible pair. Remove forbidden choices before starting. Changes clear all earlier measurements.</p>
+<div id="duoNames"></div><div id="duoPairs"></div>
+<button id="duoDefault">Restore delivery example</button></details>
+<button id="duoGo" class="primary">Start checking</button>
+<div id="duoRun" hidden>
+<div id="duoLive" class="rvLead jumpTo" aria-live="polite"></div>
+<div id="duoAsk"><label>Original source of this report<input id="duoSource" maxlength="160" placeholder="Use a fresh source each time"></label>
+<div class="rvRow"><button id="duoOpen">Available</button><button id="duoClosed">Unavailable</button></div></div>
+<button id="duoUndo">Undo last reading</button>
+<details><summary>See each step</summary><div id="duoTrace"></div></details>
+<button id="duoSave">Save my pair search</button>
+</div>
+<p id="duoProblem" class="rvDanger jumpTo" role="alert"></p>
+<label>Open a pair search<input type="file" accept=".json,application/json" id="duoLoad"></label>
+<small>The limit here counts individual wrong reports. Use a different original source each time. A name alone cannot establish that sources are independent.</small>
+<details><summary>Why it works</summary><p>Check the less confirmed end of a compatible pair. When two readings conflict, at least one is wrong. The procedure sets those two aside along with one balancing reading. Three distinct reports of unavailable resources must also contain a mistake. Removing those triples reduces the remaining error allowance by one. The full history stays visible.</p>
+<p>If a resource loses both partners, the procedure can instead confirm that those two really are unavailable. Then all other resources must work. This shortcut depends on the limit of two unavailable resources.</p></details>
+</details>

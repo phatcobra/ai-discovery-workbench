@@ -1,0 +1,17 @@
+{
+  "version": "personal-search-1",
+  "rules": {
+    "mode": "grow",
+    "goal": "Place markers",
+    "facts": "One person",
+    "baseline": "Let manager choose",
+    "bans": [],
+    "seeds": ["Draft a map"],
+    "contexts": [],
+    "checks": [{"type": "<=", "name": "Time", "target": "5"}],
+    "independent": true
+  },
+  "lock": "e573d3664cd2121486d8c5ac3defeb438a41fd52db521f76d80fc6395747ed7a",
+  "head": "0d7a24ee9c9d0e07232c5f7f7ab76e093df6e863d91a1ceb4c9e2e4de084b3ec",
+  "events": [{"type": "round", "more": [], "hash": "0d7a24ee9c9d0e07232c5f7f7ab76e093df6e863d91a1ceb4c9e2e4de084b3ec"}]
+}

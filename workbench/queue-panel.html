@@ -1,0 +1,183 @@
+<h2>Can two counters handle lunch?</h2>
+<!--local-queue-panel-->
+<!--dispatch-panel-->
+<p class="intro">One line backs up while another counter sits idle. Change who goes next. Keep the same people, service times and two counters.</p>
+<div class="panel">
+<span class="guideKicker" id="qSource"></span>
+<p id="qGoal"></p>
+<details id="qEdit">
+<summary>View or change the arrivals</summary>
+<label>Wait target in seconds (1–3600)<input type="text" inputmode="numeric" id="qTarget" maxlength="9"></label>
+<label>One person per line, up to 100<textarea id="qTrace" rows="6" maxlength="16000" spellcheck="false"></textarea></label>
+<small>Enter arrival time, service time and original line (1 or 2). Use whole seconds. For example, <code>30,90,2</code> means arriving 30 seconds after opening, needing 90 seconds of service and joining line 2.</small>
+</details>
+<button class="primary" id="qCompare" type="button">Compare ways to serve people</button>
+<p class="guideWarning" role="alert" id="qError" hidden></p>
+<small>Local simulation only. The examples are invented. Edits stay in this tab.</small>
+</div>
+<div class="jumpTo" id="qResults" hidden>
+<div class="panel">
+<h3 id="qSummary" role="status"></h3>
+<div id="qChart"></div>
+<p id="qOutcome"></p>
+<div id="qDirect" class="s-label"></div>
+<p class="message" id="qProof" hidden></p>
+<button id="qStress" type="button"></button>
+</div>
+<div class="panel">
+<h3>Can the same score hide different strengths?</h3>
+<p>Compare a single line with two lines where an idle worker helps the other. Try every arrangement of six people who arrive together, need 1 or 3 minutes each and originally join line 1 or 2.</p>
+<button id="qSweep" type="button">Compare 4,096 practice queues</button>
+<div id="qOverlap" aria-live="polite" class="jumpTo" hidden></div>
+<small>Separate from your edited example. All cases use a strict five-minute wait target. No real customer data.</small>
+</div>
+<div class="panel">
+<h3>How did each rule do?</h3>
+<small>Open a rule to follow each person. The clock starts at zero. Waiting ends when service begins. Walking takes no time.</small>
+<div class="s-list" id="qPolicies"></div>
+<small>These results cover only the arrivals and rules shown. A faster simulation cannot guarantee a shorter wait at school.</small>
+</div>
+</div>
+<script>
+;(() => {
+  "use strict";
+  const engine = window.QueueSearch;
+  const el = key => document.getElementById("q" + key);
+  const target = el("Target"), trace = el("Trace");
+  const duration = s => s < 60 ? s+"s" : Math.floor(s/60)+"m"+(s%60 ? " "+s%60+"s" : "");
+  const node = (parent, tag, value) => {
+    const item = document.createElement(tag);
+    if (value !== undefined) item.textContent = value;
+    parent.appendChild(item);
+    return item;
+  };
+  let stressed = false, edited = false, replay = false;
+  window.queueDirty = () => edited;
+  function loadExample(hard) {
+    stressed = hard;replay=false;
+    const spec = engine.example(hard);
+    trace.value = spec.trace.map(row => row.join(",")).join("\n");
+    target.value = String(spec.target);
+    el("Source").textContent = hard ? "Practice · Lunch rush" : "Practice · Two lines";
+    el("Goal").textContent = spec.trace.length + " students arrive at once. Each needs 90 seconds of service. Can everyone start in under five minutes?";
+    el("Edit").open = false;
+    edited = false;
+  }
+  for (const field of [trace,target]) field.oninput = () => {
+    edited = true;
+    el("Source").textContent = "Your edited simulation";
+    el("Goal").textContent = "Everyone must wait less than your target. A wait equal to it fails.";
+    el("Results").hidden = el("Error").hidden = true;
+  };
+  function simulate() {
+    try {
+      if (!/^\d+$/.test(target.value.trim())) throw Error("Use a whole number of seconds for the target.");
+      const rows = trace.value.trim().split("\n").map((line,i) => {
+        if (!/^\s*\d+\s*,\s*\d+\s*,\s*[12]\s*$/.test(line)) throw Error("Check line "+(i+1)+". Use three numbers like 30,90,2.");
+        return line.split(",").map(Number);
+      });
+      const {results,baseline,best,proof} = engine.run({trace:rows,target:Number(target.value)});
+      el("Error").hidden = true;
+      el("Summary").textContent = "Longest wait · "+duration(baseline.maxWait)+" → "+duration(best.maxWait);
+      const chart = el("Chart");
+      chart.replaceChildren();
+      for (const [label,r] of [["Original lines",baseline],["Best tested",best]]) {
+        node(chart,"p",label+" · "+duration(r.maxWait));
+        const rail = node(chart,"div");
+        rail.className = "s-rail";
+        rail.style.margin = "5px 0 10px";
+        const bar = node(rail,"span");
+        bar.style.width = 100*r.maxWait/Math.max(1,baseline.maxWait)+"%";
+        if (r === best && best !== baseline) bar.className = "tail";
+      }
+      el("Outcome").textContent = best.label+" had the shortest maximum wait. "+
+        (best.pass ? "Everyone waited under "+duration(Number(target.value))+"." : "None of the tested rules kept everyone under "+duration(Number(target.value))+".");
+      el("Proof").hidden = !proof;
+      const direct=el("Direct");direct.replaceChildren();
+      for(const [id,method] of [["pooled","One line"],["split-share","Two lines with help"]]){
+        const r=results.find(x=>x.id===id);
+        node(direct,"p",method+" · longest "+duration(r.maxWait)+", total "+duration(r.totalWait)+" · "+(r.pass?"Pass":"Miss"))
+      }
+      el("Proof").textContent = proof || "";
+      el("Stress").textContent = edited||replay ? "Return to the practice example" : stressed ? "Try the original example again" : "What if one more student arrives?";
+      const policies = el("Policies");
+      policies.replaceChildren();
+      for (const rule of results) {
+        const box = node(policies,"details");
+        node(box,"summary",rule.label+" · "+duration(rule.maxWait)+" · "+(rule.pass?"Pass":"Miss"));
+        node(box,"p",rule.rule);
+        node(box,"p",rule.failures+" missed the target. Total time waiting across all people was "+duration(rule.totalWait)+".");
+        const list = node(box,"div");
+        list.className = "scroll";
+        for (const r of rule.rows) node(list,"p","#"+r.id+" · Line "+r.lane+" → counter "+r.counter+" · Wait "+duration(r.wait)+" · Arrived "+r.arrival+"s, served "+r.start+"–"+r.end+"s.");
+      }
+      el("Results").hidden = false;
+      el("Results").scrollIntoView({block:"start"});
+    } catch (e) {
+      el("Results").hidden = true;
+      el("Edit").open = true;
+      el("Error").textContent = e.message;
+      el("Error").hidden = false;
+    }
+  }
+  el("Compare").onclick = simulate;
+  el("Sweep").onclick = () => {
+    const btn=el("Sweep");btn.disabled=true;btn.textContent="Checking the queues…";
+    setTimeout(()=>{
+      const root=el("Overlap");
+      try {
+        const {events,passed,totals,examples,versus}=engine.sweep(window.EvidenceCore);
+        root.replaceChildren();
+        node(root,"strong","Two lines with help passed "+passed["split-share"]+" cases. One line passed "+passed.pooled+".");
+        for(const [k,name] of [["both","Both worked"],["onlyShared","Only two lines with help"],["onlyPooled","Only one line"],["neither","Neither worked"]]){
+          const block=node(root,"div");
+          block.style.margin="12px 0";
+          node(block,"p",name+" · "+totals[k]);
+          const rail=node(block,"div");rail.className="s-rail";
+          const bar=node(rail,"span");bar.style.width=100*totals[k]/events+"%";
+          if(k.startsWith("only")){
+            bar.className="tail";
+            const d=node(block,"details");
+            node(d,"summary","Show a case");
+            const ex=examples[k];
+            node(d,"p","Longest wait with help · "+duration(ex.shared)+". With one line · "+duration(ex.pooled)+".");
+            node(d,"pre",ex.trace.map(row=>row.join(",")).join("\n"));
+            node(d,"small","Each line shows arrival, service time in seconds and starting line. Use these inputs above with a 300 second target to replay it.");
+          }
+        }
+        node(root,"p","The rules differ on "+(totals.onlyShared+totals.onlyPooled)+" queues. A tie in total passes can hide an important choice. You would still need to decide which rule to use before knowing future service times.");
+        if(versus){
+        const compare=node(root,"section");compare.id="qVsUsual";
+        node(compare,"h3","When is it worth switching?");
+        node(compare,"p","Start with one line. Try two lines with help. Require a wait under five minutes for everyone. Prefer shorter waits for the person waiting longest and less total waiting across all six people.");
+        const labels={improved:"Improved without a loss",fix:"Met a missed target without a loss",tradeoff:"Trade-off",tie:"Tied on both measures",worse:"Worse despite passing",fail:"Missed the five-minute target"};
+        for(const [k,title] of Object.entries(labels)){
+          const ex=versus.examples[k],details=node(compare,"details");
+          node(details,"summary",title+" · "+versus.counts[k]+" queues");
+          node(details,"p","One line · longest "+duration(ex.pooled[0])+", total "+duration(ex.pooled[1])+".");
+          node(details,"p","Two lines with help · longest "+duration(ex.shared[0])+", total "+duration(ex.shared[1])+".");
+          node(details,"small","Example inputs in arrival order. Each row gives arrival time, service time in seconds and line number.");
+          node(details,"pre",ex.trace.map(row=>row.join(",")).join("\n"));
+          node(details,"button","Try this case").onclick=()=>{
+            if(edited&&!confirm("Replace your arrivals and target with this case?"))return;
+            trace.value=ex.trace.map(row=>row.join(",")).join("\n");target.value="300";
+            el("Source").textContent="Practice · "+title;
+            el("Goal").textContent="Six people, two servers. Compare the longest wait and the total wait.";
+            replay=true;edited=stressed=false;el("Edit").open=true;simulate()
+          }
+        }
+        node(compare,"small","Each queue appears once. A missed target takes priority. These counts describe only the simulated inputs.");
+        }
+        root.hidden=false;btn.hidden=true;
+        root.scrollIntoView({block:"start"})
+      }catch{btn.textContent="Try the comparison again";btn.disabled=false}
+    },20)
+  };
+  el("Stress").onclick = () => {
+    if (edited && !confirm("Replace your arrivals and target with the practice example?")) return;
+    loadExample(!edited && !stressed && !replay);
+    simulate();
+  };
+  loadExample(false);
+})();
+</script>

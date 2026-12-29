@@ -1,0 +1,56 @@
+<style>
+#sChoose{max-width:760px;margin:auto;color:#143a39;overflow-wrap:anywhere;font-size:16px;line-height:1.43}
+#sChoose .selBox{background:#e7f5f1;border:1px solid #b6d8d1;border-radius:12px;padding:14px;margin:10px 0}
+#sChoose .selIntro{font-size:12px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;color:#276454}
+#sChoose :is(h2,h3){margin:9px 0;line-height:1.15}
+#sChoose :is(input,button,select){min-width:0;max-width:100%;width:100%;font-size:16px;box-sizing:border-box;min-height:44px;margin:3px 0;white-space:normal}
+#sChoose :is(input,select){color:#153838;padding:8px;border-radius:8px;border:1px solid #89a9a3;background:white}
+#sChoose .selGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:8px;align-items:end}
+#sChoose label{display:block;min-width:0;font-size:14px;font-weight:600}
+#sChoose small{display:block;font-size:14px;color:#416361;line-height:1.45;margin:5px 0}
+#sChoose p{margin:8px 0}
+#sChoose summary{cursor:pointer;font-weight:600;padding:12px 0}
+#sChoose details{border-top:1px solid #d7e5e2;margin-top:12px}
+#sChoose .selLine{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;margin:7px 0}
+#sChoose .selRail{height:10px;background:#e8efed;overflow:hidden;border-radius:8px;margin:5px 0 12px}
+#sChoose .selRail span{display:block;height:100%;background:#587891}
+#sChoose #selOutput,#sChoose #selOwn,#sChoose #selError{scroll-margin-top:85px}
+#sChoose pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.46 ui-monospace,monospace}
+#sChoose #selError{background:#ffebda;border-radius:10px;padding:12px;color:#833719}
+</style>
+<div class="selIntro">New simulation · 120 fresh problems · offline</div>
+<h2>When should I switch plans?</h2>
+<div class="selBox"><strong id="selLead"></strong><p id="selImpact"></p>
+<small>We compared the ordinary decision tree with the search rule. The selector can accept the search’s choice or keep the ordinary one. A separate method can pick any of the three options.</small></div>
+<button class="primary" id="selJump">Try this on my own data ↓</button>
+<div class="panel">
+<label>Compare results<select id="selFamily"></select></label>
+<div id="selScores"></div>
+<small id="selDenom"></small>
+<p id="selRare"></p>
+<details><summary>When did the switch go wrong?</summary>
+<p id="selCosts"></p><p id="selLimits"></p></details>
+<details><summary>How reliable is this result?</summary>
+<p>Each method saw 24 fully observed examples for each new problem. We froze all strategies, then drew 96 new situations per problem. Four thousand thirty-two situations had no successful action. They count as failures for every method.</p>
+<div id="selIntervals"></div>
+<small>Differences in percentage points. We resampled whole problems within each family 5,000 times with an adjustment for four comparisons. Family scores are descriptive. These are simulated situations from six familiar problem families. They cannot establish success on real decisions or historical originality.</small>
+<pre id="selProof"></pre></details>
+</div>
+<div class="panel" id="selOwn">
+<h3>Compare three options</h3>
+<p>Use two or three numbers you know before choosing. For every past situation you need a recorded result for all three options. A missing observation cannot be entered as a failure.</p>
+<div class="selGrid"><button id="selExample">Load example</button><button id="selClear">Start blank</button></div>
+<small id="selSource">Entries stay in this tab. Refreshing or closing removes them.</small>
+<div id="selFields"></div>
+<label>Third measurement, if needed<input id="selThird" maxlength="55" placeholder="Optional"></label>
+<div id="selActions"></div>
+<h3>Past situations</h3>
+<small>Use whole numbers in consistent units. You can scale decimals to whole numbers, for example dollars to cents.</small>
+<div id="selRows"></div>
+<button id="selAdd">+ Add a situation</button>
+<h3>New situation</h3>
+<div id="selNew"></div>
+<button id="selRun" class="primary">Compare my options</button>
+<p role="alert" id="selError" hidden></p>
+<div id="selOutput" hidden aria-live="polite"></div>
+</div>

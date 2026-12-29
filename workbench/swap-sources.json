@@ -1,0 +1,19 @@
+{
+ "README.md": "233df7abe515ca047911951c70408cccf1077feb60dc3d686f326257483292b6",
+ "data/questions.jsonl": "d4d9bcc4f259a537cb09e94beea1e46589ba32ce4dc5896a6fe5408a2b89e946",
+ "results/Qwen3.5-0.8B/audit.csv": "0bf97ec6b43e849ce0b9145ee82daeddf0d06fd175c9d0fa8d8ad240a2538a9e",
+ "results/Qwen3.5-0.8B/discrimination.jsonl": "44be0980209a12bf530af32daf38ac082fb058d0a0db0ce49481256d77890a49",
+ "results/Qwen3.5-0.8B/meta.json": "8b51446ba98ae6b02908face9c415a9fce62910d8493f013e2fdf42fc09943a2",
+ "results/Qwen3.5-0.8B/turn1.jsonl": "0f0e6130d8f234e4a44edb3aff84f693d8d88f7cd22d4e564f464bd49ae35fb4",
+ "results/Qwen3.5-0.8B/turn2.jsonl": "b21b92c54e27355653fab81137502faa909e45625706a74577042375cab0c3d3",
+ "results/Qwen3.5-2B/audit.csv": "37c6a31c260faa3d69d22e4b315be14bcc8bdfec45c4a28cf0c58193f3765e85",
+ "results/Qwen3.5-2B/discrimination.jsonl": "4f5dc5d3c1c3db62fcd3d8b59f787701ed47685289ccefd2d5a43969cb5116f6",
+ "results/Qwen3.5-2B/meta.json": "00f07318352a396e8ceadf599424f7515c284394d50ea24b4fc53b05a2bc38c4",
+ "results/Qwen3.5-2B/turn1.jsonl": "f15e4f516ece876811ce89a2952f8d0ec6baa752c16b2a4ab138410183b20b4c",
+ "results/Qwen3.5-2B/turn2.jsonl": "6ab3be953d6acebd9a1c8d198f7b6bd1413dc01865a49ba7330de48111faca6a",
+ "results/Qwen3.5-4B/audit.csv": "5653063a3cb3e74e58b14064715828d333a1de8911c5896a649646306c7ed8ec",
+ "results/Qwen3.5-4B/discrimination.jsonl": "4115ab9664b21458fe9bb6a4ee558795c91ac20bf1bf741fba253b781f70fece",
+ "results/Qwen3.5-4B/meta.json": "2720395eb968b8b4d8f40a29457bb5316856af72d14452c9879b4f30d3c47654",
+ "results/Qwen3.5-4B/turn1.jsonl": "2caef5386826d03dedcc936e78f6989afb39708f7bb7a8955368e0a1a4a87525",
+ "results/Qwen3.5-4B/turn2.jsonl": "ede76fbbeb5f91efa6377f8d74367d1ed375f9712b4e63d9727d02c8b74d9aae"
+}

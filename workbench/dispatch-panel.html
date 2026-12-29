@@ -1,0 +1,57 @@
+<style>
+#dispatchLab{scroll-margin-top:72px;background:#fff;border:1px solid #9ebfba;border-radius:16px;padding:15px;margin:12px 0;overflow-wrap:anywhere}
+#dispatchLab summary{cursor:pointer;color:#165653;font-weight:700}
+#dispatchLab small{display:block;font-size:14px;line-height:1.45;margin:7px 0}
+#dispatchLab details{margin:13px 0;padding-top:10px;border-top:1px solid #ccdcd6}
+#dispatchLab label{display:block;min-width:0;margin:5px 0}
+#dispatchLab :is(select,input){display:block;width:100%;box-sizing:border-box;padding:9px;font:inherit;font-size:16px;color:#163f3c;background:#fff;border:1px solid #90aba8;border-radius:8px}
+#dispatchLab .dpGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:6px}
+#dispatchLab .dpButtons{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#dispatchLab .dpButtons button{flex:1 1 auto;width:auto;margin:0}
+#dispatchLab .dpCard{padding:12px 13px;background:#e9f4f0;margin:9px 0;border-radius:12px}
+#dispatchLab .dpCard strong{color:#15524b;font-size:18px}
+#dispatchLab .dpLoss{background:#fff0dd}
+#dispatchLab .dpLoss strong{color:#873d20}
+#dispatchLab .dpBar{height:8px;background:#d4e2dc;border-radius:6px;overflow:hidden}
+#dispatchLab .dpBar span{display:block;height:100%;background:#146f67}
+#dispatchLab .dpLoss .dpBar span{background:#ab5934}
+#dispatchLab [hidden]{display:none!important}
+#dispatchLab p{margin:8px 0}
+</style>
+<details id="dispatchLab">
+<summary>Can a short message beat all seven rules?</summary>
+<p>Six people arrive together. Two helpers each know how long their own three people need. Can the helpers tell the two counters enough to start everyone on time?</p>
+<div class="dpButtons"><button id="dispatchWin">Try the rescue</button><button id="dispatchMiss">See a failure</button></div>
+<div id="dispatchHeadline" aria-live="polite"></div>
+<details id="dispatchHow"><summary>How the four messages work</summary>
+<p>Each helper imagines their three people in a circle. Send 0 if all three take the same time. Otherwise send 1, 2 or 3 for the position of the long job immediately before a short job. Position 3 wraps to position 1.</p>
+<div id="dispatchSteps"></div>
+<small>Ordering can change who waits longer. Each helper needs accurate service classes. Checks and messages take no simulated time. Times become known when service starts. Both counters serve the next person as soon as they are free.</small>
+</details>
+<details id="dispatchEdit"><summary>Change the times or try my own order</summary>
+<p>Keep everyone available at the start. Use 1 to 10 people. Two groups of three are required for the message rules.</p>
+<div class="dpGrid"><label>Short, sec<input id="dispatchS" inputmode="numeric" maxlength="4"></label><label>Long, sec<input id="dispatchL" inputmode="numeric" maxlength="4"></label><label>Start before, sec<input id="dispatchT" inputmode="numeric" maxlength="4"></label></div>
+<label>Service times in order, S or L<input id="dispatchWorld" maxlength="25" autocapitalize="characters" spellcheck="false"></label>
+<small>People are A, B, C and so on. Alternating people start in lines 1 and 2 for the old comparison. All methods use the same people and times.</small>
+<label>Your proposed order, optional<input id="dispatchOrder" placeholder="ABCDEF" maxlength="25" autocapitalize="characters" spellcheck="false"></label>
+<small>Each person must appear once. Your suggestion goes through the same checks. The search cannot see your suggestion.</small>
+<button id="dispatchRun" class="primary">Check all arrangements</button>
+</details>
+<p id="dispatchError" role="alert" class="guideWarning" hidden></p>
+<div id="dispatchReport" hidden>
+<h3>What works across all arrangements?</h3>
+<div id="dispatchCoverage"></div>
+<details id="dispatchPricing"><summary>What if I can only ask one person at a time?</summary>
+<p>One check tells you a waiting person’s duration. If you start them without asking, you learn it at the start. Each choice uses only what has been revealed.</p>
+<div id="dispatchCosts"></div>
+<label>Maximum advance checks<select id="dispatchLimit"></select></label>
+<button id="dispatchPlay">Guide me one step at a time</button>
+<div id="dispatchTurn" aria-live="polite"></div>
+</details>
+<details id="dispatchDetails"><summary>What did the search try?</summary>
+<div id="dispatchMore"></div>
+<button id="dispatchSave">Save inputs, rules and checks</button>
+<small>The file includes your proposed order, if entered. No model calls or file uploads.</small>
+</details>
+</div>
+</details>

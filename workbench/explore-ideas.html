@@ -1,0 +1,103 @@
+<h2>Try a different approach</h2>
+<p class="intro">Describe a problem and decide which familiar answers to challenge.</p>
+<p class="s-label" id="methodSelected" hidden>Your reusable prompt is ready for a comparison. Fill in the three fields, then tap Compare measured results.</p>
+<div class="panel">
+<label>What do you want to solve?
+<textarea id="ideaTask" rows="2" maxlength="3000">Cut the lunch queue at our school to under five minutes.</textarea></label>
+<label>What went wrong? What must stay true?
+<textarea id="ideaFacts" rows="3" maxlength="3000">The queue takes 12 minutes even though one counter is often idle. Keep the same budget, staff and lunch break.</textarea></label>
+<label>Which familiar approaches should we track?
+<textarea id="ideaBans" rows="3" maxlength="1000" aria-describedby="ideaHint">Add staff
+Extend lunch
+Install more counters</textarea></label>
+<small id="ideaHint">List 1 to 5 approaches, one per line. The quick comparison asks the second chat to avoid them. In a test of your own prompt, these guide your review. Keep facts and safety requirements intact.</small>
+<details><summary>Borrow an idea from another field</summary>
+<label>Optional example for the second chat
+<textarea id="ideaAnalogy" rows="2" maxlength="800" placeholder="How a dispatcher sends the next job to a free worker"></textarea></label>
+</details>
+<p id="ideaError" role="alert" class="guideWarning" hidden></p>
+<button type="button" id="ideaBuild" class="primary">Make both prompts</button>
+<small>Quick comparison. You review both replies yourself.</small>
+<button type="button" id="ideaMeasure">Compare measured results →</button>
+<small>Set limits first. The dashboard checks your numbers and counts different methods. Nothing is sent automatically.</small>
+</div>
+<div id="ideaPair" hidden style="scroll-margin-top:88px">
+<div class="panel">
+<h3>Use two new chats</h3>
+<p>Keep the same model and settings. Decide how to test success before reading the replies.</p>
+<label>1. Usual approach<textarea id="ideaPlain" rows="5" readonly></textarea></label>
+<button id="ideaCopyPlain" type="button">Copy first prompt</button>
+<label>2. Push past the usual answers<textarea id="ideaTail" rows="5" readonly></textarea></label>
+<button id="ideaCopyTail" type="button">Copy second prompt</button>
+<small>The AI guesses how common each idea is. A low number cannot prove originality or accuracy.</small>
+</div>
+<div class="panel">
+<h3>Check both lists yourself</h3>
+<ul class="howTo">
+<li>Group ideas that work the same way. Did the second chat just rename a banned approach?</li>
+<li>Test each distinct idea against the same limits. Which observation would prove it fails?</li>
+<li>Keep the ideas that pass. The usual solution may still work best. If none pass, record what failed and update the facts for both chats.</li>
+</ul>
+<small>This is a manual comparison. The dashboard cannot verify open-ended ideas.</small>
+</div>
+</div>
+<script>
+;(() => {
+  "use strict";
+  const el = suffix => document.getElementById("idea" + suffix);
+  const fields = ["Task", "Facts", "Bans", "Analogy"].map(el);
+  const error = el("Error"), pair = el("Pair");
+  window.ideasDirty = () => fields.some(field => field.value !== field.defaultValue);
+  for (const field of fields) field.oninput = () => {
+    pair.hidden = error.hidden = true;
+    el("Plain").value = el("Tail").value = "";
+  };
+  function warn(field, message) {
+    error.hidden = false;
+    error.textContent = message;
+    el(field).focus();
+  }
+  el("Build").onclick = () => {
+    const [task, facts, excluded, analogy] = fields.map(field => field.value.trim());
+    const bans = excluded.split("\n").map(s => s.trim()).filter(Boolean);
+    if (!task) return warn("Task","Enter the problem you want to solve.");
+    if (!facts) return warn("Facts","Add a fact or a limit both lists must respect.");
+    if (!bans.length || bans.length > 5 || new Set(bans.map(s => s.toLowerCase().replace(/\s+/g," "))).size !== bans.length)
+      return warn("Bans","Enter 1 to 5 different approaches, one per line.");
+    const common = [
+      "Observed facts and fixed constraints", facts, "", "Task", task, "",
+      "Propose 5 distinct mechanisms. For each, give a concrete artifact I can test (a rule, procedure or prototype), a measurable prediction and one observation that would falsify it. Distinguish predictions from observations. If fewer than five are feasible, explain the gap. Preserve factual and safety constraints."
+    ].join("\n");
+    const tail = [
+      "Avoid these approaches, including their terms, synonyms and reworded mechanisms, when proposing alternatives.",
+      ...bans.map(s => "- " + s),
+      "Use verbalized sampling. For each proposal give your rough estimate p of how likely it is to be offered in an ordinary single response. Aim for 0 < p < 0.10 each. These are self-estimates over the larger space of answers. Do not normalize the five values or invent precision. Say when you cannot estimate.",
+      "If an excluded approach is necessary, flag that conflict and explain the evidence instead of forcing novelty."
+    ];
+    if (analogy) tail.push("For one idea map the parts, actions and constraints of this mechanism one to one. Explain where the analogy breaks.", analogy);
+    error.hidden = true;
+    el("Plain").value = common;
+    el("Tail").value = common + "\n\n" + tail.join("\n");
+    el("CopyPlain").textContent = "Copy first prompt";
+    el("CopyTail").textContent = "Copy second prompt";
+    pair.hidden = false;
+    pair.scrollIntoView({block:"start"});
+  };
+  for (const name of ["Plain","Tail"]) {
+    const button = el("Copy" + name), field = el(name);
+    button.onclick = async () => {
+      const text = field.value;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (text === field.value) button.textContent = "Copied · Paste in a new chat";
+      } catch {
+        if (text !== field.value) return;
+        field.focus();
+        field.select();
+        button.textContent = "Select the text and choose Copy";
+      }
+    };
+  }
+})();
+</script>

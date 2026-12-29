@@ -1,0 +1,148 @@
+[
+  {
+    "goal": "Fit charged lamps to five rental bicycles before the evening ride.",
+    "unit": "minutes",
+    "limit": 12,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Unopened return crates", "start": 3, "min": 0, "cap": 3},
+      {"name": "Ready lamps", "start": 1, "min": 0, "cap": 3},
+      {"name": "Flat lamps", "start": 0, "min": 0, "cap": 2},
+      {"name": "Bicycles with lights", "start": 0, "min": 5, "cap": 5}
+    ],
+    "actions": [
+      {"name": "Unpack a pair of returned lamps", "cost": 1, "take": [1,0,0,0], "give": [[0,2,0,0],[0,1,1,0]]},
+      {"name": "Recharge two flat lamps together", "cost": 2, "take": [0,0,2,0], "give": [[0,2,0,0]]},
+      {"name": "Mount one ready lamp", "cost": 1, "take": [0,1,0,0], "give": [[0,0,0,1]]},
+      {"name": "Have the shop supply and fit a new lamp", "cost": 3, "take": [0,0,0,0], "give": [[0,0,0,1]]}
+    ]
+  },
+  {
+    "goal": "Finish four striped cuffs and leave at least one spool of each colour for repairs.",
+    "unit": "work periods",
+    "limit": 10,
+    "readCost": 0,
+    "stocks": [
+      {"name": "Mixed yarn bags", "start": 3, "min": 0, "cap": 3},
+      {"name": "Indigo spools", "start": 1, "min": 1, "cap": 5},
+      {"name": "Ivory spools", "start": 1, "min": 1, "cap": 5},
+      {"name": "Finished cuffs", "start": 0, "min": 4, "cap": 4}
+    ],
+    "actions": [
+      {"name": "Sort a bag of three spools", "cost": 1, "take": [1,0,0,0], "give": [[0,2,1,0],[0,1,2,0]]},
+      {"name": "Exchange two indigo spools for one ivory", "cost": 1, "take": [0,2,0,0], "give": [[0,0,1,0]]},
+      {"name": "Exchange two ivory spools for one indigo", "cost": 1, "take": [0,0,2,0], "give": [[0,1,0,0]]},
+      {"name": "Weave one cuff", "cost": 1, "take": [0,1,1,0], "give": [[0,0,0,1]]}
+    ]
+  },
+  {
+    "goal": "Move six loaded wagons through the interchange and return both shunting engines to the west yard.",
+    "unit": "ten-minute slots",
+    "limit": 14,
+    "readCost": 2,
+    "stocks": [
+      {"name": "Engines in west yard", "start": 2, "min": 2, "cap": 2},
+      {"name": "Engines in east yard", "start": 0, "min": 0, "cap": 2},
+      {"name": "Wagons on interchange track", "start": 0, "min": 0, "cap": 4},
+      {"name": "Wagons received", "start": 0, "min": 6, "cap": 6}
+    ],
+    "actions": [
+      {"name": "Haul two wagons east", "cost": 2, "take": [1,0,0,0], "give": [[0,1,2,0]]},
+      {"name": "Double-head four wagons east", "cost": 3, "take": [2,0,0,0], "give": [[0,2,4,0]]},
+      {"name": "Release a pair from the interchange", "cost": 1, "take": [0,0,2,0], "give": [[0,0,0,2]]},
+      {"name": "Return both engines coupled", "cost": 2, "take": [0,2,0,0], "give": [[2,0,0,0]]},
+      {"name": "Return a single engine", "cost": 2, "take": [0,1,0,0], "give": [[1,0,0,0]]}
+    ]
+  },
+  {
+    "goal": "Complete three festival kites, each with a long spine and two short crosspieces.",
+    "unit": "minutes",
+    "limit": 9,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Uncut canes", "start": 5, "min": 0, "cap": 5},
+      {"name": "Long spines", "start": 0, "min": 0, "cap": 3},
+      {"name": "Short crosspieces", "start": 0, "min": 0, "cap": 4},
+      {"name": "Framed kites", "start": 0, "min": 3, "cap": 3}
+    ],
+    "actions": [
+      {"name": "Trim a spine and salvage any usable end", "cost": 1, "take": [1,0,0,0], "give": [[0,1,0,0],[0,1,1,0]]},
+      {"name": "Split a cane into short pieces", "cost": 1, "take": [1,0,0,0], "give": [[0,0,2,0],[0,0,3,0]]},
+      {"name": "Lash a frame to its sail", "cost": 1, "take": [0,1,2,0], "give": [[0,0,0,1]]}
+    ]
+  },
+  {
+    "goal": "Get six pairs of skates ready for the lesson and retain one set of spare laces.",
+    "unit": "minutes",
+    "limit": 13,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Uninspected pairs", "start": 6, "min": 0, "cap": 6},
+      {"name": "Pairs needing laces", "start": 0, "min": 0, "cap": 2},
+      {"name": "Spare lace sets", "start": 2, "min": 1, "cap": 4},
+      {"name": "Ready pairs", "start": 0, "min": 6, "cap": 6},
+      {"name": "Rental vouchers", "start": 1, "min": 0, "cap": 1}
+    ],
+    "actions": [
+      {"name": "Inspect two pairs", "cost": 1, "take": [2,0,0,0,0], "give": [[0,0,0,2,0],[0,1,0,1,0]]},
+      {"name": "Relace one pair", "cost": 1, "take": [0,1,1,0,0], "give": [[0,0,0,1,0]]},
+      {"name": "Fetch two sets of laces", "cost": 2, "take": [0,0,0,0,0], "give": [[0,0,2,0,0]]},
+      {"name": "Redeem the voucher for two rental pairs", "cost": 5, "take": [0,0,0,0,1], "give": [[0,0,0,2,0]]}
+    ]
+  },
+  {
+    "goal": "Deliver seven telemetry records to the ground station before contact ends, with one power unit in reserve.",
+    "unit": "transmission slots",
+    "limit": 8,
+    "readCost": 2,
+    "stocks": [
+      {"name": "Raw records", "start": 7, "min": 0, "cap": 7},
+      {"name": "Compressed record pairs", "start": 0, "min": 0, "cap": 2},
+      {"name": "Power units", "start": 5, "min": 1, "cap": 6},
+      {"name": "Records delivered", "start": 0, "min": 7, "cap": 7}
+    ],
+    "actions": [
+      {"name": "Send one raw record", "cost": 1, "take": [1,0,1,0], "give": [[0,0,0,1]]},
+      {"name": "Compress two records", "cost": 1, "take": [2,0,1,0], "give": [[0,1,0,0]]},
+      {"name": "Transmit a compressed pair", "cost": 1, "take": [0,1,1,0], "give": [[0,0,0,2]]},
+      {"name": "Point the panel toward the sun", "cost": 2, "take": [0,0,0,0], "give": [[0,0,2,0],[0,0,3,0]]}
+    ]
+  },
+  {
+    "goal": "Restore three clockwork displays and leave a winding key at the workbench.",
+    "unit": "quarter hours",
+    "limit": 15,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Brass blanks", "start": 6, "min": 0, "cap": 6},
+      {"name": "Winding keys", "start": 0, "min": 1, "cap": 2},
+      {"name": "Replacement gears", "start": 0, "min": 0, "cap": 3},
+      {"name": "Restored displays", "start": 0, "min": 3, "cap": 3}
+    ],
+    "actions": [
+      {"name": "File a winding key", "cost": 2, "take": [1,0,0,0], "give": [[0,1,0,0]]},
+      {"name": "Mill a single gear", "cost": 2, "take": [1,0,0,0], "give": [[0,0,1,0]]},
+      {"name": "Stamp two blanks and discard any warped gear", "cost": 2, "take": [2,0,0,0], "give": [[0,0,2,0],[0,0,1,0]]},
+      {"name": "Replace a gear and wind the display with a reusable key", "cost": 2, "take": [0,1,1,0], "give": [[0,1,0,1]]},
+      {"name": "Overhaul a display with an external service", "cost": 5, "take": [0,0,0,0], "give": [[0,0,0,1]]}
+    ]
+  },
+  {
+    "goal": "Clear the museum intake bench by cataloguing all five fossil casts.",
+    "unit": "staff blocks",
+    "limit": 11,
+    "readCost": 0,
+    "stocks": [
+      {"name": "Casts awaiting identification", "start": 5, "min": 0, "cap": 5},
+      {"name": "Matched to old records", "start": 0, "min": 0, "cap": 2},
+      {"name": "Unmatched casts", "start": 0, "min": 0, "cap": 2},
+      {"name": "Catalogue entries", "start": 0, "min": 5, "cap": 5}
+    ],
+    "actions": [
+      {"name": "Compare two casts with the index", "cost": 1, "take": [2,0,0,0], "give": [[0,2,0,0],[0,1,1,0]]},
+      {"name": "Confirm a matched entry", "cost": 1, "take": [0,1,0,0], "give": [[0,0,0,1]]},
+      {"name": "Write a description for an unmatched cast", "cost": 2, "take": [0,0,1,0], "give": [[0,0,0,1]]},
+      {"name": "Catalogue a cast from scratch", "cost": 3, "take": [1,0,0,0], "give": [[0,0,0,1]]}
+    ]
+  }
+]

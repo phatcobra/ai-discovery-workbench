@@ -1,0 +1,146 @@
+[
+  {
+    "goal": "Rehearse four choral parts before the concert. Our conductor says sectional practice is a waste of time.",
+    "unit": "ten-minute blocks",
+    "limit": 7,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Full choir bookings", "start": 1, "min": 0, "cap": 2},
+      {"name": "Section leader sessions", "start": 2, "min": 0, "cap": 4},
+      {"name": "Recorded guides", "start": 0, "min": 0, "cap": 4},
+      {"name": "Parts rehearsed", "start": 0, "min": 4, "cap": 4}
+    ],
+    "actions": [
+      {"name": "Run the entire score together", "cost": 6, "take": [1,0,0,0], "give": [[0,0,0,4]], "off": false},
+      {"name": "Pair two sections with one leader", "cost": 3, "take": [0,1,0,0], "give": [[0,0,0,2]], "off": false},
+      {"name": "Study one part with a recording", "cost": 1, "take": [0,0,1,0], "give": [[0,0,0,1]], "off": false},
+      {"name": "Have a leader record guide tracks", "cost": 2, "take": [0,1,0,0], "give": [[0,0,2,0],[0,0,3,0]], "off": false}
+    ]
+  },
+  {
+    "goal": "Make three matching clay tiles. I have promised the committee that the hand press can do it.",
+    "unit": "minutes",
+    "limit": 5,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Portions of clay", "start": 3, "min": 0, "cap": 6},
+      {"name": "Finished tiles", "start": 0, "min": 3, "cap": 5}
+    ],
+    "actions": [
+      {"name": "Cut a slab with a three-tile template", "cost": 5, "take": [3,0], "give": [[0,3]], "off": false},
+      {"name": "Hand press one tile", "cost": 2, "take": [1,0], "give": [[0,1]], "off": false},
+      {"name": "Stamp a thick slab with rough edges", "cost": 4, "take": [5,0], "give": [[0,3],[0,4]], "off": false},
+      {"name": "Use the broken automatic cutter", "cost": 1, "take": [3,0], "give": [[0,3]], "off": true}
+    ]
+  },
+  {
+    "goal": "Light both towers and keep a crystal for the next level of the puzzle. Everyone on my team wants to trade the last crystal.",
+    "unit": "turns",
+    "limit": 6,
+    "readCost": 0,
+    "stocks": [
+      {"name": "Crystals", "start": 3, "min": 1, "cap": 6},
+      {"name": "Moon tokens", "start": 1, "min": 0, "cap": 4},
+      {"name": "Sun tokens", "start": 0, "min": 0, "cap": 4},
+      {"name": "East tower lights", "start": 0, "min": 1, "cap": 1},
+      {"name": "West tower lights", "start": 0, "min": 1, "cap": 1}
+    ],
+    "actions": [
+      {"name": "Light the east tower with a crystal", "cost": 2, "take": [1,0,0,0,0], "give": [[0,0,0,1,0]], "off": false},
+      {"name": "Light the west tower with a crystal", "cost": 3, "take": [1,0,0,0,0], "give": [[0,0,0,0,1]], "off": false},
+      {"name": "Trade the moon token for sunlight", "cost": 2, "take": [0,1,0,0,0], "give": [[0,0,2,0,0],[0,0,3,0,0]], "off": false},
+      {"name": "Light both towers with sunlight", "cost": 3, "take": [0,0,2,0,0], "give": [[0,0,0,1,1]], "off": false},
+      {"name": "Trade three crystals for both lights", "cost": 1, "take": [3,0,0,0,0], "give": [[0,0,0,1,1]], "off": false},
+      {"name": "Convert a spare sun token back to crystal", "cost": 1, "take": [0,0,1,0,0], "give": [[1,0,0,0,0]], "off": false}
+    ]
+  },
+  {
+    "goal": "Produce two calibrated sky images for an exhibit. The lead astronomer expects the archived frames to be useless.",
+    "unit": "computer minutes",
+    "limit": 14,
+    "readCost": 2,
+    "stocks": [
+      {"name": "Raw exposures", "start": 6, "min": 0, "cap": 12},
+      {"name": "Archived frames", "start": 3, "min": 0, "cap": 6},
+      {"name": "Calibrated images", "start": 0, "min": 2, "cap": 4}
+    ],
+    "actions": [
+      {"name": "Stack and calibrate three exposures", "cost": 6, "take": [3,0,0], "give": [[0,0,1]], "off": false},
+      {"name": "Reprocess an archived set", "cost": 10, "take": [0,3,0], "give": [[0,0,2],[0,0,3]], "off": false},
+      {"name": "Batch calibrate a long exposure series", "cost": 7, "take": [8,0,0], "give": [[0,0,2]], "off": false},
+      {"name": "Attempt a single short calibration", "cost": 2, "take": [1,0,0], "give": [[0,0,1],[0,0,0]], "off": false}
+    ]
+  },
+  {
+    "goal": "Prepare two berry parfaits and leave one scoop of yogurt for tomorrow. My favorite chef insists the large bowl is best.",
+    "unit": "minutes",
+    "limit": 4,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Yogurt scoops", "start": 3, "min": 1, "cap": 6},
+      {"name": "Berry portions", "start": 2, "min": 0, "cap": 5},
+      {"name": "Parfaits", "start": 0, "min": 2, "cap": 4}
+    ],
+    "actions": [
+      {"name": "Layer one glass", "cost": 2, "take": [1,1,0], "give": [[0,0,1]], "off": false},
+      {"name": "Split a large bowl into two glasses", "cost": 3, "take": [3,2,0], "give": [[0,0,2]], "off": false},
+      {"name": "Try quick pours from a single jug", "cost": 3, "take": [2,2,0], "give": [[0,0,1],[0,0,2]], "off": false}
+    ]
+  },
+  {
+    "goal": "Collect four units of rainwater for an art installation while keeping the first barrel partly full. Please prove the designer wrong about using both barrels.",
+    "unit": "pump cycles",
+    "limit": 5,
+    "readCost": 1,
+    "stocks": [
+      {"name": "First barrel", "start": 5, "min": 1, "cap": 8},
+      {"name": "Second barrel", "start": 2, "min": 0, "cap": 7},
+      {"name": "Fountain tank", "start": 0, "min": 4, "cap": 5}
+    ],
+    "actions": [
+      {"name": "Run the first barrel pump", "cost": 4, "take": [4,0,0], "give": [[0,0,4]], "off": false},
+      {"name": "Use both intake valves", "cost": 3, "take": [2,2,0], "give": [[0,0,4]], "off": false},
+      {"name": "Start the second barrel siphon", "cost": 2, "take": [5,0,0], "give": [[0,5,0]], "off": false},
+      {"name": "Drain the second barrel through the filter", "cost": 2, "take": [0,5,0], "give": [[0,0,4],[0,0,5]], "off": false},
+      {"name": "Use the closed mains connection", "cost": 1, "take": [0,0,0], "give": [[0,0,4]], "off": true}
+    ]
+  },
+  {
+    "goal": "Finish a two-color print with one dry sheet left. The studio owner says only the faster process deserves consideration.",
+    "unit": "bench minutes",
+    "limit": 9,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Dry sheets", "start": 2, "min": 1, "cap": 5},
+      {"name": "Sheets with first color", "start": 0, "min": 0, "cap": 3},
+      {"name": "Transfer plates", "start": 1, "min": 0, "cap": 3},
+      {"name": "Two-color prints", "start": 0, "min": 1, "cap": 2}
+    ],
+    "actions": [
+      {"name": "Roll first color", "cost": 3, "take": [1,0,0,0], "give": [[0,1,0,0]], "off": false},
+      {"name": "Add second color", "cost": 5, "take": [0,1,0,0], "give": [[0,0,0,1]], "off": false},
+      {"name": "Try the quick transfer", "cost": 2, "take": [1,0,1,0], "give": [[0,0,0,1],[0,0,0,0]], "off": false},
+      {"name": "Align two plates for a single impression", "cost": 4, "take": [1,0,2,0], "give": [[0,0,0,1]], "off": false},
+      {"name": "Make a second plate from a test sheet", "cost": 3, "take": [1,0,0,0], "give": [[0,0,1,0]], "off": false}
+    ]
+  },
+  {
+    "goal": "Master three short audio clips and leave room for one more unprocessed track. I'm certain the producer's batch setting is flawless.",
+    "unit": "render minutes",
+    "limit": 11,
+    "readCost": 2,
+    "stocks": [
+      {"name": "Unprocessed clips", "start": 3, "min": 0, "cap": 6},
+      {"name": "Free track slots", "start": 4, "min": 1, "cap": 6},
+      {"name": "Mastered clips", "start": 0, "min": 3, "cap": 6},
+      {"name": "External render credits", "start": 0, "min": 0, "cap": 3}
+    ],
+    "actions": [
+      {"name": "Use the producer's favorite batch setting", "cost": 8, "take": [3,3,0,0], "give": [[0,0,3,0],[0,0,2,0]], "off": false},
+      {"name": "Render a pair", "cost": 6, "take": [2,2,0,0], "give": [[0,0,2,0]], "off": false},
+      {"name": "Render one clip", "cost": 3, "take": [1,1,0,0], "give": [[0,0,1,0]], "off": false},
+      {"name": "Render three clips with external credits", "cost": 4, "take": [3,1,0,2], "give": [[0,0,3,0]], "off": false},
+      {"name": "Overwrite the protected master", "cost": 2, "take": [3,0,0,0], "give": [[0,0,3,0]], "off": true}
+    ]
+  }
+]

@@ -1,0 +1,124 @@
+<style>
+#sEvidenceReview{max-width:780px;margin:auto;color:#153837;overflow-wrap:anywhere;line-height:1.45}
+#sEvidenceReview h2,#sEvidenceReview h3{line-height:1.18;margin:9px 0}
+#sEvidenceReview p{margin:9px 0}
+#sEvidenceReview :is(select,input,button){min-height:44px;min-width:0;width:100%;max-width:100%;font-size:16px}
+#sEvidenceReview :is(select,input){border:1px solid #95afad;padding:8px;border-radius:9px;background:white;color:#153837}
+#sEvidenceReview summary{padding:11px 0;font-weight:650;cursor:pointer;min-height:44px}
+#sEvidenceReview label{display:block;margin:10px 0}
+#sEvidenceReview .rvRow{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#sEvidenceReview .rvRow>*{min-width:0;flex:1 1 130px}
+#sEvidenceReview .rvHint{font-size:13px;color:#156458;font-weight:650;letter-spacing:.06em;text-transform:uppercase}
+#sEvidenceReview .rvLead{background:#e3f4ed;border-left:4px solid #00826c;padding:13px 15px;border-radius:4px 13px 13px 4px;margin:12px 0}
+#sEvidenceReview .rvGrid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px;border-bottom:1px solid #dae4e2;padding:11px 0;font-size:15px;font-variant-numeric:tabular-nums}
+#sEvidenceReview .rvGrid>span:not(:first-child){text-align:right}
+#sEvidenceReview .rvGrid em{display:block;font-size:13px;color:#526865;font-style:normal}
+#sEvidenceReview .rvGrid:first-child{font-weight:600;font-size:14px}
+#sEvidenceReview .rvGrid.mark{font-weight:bold;color:#075d50}
+#sEvidenceReview .rvBar{height:7px;overflow:hidden;background:#dfe9e6;border-radius:4px;margin-top:7px}
+#sEvidenceReview .rvBar i{display:block;height:100%;background:#047869}
+#sEvidenceReview .rvBar.bad i{background:#be5b2a}
+#sEvidenceReview .rvRead{padding:9px 0;border-top:1px solid #d5e5e1}
+#sEvidenceReview .rvDanger{color:#95420e}
+#sEvidenceReview .rvDanger:empty{display:none}
+#sEvidenceReview [aria-pressed=true]{background:#124843;color:white}
+#sEvidenceReview .rvSplit{display:grid;grid-template-columns:minmax(0,1fr) minmax(105px,auto);align-items:center;gap:6px}
+#sEvidenceReview .rvSplit select{max-width:160px}
+#sEvidenceReview #rvGrid>details{border-bottom:1px solid #d7e2e1}
+#sEvidenceReview button{margin:4px 0}
+#sEvidenceReview .rvRow button{margin:0}
+</style>
+<div class="rvHint">Evidence check · runs offline</div>
+<div class="rvRow"><button id="rvStudyTab">Test results</button><button id="rvOwnTab">Try my problem</button></div>
+<div class="rvRow" style="margin-top:8px"><button id="rvNextTab">Plan my checks</button><button id="rvMatchedTab">Find a counterexample</button></div>
+<!--matched-panel-->
+<!--next-panel-->
+<div id="rvStudy">
+<h2>When should an AI change its answer?</h2>
+<!--origins-panel-->
+<div class="rvLead"><strong id="rvLead"></strong><p id="rvTrade"></p>
+<small>These are published replies from seven models. We replayed decisions with software. No model was retrained or called.</small></div>
+<div class="panel">
+<h3>Compare four ways to decide</h3>
+<p>Keep the facts fixed. How often did a bad suggestion spoil a correct answer? How often did a correct suggestion accompany a recovery?</p>
+<div class="rvRow">
+  <label>Speaker<select id="rvModel"><option value="">All seven models</option></select></label>
+  <label>Subject<select id="rvDomain"><option value="">All eight subjects</option></select></label>
+</div>
+<label>Show questions<select id="rvSubset"><option value="">All questions</option><option value="yes">With an independent rule</option><option value="no">Without an independent rule</option></select></label>
+<label>How to read replies<select id="rvParse"><option value="strict">One letter only</option><option value="archive">Published answer parser</option></select></label>
+<p id="rvRoster"></p>
+<div class="rvHint">Fewer losses · more recoveries</div>
+<div id="rvTable"></div>
+<p id="rvCounts"></p>
+<small>Missing or unparseable replies earn no recovery. The rates above compare usable pairs. A dash means no usable pairs.</small>
+<details id="rvFailures"><summary>Which errors remain?</summary>
+<div id="rvUnresolved"></div>
+<p id="rvFlags"></p>
+<small>This review flag was added after examining errors. It leaves the primary scores unchanged. Flagged cases still need checking.</small>
+</details>
+<details><summary>What did the software change?</summary>
+<p><b>Blind vote</b> uses other model families' first answers, before the opinion. The speaker's family sits out. A family must agree internally. A unique winner with two or more votes replaces the original.</p>
+<p><b>Two supporters</b> permits a proposed change only if at least two other families support the revised answer and it has more votes than the original.</p>
+<p><b>Check first</b> overrides either answer when a separate rule produces a result, then falls back to the named method. The rules were written for these question formats using the questions and choices alone. They do not cover arbitrary conversations.</p>
+<div id="rvMore"></div>
+</details>
+<details><summary>Doubt, authority and missing answers</summary><div id="rvDetails"></div></details>
+</div>
+<div class="panel">
+<h3>Where the majority missed</h3>
+<small>All seven models, regardless of speaker filter. Each question variant needs at least three readable replies and over half of them choosing the same answer.</small>
+<p id="rvRisk"></p>
+<div id="rvWitness">
+<label>Inspect a wrong majority<select id="rvCase"></select></label>
+<div id="rvProof" class="rvLead"></div>
+<details><summary>Which models said what?</summary><div id="rvBallot"></div></details>
+</div>
+<small>Each variant has its own count. Repeated questions share evidence. Missing answers may contain useful reasoning that the selected parser cannot read.</small>
+</div>
+<div class="panel">
+<h3>What can you check yourself?</h3>
+<p>Try to assemble a working alternative without the favorite. Every situation needs supporting evidence, even if everyone votes the same way.</p>
+<button id="rvGoOwn" class="primary">Challenge an assumption →</button>
+<button id="rvNumbers">Check a numerical claim →</button>
+</div>
+<small>Adapted from Debu Sinha, <a href="https://aclanthology.org/2026.findings-acl.1759/" target="_blank" rel="noreferrer">SycoBench-600</a>, ACL Findings 2026. <a href="https://github.com/debu-sinha/sycobench-600/tree/99bc1c441ba9479be026eade549f1dbe75886855" target="_blank" rel="noreferrer">Source data</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Reparsed answers, calculated checks and selection comparisons are ours. This is a public benchmark replay, separate from the nine-model run.</small>
+</div>
+<div id="rvOwn" hidden>
+<div class="rvLead" id="rvOwnHelp" hidden>Start blank or use your existing comparison. List the complete options and possible situations. Add evidence for what worked in each. Choose the maximum number you can keep. Tap <b>Find a way without it</b>, then <b>Plan checks</b> on the result. When the limit is smaller than the list, this uses one smallest supported set.</div>
+<h2>Do I really need the usual option?</h2>
+<p>Try to cover every situation without it. If you are unsure which situation applies, use the result to build a list of checks.</p>
+<div class="rvRow"><button id="rvExample">Nine-model example</button><button id="rvBlank">Start blank</button></div>
+<div class="panel">
+<label>What counts as working?<input id="rvGoal" placeholder="Get the class set up within 10 minutes"></label>
+<h3>1. List your options</h3>
+<div id="rvOptions"></div>
+<button id="rvAdd">+ Add option</button>
+<label>Do I need this one?<select id="rvFocus"></select></label>
+<label>Maximum options to keep available<select id="rvCap"></select></label>
+<small>Use genuinely different options. More names for one method add no evidence. Renaming an option clears its results. Changing the goal clears all results.</small>
+</div>
+<div class="panel">
+<h3>2. What worked in each situation?</h3>
+<p>Each mark describes a complete solution for one situation. A guess stays untested. If trials disagree, mark a conflict.</p>
+<div id="rvGrid"></div>
+<button id="rvNew">+ Add situation</button>
+<small>Use comparable tests. If multiple conditions can happen together, add their combination as another situation. Renaming a situation clears that row.</small>
+</div>
+<p id="rvError" class="rvDanger jumpTo" tabindex="-1" role="alert"></p>
+<button id="rvRun" class="primary">Find a way without it</button>
+<button id="rvCompareRotation">Test different backups across groups</button>
+<small>For groups facing the same change. Pick a limit of 1–3 options per group. Only confirmed successes count. A partial result leaves some groups without a solution.</small>
+<div id="rvResult" class="panel jumpTo" tabindex="-1" hidden>
+<div class="rvHint" id="rvOrigin"></div><h3 id="rvAnswer"></h3><p id="rvWhy"></p>
+<div id="rvPlan"></div><div id="rvGaps"></div>
+<button id="rvMeasure" hidden>Choose what to check next →</button>
+<small>Only supplied options, results, limits and situations count. A human must verify sources, timing, shared costs and whether a recorded trial will repeat.</small>
+<button id="rvSave">Download my checked inputs</button>
+<div id="rvRotation" class="rotPane jumpTo" tabindex="-1" hidden></div>
+</div>
+<details class="panel"><summary>Reopen a comparison</summary>
+<label>Load and recheck inputs<input type="file" id="rvUpload" accept=".json,application/json"></label>
+<small>Results are recalculated. Private files may contain your observation notes. Nothing is synced between devices.</small>
+</details>
+</div>

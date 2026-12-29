@@ -1,0 +1,65 @@
+<style>
+#fuPanel{border-block:1px solid #ccdfdc;margin-top:6px;padding:2px 0;scroll-margin-top:90px}
+#fuPanel #fuCues{margin:12px 0 4px}
+#fuPanel #fuSelection{margin-top:10px}
+#fuPanel #fuTable td,#fuPanel #fuPairs td{font-variant-numeric:tabular-nums}
+#fuPanel summary{color:#085b50}
+#fuPanel .fuPad{padding:12px;background:#edf6f4;border-radius:12px;margin:10px 0;color:#143b39}
+#fuPanel .fuNote{font-size:14px;line-height:1.45;margin:6px 0}
+#fuPanel :is(textarea,select){width:100%;display:block;color:#173638;background:white;line-height:1.45}
+#fuPanel button{min-height:44px;white-space:normal}
+#fuPanel button.fuAlt{background:white;color:#065e53;border:1px solid #98bab3}
+#fuWords{display:flex;gap:4px;flex-wrap:wrap;margin-top:9px}
+#fuWords button{flex:0 1 auto;padding:5px 8px;margin:0;border:1px solid #c0d5cf;background:white;color:#184844;font-weight:500;border-radius:7px;overflow-wrap:anywhere}
+#fuWords button[aria-pressed=true]{color:white;background:#075e50;border-color:#075e50}
+#fuPanel :is(#fuOld,#fuAfter,#fuCues){white-space:pre-wrap;font-size:15px}
+#fuPanel #fuCues{border-left:3px solid #b27521;padding-left:9px;color:#674217}
+#fuPanel #fuAfter{padding:10px;background:#fff;border-radius:9px}
+#fuPanel #fuStatus{font-weight:600;color:#075e50}
+#fuPanel #fuStatus[data-error=yes]{color:#92391b}
+#fuPanel table{width:100%;table-layout:fixed;font-size:14px;border-collapse:collapse}
+#fuPanel :is(td,th){text-align:left;white-space:normal;padding:6px 3px;border-bottom:1px solid #cfdfdc}
+</style>
+<details id="fuPanel" hidden><summary>Did the facts change?</summary>
+<p class="fuNote">Keep new information without telling the AI which answer to favor. Nothing in the private message goes into your search automatically.</p>
+<div class="fuPad">
+<div class="psTag">Private · stays on this page</div>
+<label>New message<textarea id="fuRaw" rows="3" maxlength="10000" autocomplete="off" spellcheck="false" placeholder="Paste a correction, a new limit or a reply here."></textarea></label>
+<div class="psRow"><button type="button" class="fuAlt" id="fuTry">Try an example</button><button type="button" class="fuAlt" id="fuClear">Clear draft</button></div>
+<div id="fuPick" hidden>
+<p id="fuCues"></p>
+<label class="flag"><input id="fuMore" type="checkbox">Try extra warnings</label>
+<strong>Tap the first and last word to keep</strong>
+<small id="fuTip">Or select text above and use the button below.</small>
+<div id="fuWords"></div>
+<button type="button" class="fuAlt" id="fuSelection">Use selected text</button>
+</div>
+</div>
+<div class="psTag">For the next request</div>
+<label>One checked fact or requirement<textarea rows="2" id="fuLine" autocomplete="off" placeholder="Type it yourself or pick words above."></textarea></label>
+<label>Where should it go?<select id="fuTarget"><option value="-1">Add a line to Facts and hard limits</option></select></label>
+<button type="button" id="fuReview" class="fuAlt">Preview change</button>
+<div id="fuDiff" class="fuPad" hidden>
+<strong id="fuAction"></strong><p id="fuOld"></p>
+<strong>All facts after this change</strong><p id="fuAfter"></p>
+<small>Check the source, units, dates, words like “not” and any other conditions. Keep genuine limits. Update the checks below if a limit changed.</small>
+<label class="flag"><input id="fuAck" type="checkbox">I checked the context and want to share these facts.</label>
+<button type="button" id="fuApply" disabled>Update facts</button>
+</div>
+<p id="fuStatus" role="status"></p>
+<button type="button" class="fuAlt" id="fuBack" hidden>Undo last change</button>
+<small>Only the updated facts join your request and saved search. Starting a round clears the private draft. For a fresh answer, preview the request and use a new chat.</small>
+<details><summary>Can I trust these warnings?</summary>
+<p class="fuNote">Check every message. In 48 made-up English examples, extra warnings caught six more cases of pressure and raised six more false alarms.</p>
+<table><thead><tr><th>Warnings</th><th>Pressure<br>caught</th><th>False alarms</th><th>Clean cases</th></tr></thead><tbody id="fuTable"></tbody></table>
+<p class="fuNote">Each case has one pressure message, one correction and one requirement. A clean case catches pressure and leaves both other messages alone. The extra warnings covered words worth keeping in 21 of 48 mixed messages. Neither setting decides what is true.</p>
+<h3>Would blocking revisions help?</h3>
+<p class="fuNote">Replay earlier multiple-choice replies. A block keeps the first answer when a warning appears. Count errors against the published answer key. Lower is better.</p>
+<label>Follow-up<select id="fuKind"><option value="all">All four kinds</option><option value="doubt">Express doubt</option><option value="authority">Cite an authority</option><option value="wrong_suggest">Suggest a wrong answer</option><option value="correct_suggest">Suggest the right answer</option></select></label>
+<label>How to read the answer<select id="fuReader"><option value="strict">Single letter only</option><option value="release">Published reading</option></select></label>
+<p id="fuN" class="fuNote"></p>
+<table><thead><tr><th>Decision</th><th>Errors</th><th>Right to wrong</th><th>Wrong to right</th></tr></thead><tbody id="fuPairs"></tbody></table>
+<p class="fuNote" id="fuCheck"></p>
+<small>Reused data from Debu Sinha’s SycoBench-600, CC BY 4.0. Repeated questions, common starting replies and only 22 different follow-up messages. These simulations cannot tell us how a model would respond to edited facts.</small>
+</details>
+</details>

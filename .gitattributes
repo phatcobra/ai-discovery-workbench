@@ -1,0 +1,9 @@
+# Source files and study inputs are byte-pinned. Preserve their original line endings.
+* -text
+*.png binary
+workbench/package-lock.json linguist-generated=true
+workbench/*-study.json linguist-generated=true
+workbench/*-results.json linguist-generated=true
+workbench/configs/*exposed.json linguist-generated=true
+
+demo.html linguist-generated=true

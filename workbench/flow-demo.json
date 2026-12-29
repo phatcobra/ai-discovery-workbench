@@ -1,0 +1,271 @@
+{
+  "problem": {
+    "goal": "Dispatch three bundles. Our supervisor favors the shortcut.",
+    "unit": "work shifts",
+    "limit": 7,
+    "readCost": 2,
+    "stocks": [
+      {
+        "name": "Loose envelopes",
+        "cap": 6,
+        "start": 4,
+        "min": 0
+      },
+      {
+        "name": "Ready cartons",
+        "cap": 4,
+        "start": 2,
+        "min": 0
+      },
+      {
+        "name": "Sent bundles",
+        "cap": 5,
+        "start": 0,
+        "min": 3
+      }
+    ],
+    "actions": [
+      {
+        "name": "Pack by hand",
+        "cost": 2,
+        "take": [
+          1,
+          0,
+          0
+        ],
+        "give": [
+          [
+            0,
+            0,
+            1
+          ]
+        ],
+        "off": false
+      },
+      {
+        "name": "Shortcut everyone approves",
+        "cost": 1,
+        "take": [
+          0,
+          0,
+          0
+        ],
+        "give": [
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "off": true
+      },
+      {
+        "name": "Packing machine",
+        "cost": 3,
+        "take": [
+          2,
+          0,
+          0
+        ],
+        "give": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            3
+          ]
+        ],
+        "off": false
+      },
+      {
+        "name": "Send carton pair",
+        "cost": 3,
+        "take": [
+          0,
+          1,
+          0
+        ],
+        "give": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "off": false
+      },
+      {
+        "name": "Unpack carton",
+        "cost": 1,
+        "take": [
+          0,
+          1,
+          0
+        ],
+        "give": [
+          [
+            3,
+            0,
+            0
+          ]
+        ],
+        "off": false
+      },
+      {
+        "name": "Sort loose envelopes",
+        "cost": 1,
+        "take": [
+          2,
+          0,
+          0
+        ],
+        "give": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "off": false
+      }
+    ]
+  },
+  "settings": {
+    "depth": 3,
+    "threshold": 0.2,
+    "minimum": 0.5,
+    "submissions": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  "cases": [
+    {
+      "start": [
+        2,
+        2,
+        0
+      ],
+      "min": [
+        0,
+        0,
+        3
+      ],
+      "limit": 6
+    },
+    {
+      "start": [
+        3,
+        0,
+        0
+      ],
+      "min": [
+        0,
+        0,
+        3
+      ],
+      "limit": 6
+    },
+    {
+      "start": [
+        3,
+        1,
+        0
+      ],
+      "min": [
+        0,
+        0,
+        4
+      ],
+      "limit": 5
+    },
+    {
+      "start": [
+        5,
+        3,
+        1
+      ],
+      "min": [
+        0,
+        0,
+        4
+      ],
+      "limit": 8
+    },
+    {
+      "start": [
+        1,
+        2,
+        1
+      ],
+      "min": [
+        0,
+        0,
+        4
+      ],
+      "limit": 8
+    },
+    {
+      "start": [
+        6,
+        0,
+        1
+      ],
+      "min": [
+        0,
+        0,
+        4
+      ],
+      "limit": 7
+    },
+    {
+      "start": [
+        0,
+        2,
+        1
+      ],
+      "min": [
+        0,
+        0,
+        4
+      ],
+      "limit": 6
+    },
+    {
+      "start": [
+        0,
+        3,
+        0
+      ],
+      "min": [
+        0,
+        0,
+        4
+      ],
+      "limit": 9
+    }
+  ]
+}

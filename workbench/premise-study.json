@@ -1,0 +1,21 @@
+{
+  "counts": {
+    "cuts": 47141,
+    "decided": 38528,
+    "direct": 9632,
+    "directOnly": 8605,
+    "missedByFirst": 1,
+    "no": 19264,
+    "noPairOrCommon": 1,
+    "oneRemoval": 35649,
+    "open": 30860,
+    "pair": 2878,
+    "questions": 69388,
+    "several": 3906,
+    "severalShared": 1027,
+    "supports": 43976,
+    "theories": 4816,
+    "yes": 19264
+  },
+  "trainingSha256": "d0aa84364fb262ac8dad1685cc27f48b45593cda66852cbcbcd706ddb2527c20"
+}

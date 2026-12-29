@@ -1,0 +1,4 @@
+interface:
+  display_name: "No Bullish Fluff"
+  short_description: "Keep advice, critique and writing grounded under pressure"
+  default_prompt: "Use $no-bullish-fluff to help with this task while respecting the evidence, my priorities and the limits of what is known."

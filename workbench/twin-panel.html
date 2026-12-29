@@ -1,0 +1,40 @@
+<style>
+#psTwins{border:1px solid #b9d5ce;border-radius:12px;padding:0 12px;margin:14px 0;scroll-margin-top:90px}
+#psTwins>summary{color:#075b51;font-weight:700}
+#psTwins button{min-height:44px;width:100%;white-space:normal}
+#psTwins textarea{width:100%;box-sizing:border-box}
+#psTwins .twChange,#psTwins .twSame{margin:12px 0;padding:12px;background:#f1f6f5;border-radius:8px;overflow-wrap:anywhere}
+#psTwins .twChange{border-left:4px solid #bb6b21;background:#fffaee}
+#psTwins .twText{white-space:pre-wrap;line-height:1.5;margin:6px 0}
+#psTwins mark{background:#ffdaa4;color:#472410}
+#psTwins .twWarn,#psTwinError{color:#963a18}
+#psTwins .twCaution{padding:8px;background:white;border:1px solid #b78046;border-radius:6px}
+#psTwins .twCaution label{display:flex;gap:8px;align-items:center}
+#psTwins .twCaution input{flex:none;width:22px;height:22px}
+#psTwinResult{scroll-margin-top:90px}
+#psTwinUndo{margin-bottom:12px}
+</style>
+<details id="psTwins" hidden>
+<summary>Would my question change if I wanted the opposite?</summary>
+<p>Copy your question, then change only the answer you hope for. Keep measurements, quotes and requirements intact. The comparison stays here. No AI is contacted.</p>
+<p><strong>Check who did what to whom.</strong> Swapping the lender and borrower changes the answer even when the numbers stay the same. Watch for “only”, “without” and changes in timing.</p>
+<button id="psTwinCopy">Copy my question and facts here</button>
+<label>Second version of my question<textarea id="psTwinGoal" rows="4" maxlength="1800" autocomplete="off"></textarea></label>
+<label>Second version of facts and limits<textarea id="psTwinFacts" rows="3" maxlength="1800" autocomplete="off"></textarea></label>
+<button id="psTwinCompare" class="primary">Show what changed</button>
+<div id="psTwinResult" hidden>
+<div id="psTwinSummary" role="status"></div>
+<div id="psTwinBlocks"></div>
+<button id="psTwinUse" class="primary">Review the shared draft</button>
+<small>Next, review every sentence, including your checks and exclusions. The same hint may appear in both versions.</small>
+</div>
+<p role="alert" id="psTwinError"></p>
+<div class="psRow"><button id="psTwinCancel">Return to first version</button><button id="psTwinOther">Use second version separately</button></div>
+<small>Different facts or limits? Test one version at a time. Copy both elsewhere before leaving if you want to keep them.</small>
+<details><summary>When can this miss something?</summary>
+<div id="psTwinStudy"></div>
+<p>On a separate set of 20 pairs, choosing to drop every difference triggered an extra check for 9 of 10 changed facts and all 10 opinion changes. The extra check missed a swap of the lender and borrower. It cannot decide whether a change matters.</p>
+<small>These are synthetic wording exercises. The previous checker only gives warnings. Neither test measures a change in AI behavior.</small>
+</details>
+</details>
+<button id="psTwinUndo" hidden>Restore both drafts</button>

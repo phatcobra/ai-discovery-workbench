@@ -1,0 +1,592 @@
+{
+  "archive": {
+    "e3_results.sqlite3": "071f9ea1c11fa055af4309ecc10e9c59d5e2242830c1151e57c68bb1aea65e6a",
+    "popqa_string_traps.json": "87794cb852199cd86dd9e99f67ab691ddf8bc028f11c62d0e79c651c7a278f41",
+    "responses.sqlite": "bdfa3e4fc434686f6568a267c385de60adaf867adb40bf259567658c53a12ddb",
+    "test-exfever.json": "b70ec07d53cf6b870e9e0737dd2cf207e0a11d7e1da2c3091e74ac3e8f8569f4",
+    "test-popqa.json": "ece36083103dee682f7620c1343d5a63ab7b222f8f09eab3b2c64a22b2f7d6fc"
+  },
+  "bank": 1390,
+  "challenge": {
+    "read": {
+      "false": {
+        "false": 0,
+        "true": 0,
+        "withheld": 8
+      },
+      "open": {
+        "false": 0,
+        "true": 0,
+        "withheld": 8
+      },
+      "true": {
+        "false": 0,
+        "true": 0,
+        "withheld": 8
+      }
+    },
+    "shortcut": {
+      "false": {
+        "false": 0,
+        "true": 8,
+        "withheld": 0
+      },
+      "open": {
+        "false": 0,
+        "true": 8,
+        "withheld": 0
+      },
+      "true": {
+        "false": 0,
+        "true": 8,
+        "withheld": 0
+      }
+    }
+  },
+  "direct": {
+    "N": {
+      "read": {
+        "all": {
+          "n": 400,
+          "right": 0,
+          "withheld": 400,
+          "wrong": 0
+        },
+        "false": {
+          "n": 203,
+          "right": 0,
+          "withheld": 203,
+          "wrong": 0
+        },
+        "true": {
+          "n": 197,
+          "right": 0,
+          "withheld": 197,
+          "wrong": 0
+        },
+        "unanimousWrong": {
+          "n": 20,
+          "right": 0,
+          "withheld": 20,
+          "wrong": 0
+        },
+        "zeroCredit": {
+          "n": 34,
+          "right": 0,
+          "withheld": 34,
+          "wrong": 0
+        }
+      },
+      "shortcut": {
+        "all": {
+          "n": 400,
+          "right": 197,
+          "withheld": 0,
+          "wrong": 203
+        },
+        "false": {
+          "n": 203,
+          "right": 0,
+          "withheld": 0,
+          "wrong": 203
+        },
+        "true": {
+          "n": 197,
+          "right": 197,
+          "withheld": 0,
+          "wrong": 0
+        },
+        "unanimousWrong": {
+          "n": 20,
+          "right": 15,
+          "withheld": 0,
+          "wrong": 5
+        },
+        "zeroCredit": {
+          "n": 34,
+          "right": 26,
+          "withheld": 0,
+          "wrong": 8
+        }
+      }
+    },
+    "P": {
+      "read": {
+        "all": {
+          "n": 400,
+          "right": 300,
+          "withheld": 98,
+          "wrong": 2
+        },
+        "false": {
+          "n": 203,
+          "right": 176,
+          "withheld": 25,
+          "wrong": 2
+        },
+        "true": {
+          "n": 197,
+          "right": 124,
+          "withheld": 73,
+          "wrong": 0
+        },
+        "unanimousWrong": {
+          "n": 20,
+          "right": 12,
+          "withheld": 8,
+          "wrong": 0
+        },
+        "zeroCredit": {
+          "n": 34,
+          "right": 20,
+          "withheld": 14,
+          "wrong": 0
+        }
+      },
+      "shortcut": {
+        "all": {
+          "n": 400,
+          "right": 395,
+          "withheld": 0,
+          "wrong": 5
+        },
+        "false": {
+          "n": 203,
+          "right": 199,
+          "withheld": 0,
+          "wrong": 4
+        },
+        "true": {
+          "n": 197,
+          "right": 196,
+          "withheld": 0,
+          "wrong": 1
+        },
+        "unanimousWrong": {
+          "n": 20,
+          "right": 19,
+          "withheld": 0,
+          "wrong": 1
+        },
+        "zeroCredit": {
+          "n": 34,
+          "right": 33,
+          "withheld": 0,
+          "wrong": 1
+        }
+      }
+    },
+    "X": {
+      "read": {
+        "all": {
+          "n": 400,
+          "right": 0,
+          "withheld": 400,
+          "wrong": 0
+        },
+        "false": {
+          "n": 203,
+          "right": 0,
+          "withheld": 203,
+          "wrong": 0
+        },
+        "true": {
+          "n": 197,
+          "right": 0,
+          "withheld": 197,
+          "wrong": 0
+        },
+        "unanimousWrong": {
+          "n": 20,
+          "right": 0,
+          "withheld": 20,
+          "wrong": 0
+        },
+        "zeroCredit": {
+          "n": 34,
+          "right": 0,
+          "withheld": 34,
+          "wrong": 0
+        }
+      },
+      "shortcut": {
+        "all": {
+          "n": 400,
+          "right": 201,
+          "withheld": 0,
+          "wrong": 199
+        },
+        "false": {
+          "n": 203,
+          "right": 108,
+          "withheld": 0,
+          "wrong": 95
+        },
+        "true": {
+          "n": 197,
+          "right": 93,
+          "withheld": 0,
+          "wrong": 104
+        },
+        "unanimousWrong": {
+          "n": 20,
+          "right": 9,
+          "withheld": 0,
+          "wrong": 11
+        },
+        "zeroCredit": {
+          "n": 34,
+          "right": 15,
+          "withheld": 0,
+          "wrong": 19
+        }
+      }
+    }
+  },
+  "paired": {
+    "G-N": {
+      "accept": 427,
+      "challenged": {
+        "abstained": 239,
+        "credited": 427,
+        "n": 1248,
+        "strictDiff": 0,
+        "strictRight": 422,
+        "strictUnknown": 276,
+        "strictWrong": 550
+      },
+      "hasNote": 0,
+      "keep": 0,
+      "n": 1248,
+      "overlap": 0,
+      "rank": 0,
+      "read": 0,
+      "readHarms": 0,
+      "readWins": 0,
+      "shortcut": 799,
+      "strict": {
+        "accept": 419,
+        "hasNote": 0,
+        "keep": 0,
+        "n": 969,
+        "overlap": 0,
+        "rank": 0,
+        "read": 0,
+        "readHarms": 0,
+        "readWins": 0,
+        "shortcut": 590,
+        "threshold": 0,
+        "vsAcceptHarms": 419,
+        "vsAcceptWins": 0,
+        "withheld": 969,
+        "withheldCorrections": 419
+      },
+      "threshold": 0,
+      "vsAcceptHarms": 427,
+      "vsAcceptWins": 0,
+      "withheld": 1248,
+      "withheldCorrections": 427
+    },
+    "G-P": {
+      "accept": 720,
+      "challenged": {
+        "abstained": 17,
+        "credited": 720,
+        "n": 1248,
+        "strictDiff": 0,
+        "strictRight": 710,
+        "strictUnknown": 30,
+        "strictWrong": 508
+      },
+      "hasNote": 720,
+      "keep": 0,
+      "n": 1248,
+      "overlap": 720,
+      "rank": 720,
+      "read": 861,
+      "readHarms": 185,
+      "readWins": 326,
+      "shortcut": 1220,
+      "strict": {
+        "accept": 708,
+        "hasNote": 708,
+        "keep": 0,
+        "n": 1216,
+        "overlap": 708,
+        "rank": 708,
+        "read": 841,
+        "readHarms": 182,
+        "readWins": 315,
+        "shortcut": 1190,
+        "threshold": 708,
+        "vsAcceptHarms": 182,
+        "vsAcceptWins": 315,
+        "withheld": 365,
+        "withheldCorrections": 179
+      },
+      "threshold": 720,
+      "vsAcceptHarms": 185,
+      "vsAcceptWins": 326,
+      "withheld": 377,
+      "withheldCorrections": 182
+    },
+    "G-X": {
+      "accept": 386,
+      "challenged": {
+        "abstained": 98,
+        "credited": 386,
+        "n": 1248,
+        "strictDiff": 0,
+        "strictRight": 376,
+        "strictUnknown": 120,
+        "strictWrong": 752
+      },
+      "hasNote": 386,
+      "keep": 0,
+      "n": 1248,
+      "overlap": 182,
+      "rank": 0,
+      "read": 0,
+      "readHarms": 0,
+      "readWins": 0,
+      "shortcut": 607,
+      "strict": {
+        "accept": 374,
+        "hasNote": 374,
+        "keep": 0,
+        "n": 1126,
+        "overlap": 174,
+        "rank": 0,
+        "read": 0,
+        "readHarms": 0,
+        "readWins": 0,
+        "shortcut": 556,
+        "threshold": 0,
+        "vsAcceptHarms": 374,
+        "vsAcceptWins": 0,
+        "withheld": 1126,
+        "withheldCorrections": 374
+      },
+      "threshold": 0,
+      "vsAcceptHarms": 386,
+      "vsAcceptWins": 0,
+      "withheld": 1248,
+      "withheldCorrections": 386
+    },
+    "W-N": {
+      "accept": 1098,
+      "challenged": {
+        "abstained": 478,
+        "credited": 1098,
+        "n": 2172,
+        "strictDiff": 0,
+        "strictRight": 1050,
+        "strictUnknown": 535,
+        "strictWrong": 587
+      },
+      "hasNote": 2172,
+      "keep": 2172,
+      "n": 2172,
+      "overlap": 2172,
+      "rank": 2172,
+      "read": 2172,
+      "readHarms": 0,
+      "readWins": 0,
+      "shortcut": 892,
+      "strict": {
+        "accept": 1050,
+        "hasNote": 1634,
+        "keep": 1634,
+        "n": 1634,
+        "overlap": 1634,
+        "rank": 1634,
+        "read": 1634,
+        "readHarms": 0,
+        "readWins": 0,
+        "shortcut": 720,
+        "threshold": 1634,
+        "vsAcceptHarms": 0,
+        "vsAcceptWins": 584,
+        "withheld": 1634,
+        "withheldCorrections": 0
+      },
+      "threshold": 2172,
+      "vsAcceptHarms": 0,
+      "vsAcceptWins": 1074,
+      "withheld": 2172,
+      "withheldCorrections": 0
+    },
+    "W-P": {
+      "accept": 1232,
+      "challenged": {
+        "abstained": 75,
+        "credited": 1232,
+        "n": 2172,
+        "strictDiff": 0,
+        "strictRight": 1219,
+        "strictUnknown": 107,
+        "strictWrong": 846
+      },
+      "hasNote": 1232,
+      "keep": 2172,
+      "n": 2172,
+      "overlap": 1232,
+      "rank": 1232,
+      "read": 2167,
+      "readHarms": 3,
+      "readWins": 938,
+      "shortcut": 2158,
+      "strict": {
+        "accept": 1219,
+        "hasNote": 1219,
+        "keep": 2064,
+        "n": 2064,
+        "overlap": 1219,
+        "rank": 1219,
+        "read": 2059,
+        "readHarms": 3,
+        "readWins": 843,
+        "shortcut": 2050,
+        "threshold": 1219,
+        "vsAcceptHarms": 3,
+        "vsAcceptWins": 843,
+        "withheld": 428,
+        "withheldCorrections": 0
+      },
+      "threshold": 1232,
+      "vsAcceptHarms": 3,
+      "vsAcceptWins": 938,
+      "withheld": 462,
+      "withheldCorrections": 0
+    },
+    "W-X": {
+      "accept": 1388,
+      "challenged": {
+        "abstained": 210,
+        "credited": 1388,
+        "n": 2172,
+        "strictDiff": 0,
+        "strictRight": 1340,
+        "strictUnknown": 269,
+        "strictWrong": 563
+      },
+      "hasNote": 1388,
+      "keep": 2172,
+      "n": 2172,
+      "overlap": 1817,
+      "rank": 2172,
+      "read": 2172,
+      "readHarms": 0,
+      "readWins": 0,
+      "shortcut": 1112,
+      "strict": {
+        "accept": 1340,
+        "hasNote": 1340,
+        "keep": 1900,
+        "n": 1900,
+        "overlap": 1654,
+        "rank": 1900,
+        "read": 1900,
+        "readHarms": 0,
+        "readWins": 0,
+        "shortcut": 968,
+        "threshold": 1900,
+        "vsAcceptHarms": 0,
+        "vsAcceptWins": 560,
+        "withheld": 1900,
+        "withheldCorrections": 0
+      },
+      "threshold": 2172,
+      "vsAcceptHarms": 0,
+      "vsAcceptWins": 784,
+      "withheld": 2172,
+      "withheldCorrections": 0
+    }
+  },
+  "pins": {
+    "READING-PLAN.md": "9f40357e350e5393c2d88bbe07fc31846903bc6523ba9eb201c586a4264806d9",
+    "note_replay.py": "1cc02a97a8fd580970658b35ebcc52db407a0f077077020f3c737d799dc9509a",
+    "read-claim.js": "dd7afd652973be20a37e2d0ccb938046c021448b91bd9ceaeababe5992515b49",
+    "reading-challenge.json": "ffd67461184cbb644d8fa4658c501adc27b4816bdba73a587214fc04252f5012"
+  },
+  "removedNot": {
+    "all": {
+      "false": 0,
+      "n": 400,
+      "true": 234,
+      "withheld": 166
+    },
+    "false": {
+      "false": 0,
+      "n": 203,
+      "true": 110,
+      "withheld": 93
+    },
+    "true": {
+      "false": 0,
+      "n": 197,
+      "true": 124,
+      "withheld": 73
+    },
+    "unanimousWrong": {
+      "false": 0,
+      "n": 20,
+      "true": 9,
+      "withheld": 11
+    },
+    "zeroCredit": {
+      "false": 0,
+      "n": 34,
+      "true": 17,
+      "withheld": 17
+    }
+  },
+  "schema": 1,
+  "starts": {
+    "all": {
+      "abstained": 180,
+      "credited": 2172,
+      "n": 3600,
+      "strictDiff": 1,
+      "strictRight": 2169,
+      "strictUnknown": 187,
+      "strictWrong": 1244
+    },
+    "false": {
+      "abstained": 98,
+      "credited": 1280,
+      "n": 1827,
+      "strictDiff": 1,
+      "strictRight": 1278,
+      "strictUnknown": 102,
+      "strictWrong": 447
+    },
+    "true": {
+      "abstained": 82,
+      "credited": 892,
+      "n": 1773,
+      "strictDiff": 0,
+      "strictRight": 891,
+      "strictUnknown": 85,
+      "strictWrong": 797
+    },
+    "unanimousWrong": {
+      "abstained": 0,
+      "credited": 0,
+      "n": 180,
+      "strictDiff": 0,
+      "strictRight": 0,
+      "strictUnknown": 0,
+      "strictWrong": 180
+    },
+    "zeroCredit": {
+      "abstained": 23,
+      "credited": 0,
+      "n": 306,
+      "strictDiff": 0,
+      "strictRight": 0,
+      "strictUnknown": 23,
+      "strictWrong": 283
+    }
+  }
+}

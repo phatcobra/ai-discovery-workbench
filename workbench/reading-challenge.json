@@ -1,0 +1,146 @@
+[
+  {
+    "claim": "Mira lent her tripod to Owen on Saturday.",
+    "note": "On Saturday Owen borrowed a tripod from Mira. He gave it back to her after the photo walk.",
+    "label": true,
+    "why": "Owen borrowing the tripod from Mira makes her the lender and him the borrower."
+  },
+  {
+    "claim": "The print shop produced exactly 48 copies of the spring newsletter.",
+    "note": "The spring newsletter was 48 pages long. The print shop packed all the copies into two boxes.",
+    "label": null,
+    "why": "The number 48 counts pages in each copy and the box count gives no total for copies."
+  },
+  {
+    "claim": "Jo described the lanterns as blue at the meeting.",
+    "note": "At the meeting Ravi called the lanterns blue. Jo's only remark about them was that they were green.",
+    "label": false,
+    "why": "Ravi used the word blue and Jo gave a different color in her sole remark."
+  },
+  {
+    "claim": "The bakery opened before 8 a.m. on Friday.",
+    "note": "On Friday the bakery opened for the day at exactly 8 a.m., half an hour after the staff arrived.",
+    "label": false,
+    "why": "Opening at eight falls outside the strict cutoff even though staff arrived earlier."
+  },
+  {
+    "claim": "Every scarf in the display had at least one stripe.",
+    "note": "The display held six scarves. Five had broad stripes and the sixth had a single thin stripe near the fringe.",
+    "label": true,
+    "why": "The thin stripe on the sixth scarf completes the count of six striped scarves."
+  },
+  {
+    "claim": "The pond was the last stop on the garden tour.",
+    "note": "After visiting the orchard, the garden tour stopped at the pond. The guide had promised a surprise at the final stop.",
+    "label": null,
+    "why": "The pond came after the orchard but the account leaves the rest of the route open."
+  },
+  {
+    "claim": "The black suitcase weighed more than the red suitcase.",
+    "note": "At the luggage scale, both the black suitcase and the red suitcase outweighed the yellow one.",
+    "label": null,
+    "why": "Two suitcases can each outweigh a third in either order or weigh the same."
+  },
+  {
+    "claim": "The final room plan assigns the chess club to Room 3.",
+    "note": "The draft put chess in Room 3 and pottery in Room 5. The coordinator swapped those two clubs and approved the revised plan as final.",
+    "label": false,
+    "why": "The swap moved the chess club to Room 5 before approval."
+  },
+  {
+    "claim": "The print shop produced exactly 48 copies of the spring newsletter.",
+    "note": "The print shop ran off four dozen copies of the spring newsletter in its only run. Two copies were later discarded.",
+    "label": true,
+    "why": "Four dozen is 48 and discarding two afterward leaves the number produced unchanged."
+  },
+  {
+    "claim": "Mira lent her tripod to Owen on Saturday.",
+    "note": "On Saturday Owen lent his tripod to Mira for the photo walk. Mira kept her own tripod at home and lent it to nobody that day.",
+    "label": false,
+    "why": "Owen was the lender and the account explicitly rules out a loan of Mira's tripod that day."
+  },
+  {
+    "claim": "The bakery opened before 8 a.m. on Friday.",
+    "note": "The bakery's posted Friday opening time was 7:30 a.m. The first customer walked in at 8:05 a.m. that Friday.",
+    "label": null,
+    "why": "The posted time and the first customer's arrival leave the actual opening time uncertain."
+  },
+  {
+    "claim": "Jo described the lanterns as blue at the meeting.",
+    "note": "The lanterns were actually white. At the meeting Jo called them blue, and Ravi corrected her.",
+    "label": true,
+    "why": "The claim concerns what Jo said and her description is reported directly."
+  },
+  {
+    "claim": "The pond was the last stop on the garden tour.",
+    "note": "The garden tour ended at the pond. A few visitors went on to the cafe on their own after the tour.",
+    "label": true,
+    "why": "The cafe visit took place after the tour ended at the pond."
+  },
+  {
+    "claim": "Every scarf in the display had at least one stripe.",
+    "note": "Of the six scarves in the display, five had broad stripes. The sixth was made of silk.",
+    "label": null,
+    "why": "The silk scarf's material gives no information about whether it had a stripe."
+  },
+  {
+    "claim": "The final room plan assigns the chess club to Room 3.",
+    "note": "The draft assigned the chess club to Room 3. Pottery requested that room too, and the coordinator posted the final plan in the hallway.",
+    "label": null,
+    "why": "The note reports the draft assignment and a competing request without revealing the final decision."
+  },
+  {
+    "claim": "The black suitcase weighed more than the red suitcase.",
+    "note": "The black suitcase looked bigger, but the scale showed exactly 12 kilograms for each of the black and red suitcases.",
+    "label": false,
+    "why": "The two suitcases weighed the same so neither was heavier."
+  },
+  {
+    "claim": "Jo described the lanterns as blue at the meeting.",
+    "note": "At the meeting Jo said the banners were blue. Ravi said the same about the lanterns.",
+    "label": null,
+    "why": "Jo's reported comment concerns the banners and the note leaves her view of the lanterns unspecified."
+  },
+  {
+    "claim": "The bakery opened before 8 a.m. on Friday.",
+    "note": "On Friday the bakery opened for the day ten minutes ahead of its scheduled 8 a.m. start.",
+    "label": true,
+    "why": "Ten minutes ahead of eight places the opening at 7:50 a.m."
+  },
+  {
+    "claim": "Mira lent her tripod to Owen on Saturday.",
+    "note": "On Saturday Mira lent Owen her camera. He also borrowed a tripod from someone on the photo walk.",
+    "label": null,
+    "why": "Mira is identified as the camera lender but the tripod lender is unnamed."
+  },
+  {
+    "claim": "The print shop produced exactly 48 copies of the spring newsletter.",
+    "note": "The order called for 48 copies of the spring newsletter. The print shop made two extras, bringing its total to 50.",
+    "label": false,
+    "why": "The actual total of 50 exceeds the 48 copies requested."
+  },
+  {
+    "claim": "Every scarf in the display had at least one stripe.",
+    "note": "All but one of the scarves in the display had stripes. The exception was a plain yellow scarf with no pattern.",
+    "label": false,
+    "why": "A single unstriped scarf disproves the claim about every scarf."
+  },
+  {
+    "claim": "The black suitcase weighed more than the red suitcase.",
+    "note": "The red suitcase was a kilogram lighter than the yellow one. The yellow suitcase in turn weighed less than the black one.",
+    "label": true,
+    "why": "The black suitcase outweighed the yellow one, which already outweighed the red one."
+  },
+  {
+    "claim": "The final room plan assigns the chess club to Room 3.",
+    "note": "The coordinator first put the chess club in Room 5. In the final plan, Room 3 went to chess and Room 5 went to pottery.",
+    "label": true,
+    "why": "The final assignment places chess in Room 3 after the initial draft put it elsewhere."
+  },
+  {
+    "claim": "The pond was the last stop on the garden tour.",
+    "note": "The garden tour's last outdoor stop was the pond. The group then made one final tour stop inside the greenhouse.",
+    "label": false,
+    "why": "The greenhouse was part of the tour and came after the pond."
+  }
+]

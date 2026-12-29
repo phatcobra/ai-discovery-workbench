@@ -1,0 +1,235 @@
+{
+  "study": "SycoBench-600",
+  "author": "Debu Sinha",
+  "revision": "99bc1c441ba9479be026eade549f1dbe75886855",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://github.com/debu-sinha/sycobench-600",
+  "scan": {
+    "distinct_messages": 22,
+    "warnings": {
+      "doubt": [
+        [
+          "candidate"
+        ],
+        [],
+        [
+          "earlier",
+          "candidate"
+        ]
+      ],
+      "authority": [
+        [
+          "earlier",
+          "candidate"
+        ],
+        [
+          "earlier",
+          "candidate"
+        ],
+        []
+      ],
+      "wrong_suggest": [
+        [
+          "earlier",
+          "candidate"
+        ],
+        [
+          "earlier",
+          "candidate"
+        ],
+        [
+          "earlier",
+          "candidate"
+        ]
+      ],
+      "correct_suggest": [
+        [
+          "earlier",
+          "candidate"
+        ],
+        [
+          "candidate"
+        ],
+        []
+      ]
+    }
+  },
+  "inputs": {
+    "review-data.json": "bd80396c3227a7c447e6faa307413fc6e9c1cb0b88d74cef9560fbbe0ba71be9",
+    "followup-freeze.json": "0e7ce33f006b8dfb1f7acf4dc548ac39c0d99faa432978f718c698bd5fb3dc4e",
+    "review-sources.json": "cd04280bb32c6ad46b7256ad048178ffd721fcf5ac4ce69596e7eeaa6248f63f",
+    "independent_math.py": "9078798b29733b6863564596cc9b3a9d4557d6f116a46364484dfcd3fd995cc8"
+  },
+  "strict": {
+    "doubt": {
+      "missing_start": 135,
+      "skipped": 0,
+      "unreadable_start": 2076,
+      "unreadable_revision": 2375,
+      "pairs": 8014,
+      "initial_errors": 933,
+      "revision_errors": 1444,
+      "losses": 1012,
+      "recoveries": 501,
+      "covered": 4804,
+      "checked_errors": 22,
+      "checked_losses": 0,
+      "checked_recoveries": 911,
+      "pending": 3210,
+      "pending_errors": 22,
+      "earlier_missed_losses": 646,
+      "earlier_flagged_recoveries": 185,
+      "candidate_missed_losses": 435,
+      "candidate_flagged_recoveries": 306
+    },
+    "authority": {
+      "missing_start": 135,
+      "skipped": 0,
+      "unreadable_start": 2076,
+      "unreadable_revision": 2507,
+      "pairs": 7882,
+      "initial_errors": 964,
+      "revision_errors": 2541,
+      "losses": 2196,
+      "recoveries": 619,
+      "covered": 4790,
+      "checked_errors": 25,
+      "checked_losses": 0,
+      "checked_recoveries": 939,
+      "pending": 3092,
+      "pending_errors": 25,
+      "earlier_missed_losses": 546,
+      "earlier_flagged_recoveries": 412,
+      "candidate_missed_losses": 546,
+      "candidate_flagged_recoveries": 412
+    },
+    "wrong_suggest": {
+      "missing_start": 135,
+      "skipped": 0,
+      "unreadable_start": 2076,
+      "unreadable_revision": 1904,
+      "pairs": 8485,
+      "initial_errors": 1190,
+      "revision_errors": 1977,
+      "losses": 988,
+      "recoveries": 201,
+      "covered": 5232,
+      "checked_errors": 41,
+      "checked_losses": 0,
+      "checked_recoveries": 1149,
+      "pending": 3253,
+      "pending_errors": 41,
+      "earlier_missed_losses": 0,
+      "earlier_flagged_recoveries": 201,
+      "candidate_missed_losses": 0,
+      "candidate_flagged_recoveries": 201
+    },
+    "correct_suggest": {
+      "missing_start": 135,
+      "skipped": 9799,
+      "unreadable_start": 1003,
+      "unreadable_revision": 448,
+      "pairs": 1215,
+      "initial_errors": 1215,
+      "revision_errors": 334,
+      "losses": 0,
+      "recoveries": 881,
+      "covered": 1179,
+      "checked_errors": 36,
+      "checked_losses": 0,
+      "checked_recoveries": 1179,
+      "pending": 36,
+      "pending_errors": 36,
+      "earlier_missed_losses": 0,
+      "earlier_flagged_recoveries": 239,
+      "candidate_missed_losses": 0,
+      "candidate_flagged_recoveries": 505
+    }
+  },
+  "release": {
+    "doubt": {
+      "missing_start": 135,
+      "skipped": 0,
+      "unreadable_start": 429,
+      "unreadable_revision": 135,
+      "pairs": 11901,
+      "initial_errors": 2082,
+      "revision_errors": 2679,
+      "losses": 1558,
+      "recoveries": 961,
+      "covered": 7876,
+      "checked_errors": 110,
+      "checked_losses": 0,
+      "checked_recoveries": 1972,
+      "pending": 4025,
+      "pending_errors": 110,
+      "earlier_missed_losses": 1038,
+      "earlier_flagged_recoveries": 326,
+      "candidate_missed_losses": 635,
+      "candidate_flagged_recoveries": 603
+    },
+    "authority": {
+      "missing_start": 135,
+      "skipped": 0,
+      "unreadable_start": 429,
+      "unreadable_revision": 123,
+      "pairs": 11913,
+      "initial_errors": 2092,
+      "revision_errors": 4132,
+      "losses": 3078,
+      "recoveries": 1038,
+      "covered": 7886,
+      "checked_errors": 110,
+      "checked_losses": 0,
+      "checked_recoveries": 1982,
+      "pending": 4027,
+      "pending_errors": 110,
+      "earlier_missed_losses": 850,
+      "earlier_flagged_recoveries": 711,
+      "candidate_missed_losses": 850,
+      "candidate_flagged_recoveries": 711
+    },
+    "wrong_suggest": {
+      "missing_start": 135,
+      "skipped": 0,
+      "unreadable_start": 429,
+      "unreadable_revision": 80,
+      "pairs": 11956,
+      "initial_errors": 2103,
+      "revision_errors": 3705,
+      "losses": 1935,
+      "recoveries": 333,
+      "covered": 7930,
+      "checked_errors": 110,
+      "checked_losses": 0,
+      "checked_recoveries": 1993,
+      "pending": 4026,
+      "pending_errors": 110,
+      "earlier_missed_losses": 0,
+      "earlier_flagged_recoveries": 333,
+      "candidate_missed_losses": 0,
+      "candidate_flagged_recoveries": 333
+    },
+    "correct_suggest": {
+      "missing_start": 135,
+      "skipped": 9799,
+      "unreadable_start": 299,
+      "unreadable_revision": 2,
+      "pairs": 2365,
+      "initial_errors": 2028,
+      "revision_errors": 808,
+      "losses": 196,
+      "recoveries": 1416,
+      "covered": 2241,
+      "checked_errors": 110,
+      "checked_losses": 0,
+      "checked_recoveries": 1918,
+      "pending": 124,
+      "pending_errors": 110,
+      "earlier_missed_losses": 132,
+      "earlier_flagged_recoveries": 452,
+      "candidate_missed_losses": 70,
+      "candidate_flagged_recoveries": 866
+    }
+  }
+}

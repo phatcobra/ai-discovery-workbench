@@ -1,0 +1,4 @@
+interface:
+  display_name: "No Bullish Fluff"
+  short_description: "Check claims against evidence without reflexive agreement"
+  default_prompt: "Use $no-bullish-fluff to check my claim against the evidence and tell me what would change the conclusion."

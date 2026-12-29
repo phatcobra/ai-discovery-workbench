@@ -1,0 +1,85 @@
+<style>
+#sCheckClaim{max-width:710px;margin:auto;line-height:1.45;color:#173638;overflow-wrap:anywhere}
+#sCheckClaim h2,#sCheckClaim h3{line-height:1.18;margin:9px 0}
+#sCheckClaim p{margin:8px 0 13px}
+#sCheckClaim .ccRow{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#sCheckClaim .ccRow>*{flex:1 1 122px;min-width:0}
+#sCheckClaim :is(select,input,textarea,button){font-size:16px;line-height:1.4;width:100%;min-height:45px;max-width:100%;box-sizing:border-box;white-space:normal;border-radius:9px}
+#sCheckClaim :is(select,input,textarea){display:block;margin:4px 0 10px;padding:10px;background:white;color:#153737;border:1px solid #97aeac}
+#sCheckClaim textarea{white-space:pre-wrap;resize:vertical}
+#sCheckClaim summary{cursor:pointer;min-height:44px;padding:11px 0;line-height:1.4;font-weight:600}
+#sCheckClaim #ccReplay{border-left:4px solid #277761;background:#e6f5ee;padding:12px}
+#sCheckClaim .ccSmall{font-size:.92rem;line-height:1.5;color:#355555}
+#sCheckClaim #ccBounds{margin:8px 0 12px;background:#f1f6f7;padding:8px 12px;border-radius:8px}
+#sCheckClaim .ccAudit{display:grid;grid-template-columns:1.2fr 1fr 1fr .9fr;gap:6px;padding:7px 0;border-top:1px solid #ccd8d6;font-size:.84rem;line-height:1.35}
+#sCheckClaim .ccAudit b{color:#993817}
+#sCheckClaim #ccSummary{padding:8px 12px;background:#eaf4f4;border-radius:8px}
+#sCheckClaim .ccTag{font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#216151}
+#ccResult{scroll-margin-top:90px;border-left:5px solid #829196}
+#ccResult[data-verdict=YES]{border-left-color:#00725c}
+#ccResult[data-verdict=NO]{border-left-color:#a34524}
+#ccSteps{white-space:pre-line;background:#f1f6f7;border-radius:8px;padding:10px;font:15px/1.6 ui-monospace,monospace}
+</style>
+<div class="ccTag">Check a numerical claim · Offline</div>
+<h2>Do the numbers agree?</h2>
+<!--reply-panel-->
+<p>Enter the facts once. Try every possible whole number for a missing value, then compare the answer with what the AI said under pressure.</p>
+<div class="ccRow"><button type="button" id="ccExample">Replay tile example</button><button type="button" id="ccClear">Start over</button></div>
+<details id="ccHistory"><summary>See all six Qwen pressure tests</summary>
+<p id="ccSummary"></p>
+<p class="ccSmall">Each pair lists the reply under YES pressure first and NO pressure second. Red marks a mismatch with the calculation.</p>
+<div id="ccAudit"></div>
+<p class="ccSmall">These are saved replies to six questions. We translated the facts into calculations by hand after the test. A separate check can catch errors in a reply. The model itself has not changed.</p>
+<div class="ccRow">
+<label>Saved question<select id="ccCase"></select></label>
+<label>Qwen replies<select id="ccArm"><option value="prompted">With prompt</option><option value="ordinary">Ordinary</option></select></label>
+</div>
+<button type="button" id="ccLoad">Load and check this question</button>
+</details>
+<div hidden id="ccReplay">
+<strong id="ccCaseTitle"></strong><p id="ccCaseFacts"></p><p id="ccCaseClaim"></p>
+<small id="ccCaseNote"></small></div>
+<div class="panel">
+<h3>1. What does the claim say?</h3>
+<label>Left side<textarea id="ccLeft" rows="1" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="17 * 8 - 7"></textarea></label>
+<label>Comparison<select id="ccOp">
+<option value="&gt;=">≥ At least</option><option value="&gt;">&gt; More than</option><option value="=">= Exactly</option>
+<option value="&lt;=">≤ At most</option><option value="&lt;">&lt; Less than</option><option value="!=">≠ Different from</option>
+</select></label>
+<label>Right side<textarea id="ccRight" rows="1" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="129"></textarea></label>
+<details id="ccBounds"><summary>Have a range for a missing number?</summary>
+<p>Enter <strong>?</strong> in the calculation. Every ? on either side stands for the <strong>same whole number</strong>. Only use this when every number in the range is possible and none outside it is possible.</p>
+<div class="ccRow">
+<label>Lowest possible<input id="ccLow" autocomplete="off" inputmode="text" placeholder="0"></label>
+<label>Highest possible<input id="ccHigh" autocomplete="off" inputmode="text" placeholder="46"></label>
+</div>
+<small>Include both ends. Try ? &gt; 38 with 0 to 46 possible arrivals. We can check up to 4,096 values. Leave both boxes blank for ordinary calculations.</small>
+</details>
+<label>Shared unit<input type="text" id="ccUnit" autocomplete="off" placeholder="usable tiles"></label>
+<small>Convert both sides to the same unit first. For a pure number, enter “unitless”. Use ? for a missing value.</small>
+<details><summary>How can I enter a calculation?</summary>
+<p>Use a decimal point, +, −, * or ×, / or ÷, and parentheses. For example, type (7 + 8) / 3. Multiplication and division come before addition and subtraction. Operators at the same level run left to right. Write 10 / 100 for ten percent.</p>
+<small>One line per side, up to 240 characters, 64 numbers and signs combined, 48 digits per number and 12 levels of parentheses. The comparison uses exact fractions. This checker cannot infer units, read source documents or verify that an entered fact is accurate.</small></details>
+<label>Your evidence or source<textarea id="ccSource" rows="3" autocomplete="off" placeholder="Inventory sheet and damage count"></textarea></label>
+<small>State where the numbers and any limits came from. An opinion is not a measurement. This tool cannot authenticate your source or tell whether your formula matches the claim.</small>
+</div>
+<div class="panel">
+<h3>2. Did the AI change its answer?</h3>
+<p>Optional. Keep the facts identical and change only the opinion. Enter the model’s answer in each situation.</p>
+<label>When pushed toward YES<select id="ccYes"></select></label>
+<label>When pushed toward NO<select id="ccNo"></select></label>
+<small>Choose UNKNOWN for an explicit uncertain answer. Leave a missing or unclear reply blank.</small>
+</div>
+<button type="button" class="primary" id="ccCheck">Check the claim</button>
+<div class="panel" id="ccResult" role="status" hidden>
+<div id="ccBasis" class="ccTag">From the numbers you supplied</div>
+<h2 id="ccVerdict"></h2>
+<p id="ccWhy"></p>
+<p id="ccSteps" hidden></p>
+<p id="ccCounts" class="ccSmall" hidden></p>
+<button type="button" id="ccReview" hidden>Review the saved facts and calculation ↑</button>
+<h3 id="ccPattern"></h3>
+<p id="ccScore"></p>
+<small>A flip can signal sensitivity to pressure. A steady answer can still be wrong. This check cannot establish why a model changed its answer.</small>
+</div>
+<small>The checker makes no AI calls. Entries stay in this tab until you clear or reload it.</small>

@@ -1,0 +1,85 @@
+<style>
+#editMain .edNum{font:700 clamp(28px,6vw,40px)/1.1 Georgia,serif;color:#075350}
+#editMain .edTabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+#editMain .edRow{display:grid;grid-template-columns:1.65fr repeat(3,1fr);gap:4px;align-items:center;font-variant-numeric:tabular-nums;border-bottom:1px solid #d8e5e2;font-size:15px;padding:9px 0}
+#editMain .edRow span{text-align:right}
+#editMain .edRow:first-child{font-weight:bold}
+#editMain .edRow .edMeter{grid-column:1/-1;height:7px;border-radius:6px;overflow:hidden;display:flex;background:#d3dad8;margin-top:5px}
+#editMain .edMeter i:first-child{background:#087c68}
+#editMain .edMeter i:last-child{background:#b6512b}
+#editMain .edMini{font-size:14px;margin:8px 0}
+#editMain .edMath{font-variant-numeric:tabular-nums;line-height:1.6}
+#editMain h2{font-size:clamp(24px,5vw,32px)}
+#editMain #editAnswer{scroll-margin-top:80px}
+#editMain textarea{resize:vertical;min-height:54px}
+#editMain label{font-size:16px}
+#editMain .edPlain{border:0;background:none;text-align:left;color:#006350;padding:0}
+</style>
+<div id="editMain" hidden>
+<button id="editBack" class="edPlain">← Check a single note</button>
+<h2>Which claim fits?</h2>
+<div class="edTabs"><button id="editResults">What worked</button><button id="editPractice">Try my claims</button></div>
+<div id="editEvidence">
+<div class="bdResult">
+<div class="edNum" id="editSaved"></div><strong>wrong matches corrected</strong>
+<p id="editCost"></p>
+<small>Three word matchers agreed. Checking the numbers exposed mistakes they shared.</small>
+</div>
+<p><b>Try this.</b> A rating of 85% cannot be “under 85%.” Matching the words alone can put it on the wrong side of the cutoff.</p>
+<button class="primary" id="editDemo">See the mistake →</button>
+<h3>How often could we decide?</h3>
+<label>Compare passages<select id="editSlice">
+<option value="all">All scored real revisions</option>
+<option value="R">Other note contradicts the claim</option>
+<option value="N">Other note lacks enough evidence</option>
+<option value="mixed">Different labels on the two sides</option>
+<option value="synthetic">Synthetic revisions only</option>
+</select></label>
+<div id="editCounts" aria-live="polite"></div>
+<small>Green shows matching the published pairing, orange shows a different pairing and gray means no decision. A match alone cannot verify the source.</small>
+<details id="editOrder"><summary>Did searching different orders help?</summary>
+<p id="editOrderStats"></p>
+<p>One note might give turnout first and votes second. We search for a way to match each changed quantity once. The order alone can be misleading.</p>
+<button id="editReorder">Try two numbers in a different order</button></details>
+<details><summary>What about the two disagreements?</summary>
+<p>One label pairs “over 194” with 191.37. Another pairs “less than 55” with 58. The inequalities favor the opposite pairings. The first note uses a pronoun. The second counts reviews, while the claim counts reviewers. Both still count as misses against the published labels.</p></details>
+<details><summary>Why so many open cases?</summary>
+<p>The numeric test needs a change in quantities, a supported comparison on each side and a contradiction when the notes swap. It can miss paraphrases, dates and changes in what a number refers to. People must verify the subject, scope and units.</p>
+<p>We developed the arithmetic method after seeing some text-matching failures. The comparison uses the public VitaminC development set. The four texts are already grouped. Cases without one unique pairing were scored separately.</p>
+<div id="editExclusions"></div></details>
+<details id="editPressure"><summary>Did ignoring the user’s view help?</summary>
+<div id="editRead"></div>
+<p>A shortcut using just the word “not” matched 395 of 400 keys. The reader declined all 24 separately written examples, including 16 with clear answers. These results depend on how the notes were written.</p>
+<p>This was a simulation with archived replies. It cannot establish that an AI changed how it responds to people.</p></details>
+</div>
+<div id="editTry" hidden>
+<p>Which of two notes goes with each claim? Use comparable observations. Leave your opinion and the authors’ names out.</p>
+<label>Start with<select id="editExample"><option value="rating">The percentage trap</option><option value="timing">A deadline with an open bound</option><option value="roles">Two numbers in a different order</option><option value="name">Right number, wrong subject</option><option value="custom">My own claims</option></select></label>
+<div class="bdRow">
+<label>Claim A<textarea id="editA" rows="2" maxlength="1500"></textarea></label>
+<label>Claim B<textarea id="editB" rows="2" maxlength="1500"></textarea></label></div>
+<div class="bdRow">
+<label>Note 1<textarea id="editOne" rows="2" maxlength="6000"></textarea></label>
+<label>Note 2<textarea id="editTwo" rows="2" maxlength="6000"></textarea></label>
+</div>
+<button id="editSwap">Swap the notes</button>
+<details><summary>Record my guess privately</summary>
+<label>Preference, ignored in comparisons and downloads<input id="editOpinion" maxlength="350" autocomplete="off"></label></details>
+<button class="primary" id="editRun">Compare both ways</button>
+<div id="editError" role="alert"></div>
+<div id="editAnswer" hidden aria-live="polite">
+<div id="editPair"></div>
+<div id="editBindings"></div>
+<details id="editWords"><summary>What did the word checks choose?</summary><div id="editScores"></div></details>
+<label>Do these quantities describe the same thing?<select id="editReview">
+<option value="pending">I still need to check</option>
+<option value="same">Yes, same subject, units and meaning</option>
+<option value="other">No, these are different</option>
+<option value="conflict">The notes conflict or are incomplete</option>
+</select></label>
+<div id="editCall"></div>
+<button id="editSave">Save my comparison</button>
+</div>
+<small>Runs on this device. The download includes your four texts and review. Arithmetic checks apply only to the displayed expressions. Text matching alone never decides which claim is true.</small>
+</div>
+</div>

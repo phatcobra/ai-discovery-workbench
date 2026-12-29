@@ -1,0 +1,57 @@
+<style>
+#rcRetry{max-width:760px;margin:auto;line-height:1.45;overflow-wrap:anywhere;color:#153837}
+#rcRetry h2,#rcRetry h3{line-height:1.2;margin:8px 0}
+#rcRetry p{margin:8px 0}
+#rcRetry label{display:block;min-width:0}
+#rcRetry select{display:block;width:100%;max-width:100%;min-height:44px;padding:7px;border:1px solid #91aaa9;border-radius:8px;color:#153837;background:white;font-size:16px}
+#rcRetry summary{padding:12px 0;font-weight:650;cursor:pointer}
+#rcRetry .rtPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+#rcRetry .rtCallout{padding:12px;background:#e5f4ef;border-left:4px solid #007660;border-radius:5px 10px 10px 5px}
+#rcRetry .rtLine{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;border-bottom:1px solid #d0e4e0;padding:10px 0;font-variant-numeric:tabular-nums}
+#rcRetry .rtLine small{flex-basis:100%}
+#rcRetry .rtGood{color:#006654}
+#rcRetry .rtBad{color:#963c29}
+#rcRetry small{display:block;font-size:14px;color:#445e60;line-height:1.45}
+#rcRetry details{margin-top:8px}
+#rcRetry .rtEntries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+#rcRetry .rtEntries .rtLine{font-size:14px;padding:5px 0}
+</style>
+<h2>When a solution fails a harder test</h2>
+<p>Should you try another answer from the same AI or switch to a different AI? This replay uses recorded results from programming tests.</p>
+<div class="rtCallout">
+  <strong id="rtMatched"></strong>
+  <p id="rtTies"></p>
+  <small id="rtCaution"></small>
+</div>
+<div class="panel">
+  <h3>Follow one decision</h3>
+  <div class="rtPair">
+    <label>Programming task<select id="rtTask"></select></label>
+    <label>Starting model<select id="rtStart"></select></label>
+  </div>
+  <p>Take the first answer that passed the basic tests. If it failed the extra tests, compare two possible retries. Each uses the first different program that passed the basic tests.</p>
+  <div aria-live="polite">
+    <div id="rtTrace"></div>
+    <p id="rtSole" class="rtCallout"></p>
+  </div>
+  <details id="rtRecord"><summary>Inspect every submission</summary>
+    <small>Sample numbers start at 1 in this display. Repeated program IDs mean identical source hashes within this task. Both tests must pass.</small>
+    <div id="rtSamples" class="rtEntries"></div>
+  </details>
+</div>
+<div class="panel">
+  <h3>Count every start</h3>
+  <small id="rtScope"></small>
+  <div id="rtAll"></div>
+  <details id="rtBreakdown"><summary>Does the starting model matter?</summary>
+    <div id="rtModel"></div>
+  </details>
+  <details><summary>What if the order changes?</summary>
+    <div id="rtOrder"></div>
+  </details>
+  <details><summary>How often was there just one solution?</summary>
+    <div id="rtPool"></div>
+    <small>A different source hash can mean a small edit. Passing a finite test suite cannot establish general correctness or originality.</small>
+  </details>
+</div>
+<small>Adapted from Euisuh Jeong’s <a href="https://huggingface.co/datasets/euisuh/WONI-correctness/tree/f0c49d2d0e148c4207b8a77054cf427c1b0993a3" target="_blank" rel="noreferrer">WONI-Correctness archive</a>. The scoped MIT license for the observations is embedded in this page. We used published test labels without running submitted programs or calling models. This tests a selection rule. It cannot establish equal generation costs or measure sycophancy.</small>

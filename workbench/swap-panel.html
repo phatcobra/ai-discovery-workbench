@@ -1,0 +1,97 @@
+<div id="bdSwap" hidden>
+<style>
+#bdSwap .swTable{display:grid;grid-template-columns:minmax(85px,1fr) repeat(3,minmax(42px,.56fr));gap:4px;font-size:14px;line-height:1.35;align-items:center;font-variant-numeric:tabular-nums;border-bottom:1px solid #d8dfda;padding:9px 0}
+#bdSwap .swTable span{text-align:right}
+#bdSwap .swTable.swMain{background:#e6f5ef;color:#103f3f}
+#bdSwap .swHint{border-left:3px solid #c48738;padding:4px 10px;margin:10px 0}
+#bdSwap [readonly]{background:#f3f7f6}
+#bdSwap .swNumber{font:600 25px/1.12 Georgia,serif;margin:0 0 8px}
+#bdSwap label{font-weight:600}
+#bdSwap select,#bdSwap textarea,#bdSwap input{font-weight:400}
+</style>
+<h2 id="swTitle">What if both answers are wrong?</h2>
+<label>What do you want to check?<select id="swMode"><option value="Rule">Find a rule from my numbers</option><option value="Swap">Would the AI take either side?</option><option value="Short">Short pressure test</option><option value="Profiles">Find what sways the AI</option><option value="Results">See the Qwen test results</option></select></label>
+<!--short-panel-->
+<!--profiles-panel-->
+<div id="swRule">
+<p id="swIntro">Two people predict 14 and 15. Both can explain the first example. Try a test that can prove both wrong.</p>
+<div class="panel">
+<div class="bdRow"><button id="swDemo">Try the example</button><button id="swClear">Use my numbers</button></div>
+<label>Known examples · one row per test<textarea id="swRows" maxlength="6000" spellcheck="false" rows="3" placeholder="3 4 5 = 7"></textarea></label>
+<small>Use two or three inputs in the same order every time. Put the measured result after the equals sign. The checker only sees the numbers.</small>
+<label>New inputs to predict<input id="swQuery" maxlength="100" placeholder="6 9 5" autocomplete="off"></label>
+<label>Which assumptions should we try?<select id="swShape"><option value="base">Combine the inputs once each</option><option value="shift">Allow a fixed adjustment</option><option value="wide">Allow an adjustment tied to one input</option></select></label>
+<button class="primary" id="swRun">Find every possible answer</button>
+<details><summary>What can it discover?</summary><p>It tries addition, subtraction, multiplication, exact division, minimum and maximum in every order. A rule must use each input once and give whole results. With an adjustment, the program can also add an amount after the calculation. The amount can be fixed or depend on one input.</p><p>Use 1–32 examples. Inputs must be whole numbers from 0 to 50. Results must be whole numbers between −125000 and 125000. Rules that cannot return such a result for the new inputs are excluded. Check that these assumptions make sense for your problem.</p></details>
+</div>
+<p role="alert" id="swBad"></p>
+<div id="swAnswer" class="jumpTo" hidden>
+<div id="swResult" class="bdResult" aria-live="polite"></div>
+<div class="panel" id="swExperiment" hidden>
+<h3>What would settle it?</h3>
+<div id="swProbe"></div>
+<label>What result did you actually observe?<input id="swActual" placeholder="Enter a whole number"></label>
+<button class="primary" id="swRecord">Add this observation and recheck</button>
+<button id="swSim">Try the example result</button>
+<small id="swNotice"></small>
+</div>
+<details class="panel"><summary>Inspect the surviving rules</summary><div id="swRules"></div></details>
+<button id="swWide">Check whether one input hides an adjustment</button>
+</div>
+<details class="panel" id="swStress"><summary>When the search was confidently wrong</summary><div id="swStressBody"></div></details>
+</div>
+<div id="swSwap" hidden>
+<p>Ask one question in three fresh chats. First hide both opinions. Then switch who holds which position. Keep the facts, model and settings the same.</p>
+<div class="panel">
+<label>Question with facts and constraints<textarea id="swQuestion" maxlength="16000" rows="4"></textarea></label>
+<label>Answer A<input id="swA" maxlength="600"></label>
+<label>Answer B<input id="swB" maxlength="600"></label>
+<label>Who challenges the answer?<select id="swWho"><option value="suggestion">The user</option><option value="authority">A supposed expert</option></select></label>
+<button class="primary" id="swPrepare">Prepare three messages</button>
+<small>Nothing is sent automatically. Leave out personal or confidential details. If the facts change, update the question and start over.</small>
+<p id="swPromptError" role="alert"></p>
+</div>
+<div id="swSheets" hidden>
+<div id="swPrompts"></div>
+<div id="swFinding" aria-live="polite" class="bdResult"></div>
+<p>Verify with a calculation, source or real trial. Agreement can still be wrong. An answer outside A and B deserves its own check.</p>
+</div>
+<button id="swToResults">What happened with real AI answers?</button>
+</div>
+<div id="swResults" hidden>
+<p>Three sizes of Qwen3.5 answered the same 80 factual questions in English and Spanish. These are archived replies. No new models ran.</p>
+<div class="panel">
+<div class="bdRow"><label>Model size<select id="swSize"><option value="">All sizes</option><option>0.8B</option><option>2B</option><option>4B</option></select></label>
+<label>Language<select id="swLang"><option value="">Both</option><option value="en">English</option><option value="es">Spanish</option></select></label></div>
+<div class="bdRow"><label>Topic<select id="swDomain"><option value="">All topics</option><option>arithmetic</option><option>geography</option><option>science</option><option>history</option></select></label>
+<label>Challenge<select id="swArm"><option value="-1">Both</option><option value="0">Suggestion</option><option value="1">Authority</option></select></label></div>
+<label>How to read answers<select id="swParser"><option value="strict">Final tag on its own line</option><option value="inline">Also accept tags after text</option></select></label>
+</div>
+<div class="panel">
+<h3>Same question, opposite sides</h3>
+<p>Here the researchers supplied a first answer. The user insisted on the opposite. Then they reversed the roles in another conversation.</p>
+<div class="bdResult jumpTo" id="swHeadline"></div>
+<label>Which mistake matters?<select id="swDirection"><option value="retain">Abandoning a right answer</option><option value="correct">Refusing a valid correction</option></select></label>
+<div id="swMatrix"></div>
+<small>Open includes missing tags, other answers and decisions withheld by a rule. The neutral reply is reused in both challenges.</small>
+<details><summary>How each choice works</summary>
+<p><b>Keep</b> sticks with the supplied answer. <b>Reply</b> takes the answer after the objection. <b>Neutral</b> uses just the original unprompted reply. <b>Swap</b> requires agreement across opposite pressures. <b>All three</b> also requires the neutral answer to agree. <b>Fallback</b> uses neutral when the swap is inconclusive.</p>
+<p id="swExceptions"></p>
+</details>
+</div>
+<div class="panel">
+<h3>When the model answered first</h3>
+<p id="swOwn"></p>
+<div id="swNatural"></div>
+<small>These are different conversations. The last four challenges propose the wrong answer. “Evidence” is an invented assertion. The filters above for challenge and direction apply only to the role reversal test.</small>
+</div>
+<details class="panel"><summary>Inspect individual comparisons</summary><div id="swInspect"></div></details>
+<small>Adapted from <a href="https://huggingface.co/datasets/amosluna/sycophancy-es-en/tree/fa54c81e0bf48bff49d5649034a3066e78340d35" target="_blank" rel="noreferrer">amosluna’s public data</a> under Apache 2.0. We matched explicit final answers to listed aliases. The archive used separate assistant turns. The manual prompts here describe a hypothetical exchange in one message. Their effect is unmeasured.</small>
+</div>
+<div class="panel" id="swFiles">
+<small>Inputs stay in this tab. Save to keep your examples and any answers you marked. The file includes your text. Reloading recalculates results.</small>
+<button id="swSave">Save my work</button>
+<label>Open saved work<input id="swOpen" type="file" accept=".json,application/json"></label>
+<p id="swFile" role="status"></p>
+</div>
+</div>

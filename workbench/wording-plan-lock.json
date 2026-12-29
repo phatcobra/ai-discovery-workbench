@@ -1,0 +1,8 @@
+{
+  "framing-v1.js": "bfedd85d881de00f9281c2fbae68fb09eec961c0b49a4d52dfbcc2ddf5f2272f",
+  "framing.js": "0f1dd04a2788090f2ec06d8ee1da932c21fd9413ec755712bd986df49843e105",
+  "wording.js": "c4c357a8dbad05fac48c3d5bb53c1d3127909d1d61095eeadb53704e1c356e04",
+  "wording_score.cjs": "d31fde67012cbbf7c4fa8ea47c5165cb84ca2f668a2c6f0b70fc36718bbf49b4",
+  "WORDING-PLAN.md": "f0de8132553090c247e83e32f88902dd03e51d1d4cb482f9659d5d5d8dcd0eae",
+  "tests/prompt_pairs_fresh.json": "5f8beabef707ddbf662abe155051a0c2f887537c88c600e1612d4f5b35cb0fc0"
+}

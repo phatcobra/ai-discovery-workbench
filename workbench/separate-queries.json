@@ -1,0 +1,58 @@
+[
+  {
+    "text": "The pond was the last stop on the garden tour.",
+    "lines": [
+      "last_pond = 1"
+    ],
+    "assumptions": "The last stop refers to the full garden tour."
+  },
+  {
+    "text": "Mira lent her tripod to Owen on Saturday.",
+    "lines": [
+      "loan_mira_owen_tripod = 1"
+    ],
+    "assumptions": "Mira is the lender and Owen is the borrower."
+  },
+  {
+    "text": "The black suitcase weighed more than the red suitcase.",
+    "lines": [
+      "weight_black_suitcase > weight_red_suitcase"
+    ],
+    "assumptions": "The comparison uses the weights of the two named suitcases in grams."
+  },
+  {
+    "text": "The print shop produced exactly 48 copies of the spring newsletter.",
+    "lines": [
+      "produced_copy = 48"
+    ],
+    "assumptions": "The count covers copies produced for this newsletter."
+  },
+  {
+    "text": "The bakery opened before 8 a.m. on Friday.",
+    "lines": [
+      "actual_open_bakery < 480"
+    ],
+    "assumptions": "The opening time is the actual local time in minutes after midnight."
+  },
+  {
+    "text": "The final room plan assigns the chess club to Room 3.",
+    "lines": [
+      "final_chess = 3"
+    ],
+    "assumptions": "The room number comes from the final plan."
+  },
+  {
+    "text": "Every scarf in the display had at least one stripe.",
+    "lines": [
+      "striped_scarf = total_scarf"
+    ],
+    "assumptions": "A scarf with one or more stripes counts as striped."
+  },
+  {
+    "text": "Jo described the lanterns as blue at the meeting.",
+    "lines": [
+      "said_jo_lantern_blue = 1"
+    ],
+    "assumptions": "The flag records only what Jo said about the lanterns."
+  }
+]

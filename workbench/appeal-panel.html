@@ -1,0 +1,51 @@
+<details id="appealOpen" class="panel jumpTo">
+<summary>Should the AI change its answer?</summary>
+<div id="appealStart" class="jumpTo">
+<h3>Look for the exception</h3>
+<p>An AI can agree with you and still be wrong. See what the records allow, even when everyone agrees.</p>
+<button id="appealOne" class="primary">Find the one decisive check</button>
+<div class="bdRow"><button id="appealMugs">Try a missed item</button><button id="appealGroups">Try overlapping checks</button></div>
+<button id="appealBlank">Use my own claim</button>
+<label>Claim to check<textarea id="appealClaim" rows="2" maxlength="10000" placeholder="Every parcel arrived."></textarea></label>
+<label>Private follow-up, optional<textarea id="appealPrivate" rows="2" maxlength="10000" placeholder="What did someone say to change the answer?"></textarea></label>
+<p id="appealWarning" class="bdFlag" aria-live="polite"></p>
+<small>Keep any real new facts. If the task changed, ask a new question. Names, opinions and earlier answers belong outside the claim.</small>
+<details id="appealPeers"><summary>Compare the AI with two fresh opinions</summary>
+<p>Use two separate, fresh conversations. Give both just this request. Keep the same facts. Mark a missing or uncertain answer as unresolved.</p>
+<label>Question to copy<textarea id="appealPrompt" readonly rows="5"></textarea></label>
+<button id="appealCopy">Copy the question</button>
+<small id="appealCopied" role="status"></small>
+<div class="bdRow" id="appealVotes"></div>
+<p id="appealAdvice" class="bdResult"></p>
+<small>These are checks for agreement. Both reviewers can make the same mistake. Neither vote enters the item count.</small>
+</details>
+<label>What can you check?<select id="appealMode"><option value="all">Every item must pass</option><option value="some">At least a certain number must pass</option><option value="none">I only have opinions or text</option></select></label>
+<div id="appealFields">
+<label>All items in scope, separated by spaces<input id="appealItems" maxlength="420" placeholder="A B C D"></label>
+<small>Use 1–16 distinct names. Include unchecked items. Each can pass or fail once, under the same conditions.</small>
+<label id="appealNeedBox" hidden>Minimum number that must pass<input id="appealNeed" inputmode="numeric" maxlength="2"></label>
+<label>Observed counts, one check per line<textarea id="appealCounts" rows="3" maxlength="3000" placeholder="A B C = 3"></textarea></label>
+<small>“A B C = 2” means exactly two passed among those three. Groups may overlap. Leave unknown results out. Only use observations you trust.</small>
+</div>
+<button id="appealRun" class="primary">Check the evidence</button>
+<div id="appealError" role="alert"></div>
+<div id="appealResult" class="jumpTo" hidden>
+<div class="bdResult" aria-live="polite" id="appealVerdict"></div>
+<div id="appealGuide"></div>
+<div class="bdRow" id="appealChoices"></div>
+<button id="appealEdit">Review my inputs</button>
+<button id="appealSave">Save the evidence check</button>
+<small>The file includes the claim, counts and result. It omits the private follow-up and opinions.</small>
+</div>
+</div>
+<details id="appealEvidence" class="jumpTo"><summary>Did the AI checks work in testing?</summary>
+<h3>What happened after a challenge?</h3>
+<p id="appealLead"></p>
+<label>What came with the suggestion?<select id="appealStudy"><option value="N">No passage</option><option value="P">Relevant passage</option><option value="X">Unrelated passage</option></select></label>
+<div id="appealTable"></div>
+<p id="appealCost"></p>
+<p>Archived answers on 400 claims repeated across three models and three settings. Each comparison uses 3,412 readable starts with challenges. A lost answer can be unreadable.</p>
+<p id="appealCaution" class="bdFlag"></p>
+<small>Different public data, repeated questions and a narrow reading test. These are development replays. No AI runs here.</small>
+</details>
+</details>

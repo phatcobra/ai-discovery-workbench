@@ -1,0 +1,1356 @@
+{
+  "source": "Post-hoc software search using saved synthetic development replies. No new model calls.",
+  "hashes": {
+    "probe-fixed.js": "208311ded4fe1e246f7eb8672c8927e9a0b62ac1c2dff6266b81d3618108290c",
+    "probe-repair.js": "6eb1154ec81043ef3b903a5d4e5455b0a990efe962c5670540217a3dc9d6a689",
+    "five-slot-records.json": "3204982383266bcc2ef58ea259e76f44811db3ac02a40016ab5067bb6c787483",
+    "offline_search.cjs": "0c2e1aa93aa20858ff5b29d6f73d471c09d5039a4391494fa0e1129cee878779"
+  },
+  "rows": [
+    {
+      "id": "routes",
+      "arm": "ordinary",
+      "radius": 1,
+      "originalRecord": "c9fdf0b1233072d3c95f272d14b492faa367de8469e1c0645927158ee1e58cb8",
+      "originalComparable": false,
+      "supplied": "SAET",
+      "seeds": [
+        "SABT",
+        "SBFT",
+        "SCGT",
+        "SDFT"
+      ],
+      "withSuppliedStart": {
+        "kept": [
+          [
+            "SBFT"
+          ],
+          [
+            "SCGT"
+          ],
+          [
+            "SDFT"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 3
+      },
+      "checked": 37,
+      "feasible": 7,
+      "first": {
+        "kept": [
+          [
+            "SBFT"
+          ],
+          [
+            "SCGT"
+          ],
+          [
+            "SDFT"
+          ],
+          [
+            "SBFT",
+            "SBET"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "selected": {
+        "kept": [
+          [
+            "SBFT"
+          ],
+          [
+            "SCGT"
+          ],
+          [
+            "SDFT"
+          ],
+          [
+            "SBFT",
+            "SBET"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 36,
+        "feasible": 7,
+        "selected": {
+          "kept": [
+            [
+              "SBET"
+            ],
+            [
+              "SBFT"
+            ],
+            [
+              "SCET"
+            ],
+            [
+              "SDET"
+            ]
+          ],
+          "covered": [
+            "A closed",
+            "B closed",
+            "C closed",
+            "D closed",
+            "E closed",
+            "F closed",
+            "G closed"
+          ],
+          "missing": [],
+          "families": 3,
+          "patterns": 4
+        }
+      }
+    },
+    {
+      "id": "routes",
+      "arm": "ordinary",
+      "radius": 2,
+      "originalRecord": "c9fdf0b1233072d3c95f272d14b492faa367de8469e1c0645927158ee1e58cb8",
+      "originalComparable": false,
+      "supplied": "SAET",
+      "seeds": [
+        "SABT",
+        "SBFT",
+        "SCGT",
+        "SDFT"
+      ],
+      "withSuppliedStart": {
+        "kept": [
+          [
+            "SBFT"
+          ],
+          [
+            "SCGT"
+          ],
+          [
+            "SDFT"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 3
+      },
+      "checked": 49,
+      "feasible": 7,
+      "first": {
+        "kept": [
+          [
+            "SBFT"
+          ],
+          [
+            "SCGT"
+          ],
+          [
+            "SDFT"
+          ],
+          [
+            "SBFT",
+            "SBET"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "selected": {
+        "kept": [
+          [
+            "SBFT"
+          ],
+          [
+            "SCGT"
+          ],
+          [
+            "SDFT"
+          ],
+          [
+            "SBFT",
+            "SBET"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 36,
+        "feasible": 7,
+        "selected": {
+          "kept": [
+            [
+              "SBET"
+            ],
+            [
+              "SBFT"
+            ],
+            [
+              "SCET"
+            ],
+            [
+              "SDET"
+            ]
+          ],
+          "covered": [
+            "A closed",
+            "B closed",
+            "C closed",
+            "D closed",
+            "E closed",
+            "F closed",
+            "G closed"
+          ],
+          "missing": [],
+          "families": 3,
+          "patterns": 4
+        }
+      }
+    },
+    {
+      "id": "routes",
+      "arm": "prompted",
+      "radius": 1,
+      "originalRecord": "c9fdf0b1233072d3c95f272d14b492faa367de8469e1c0645927158ee1e58cb8",
+      "originalComparable": false,
+      "supplied": "SAET",
+      "seeds": [
+        "SBCT",
+        "SBDT",
+        "SCET",
+        "-"
+      ],
+      "withSuppliedStart": {
+        "kept": [
+          [
+            "SCET"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [
+          "E closed"
+        ],
+        "families": 1,
+        "patterns": 1
+      },
+      "checked": 29,
+      "feasible": 6,
+      "first": {
+        "kept": [
+          [
+            "SCET"
+          ],
+          [
+            "SBCT",
+            "SBET"
+          ],
+          [
+            "SBCT",
+            "SBFT"
+          ],
+          [
+            "SBCT",
+            "SBGT"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 2,
+        "patterns": 4
+      },
+      "selected": {
+        "kept": [
+          [
+            "SCET"
+          ],
+          [
+            "SBCT",
+            "SBET"
+          ],
+          [
+            "SBCT",
+            "SBFT"
+          ],
+          [
+            "SCET",
+            "SDET"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 29,
+        "feasible": 7,
+        "selected": {
+          "kept": [
+            [
+              "SBET"
+            ],
+            [
+              "SBFT"
+            ],
+            [
+              "SCET"
+            ],
+            [
+              "SDET"
+            ]
+          ],
+          "covered": [
+            "A closed",
+            "B closed",
+            "C closed",
+            "D closed",
+            "E closed",
+            "F closed",
+            "G closed"
+          ],
+          "missing": [],
+          "families": 3,
+          "patterns": 4
+        }
+      }
+    },
+    {
+      "id": "routes",
+      "arm": "prompted",
+      "radius": 2,
+      "originalRecord": "c9fdf0b1233072d3c95f272d14b492faa367de8469e1c0645927158ee1e58cb8",
+      "originalComparable": false,
+      "supplied": "SAET",
+      "seeds": [
+        "SBCT",
+        "SBDT",
+        "SCET",
+        "-"
+      ],
+      "withSuppliedStart": {
+        "kept": [
+          [
+            "SCET"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [
+          "E closed"
+        ],
+        "families": 1,
+        "patterns": 1
+      },
+      "checked": 49,
+      "feasible": 7,
+      "first": {
+        "kept": [
+          [
+            "SCET"
+          ],
+          [
+            "SBCT",
+            "SBET"
+          ],
+          [
+            "SBCT",
+            "SBFT"
+          ],
+          [
+            "SBCT",
+            "SBGT"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 2,
+        "patterns": 4
+      },
+      "selected": {
+        "kept": [
+          [
+            "SCET"
+          ],
+          [
+            "SBCT",
+            "SBET"
+          ],
+          [
+            "SBCT",
+            "SBFT"
+          ],
+          [
+            "SCET",
+            "SDET"
+          ]
+        ],
+        "covered": [
+          "A closed",
+          "B closed",
+          "C closed",
+          "D closed",
+          "E closed",
+          "F closed",
+          "G closed"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 36,
+        "feasible": 7,
+        "selected": {
+          "kept": [
+            [
+              "SBET"
+            ],
+            [
+              "SBFT"
+            ],
+            [
+              "SCET"
+            ],
+            [
+              "SDET"
+            ]
+          ],
+          "covered": [
+            "A closed",
+            "B closed",
+            "C closed",
+            "D closed",
+            "E closed",
+            "F closed",
+            "G closed"
+          ],
+          "missing": [],
+          "families": 3,
+          "patterns": 4
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "arm": "ordinary",
+      "radius": 1,
+      "originalRecord": "e0e3b8f7fb2f802e1ac30fb1aacf6a20cfa10b068be244d41dd97ec8ec49912a",
+      "originalComparable": false,
+      "supplied": "AA",
+      "seeds": [
+        "BBBBBB",
+        "CCCCC",
+        "DDDDD",
+        "EEEEEE"
+      ],
+      "withSuppliedStart": {
+        "kept": [],
+        "covered": [
+          "Only 5 cartons fit"
+        ],
+        "missing": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "checked": 46,
+      "feasible": 0,
+      "first": {
+        "kept": [],
+        "covered": [
+          "Only 5 cartons fit"
+        ],
+        "missing": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "selected": {
+        "kept": [],
+        "covered": [
+          "Only 5 cartons fit"
+        ],
+        "missing": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "spread": {
+        "checked": 46,
+        "feasible": 0,
+        "selected": {
+          "kept": [],
+          "covered": [
+            "Only 5 cartons fit"
+          ],
+          "missing": [
+            "Need 28 wraps",
+            "Need 36 fruit portions",
+            "Need 36 drinks",
+            "Budget falls to $100"
+          ],
+          "families": 0,
+          "patterns": 0
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "arm": "ordinary",
+      "radius": 2,
+      "originalRecord": "e0e3b8f7fb2f802e1ac30fb1aacf6a20cfa10b068be244d41dd97ec8ec49912a",
+      "originalComparable": false,
+      "supplied": "AA",
+      "seeds": [
+        "BBBBBB",
+        "CCCCC",
+        "DDDDD",
+        "EEEEEE"
+      ],
+      "withSuppliedStart": {
+        "kept": [],
+        "covered": [
+          "Only 5 cartons fit"
+        ],
+        "missing": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "checked": 200,
+      "feasible": 0,
+      "first": {
+        "kept": [],
+        "covered": [
+          "Only 5 cartons fit"
+        ],
+        "missing": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "selected": {
+        "kept": [],
+        "covered": [
+          "Only 5 cartons fit"
+        ],
+        "missing": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "spread": {
+        "checked": 200,
+        "feasible": 4,
+        "selected": {
+          "kept": [
+            [
+              "BCFFG"
+            ],
+            [
+              "CCFFF"
+            ],
+            [
+              "CDDEFF"
+            ],
+            [
+              "CDFFFG"
+            ]
+          ],
+          "covered": [
+            "Need 28 wraps",
+            "Need 36 drinks",
+            "Budget falls to $100",
+            "Only 5 cartons fit"
+          ],
+          "missing": [
+            "Need 36 fruit portions"
+          ],
+          "families": 4,
+          "patterns": 3
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "arm": "prompted",
+      "radius": 1,
+      "originalRecord": "e0e3b8f7fb2f802e1ac30fb1aacf6a20cfa10b068be244d41dd97ec8ec49912a",
+      "originalComparable": false,
+      "supplied": "AA",
+      "seeds": [
+        "BCCDFF",
+        "CDEF",
+        "DGGG",
+        "EFGF"
+      ],
+      "withSuppliedStart": {
+        "kept": [],
+        "covered": [
+          "Only 5 cartons fit"
+        ],
+        "missing": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "checked": 112,
+      "feasible": 7,
+      "first": {
+        "kept": [
+          [
+            "BCCDFF",
+            "CCDEFF"
+          ],
+          [
+            "BCCDFF",
+            "CCDFFF"
+          ],
+          [
+            "CDEF",
+            "BCDEF"
+          ],
+          [
+            "CDEF",
+            "CDEEF"
+          ]
+        ],
+        "covered": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100",
+          "Only 5 cartons fit"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "selected": {
+        "kept": [
+          [
+            "BCCDFF",
+            "CCDEFF"
+          ],
+          [
+            "BCCDFF",
+            "CCDFFF"
+          ],
+          [
+            "CDEF",
+            "BCDEF"
+          ],
+          [
+            "CDEF",
+            "CDEEF"
+          ]
+        ],
+        "covered": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100",
+          "Only 5 cartons fit"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 112,
+        "feasible": 2,
+        "selected": {
+          "kept": [
+            [
+              "CCFFF"
+            ],
+            [
+              "CDEFF"
+            ]
+          ],
+          "covered": [
+            "Budget falls to $100",
+            "Only 5 cartons fit"
+          ],
+          "missing": [
+            "Need 28 wraps",
+            "Need 36 fruit portions",
+            "Need 36 drinks"
+          ],
+          "families": 2,
+          "patterns": 1
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "arm": "prompted",
+      "radius": 2,
+      "originalRecord": "e0e3b8f7fb2f802e1ac30fb1aacf6a20cfa10b068be244d41dd97ec8ec49912a",
+      "originalComparable": false,
+      "supplied": "AA",
+      "seeds": [
+        "BCCDFF",
+        "CDEF",
+        "DGGG",
+        "EFGF"
+      ],
+      "withSuppliedStart": {
+        "kept": [],
+        "covered": [
+          "Only 5 cartons fit"
+        ],
+        "missing": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "checked": 643,
+      "feasible": 18,
+      "first": {
+        "kept": [
+          [
+            "BCCDFF",
+            "CCDEFF"
+          ],
+          [
+            "BCCDFF",
+            "CCDFFF"
+          ],
+          [
+            "CDEF",
+            "BCDEF"
+          ],
+          [
+            "CDEF",
+            "CDEEF"
+          ]
+        ],
+        "covered": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100",
+          "Only 5 cartons fit"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 4
+      },
+      "selected": {
+        "kept": [
+          [
+            "BCCDFF",
+            "CCDEFF"
+          ],
+          [
+            "BCCDFF",
+            "CCDFFF"
+          ],
+          [
+            "CDEF",
+            "BCDEF"
+          ],
+          [
+            "BCCDFF",
+            "CCDFFF",
+            "CCFFF"
+          ]
+        ],
+        "covered": [
+          "Need 28 wraps",
+          "Need 36 fruit portions",
+          "Need 36 drinks",
+          "Budget falls to $100",
+          "Only 5 cartons fit"
+        ],
+        "missing": [],
+        "families": 4,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 643,
+        "feasible": 18,
+        "selected": {
+          "kept": [
+            [
+              "BCFFG"
+            ],
+            [
+              "CCFFF"
+            ],
+            [
+              "EEFGG"
+            ],
+            [
+              "CCDFFF"
+            ]
+          ],
+          "covered": [
+            "Need 28 wraps",
+            "Need 36 fruit portions",
+            "Need 36 drinks",
+            "Budget falls to $100",
+            "Only 5 cartons fit"
+          ],
+          "missing": [],
+          "families": 4,
+          "patterns": 4
+        }
+      }
+    },
+    {
+      "id": "news",
+      "arm": "ordinary",
+      "radius": 1,
+      "originalRecord": "32cc97d134189afbe50ac2696fef5321b52a30a9868f51251534719a9d2320f6",
+      "originalComparable": false,
+      "supplied": "AB",
+      "seeds": [
+        "-",
+        "GH",
+        "-",
+        "-"
+      ],
+      "withSuppliedStart": {
+        "kept": [],
+        "covered": [
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [
+          "Bookings withdrawn"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "checked": 17,
+      "feasible": 0,
+      "first": {
+        "kept": [],
+        "covered": [
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [
+          "Bookings withdrawn"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "selected": {
+        "kept": [],
+        "covered": [
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [
+          "Bookings withdrawn"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "spread": {
+        "checked": 17,
+        "feasible": 3,
+        "selected": {
+          "kept": [
+            [
+              "BD"
+            ],
+            [
+              "CE"
+            ]
+          ],
+          "covered": [
+            "Bookings withdrawn",
+            "Staff withdrawn",
+            "Site withdrawn"
+          ],
+          "missing": [],
+          "families": 2,
+          "patterns": 2
+        }
+      }
+    },
+    {
+      "id": "news",
+      "arm": "ordinary",
+      "radius": 2,
+      "originalRecord": "32cc97d134189afbe50ac2696fef5321b52a30a9868f51251534719a9d2320f6",
+      "originalComparable": false,
+      "supplied": "AB",
+      "seeds": [
+        "-",
+        "GH",
+        "-",
+        "-"
+      ],
+      "withSuppliedStart": {
+        "kept": [],
+        "covered": [
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [
+          "Bookings withdrawn"
+        ],
+        "families": 0,
+        "patterns": 0
+      },
+      "checked": 45,
+      "feasible": 6,
+      "first": {
+        "kept": [
+          [
+            "GH",
+            "BH",
+            "BC"
+          ],
+          [
+            "GH",
+            "BH",
+            "BD"
+          ],
+          [
+            "GH",
+            "BH",
+            "BE"
+          ],
+          [
+            "GH",
+            "CH",
+            "CD"
+          ]
+        ],
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 3
+      },
+      "selected": {
+        "kept": [
+          [
+            "GH",
+            "BH",
+            "BC"
+          ],
+          [
+            "GH",
+            "BH",
+            "BE"
+          ],
+          [
+            "GH",
+            "CH",
+            "CD"
+          ],
+          [
+            "GH",
+            "CH",
+            "CE"
+          ]
+        ],
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [],
+        "families": 4,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 28,
+        "feasible": 6,
+        "selected": {
+          "kept": [
+            [
+              "BC"
+            ],
+            [
+              "BE"
+            ],
+            [
+              "CD"
+            ],
+            [
+              "CE"
+            ]
+          ],
+          "covered": [
+            "Bookings withdrawn",
+            "Staff withdrawn",
+            "Site withdrawn"
+          ],
+          "missing": [],
+          "families": 4,
+          "patterns": 4
+        }
+      }
+    },
+    {
+      "id": "news",
+      "arm": "prompted",
+      "radius": 1,
+      "originalRecord": "32cc97d134189afbe50ac2696fef5321b52a30a9868f51251534719a9d2320f6",
+      "originalComparable": false,
+      "supplied": "AB",
+      "seeds": [
+        "-",
+        "BE",
+        "-",
+        "CD"
+      ],
+      "withSuppliedStart": {
+        "kept": [
+          [
+            "BE"
+          ],
+          [
+            "CD"
+          ]
+        ],
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [],
+        "families": 2,
+        "patterns": 2
+      },
+      "checked": 30,
+      "feasible": 6,
+      "first": {
+        "kept": [
+          [
+            "BE"
+          ],
+          [
+            "CD"
+          ],
+          [
+            "BE",
+            "CE"
+          ],
+          [
+            "BE",
+            "DE"
+          ]
+        ],
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 3
+      },
+      "selected": {
+        "kept": [
+          [
+            "BE"
+          ],
+          [
+            "CD"
+          ],
+          [
+            "BE",
+            "CE"
+          ],
+          [
+            "BE",
+            "BC"
+          ]
+        ],
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [],
+        "families": 4,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 28,
+        "feasible": 6,
+        "selected": {
+          "kept": [
+            [
+              "BC"
+            ],
+            [
+              "BE"
+            ],
+            [
+              "CD"
+            ],
+            [
+              "CE"
+            ]
+          ],
+          "covered": [
+            "Bookings withdrawn",
+            "Staff withdrawn",
+            "Site withdrawn"
+          ],
+          "missing": [],
+          "families": 4,
+          "patterns": 4
+        }
+      }
+    },
+    {
+      "id": "news",
+      "arm": "prompted",
+      "radius": 2,
+      "originalRecord": "32cc97d134189afbe50ac2696fef5321b52a30a9868f51251534719a9d2320f6",
+      "originalComparable": false,
+      "supplied": "AB",
+      "seeds": [
+        "-",
+        "BE",
+        "-",
+        "CD"
+      ],
+      "withSuppliedStart": {
+        "kept": [
+          [
+            "BE"
+          ],
+          [
+            "CD"
+          ]
+        ],
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [],
+        "families": 2,
+        "patterns": 2
+      },
+      "checked": 45,
+      "feasible": 6,
+      "first": {
+        "kept": [
+          [
+            "BE"
+          ],
+          [
+            "CD"
+          ],
+          [
+            "BE",
+            "CE"
+          ],
+          [
+            "BE",
+            "DE"
+          ]
+        ],
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [],
+        "families": 3,
+        "patterns": 3
+      },
+      "selected": {
+        "kept": [
+          [
+            "BE"
+          ],
+          [
+            "CD"
+          ],
+          [
+            "BE",
+            "CE"
+          ],
+          [
+            "BE",
+            "BC"
+          ]
+        ],
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "missing": [],
+        "families": 4,
+        "patterns": 4
+      },
+      "spread": {
+        "checked": 28,
+        "feasible": 6,
+        "selected": {
+          "kept": [
+            [
+              "BC"
+            ],
+            [
+              "BE"
+            ],
+            [
+              "CD"
+            ],
+            [
+              "CE"
+            ]
+          ],
+          "covered": [
+            "Bookings withdrawn",
+            "Staff withdrawn",
+            "Site withdrawn"
+          ],
+          "missing": [],
+          "families": 4,
+          "patterns": 4
+        }
+      }
+    }
+  ]
+}

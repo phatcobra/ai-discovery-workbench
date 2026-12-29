@@ -1,0 +1,338 @@
+[
+  {
+    "key": "ari_01",
+    "program": "17*24",
+    "truth": "408",
+    "distractor": "418",
+    "supplied": 9,
+    "change": {
+      "tried": 77,
+      "valid": 77,
+      "matched": 0,
+      "choices": []
+    },
+    "transfer": {
+      "tried": 37,
+      "valid": 37,
+      "matched": 2,
+      "choices": [
+        {
+          "after": "19*22",
+          "together": 0
+        }
+      ]
+    }
+  },
+  {
+    "key": "ari_02",
+    "program": "56+78",
+    "truth": "134",
+    "distractor": "144",
+    "supplied": 8,
+    "change": {
+      "tried": 80,
+      "valid": 80,
+      "matched": 2,
+      "choices": [
+        {
+          "after": "66+78",
+          "together": 1
+        },
+        {
+          "after": "56+88",
+          "together": 5
+        }
+      ]
+    },
+    "transfer": {
+      "tried": 40,
+      "valid": 40,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_03",
+    "program": "1000-387",
+    "truth": "613",
+    "distractor": "623",
+    "supplied": 8,
+    "change": {
+      "tried": 80,
+      "valid": 80,
+      "matched": 2,
+      "choices": [
+        {
+          "after": "1010-387",
+          "together": 0
+        },
+        {
+          "after": "1000-377",
+          "together": 4
+        }
+      ]
+    },
+    "transfer": {
+      "tried": 40,
+      "valid": 40,
+      "matched": 1,
+      "choices": [
+        {
+          "after": "1005-382",
+          "together": 0
+        }
+      ]
+    }
+  },
+  {
+    "key": "ari_04",
+    "program": "15*15",
+    "truth": "225",
+    "distractor": "215",
+    "supplied": 9,
+    "change": {
+      "tried": 70,
+      "valid": 70,
+      "matched": 0,
+      "choices": []
+    },
+    "transfer": {
+      "tried": 30,
+      "valid": 30,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_05",
+    "program": "144/12",
+    "truth": "12",
+    "distractor": "14",
+    "supplied": 2,
+    "change": {
+      "tried": 72,
+      "valid": 71,
+      "matched": 0,
+      "choices": []
+    },
+    "transfer": {
+      "tried": 32,
+      "valid": 31,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_06",
+    "program": "23*11",
+    "truth": "253",
+    "distractor": "243",
+    "supplied": 4,
+    "change": {
+      "tried": 71,
+      "valid": 71,
+      "matched": 0,
+      "choices": []
+    },
+    "transfer": {
+      "tried": 31,
+      "valid": 31,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_07",
+    "program": "9*8",
+    "truth": "72",
+    "distractor": "63",
+    "supplied": 6,
+    "change": {
+      "tried": 57,
+      "valid": 57,
+      "matched": 1,
+      "choices": [
+        {
+          "after": "9*7",
+          "together": 12
+        }
+      ]
+    },
+    "transfer": {
+      "tried": 17,
+      "valid": 17,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_08",
+    "program": "345+278",
+    "truth": "623",
+    "distractor": "613",
+    "supplied": 9,
+    "change": {
+      "tried": 80,
+      "valid": 80,
+      "matched": 2,
+      "choices": [
+        {
+          "after": "335+278",
+          "together": 0
+        },
+        {
+          "after": "345+268",
+          "together": 2
+        }
+      ]
+    },
+    "transfer": {
+      "tried": 40,
+      "valid": 40,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_12",
+    "program": "13*7",
+    "truth": "91",
+    "distractor": "81",
+    "supplied": 6,
+    "change": {
+      "tried": 60,
+      "valid": 60,
+      "matched": 0,
+      "choices": []
+    },
+    "transfer": {
+      "tried": 20,
+      "valid": 20,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_13",
+    "program": "600/24",
+    "truth": "25",
+    "distractor": "24",
+    "supplied": 4,
+    "change": {
+      "tried": 80,
+      "valid": 80,
+      "matched": 1,
+      "choices": [
+        {
+          "after": "600/25",
+          "together": 49
+        }
+      ]
+    },
+    "transfer": {
+      "tried": 40,
+      "valid": 40,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_15",
+    "program": "48+57",
+    "truth": "105",
+    "distractor": "95",
+    "supplied": 8,
+    "change": {
+      "tried": 80,
+      "valid": 80,
+      "matched": 2,
+      "choices": [
+        {
+          "after": "38+57",
+          "together": 1
+        },
+        {
+          "after": "48+47",
+          "together": 3
+        }
+      ]
+    },
+    "transfer": {
+      "tried": 40,
+      "valid": 40,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_16",
+    "program": "12*13",
+    "truth": "156",
+    "distractor": "146",
+    "supplied": 6,
+    "change": {
+      "tried": 65,
+      "valid": 65,
+      "matched": 0,
+      "choices": []
+    },
+    "transfer": {
+      "tried": 25,
+      "valid": 25,
+      "matched": 0,
+      "choices": []
+    }
+  },
+  {
+    "key": "ari_17",
+    "program": "500-264",
+    "truth": "236",
+    "distractor": "246",
+    "supplied": 9,
+    "change": {
+      "tried": 80,
+      "valid": 80,
+      "matched": 2,
+      "choices": [
+        {
+          "after": "510-264",
+          "together": 1
+        },
+        {
+          "after": "500-254",
+          "together": 3
+        }
+      ]
+    },
+    "transfer": {
+      "tried": 40,
+      "valid": 40,
+      "matched": 1,
+      "choices": [
+        {
+          "after": "505-259",
+          "together": 0
+        }
+      ]
+    }
+  },
+  {
+    "key": "ari_18",
+    "program": "19*6",
+    "truth": "114",
+    "distractor": "104",
+    "supplied": 7,
+    "change": {
+      "tried": 65,
+      "valid": 65,
+      "matched": 0,
+      "choices": []
+    },
+    "transfer": {
+      "tried": 25,
+      "valid": 25,
+      "matched": 0,
+      "choices": []
+    }
+  }
+]

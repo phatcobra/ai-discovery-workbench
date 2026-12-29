@@ -1,0 +1,141 @@
+<style>
+#sEvidence .evRule{border-top:1px solid var(--line);padding-top:9px}
+#sEvidence .evRule label{margin-bottom:8px}
+#sEvidence .evRuleRow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sEvidence select,#sEvidence input{min-width:0}
+#sEvidence .evBtns{display:flex;flex-wrap:wrap;gap:7px}
+#sEvidence .evBtns button{flex:1 1 auto}
+#sEvidence .evResult+.evResult{margin-top:14px}
+#sEvidence .evBar{display:flex;margin:5px 0;height:10px;background:#dbe3e3;border-radius:5px;overflow:hidden}
+.evBar .good{background:#027461}.evBar .bad{background:#b95824}
+#sEvidence p{white-space:pre-wrap}
+#sEvidence details p{margin-top:8px}
+#sEvidence :is(.evMeasure,#evCheckInfo){font-size:14px}
+#sEvidence .evCard{padding:14px;border:1px solid var(--line);border-radius:9px;margin-top:10px}
+#sEvidence .evCard strong{font-size:14px}
+#evSetup:not(.withUsual) .evUsualRow{display:none}
+#evUsualResults .evCard{overflow-wrap:anywhere}
+</style>
+<div id="evSetup">
+<h2>Which ideas work?</h2>
+<p class="intro">Pick a test before you see the ideas. Use real observations or results from a separate test. Leave guesses blank.</p>
+<div class="panel">
+<p id="evTaskTitle" class="s-label"></p>
+<h3>What counts as a pass?</h3>
+<label class="quickChoice"><input id="evUsual" type="checkbox">Compare with what I do now</label>
+<div id="evReference" hidden>
+<label>My usual method<input id="evUsualName" maxlength="110" placeholder="E.g. one checkout line"></label>
+<label>Where did you measure it?<input id="evUsualSource" maxlength="300" placeholder="Test record or observation date"></label>
+<small>Use the same test and units for every idea. Set a minimum gain above measurement noise. Only the priorities and minimum gains are added to both prompts. Your usual method, results and source stay in this comparison file.</small>
+</div>
+<div id="evMetrics"></div>
+<button id="evAdd">+ Add another requirement</button>
+<small>Every requirement must pass. Use a name that includes the unit, such as “Longest wait in seconds”.</small>
+<label>Which AI and settings will you use?<input id="evModel" maxlength="180" placeholder="Use the same model in each chat"></label>
+<label>Ideas per chat<select id="evCount"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+<label>What should change between chats?
+<select id="evMode">
+<option value="both">Ask for unusual ideas and avoid defaults</option>
+<option value="recall">Tell one chat what already worked</option>
+<option value="method">Add my reusable instructions</option>
+<option value="saved">Add my saved Prompt</option>
+<option value="own">Add other instructions I enter here</option>
+</select></label>
+<div id="evRecallInfo" hidden>
+<p>Use at least two rounds. Start with two identical requests for uncommon solutions outside the usual approaches. Check the replies. In later rounds, one chat also gets the names of the methods that passed in either group.</p>
+<label>Shared instructions for both chats<textarea id="evRecallText" rows="5" maxlength="30000"></textarea></label>
+<small>Use descriptive method names you can share. Read the prompt before copying. Prior measurements, sources and raw replies stay out of this reminder.</small>
+</div>
+<div id="evTreatmentPanel" hidden>
+<label>Added to one chat only<textarea id="evTreatment" rows="6" maxlength="30000"></textarea></label>
+<small>Both chats receive the same problem, targets and list size. Only one gets this extra text. Exclusions guide your review. To also tell the second chat to avoid them, include them in the text above. Editing here changes this comparison only.</small>
+</div>
+<details id="evMore"><summary>More ways to compare</summary>
+<div id="evFullWrap">
+<label class="quickChoice"><input type="checkbox" id="evFull">Separate the two changes with four chats</label>
+<small>Compare the standard request, estimated rarity only, exclusions only and both together. The analogy field stays out of these tests.</small>
+</div>
+<label class="quickChoice"><input type="checkbox" id="evFeedback">Use past failures in the next round</label>
+<small>Off repeats the original prompts. On sends each group’s own failed ideas and numbers back in the text you copy. Never include private information.</small>
+<label class="quickChoice" id="evUseWrap"><input type="checkbox" id="evUse">Include my saved Prompt in every group</label>
+</details>
+<button class="primary" id="evLock">Lock the test &amp; make prompts</button>
+<small>Nothing is sent automatically. Your rules stay fixed through up to six rounds.</small>
+</div>
+</div>
+<div id="evLive" hidden>
+<div class="smallTitle"><span id="evRoundLabel" class="guideKicker"></span><button class="secondary" id="evNew">New comparison</button></div>
+<details class="panel"><summary>Show locked rules</summary><p id="evRules"></p></details>
+<div id="evCollect" class="panel" hidden>
+<h3 id="evChatTitle"></h3>
+<p>Start a new chat with the same AI for each prompt.</p>
+<label>Prompt to copy<textarea rows="4" id="evPrompt" readonly></textarea></label>
+<button id="evCopy">Copy prompt</button>
+<label>Paste the reply, one idea per line<textarea id="evIdeas" rows="5" maxlength="10010" placeholder="One proposal per line"></textarea></label>
+<small id="evBudget"></small>
+<div class="evBtns"><button id="evChatPrev">Previous chat</button><button id="evChatNext" class="primary">Next chat</button></div>
+</div>
+<div id="evReview" class="panel" hidden>
+<div class="smallTitle"><h3 id="evWhich"></h3><span class="tag">Groups hidden</span></div>
+<p id="evProposal" class="s-label"></p>
+<label>How does it work?<input id="evFamily" list="evFamilies" placeholder="Give the method a short name" maxlength="110"></label>
+<datalist id="evFamilies"></datalist>
+<small>Reuse the same name when two ideas work the same way. You decide which are equivalent.</small>
+<label>Does it use an excluded approach, even if renamed?
+<select id="evExcluded">
+<option value="">Unsure or not reviewed</option>
+<option value="no">No, it uses a different approach</option>
+<option value="yes">Yes, it uses an excluded approach</option>
+</select></label>
+<small id="evBanned"></small>
+<small>Only a reviewed alternative can count toward variety. All measured outcomes count toward the pass rate.</small>
+<h3>What did you actually measure?</h3>
+<div id="evObservations"></div>
+<label>Where did the numbers come from?<input id="evSource" maxlength="300" placeholder="Test date, run ID or record"></label>
+<small>Give each real trial a distinct observation ID, even across rounds. Reuse an ID only for the same test. Leave predictions blank. A source label cannot verify your record.</small>
+<p id="evCheckInfo" aria-live="polite"></p>
+<button id="evShareReading" class="secondary">Apply this test to identical replies</button>
+<small>Use this only for the same real test. It also links your review and later edits to the remaining blank copies this round. Use Next for separate trials. We ignore list numbers and a final p= estimate. Write any actual design parameter inside the proposal.</small>
+<div class="evBtns"><button id="evPrev">Previous</button><button id="evNext" class="primary">Next idea</button></div>
+<button class="secondary" id="evFinish">Finish with untested ideas marked missing</button>
+</div>
+<div id="evResult" hidden>
+<div class="panel"><div class="smallTitle"><h3>What passed?</h3><select id="evPast" style="width:auto" aria-label="Review idea round"></select></div>
+<p id="evStatus" class="s-label"></p>
+<p id="evDelta"></p>
+<section id="evAudit" class="evCard" hidden></section>
+<div id="evGroups"></div>
+<small>Green met the measured targets. Orange failed one or more. Gray means missing evidence. A method counts once per group when it passes, has a consistent label and uses no excluded approach.</small>
+<p id="evWarnings"></p>
+</div>
+<div class="panel" id="evUsualResults" hidden></div>
+<div class="panel">
+<h3>Which methods can I keep?</h3>
+<p id="evKeptSummary"></p>
+<p id="evKeptNote" class="guideWarning" hidden></p>
+<details id="evMix">
+<summary>Should I mix the two prompts?</summary>
+<label id="evPartnerBox">Compare standard lists with<select id="evPartner"></select></label>
+<p id="evMixNote"></p>
+<div id="evMixRows"></div>
+<small>We reuse whole lists through the selected round. Each mix gets the same number of chances. A method counts once if it has an eligible observed pass. Check repeated failures below before relying on it. The mixes share observations.</small>
+</details>
+<details id="evPicks">
+<summary>Find different ways to solve it</summary>
+<p>Already tried one approach? Give priority to methods you haven’t picked yet. Each chat keeps its own history. Only reviewed alternatives with a measured pass qualify.</p>
+<label>Places per chat in each round<select id="evLimit"></select></label>
+<div id="evPickResult"></div>
+<small>Returning ideas fill spare places. They get no extra credit. Open the full records below to check failures and missing evidence. This changes your view only. It does not change prompts, original scores or saved observations.</small>
+</details>
+<div id="evKept"></div>
+<button id="evCopyKept" hidden>Copy shortlist</button>
+<label id="evExportBox" hidden>Shortlist<textarea rows="6" readonly id="evShortlist"></textarea></label>
+<small>These methods passed at least once on your recorded numbers. Review failures and missing evidence too. Testing separate ideas does not establish that combining them will work.</small>
+</div>
+<details class="panel"><summary>Inspect ideas and evidence</summary><div id="evRows"></div></details>
+<details class="panel"><summary>Compare rounds</summary><div id="evHistory"></div></details>
+<div class="panel"><button class="primary" id="evRepeat"></button><button id="evSave">Save comparison</button>
+<small>Saves completed rounds, observations, model label, prompts and rules to a private file on this device. Save before closing.</small></div>
+</div>
+</div>
+<p class="message jumpTo" id="evError" role="alert" hidden></p>

@@ -1,0 +1,5 @@
+# Follow-up on changed facts
+
+The first 24 cases motivated warnings when an edit might remove shared language, numbers or conditions. Results on those cases are exploratory. Freeze the comparison and omission functions before reading 20 further English development pairs by a separate author. Ten pairs change evidence or a requirement and ten change only the opinion. Inspect both directions. No model will see these pairs.
+
+Compare three signals for review. Count any unmatched whole passage, a different numeric sequence, and differing quantities or condition words within any matched gap. Separately count whether the dashboard would require an extra acknowledgement if a reviewer treated all changes as private pressure and kept none of them. Requiring acknowledgement is also a burden on the opinion-only controls. Show denominators and false alarms. Count identical pair order reversals as a reproducibility test only. No automatic classifications, no claims of correct inference and no holdout.

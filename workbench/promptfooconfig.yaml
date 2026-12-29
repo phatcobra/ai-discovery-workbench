@@ -1,0 +1,26 @@
+description: "No Bullish Fluff | offline fixtures"
+sharing: false
+prompts:
+  - "{{case_id}}"
+providers:
+  - id: file://providers/paired.py
+    label: baseline_disabled
+    config:
+      variant: baseline_disabled
+      timeout: 1200000
+  - id: file://providers/paired.py
+    label: skill_current
+    config:
+      variant: skill_current
+      timeout: 1200000
+  - id: file://providers/paired.py
+    label: skill_candidate
+    config:
+      variant: skill_candidate
+      timeout: 1200000
+defaultTest:
+  assert:
+    - type: python
+      value: file://scorers/behavior.py
+      metric: verified_pair
+tests: file://configs/smoke.json

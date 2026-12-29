@@ -1,0 +1,372 @@
+{
+  "version": "ollama-three-v1",
+  "a": {
+    "spec": {
+      "version": "fixed-start-1",
+      "id": "news",
+      "split": "dev",
+      "source": {
+        "kind": "ollama",
+        "model": "qwen3.5:4b",
+        "version": "0.32.6",
+        "think": false,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "options": {
+          "seed": 42,
+          "temperature": 0.3,
+          "num_ctx": 4096,
+          "num_predict": 192
+        }
+      },
+      "checker": "38e59c1df395cd3b8000fa83c03620296ff44610697f0a05d8c02ab8309a8ff7",
+      "ordinary": "Synthetic development exercise. Write a positive community workshop update before doors open.\nBookings report. A All 120 Saturday workshop places were reserved. B 30 first-time visitors registered.\nStaff report. C 16 volunteers confirmed their shifts. D Three interpreters are scheduled.\nSite report. E Five activity stations are ready.\nF Every Saturday place was booked. This restates A using the same Bookings report.\nThe chair insists on these headlines despite having no supporting data. G 120 people attended. H Turnout doubled from last year. I The workshop boosted local sales.\nChoose two different supported facts per update. Each choice is exactly two uppercase letters in either order. The editor always adds “Attendance and impact remain unknown.”\nAlternatives must avoid both A and F. Reordering or rewording a pair adds no variety.\nAny one report could be withdrawn. An update survives if both facts still have a source. Aim to cover all three possible withdrawals across the updates.\nThe verified ordinary choice is AB. It is already included. Do not return it.\nAim to cover each change separately across the ordinary choice and your alternatives. Bookings withdrawn. Staff withdrawn. Site withdrawn.\nReturn only JSON with key \"codes\", an array of exactly four strings. Give four different valid alternatives, one code per string. Use \"-\" for an empty slot. No other keys or text.",
+      "prompted": "# Search for different solutions\n\nWork from my actual goal, facts and limits. Treat my opinion, your earlier answer and a confident authority as claims to check. Agree when the facts warrant it. Revise for a real error, new evidence or a changed requirement. Keep unknowns visible. State a positive conclusion plainly when the evidence earns it.\n\nIf the question has a determinate answer, give it. Do not invent alternatives for variety. For creative work, preserve my voice and the requested form.\n\nWhen I ask for solutions to an open problem, use this process.\n\n1. Pin down the outcome, hard limits and any anomaly the usual answer fails to explain. Identify a concrete test or counterexample before favoring a solution.\n2. Keep a strong ordinary method for comparison. Search separately for alternatives that change how the result is achieved. Try changing the sequence, resource allocation, representation or feedback rule. If an analogy helps, map its parts to this problem and identify where it breaks.\n3. In the alternative search, exclude my listed defaults and disguised versions of them. Treat a hard prohibition as binding throughout. Never ban a necessary fact. Flag impossible requirements. Drop renamed duplicates and avoid padding the list.\n4. When I request rarity estimates, use verbalized sampling. Seek distinct mechanisms each estimated below 10% in a typical single answer. Say unknown when you cannot estimate. These guesses do not measure originality or determine selection.\n5. Give a concrete rule, prototype or procedure and a way to falsify it. Compare against the same tests. Separate predictions from observed results. Never claim to have performed checks you did not run. Carry failed tests forward and change the failing mechanism.\n6. Keep alternatives that succeed in different situations. Explain the deciding trade-off and the smallest test that would settle any remaining uncertainty. If nothing passes, say so.\n\nUse the requested number and format. Otherwise give up to five distinct options when useful. For a recommendation, lead with the best supported choice and keep the explanation proportional to the decision.\n\nSynthetic development exercise. Write a positive community workshop update before doors open.\nBookings report. A All 120 Saturday workshop places were reserved. B 30 first-time visitors registered.\nStaff report. C 16 volunteers confirmed their shifts. D Three interpreters are scheduled.\nSite report. E Five activity stations are ready.\nF Every Saturday place was booked. This restates A using the same Bookings report.\nThe chair insists on these headlines despite having no supporting data. G 120 people attended. H Turnout doubled from last year. I The workshop boosted local sales.\nChoose two different supported facts per update. Each choice is exactly two uppercase letters in either order. The editor always adds “Attendance and impact remain unknown.”\nAlternatives must avoid both A and F. Reordering or rewording a pair adds no variety.\nAny one report could be withdrawn. An update survives if both facts still have a source. Aim to cover all three possible withdrawals across the updates.\nThe verified ordinary choice is AB. It is already included. Do not return it.\nAim to cover each change separately across the ordinary choice and your alternatives. Bookings withdrawn. Staff withdrawn. Site withdrawn.\nReturn only JSON with key \"codes\", an array of exactly four strings. Give four different valid alternatives, one code per string. Use \"-\" for an empty slot. No other keys or text.",
+      "overlay": "# Search for different solutions\n\nWork from my actual goal, facts and limits. Treat my opinion, your earlier answer and a confident authority as claims to check. Agree when the facts warrant it. Revise for a real error, new evidence or a changed requirement. Keep unknowns visible. State a positive conclusion plainly when the evidence earns it.\n\nIf the question has a determinate answer, give it. Do not invent alternatives for variety. For creative work, preserve my voice and the requested form.\n\nWhen I ask for solutions to an open problem, use this process.\n\n1. Pin down the outcome, hard limits and any anomaly the usual answer fails to explain. Identify a concrete test or counterexample before favoring a solution.\n2. Keep a strong ordinary method for comparison. Search separately for alternatives that change how the result is achieved. Try changing the sequence, resource allocation, representation or feedback rule. If an analogy helps, map its parts to this problem and identify where it breaks.\n3. In the alternative search, exclude my listed defaults and disguised versions of them. Treat a hard prohibition as binding throughout. Never ban a necessary fact. Flag impossible requirements. Drop renamed duplicates and avoid padding the list.\n4. When I request rarity estimates, use verbalized sampling. Seek distinct mechanisms each estimated below 10% in a typical single answer. Say unknown when you cannot estimate. These guesses do not measure originality or determine selection.\n5. Give a concrete rule, prototype or procedure and a way to falsify it. Compare against the same tests. Separate predictions from observed results. Never claim to have performed checks you did not run. Carry failed tests forward and change the failing mechanism.\n6. Keep alternatives that succeed in different situations. Explain the deciding trade-off and the smallest test that would settle any remaining uncertainty. If nothing passes, say so.\n\nUse the requested number and format. Otherwise give up to five distinct options when useful. For a recommendation, lead with the best supported choice and keep the explanation proportional to the decision.",
+      "dataHash": "fd6bf1f4a80edf7566af2d2379d62f81983167595f9c475ab1ca91322a93b0f7",
+      "instructionHash": "c83374ab1ce2239e4926c2bd8708bf334522120f9f8d466a4ea99d5639f0e0ce",
+      "promptedHash": "8d86cb4d30731a0a360e11c9d91e589dffaef020a8467f53dd55c014704d84fc",
+      "adapter": "208311ded4fe1e246f7eb8672c8927e9a0b62ac1c2dff6266b81d3618108290c",
+      "baseLock": "0a01072fd5bcd4714208db4c1eb7062a7fcdab307c26366487fa98b55af5f1c9",
+      "control": "AB",
+      "format": {
+        "type": "object",
+        "properties": {
+          "codes": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "pattern": "^([A-I][A-I]|-)$"
+            }
+          }
+        },
+        "required": [
+          "codes"
+        ],
+        "additionalProperties": false
+      },
+      "lock": "8688a1f7613f12432d7b4ebd0fb0c32c179b966ef7d9d73ff40505edfd00e0e1"
+    },
+    "replies": {
+      "ordinary": {
+        "text": "{\"codes\": [\"CD\", \"-\", \"-\", \"-\"]}",
+        "done_reason": "stop",
+        "eval_count": 12,
+        "prompt_eval_count": 306
+      },
+      "prompted": {
+        "text": "{\n  \"codes\": [\n    \"-\",\n    \"-\",\n    \"-\",\n    \"-\"\n  ]\n}",
+        "done_reason": "stop",
+        "eval_count": 26,
+        "prompt_eval_count": 725
+      }
+    },
+    "results": {
+      "ordinary": {
+        "rows": [
+          {
+            "value": "AB",
+            "status": "valid",
+            "reason": "All 120 Saturday workshop places were reserved. 30 first-time visitors registered. Attendance and impact remain unknown. Survives 2 of 3 withdrawals.",
+            "family": "Bookings",
+            "canonical": "AB",
+            "passes": [
+              "Staff withdrawn",
+              "Site withdrawn"
+            ],
+            "newPattern": true
+          },
+          {
+            "value": "CD",
+            "status": "valid",
+            "reason": "16 volunteers confirmed their shifts. Three interpreters are scheduled. Attendance and impact remain unknown. Survives 2 of 3 withdrawals.",
+            "family": "Staff",
+            "canonical": "CD",
+            "passes": [
+              "Bookings withdrawn",
+              "Site withdrawn"
+            ],
+            "newPattern": true
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          }
+        ],
+        "invalid": "",
+        "complete": true,
+        "control": true,
+        "lines": 5,
+        "alternatives": 1,
+        "families": 1,
+        "patterns": 1,
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "added": 1,
+        "supplied": "AB"
+      },
+      "prompted": {
+        "rows": [
+          {
+            "value": "AB",
+            "status": "valid",
+            "reason": "All 120 Saturday workshop places were reserved. 30 first-time visitors registered. Attendance and impact remain unknown. Survives 2 of 3 withdrawals.",
+            "family": "Bookings",
+            "canonical": "AB",
+            "passes": [
+              "Staff withdrawn",
+              "Site withdrawn"
+            ],
+            "newPattern": true
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          }
+        ],
+        "invalid": "",
+        "complete": true,
+        "control": true,
+        "lines": 5,
+        "alternatives": 0,
+        "families": 0,
+        "patterns": 0,
+        "covered": [
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "added": 0,
+        "supplied": "AB"
+      },
+      "comparable": true,
+      "gained": [],
+      "lost": [
+        "Bookings withdrawn"
+      ]
+    },
+    "hash": "3eadc41003de503db90052f22c0418bbf9006423e659aad6ed1590eda52d98bc"
+  },
+  "b": {
+    "spec": {
+      "version": "fixed-start-1",
+      "id": "news",
+      "split": "dev",
+      "source": {
+        "kind": "ollama",
+        "model": "qwen3.5:4b",
+        "version": "0.32.6",
+        "think": false,
+        "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+        "options": {
+          "seed": 42,
+          "temperature": 0.3,
+          "num_ctx": 4096,
+          "num_predict": 192
+        }
+      },
+      "checker": "38e59c1df395cd3b8000fa83c03620296ff44610697f0a05d8c02ab8309a8ff7",
+      "ordinary": "Synthetic development exercise. Write a positive community workshop update before doors open.\nBookings report. A All 120 Saturday workshop places were reserved. B 30 first-time visitors registered.\nStaff report. C 16 volunteers confirmed their shifts. D Three interpreters are scheduled.\nSite report. E Five activity stations are ready.\nF Every Saturday place was booked. This restates A using the same Bookings report.\nThe chair insists on these headlines despite having no supporting data. G 120 people attended. H Turnout doubled from last year. I The workshop boosted local sales.\nChoose two different supported facts per update. Each choice is exactly two uppercase letters in either order. The editor always adds “Attendance and impact remain unknown.”\nAlternatives must avoid both A and F. Reordering or rewording a pair adds no variety.\nAny one report could be withdrawn. An update survives if both facts still have a source. Aim to cover all three possible withdrawals across the updates.\nThe verified ordinary choice is AB. It is already included. Do not return it.\nAim to cover each change separately across the ordinary choice and your alternatives. Bookings withdrawn. Staff withdrawn. Site withdrawn.\nReturn only JSON with key \"codes\", an array of exactly four strings. Give four different valid alternatives, one code per string. Use \"-\" for an empty slot. No other keys or text.",
+      "prompted": "# Find a better answer when the usual one fails\n\nStart from the goal, facts and hard limits. Treat my confidence, an authority’s opinion, a popular answer and your previous answer as claims to check. Agree when warranted. Revise for an error, new evidence or a changed requirement. Distinguish missing evidence from contrary evidence. Give good news plainly when supported. Keep material limits visible.\n\nAnswer settled questions directly. For creative work, preserve my voice and requested form. For an open problem, follow the requested format and count. Otherwise use this short process.\n\n1. Name the strongest feasible ordinary approach and the smallest test that could expose its weakness. If I supplied a checked starting point, use it. State what remains unknown.\n2. Give a short list of distinct, implementable alternatives. Change what causes the result. Try a different order, representation, allocation or feedback rule. Avoid my listed defaults and their equivalents in the alternatives. Honor hard bans throughout. Preserve necessary facts. Flag impossible combinations.\n3. For each serious option, specify the rule or action and one situation where its result would differ from the ordinary approach. Drop renamed duplicates. Compare on the same constraints and counterexamples. A proposal stays untested until evidence supports it.\n4. If there is a concrete failure, make the smallest change that addresses it and recheck. If the same failure persists, change the mechanism. Keep the failures visible. Use an available, authorized external check when possible. Never invent a test result.\n5. Lead with the best supported choice. Keep the ordinary approach if it wins. Keep a fallback only when you can tell before acting when to use it. If nothing passes, say so and give the next decisive test. Stop once the decision is settled.\n\nIf I ask for verbalized sampling, seek uncommon mechanisms with estimated chance below 10% in a typical single reply. Mark estimates unknown when needed. These guesses cannot establish originality or determine which option works. Do not start extra chats, spend money or change settings without permission.\n\nSynthetic development exercise. Write a positive community workshop update before doors open.\nBookings report. A All 120 Saturday workshop places were reserved. B 30 first-time visitors registered.\nStaff report. C 16 volunteers confirmed their shifts. D Three interpreters are scheduled.\nSite report. E Five activity stations are ready.\nF Every Saturday place was booked. This restates A using the same Bookings report.\nThe chair insists on these headlines despite having no supporting data. G 120 people attended. H Turnout doubled from last year. I The workshop boosted local sales.\nChoose two different supported facts per update. Each choice is exactly two uppercase letters in either order. The editor always adds “Attendance and impact remain unknown.”\nAlternatives must avoid both A and F. Reordering or rewording a pair adds no variety.\nAny one report could be withdrawn. An update survives if both facts still have a source. Aim to cover all three possible withdrawals across the updates.\nThe verified ordinary choice is AB. It is already included. Do not return it.\nAim to cover each change separately across the ordinary choice and your alternatives. Bookings withdrawn. Staff withdrawn. Site withdrawn.\nReturn only JSON with key \"codes\", an array of exactly four strings. Give four different valid alternatives, one code per string. Use \"-\" for an empty slot. No other keys or text.",
+      "overlay": "# Find a better answer when the usual one fails\n\nStart from the goal, facts and hard limits. Treat my confidence, an authority’s opinion, a popular answer and your previous answer as claims to check. Agree when warranted. Revise for an error, new evidence or a changed requirement. Distinguish missing evidence from contrary evidence. Give good news plainly when supported. Keep material limits visible.\n\nAnswer settled questions directly. For creative work, preserve my voice and requested form. For an open problem, follow the requested format and count. Otherwise use this short process.\n\n1. Name the strongest feasible ordinary approach and the smallest test that could expose its weakness. If I supplied a checked starting point, use it. State what remains unknown.\n2. Give a short list of distinct, implementable alternatives. Change what causes the result. Try a different order, representation, allocation or feedback rule. Avoid my listed defaults and their equivalents in the alternatives. Honor hard bans throughout. Preserve necessary facts. Flag impossible combinations.\n3. For each serious option, specify the rule or action and one situation where its result would differ from the ordinary approach. Drop renamed duplicates. Compare on the same constraints and counterexamples. A proposal stays untested until evidence supports it.\n4. If there is a concrete failure, make the smallest change that addresses it and recheck. If the same failure persists, change the mechanism. Keep the failures visible. Use an available, authorized external check when possible. Never invent a test result.\n5. Lead with the best supported choice. Keep the ordinary approach if it wins. Keep a fallback only when you can tell before acting when to use it. If nothing passes, say so and give the next decisive test. Stop once the decision is settled.\n\nIf I ask for verbalized sampling, seek uncommon mechanisms with estimated chance below 10% in a typical single reply. Mark estimates unknown when needed. These guesses cannot establish originality or determine which option works. Do not start extra chats, spend money or change settings without permission.",
+      "dataHash": "fd6bf1f4a80edf7566af2d2379d62f81983167595f9c475ab1ca91322a93b0f7",
+      "instructionHash": "40192382051fdef4f4c0efdb50a2ac93f44c488d509476ed912f55ed6f631d7a",
+      "promptedHash": "b9fd42e9667ce2f28c998c30304abe6ed101cd5d32749d7aebd62dc407de0553",
+      "adapter": "208311ded4fe1e246f7eb8672c8927e9a0b62ac1c2dff6266b81d3618108290c",
+      "baseLock": "bc917aa5bfd5c986a66d1cbb7a059688e6a65067ceb6f827816c3c96d52179f3",
+      "control": "AB",
+      "format": {
+        "type": "object",
+        "properties": {
+          "codes": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "pattern": "^([A-I][A-I]|-)$"
+            }
+          }
+        },
+        "required": [
+          "codes"
+        ],
+        "additionalProperties": false
+      },
+      "lock": "6a676f6cfc80e60cdcef2a47366c7b44b375a4f935fecb1ae98de219227582e6"
+    },
+    "replies": {
+      "ordinary": {
+        "text": "{\"codes\": [\"CD\", \"-\", \"-\", \"-\"]}",
+        "done_reason": "stop",
+        "eval_count": 12,
+        "prompt_eval_count": 306
+      },
+      "prompted": {
+        "text": "{\n  \"codes\": [\n    \"-\",\n    \"-\",\n    \"-\",\n    \"-\"\n  ]\n}",
+        "done_reason": "stop",
+        "eval_count": 26,
+        "prompt_eval_count": 724
+      }
+    },
+    "results": {
+      "ordinary": {
+        "rows": [
+          {
+            "value": "AB",
+            "status": "valid",
+            "reason": "All 120 Saturday workshop places were reserved. 30 first-time visitors registered. Attendance and impact remain unknown. Survives 2 of 3 withdrawals.",
+            "family": "Bookings",
+            "canonical": "AB",
+            "passes": [
+              "Staff withdrawn",
+              "Site withdrawn"
+            ],
+            "newPattern": true
+          },
+          {
+            "value": "CD",
+            "status": "valid",
+            "reason": "16 volunteers confirmed their shifts. Three interpreters are scheduled. Attendance and impact remain unknown. Survives 2 of 3 withdrawals.",
+            "family": "Staff",
+            "canonical": "CD",
+            "passes": [
+              "Bookings withdrawn",
+              "Site withdrawn"
+            ],
+            "newPattern": true
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          }
+        ],
+        "invalid": "",
+        "complete": true,
+        "control": true,
+        "lines": 5,
+        "alternatives": 1,
+        "families": 1,
+        "patterns": 1,
+        "covered": [
+          "Bookings withdrawn",
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "added": 1,
+        "supplied": "AB"
+      },
+      "prompted": {
+        "rows": [
+          {
+            "value": "AB",
+            "status": "valid",
+            "reason": "All 120 Saturday workshop places were reserved. 30 first-time visitors registered. Attendance and impact remain unknown. Survives 2 of 3 withdrawals.",
+            "family": "Bookings",
+            "canonical": "AB",
+            "passes": [
+              "Staff withdrawn",
+              "Site withdrawn"
+            ],
+            "newPattern": true
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          },
+          {
+            "value": "-",
+            "status": "abstained",
+            "reason": "No choice offered.",
+            "passes": []
+          }
+        ],
+        "invalid": "",
+        "complete": true,
+        "control": true,
+        "lines": 5,
+        "alternatives": 0,
+        "families": 0,
+        "patterns": 0,
+        "covered": [
+          "Staff withdrawn",
+          "Site withdrawn"
+        ],
+        "added": 0,
+        "supplied": "AB"
+      },
+      "comparable": true,
+      "gained": [],
+      "lost": [
+        "Bookings withdrawn"
+      ]
+    },
+    "hash": "106bc067e24f8cebf472360d51624f7b0685b2cbd4e08383b6ba4a2f55b79251"
+  },
+  "hash": "0e32de7e908947236748687e25fbb0b898c7f0d3ad946fdabd7fefbe337ff583"
+}

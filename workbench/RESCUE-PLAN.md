@@ -1,0 +1,15 @@
+# Finding solutions after every saved submission failed
+
+Use the entire group of 25 tasks with no joint basic and extended success in the two archived sets of eight WONI submissions per task. Counts, task statements, example answers, contracts, input counts and some size limits are known. Authors of the candidates get restated specifications alone. A separate implementer reads the untrusted reference as text to reconstruct expected values independently of proposed code. No code in the release or submissions will be run. Only our local implementations run. No new model inference, cloud jobs or project holdout.
+
+## Manual design control
+
+Compare the first plain and alternate implementations for each task on every base and extra input of HumanEvalPlus v0.1.9. Freeze their contents before scoring. Report exceptions, wrong results, failures by branch, both successes and exclusive successes. Require all checks on both suites for task credit. Any later repairs are retrospective and separate. If the recorded reference and the stated problem differ, explain both. An empty result or a result that repeats an answer does not earn credit automatically.
+
+Match values as in Python. Use the upstream numeric tolerance for any floating reference, also giving a separate strict original-type check for the comparison task. For polynomial root finding report both the absolute residual test the problem suggests and compatibility with the evaluator's chosen point and signed residual check. This local replay has no upstream runtime or resource grading. It cannot establish official pass rates or superiority over another model.
+
+## Automated search
+
+Four tasks have natural single-stream order representations. They were chosen by inspecting the statements. Test 109 on the ring of adjacent drops including the closing edge, 118 on consonant and vowel symbols with a separate extraction step, 132 on bracket directions, and 134 on delimiter, letter and other symbols preceded by a boundary. These representations and the 118 extraction are hand-specified. The solver receives only anonymous event strings and independently generated binary training labels. No answer options, preferences, authority, implementation outputs, archived grades or test cases can enter generation.
+
+Generate all candidate rules before grading. Enumerate positive and negative combinations of occurrence counts, contiguous runs, prefixes, suffixes, and ordered events with gaps up to length four. Fit to all source strings through length six or, for rotations, permutations of length up to six. Use the simplest exact fit by a fixed canonical order. Compare count-only and contiguous-only alternatives with the wider search, keep near misses separate from exact fits and report a counterexample where possible. Check the selected rule on longer constructed inputs and on all public test inputs using the same independent local grading. Measure the public cases outside training by actual projected input. Treat these as development checks, with no claim of independent novelty, prevalence or universal resistance to pressure.

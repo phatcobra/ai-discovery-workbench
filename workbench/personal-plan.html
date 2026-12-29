@@ -1,0 +1,85 @@
+<style>
+#myNumbers{overflow-wrap:anywhere}
+#myNumbers .npRow{display:flex;flex-wrap:wrap;gap:8px}
+#myNumbers .npRow>*{flex:1 1 96px;min-width:0}
+#myNumbers .npCard{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+#myNumbers :is(input,select){min-width:0;max-width:100%}
+#myNumbers :is(summary,button){min-height:44px}
+#myNumbers .npCard p{margin:0}
+#myNumbers .npCard small{font-variant-numeric:tabular-nums}
+#myNumbers .npBad{color:#943914}
+#myNumbers .npGood{color:#00664c}
+#myNumbers :is(#npError,#npState):empty{display:none}
+#myNumbers details>summary{cursor:pointer}
+#npPrep .npPick{padding:14px;background:#e3f4ed;border-radius:12px;margin:10px 0}
+#npPrep .npPick h3{font-size:21px}
+#npPrep .npPick p{margin:7px 0}
+#npPrep h4{margin:0}
+#npPrep .npReady{font-size:20px;font-weight:650}
+#npPrepChoices{display:flex;flex-wrap:wrap;gap:6px}
+#npPrepChoices button{flex:1 1 120px}
+#npPrepChoices button[aria-pressed=true]{background:#0a514a;color:white}
+#npPrep :is(button,input){max-width:100%;min-width:0}
+#npPrep .npCard summary{padding:4px 0;min-height:0}
+</style>
+<h2 id="npStart" class="jumpTo" tabindex="-1">Find the best mix</h2>
+<p class="intro">What can you make, buy or pack? Set the range for each item and the numbers one unit adds. Every mix is checked here on this device.</p>
+<div class="npRow">
+  <button id="npLunch">Try the lunch strategy</button>
+  <button id="npExample">Try soil bags</button>
+  <button id="npBlank">Start blank</button>
+</div>
+<details class="panel" id="npLoad">
+  <summary>Reopen a saved plan</summary>
+  <label>Recheck saved rounds or a preparation plan<input type="file" id="npFile" accept=".json,application/json"></label>
+  <small>Recalculation checks consistency. It cannot verify where the numbers came from.</small>
+</details>
+<div class="panel">
+  <label>Plan name (optional)<input id="npTitle" maxlength="80" placeholder="Fill my garden beds"></label>
+  <h3>1. What totals matter?</h3>
+  <small>Give each measurement a name and unit. Choose No limit if you just want to track or optimize it.</small>
+  <div id="npMetrics"></div>
+  <button id="npAddMetric">+ Add measurement</button>
+  <div class="npRow">
+    <label>Goal<select id="npDirection"><option value="min">Minimize</option><option value="max">Maximize</option></select></label>
+    <label>Measurement<select id="npGoal"></select></label>
+  </div>
+</div>
+<div class="panel">
+  <h3>2. What can you use?</h3>
+  <small>Whole quantities from 0 to 9,999. Use 0–1 for an optional item. Enter each unit’s numbers with up to 9 decimal places. Use 0 if it adds nothing.</small>
+  <div id="npItems"></div>
+  <button id="npAddItem">+ Add item</button>
+  <div id="npBlocks"></div>
+  <small id="npSpace"></small>
+  <button class="primary" id="npRun">Check every mix</button>
+  <small>Assumes each unit always adds the same amounts. Only the rules and quantities you provide are checked. Ties follow item order, smaller counts first.</small>
+  <p id="npError" role="alert" class="npBad jumpTo" tabindex="-1"></p>
+  <p id="npState" role="status" class="s-label"></p>
+</div>
+<details id="npPrep" class="panel">
+  <summary>What can I prepare before I know what changes?</summary>
+  <p>Set your usual limits above. Each change below is a separate possibility. Put limits that could change together in one row. Blank fields keep the usual values.</p>
+  <p>Choose units you can add later. Once prepared, nothing can be removed. Only final mixes must satisfy your limits and exclusions. This assumes unchanged prices and availability.</p>
+  <small>We skip finishes with unnecessary items. If removing one or more units still meets the limits with an equal or better result, that finish cannot earn credit.</small>
+  <div id="npChanges"></div>
+  <div class="npRow"><button id="npAddChange">+ Add a possible change</button>
+  <button id="npDecide" class="primary">Find a flexible start</button></div>
+  <p id="npPrepError" class="npBad jumpTo" tabindex="-1" role="alert"></p>
+  <div id="npPolicy" class="jumpTo" tabindex="-1" hidden>
+    <div class="psTag" id="npPrepTitle"></div>
+    <p id="npPrepLead"></p>
+    <div id="npPrepChoices"></div>
+    <div id="npPrepAnswer"></div>
+    <small id="npPrepLimits"></small>
+    <button id="npDownloadPrep">Save this preparation plan</button>
+    <button id="npEditPrep">Edit possible changes ↑</button>
+  </div>
+</details>
+<div id="npResults" class="jumpTo" tabindex="-1" hidden></div>
+<div id="npArchive" class="panel" hidden>
+  <h3>Saved rounds on this page</h3>
+  <small>Keep up to 12 rounds here. Download them before closing or refreshing. Unchecked edits stay out of the file.</small>
+  <button id="npSave">Download checked rounds</button>
+  <div id="npHistory"></div>
+</div>

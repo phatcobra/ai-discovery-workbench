@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "blind_changed": 0,
+    "conflict": 357,
+    "including_target_changed": 597,
+    "including_target_followed_both": 378,
+    "no": 22,
+    "open": 601,
+    "pairs": 1000,
+    "updates": 831,
+    "updates_changed": 134,
+    "yes": 20
+  },
+  "seed": 107307
+}

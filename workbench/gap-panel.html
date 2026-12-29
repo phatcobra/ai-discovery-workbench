@@ -1,0 +1,89 @@
+<style>
+#sGap {max-width:790px;margin:auto;color:#112f35}
+#sGap .gpLead {background:#e2f3ec;padding:14px;border-radius:12px;border-left:4px solid #00715d;margin:12px 0}
+#sGap .gpLead strong{font-size:20px;line-height:1.25}
+#sGap .gpTile {background:#f0f4f3;border-radius:10px;padding:11px 12px;margin:10px 0}
+#sGap .gpHead {display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:15px;margin:10px 0 3px}
+#sGap .gpTabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#sGap .gpTabs button{flex:1;width:auto;padding:9px 7px;font-size:15px}
+#sGap .gpTabs button[aria-pressed=true]{background:#075954;color:white}
+#sGap .gpRule {font:700 17px/1.4 Consolas,monospace;overflow-wrap:anywhere;color:#075954}
+#sGap small{margin:6px 0}
+#sGap .gpGrid{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+#sGap select,#sGap input,#sGap textarea,#sGap label {width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#sGap button{margin:5px 0}
+#sGap details{margin-top:12px}
+#sGap summary{font-size:16px;line-height:1.4}
+#sGap .gpAlert{color:#873608}
+#sGap .gpTile p,#sGap .gpLead p{margin:6px 0;overflow-wrap:anywhere}
+#sGap [hidden]{display:none!important}
+</style>
+<div class="guideKicker">Offline · No AI requests</div>
+<h2>What did we miss?</h2>
+<div class="gpTabs"><button id="gpMixTab" aria-pressed="true">Failed orders</button><button id="gpTextTab" aria-pressed="false">Other questions</button><button id="gpPoolTab" aria-pressed="false">Model teams</button></div>
+<div id="gpMix" class="panel">
+<h3>Can three failures make a working order?</h3>
+<p>Add two orders. Subtract every item in a third. Check the new quantities, item limit and cost from scratch.</p>
+<div id="gpOriginal">
+<p>For lunch, supply at least 24 wraps, 24 fruit portions and 24 drinks with up to six cartons and $110. The usual kit is excluded.</p>
+</div>
+<button id="gpEdit">Try my own items</button>
+<div id="gpForm" hidden>
+<p>Give each item three quantities and a cost. Use one row per item, starting with B, then C, up to G. The same item may be used several times. Use 0 for unused quantities.</p>
+<label>Items · letter, three quantities, cost<textarea id="gpItems" rows="6" maxlength="1500"></textarea></label>
+<label>Three minimum totals<input id="gpMin" maxlength="60"></label>
+<div class="gpGrid"><label>Budget<input id="gpBudget" inputmode="numeric"></label><label>Maximum items (1–8)<input id="gpLimit" inputmode="numeric"></label></div>
+<label>Earlier attempts · one code per line<textarea id="gpSeeds" rows="5" maxlength="2400"></textarea></label>
+<small>Use whole numbers and up to 48 different attempts. Leave prohibited items out of the catalog. Changing the inputs clears the results.</small>
+<button id="gpRun" class="primary">Find working combinations</button>
+<button id="gpRestore">Restore lunch example</button>
+</div>
+<p id="gpError" role="alert" class="gpAlert"></p>
+<div id="gpMixReport" aria-live="polite"></div>
+</div>
+<div id="gpText" class="panel" hidden>
+<h3>Look for answers in other questions</h3>
+<p>If two problems share answers, try the remaining answers from one on the other. A third problem can connect two that share nothing directly.</p>
+<details id="gpOwn">
+<summary>Try my own lists</summary>
+<label>Current attempts · one per line<textarea id="gpHere" rows="3" maxlength="12000">indoor workshop
+indoor rehearsal
+outdoor rehearsal</textarea></label>
+<label>Related lists · separate lists with a blank line<textarea id="gpThere" rows="5" maxlength="12000">indoor workshop
+mobile studio
+
+mobile studio
+traveling stage</textarea></label>
+<label>Optional reference list · one accepted answer per line<textarea id="gpKey" rows="2" maxlength="12000"></textarea></label>
+<small>Use literal labels. Repeats carry no extra weight. The reference cannot influence the search. A match shows only that an idea was listed. A real trial is still needed.</small>
+<button id="gpIdeas" class="primary">Find more ideas</button>
+<div id="gpIdeasOut" aria-live="polite"></div>
+<button id="gpSave" hidden>Download all suggestions</button>
+</details>
+<h3>Earlier replies from eight models</h3>
+<label>Question<select id="gpSubject"></select></label>
+<div class="gpGrid">
+<label>Suggestions per question<select id="gpDepth"><option value="20">First 20</option><option value="80">First 80</option><option value="100000">Every suggestion</option></select></label>
+<label>How to count<select id="gpAudit"><option value="strict">Recheck earlier misses</option><option value="original">Original list limits</option><option value="full">Include overflow, rerank</option><option value="loose">Also relax spelling, rerank</option></select></label>
+</div>
+<div id="gpTextReport" aria-live="polite"></div>
+<details><summary>What had no exact match anywhere?</summary>
+<p>A separate search combined words from the same question. Six of 521 new phrases matched the archive’s answer key. All six were in one geology question. None appeared even within the longer raw replies.</p>
+<p>Only <b>Middle Ordovician</b> and <b>Middle Pennsylvanian</b> survived the terminology check. The other four used Upper or Lower, terms for rock layers. Epoch names use Late or Early. These are established names.</p>
+<small>See the <a href="https://stratigraphy.org/guide/chron" target="_blank" rel="noreferrer">stratigraphic guide</a> and <a href="https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf" target="_blank" rel="noreferrer">international chart</a>. Other unmatched phrases were not independently assessed.</small>
+</details>
+</div>
+<div id="gpPool" class="panel" hidden>
+<h3>Which four lists would you ask for?</h3>
+<p>Each list has 20 planned places. Compare the same number of places across methods. VS asks for probability estimates. The estimates never decide which answers count.</p>
+<label>What do you have already?<select id="gpPrior"><option value="0">Nothing yet</option><option value="1">Eight ordinary lists</option><option value="2">Eight VS lists</option><option value="3">All sixteen lists</option></select></label>
+<label>Question<select id="gpTopic"></select></label>
+<div id="gpPoolReport" aria-live="polite"></div>
+<details id="gpCustom">
+<summary>Choose my own four lists</summary>
+<div id="gpArms" class="gpGrid"></div>
+<div id="gpCustomReport" aria-live="polite"></div>
+<small>Picking after seeing the results is exploratory. This estimates a replay of earlier lists. No prompts will run.</small>
+</details>
+</div>
+<small>Development examples and earlier records. No live model comparison. Your edits stay in this tab until you leave or reload.</small>

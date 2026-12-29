@@ -1,0 +1,108 @@
+[
+  {
+    "id": 8279,
+    "work": "Face to Face (2011, Australia)",
+    "names": [
+      "Michael Rymer"
+    ],
+    "note": "The AACTA handbook credits director Michael Rymer with adapting David Williamson’s play. Screen Australia also lists Williamson as a writer and as the source author. His separate screenplay credit is uncertain.",
+    "sources": [
+      {
+        "title": "AFI and AACTA official screenings handbook, Face to Face",
+        "url": "https://s3-ap-southeast-2.amazonaws.com/aacta-org/PDFs/Inaugural-AACTA-Awards/1st%20AACTAs_Official%20Screenings%20Handbook.pdf#page=22"
+      },
+      {
+        "title": "Screen Australia, Face to Face",
+        "url": "https://www.screenaustralia.gov.au/screen-guide/face-to-face-29324/"
+      }
+    ]
+  },
+  {
+    "id": 8346,
+    "work": "The Train / Le Train (1973)",
+    "names": [
+      "Pierre Granier-Deferre",
+      "Pascal Jardin"
+    ],
+    "note": "Pierre Granier-Deferre and Pascal Jardin adapted Georges Simenon’s novel. Granier-Deferre directed the film and Jardin wrote the dialogue.",
+    "sources": [
+      {
+        "title": "La Cinémathèque française, Le Train",
+        "url": "https://www.cinematheque.fr/film/le-train-48979"
+      }
+    ]
+  },
+  {
+    "id": 8467,
+    "work": "The Curse (1987, United States)",
+    "names": [
+      "David Chaskin"
+    ],
+    "note": "David Chaskin wrote the screenplay and David Keith directed. H. P. Lovecraft wrote the source story The Colour Out of Space.",
+    "sources": [
+      {
+        "title": "Los Angeles Times, The Curse review and credits", "url": "https://www.latimes.com/archives/la-xpm-1987-09-11-ca-4708-story.html"
+      },
+      {
+        "title": "AFI Catalog, The Curse",
+        "url": "https://catalog.afi.com/Film/57593-THE-CURSE"
+      }
+    ]
+  },
+  {
+    "id": 8816,
+    "work": "Ten Seconds to Hell (1959)",
+    "names": [
+      "Robert Aldrich",
+      "Teddi Sherman"
+    ],
+    "note": "Director Robert Aldrich and Teddi Sherman share the screenplay credit. Lawrence P. Bachmann wrote the novel The Phoenix.",
+    "sources": [
+      {
+        "title": "Viennale, Ten Seconds to Hell",
+        "url": "https://www.viennale.at/en/film/ten-seconds-hell"
+      },
+      {
+        "title": "AFI Catalog, Ten Seconds to Hell",
+        "url": "https://catalog.afi.com/Film/53037-TEN-SECONDSTOHELL"
+      }
+    ]
+  },
+  {
+    "id": 9010,
+    "work": "The Best of Me (2014)",
+    "names": [
+      "Will Fetters",
+      "J. Mills Goodloe"
+    ],
+    "note": "AFI credits Will Fetters and J. Mills Goodloe as writers. Novelist Nicholas Sparks also lists director Michael Hoffman as a screenwriter on his website. The AFI list may be partial.",
+    "sources": [
+      {
+        "title": "AFI Catalog, The Best of Me",
+        "url": "https://catalog.afi.com/Film/70598-THE-BEST-OF-ME"
+      },
+      {
+        "title": "Nicholas Sparks, The Best of Me film credits",
+        "url": "https://nicholassparks.com/work/the-best-of-me/"
+      }
+    ]
+  },
+  {
+    "id": 9247,
+    "work": "North & South (2004, BBC serial)",
+    "names": [
+      "Sandy Welch"
+    ],
+    "note": "Sandy Welch adapted Elizabeth Gaskell’s novel for the four-part BBC serial. Brian Percival directed.",
+    "sources": [
+      {
+        "title": "Casting Directors’ Guild, Jill Trevellick’s production credits",
+        "url": "https://thecdg.co.uk/members-downloads/cv/jilltrevellick.pdf#page=3"
+      },
+      {
+        "title": "Free Library of Philadelphia, BBC North & South DVD record",
+        "url": "https://catalog.freelibrary.org/Record/1770861/Details"
+      }
+    ]
+  }
+]

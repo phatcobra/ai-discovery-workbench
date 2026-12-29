@@ -1,0 +1,108 @@
+<style>
+#sDesign {overflow-wrap:anywhere}
+#sDesign .dsOption {border-top:1px solid var(--line);padding:12px 0}
+#sDesign .dsOption label {margin:6px 0}
+#sDesign .dsOption input[type=checkbox] {width:19px;height:19px;vertical-align:middle}
+#sDesign .dsMetric {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+#sDesign .dsMeter {display:flex;border-radius:6px;overflow:hidden;background:#dfe7eb;min-height:12px}
+#sDesign .dsChoice {margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:10px}
+#sDesign .dsChoice p {margin:5px 0}
+#sDesign .dsChoice button {margin-bottom:0}
+#sDesign summary {padding:10px 0;cursor:pointer;font-weight:600}
+#sDesign :is(input,select,textarea,button) {min-width:0;max-width:100%}
+#sDesign .dsChoice[data-state=pass] {border-left:5px solid #04795b}
+#sDesign .dsChoice[data-state=fail],#sDesign .dsChoice[data-state=conflict] {border-left:5px solid #b85d32}
+#sDesign .dsChoice[data-state=partial] {border-left:5px solid #386784}
+</style>
+<h2>Build my own alternatives</h2>
+<p id="dsError" hidden role="alert" class="message jumpTo"></p>
+<div id="dsSetup">
+<p>Break a problem into decisions. The dashboard combines your choices and suggests what to test first. You supply the measurements. No AI or account needed.</p>
+<button id="dsDemo" class="primary">Show me a working example →</button>
+<small>Simulate two lunch rushes and compare seven ways to serve people. This replaces the draft with a practice test.</small>
+<div class="panel">
+<h3>1. Set the test</h3>
+<small>The starting example is invented. Edit any field or start fresh.</small>
+<button id="dsClear">Start fresh</button><button id="dsExample">Load example</button>
+<label>What should improve?<textarea id="dsTask" maxlength="3000" rows="2"></textarea></label>
+<label>How will you test every plan?<textarea id="dsTest" maxlength="2000" rows="3"></textarea></label>
+<label>What will you measure? Include units.<input id="dsName" maxlength="80"></label>
+<div class="dsMetric">
+<label>Must be<select id="dsOp"><option value="&lt;=">At most</option><option value="&lt;">Less than</option><option value="=">Exactly</option><option value="&gt;=">At least</option><option value="&gt;">More than</option></select></label>
+<label>Target<input id="dsTarget" inputmode="decimal" maxlength="64"></label>
+</div>
+<label>When must it work? One condition per line, up to four.<textarea id="dsCases" rows="2" maxlength="404"></textarea></label>
+</div>
+<div class="panel">
+<h3>2. What can change?</h3>
+<p>Put the usual choice first for each decision. List 2–6 ways of doing it, one per line. Combine synonyms into one choice.</p>
+<div id="dsAxes"></div>
+<button id="dsAdd">Add a decision</button>
+<button id="dsPreview" class="primary">Review combinations →</button>
+</div>
+</div>
+<div id="dsReview" hidden class="jumpTo">
+<div class="panel">
+<h3>3. Exclude impossible combinations</h3>
+<p id="dsReviewText"></p>
+<p>Rule out a choice everywhere or ban a pair that cannot work together. This also applies to the usual plan.</p>
+<label>Exclude<select id="dsBanA"></select></label>
+<label>When combined with<select id="dsBanB"></select></label>
+<button id="dsBan">Add exclusion</button>
+<div id="dsBans"></div>
+<p id="dsSpace"></p>
+<button id="dsStart" class="primary">Lock rules &amp; find alternatives</button>
+<button id="dsChange">Edit decisions</button>
+<small>Check exclusions after editing choices. After locking, a rule change starts a new test.</small>
+</div>
+</div>
+<div id="dsWork" hidden class="jumpTo">
+<div class="panel">
+<small id="dsSummary"></small><h3 id="dsGoal"></h3>
+<p id="dsVerdict"></p>
+<div id="dsBars" class="dsMeter"></div><p id="dsCounts"></p>
+<div id="dsConditional" hidden>
+<p>Different plans passed in different conditions. A single plan still has to pass every condition to qualify.</p>
+<details><summary>What if I can tell the conditions apart in advance?</summary>
+<p>Only use this comparison when you can identify the condition before choosing a plan and can switch without breaking your constraints. Choosing after seeing an outcome would overstate the result.</p>
+<div id="dsMap"></div>
+</details></div>
+<details><summary>How the test works</summary><div id="dsRules"></div></details>
+<button id="dsSave">Save test &amp; results</button>
+<button id="dsNew">Edit as a new test</button>
+<small>Save before closing. Your choices, measurements and sources stay in this tab until downloaded.</small>
+</div>
+<div class="panel jumpTo" id="dsForm" hidden>
+<h3>Record an observation</h3>
+<p id="dsPlan"></p><p id="dsProcedure"></p>
+<label>Test condition<select id="dsScenario"></select></label>
+<label id="dsMetricLabel" for="dsValue"></label><input id="dsValue" type="text" inputmode="decimal" maxlength="64">
+<label>Where did you observe this?<input id="dsSource" maxlength="500" placeholder="For example, test log 4, row 12"></label>
+<small>Use observations only. A prediction is still untested. Repeated measurements stay in the log.</small>
+<button class="primary" id="dsRecord">Add measurement</button><button id="dsCancel">Cancel</button>
+</div>
+<div class="panel">
+<h3>Usual plan</h3><div id="dsControl"></div>
+<h3>What to try next</h3>
+<p id="dsExplain"></p><div id="dsPicks"></div>
+<details><summary>Why these choices?</summary><p id="dsCompare"></p>
+<small>We finish partly tested plans first. We then cover as many untried choices and pairs as we can, one plan at a time. This spreads the tests out. It cannot predict what will pass.</small></details>
+</div>
+<div class="panel">
+<h3>Browse all alternatives</h3>
+<label>Show<select id="dsFilter"><option value="all">All</option><option value="pass">Passed</option><option value="fail">Failed</option><option value="partial">Incomplete</option><option value="unknown">Untested</option><option value="conflict">Conflicting results</option><option value="blocked">Excluded</option></select></label>
+<p id="dsPage"></p>
+<div id="dsRows"></div><button id="dsPrev">Previous</button><button id="dsMore">Next</button>
+<details><summary>Measurement history</summary><div id="dsHistory"></div></details>
+<details><summary>Get a prompt for ideas beyond this list</summary>
+<small>Review the text for private information before copying it into another chat. Nothing is sent automatically. Estimates of rarity never count as evidence.</small>
+<textarea id="dsExpand" rows="7" readonly></textarea><button id="dsCopy">Copy prompt</button>
+</details>
+</div>
+</div>
+<div id="dsImport" class="panel">
+<details><summary>Open a saved search</summary>
+<label>Choose a test file<input type="file" id="dsFile" accept=".json,application/json"></label>
+<small>The rules, measurements and checksums are rechecked. The file cannot authenticate a claimed observation.</small>
+</details>
+</div>

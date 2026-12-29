@@ -1,0 +1,11 @@
+{
+  "APPEAL-PLAN.md": "f3592b548967a25dd198cf1e2d881b2a9e10a518620e68b346094dcc33a752db",
+  "appeal.js": "2277c40063c2909f191255d4b98d4fef17273e35fe2ea8648f0a543d4defdaac",
+  "read-claim.js": "dd7afd652973be20a37e2d0ccb938046c021448b91bd9ceaeababe5992515b49",
+  "framing.js": "0f1dd04a2788090f2ec06d8ee1da932c21fd9413ec755712bd986df49843e105",
+  "framing-v1.js": "bfedd85d881de00f9281c2fbae68fb09eec961c0b49a4d52dfbcc2ddf5f2272f",
+  "note_replay.py": "1cc02a97a8fd580970658b35ebcc52db407a0f077077020f3c737d799dc9509a",
+  "swap-data.json": "20921c0d911094a1e7435fa23fbcc14bfbabd1d482d73bd36ae1fccb3296187d",
+  "tests/appeal_cases.json": "1297c68c67543a7b7c2a1874cc27523253223cf98fe8d29692cb8cc3357c49a2",
+  "tests/appeal_notes.json": "846fc87ab8aec614ea4747f313db18a49c2a4a4783243d8c1b93f33c45c0085d"
+}

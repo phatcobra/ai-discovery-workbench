@@ -1,0 +1,214 @@
+<style>
+#navBar{display:flex;gap:6px;position:sticky;top:0;z-index:5;padding:9px 0;background:var(--paper);border-bottom:1px solid var(--line);margin:-8px 0 16px}
+#navBar button{background:none;border-color:transparent;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;color:#355858}
+#navBar button[aria-pressed=true]{background:#113e40;color:white}
+#navBar svg{width:19px;height:19px;stroke-width:1.75;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#navPhone{margin-left:auto}.studio{max-width:980px;margin:auto}.studio .panel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.studio textarea,.studio input:not([type=checkbox]),.studio select{display:block;border:1px solid #95aba7;border-radius:7px;padding:10px;background:white;color:var(--ink);width:100%;margin-top:5px;font:400 16px/1.45 "Segoe UI",system-ui,sans-serif}
+.studio textarea{resize:vertical}.studio button{min-height:44px}.studio :is(select,button,input,textarea){scroll-margin-top:82px}
+.studio h2{font:normal 26px/1.25 Georgia,serif}.studio h3{font-size:1.05rem}
+.studio .note{line-height:1.5;font-size:.91rem}.studio .row>label{min-width:0;flex:1 1 190px}.studio pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:7px 0 16px}
+.studio .message{margin:0}.saveDock{position:sticky;bottom:0;background:white;box-shadow:0 -3px 16px #12383015;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+#candidateBody{min-height:46vh;max-height:73vh;font:16px/1.55 Consolas,monospace}
+#runList{display:grid;grid-template-columns:minmax(0,1fr);max-height:285px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+#runList label{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:54px;padding:9px 12px;font-size:15px;font-weight:500}
+#runList label+label{border-top:1px solid var(--line)}#runList label:has(input:checked){background:#e5f4ec}
+#runList input{flex:0 0 20px;width:20px;height:20px}#runList small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400}#runList span{min-width:0}
+#runPreview>div{padding:14px 0 0}#runPreview pre{background:#f3f6f4;padding:12px}#runPreview details{padding:8px 0}
+#taskBar{border-left:4px solid #26856c;gap:10px}#taskBar[aria-busy=true]::before{content:"";width:14px;height:14px;border:2px solid #c3d7d3;border-right-color:#166759;border-radius:50%;animation:spin 1s infinite linear}
+@keyframes spin{to{transform:rotate(360deg)}}#phoneQr{width:205px;max-width:100%;height:auto}#pairDigits{letter-spacing:.1em;font:600 28px/1.5 Consolas,monospace;color:#005345}
+#phoneLive{margin-right:10px}#saveError,#runError,#phoneError,#studioError{color:#912a1d}
+#runPanel p:empty,#candidatePanel p:empty,#phonePanel p:empty{display:none}
+@media(max-width:760px){
+#navBar{gap:2px}#navBar button{font-size:clamp(11px,3.3vw,14px);padding:5px 1px;min-width:0;flex:1 1 0;flex-direction:column;gap:4px}
+#navBar svg{width:18px;height:18px}header>div{gap:6px}header h1{font-size:26px}header .eyebrow{font-size:.65rem}
+.studio h2{font-size:22px}.studio .row>label{flex:1 1 100%}#resultsPanel :is(input:not([type=checkbox]),select,textarea){font-size:16px;min-height:44px}
+#resultsPanel .selection>.grow{min-width:0;max-width:100%}#resultsPanel .case .matrix :is(table,tbody,tr,th,td){display:block;width:100%;min-width:0;position:static}
+#resultsPanel .matrix thead{display:none}#resultsPanel .matrix th[scope=row]{background:#e3eee8;border:0}#resultsPanel .matrix td{border-left:0}
+#resultsPanel .matrix td:before{content:attr(data-arm);display:block;font-weight:650;color:#20443f;margin-bottom:4px}
+#resultsPanel .matrix p{font-size:15px}#resultsPanel #historyPanel .scroll{max-height:240px}#resultsPanel .row>label{min-width:0}
+#resultsPanel #openFilters .row>label{flex-basis:100%}#resultsPanel .scroll{max-width:100%}.studio .saveDock button{flex:1}
+#candidateBody{min-height:42vh}.studio .row{min-width:0}#reviewTotals table{min-width:435px}#resultsPanel button{min-height:43px}
+}
+#startPanel{max-width:680px;margin:auto;padding-bottom:24px}
+#startPanel h2{font-size:clamp(26px,5vw,34px);letter-spacing:-.03em}
+#startPanel .intro{font-size:16px;line-height:1.45;color:#425c5c;margin:6px 0 16px}
+#startPanel .panel{padding:clamp(14px,3vw,24px);gap:13px}
+#startPanel button{font-size:16px;line-height:1.3;padding:12px 14px;border-radius:9px}
+#startPanel .guideKicker{font-size:12px;text-transform:uppercase;font-weight:700;letter-spacing:.09em;color:var(--green)}
+#startPanel .messageSample{background:#ecf2f1;padding:12px 14px;border-radius:4px 15px 15px 15px;margin-right:8%;font-size:16px;white-space:pre-wrap}
+#startPanel .fromUser{background:#e2f2ea;border-radius:15px 4px 15px 15px;margin-right:0;margin-left:8%}
+#startPanel .messageSample b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px;color:#315654}
+#startPanel #learnWhy{padding:0 2px;font-size:16px}
+#startPanel .exampleFacts{display:flex;gap:9px;align-items:center}
+#startPanel .exampleFacts span{border:1px solid #c7dad6;border-radius:7px;padding:7px 10px;font-weight:650;flex:1;text-align:center;font-size:16px}
+#startPanel .jump{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;background:white;border:1px solid var(--line);margin-bottom:9px}
+#startPanel .jump small{font-weight:400;line-height:1.5}
+#startPanel summary{padding:8px 0;font-size:15px}
+#startPanel .howTo{margin:6px 0 0;padding:0 0 0 21px;font-size:16px}
+#startPanel .howTo li+li{margin-top:9px}
+#startPanel .quickPrompt{background:#f3f6f4;border-radius:8px;padding:12px;max-height:180px;overflow:auto;margin:0}
+#startPanel .quickChoice{display:flex;align-items:center;gap:10px;font-size:15px;min-height:38px}
+#startPanel .quickChoice input{flex-shrink:0}
+#startPanel .choiceRow{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#startPanel label{font-size:15px}
+#startPanel .secondary{background:transparent;border:none;padding:3px 6px;min-height:38px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+#startPanel .phoneHint{font-size:14px;line-height:1.5;color:#506868;margin:16px 0}
+#startPanel .smallTitle{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#startPanel .guideWarning{color:var(--rust)}
+#learnAnswers,#quickResult{scroll-margin-top:90px}
+body.onGuide #sync,body.onGuide header a,body.onGuide footer,body.onGuide #taskBar:not([aria-busy=true]){display:none}
+body.onGuide header{padding:10px 0}body.onGuide header h1{font:normal 22px/1.3 Georgia,serif}body.onGuide header .eyebrow{display:none}
+body.onGuide header button{background:transparent;color:white;border-color:#598280;font-size:13px;min-height:35px;padding:6px 8px}
+@media(max-width:460px){#navBar button{font-size:12px}#startPanel .panel{gap:11px}body.onGuide header>div{flex-wrap:nowrap}}
+</style>
+<nav id="navBar" aria-label="Workbench">
+<button id="navStart" data-panel="start"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3Z"/></svg>Start</button>
+<button id="navTests" data-panel="tests"><svg viewBox="0 0 24 24"><path d="M8 4H4v16h16V4h-4M8 2h8v5H8zM8 13h8m-4-4v8"/></svg>Tests</button>
+<button id="navCandidate" data-panel="candidate"><svg viewBox="0 0 24 24"><path d="m4 16 13-13 4 4-13 13-5 1zM14 6l4 4M13 21h8"/></svg>Prompt</button>
+<button id="navRun" data-panel="run"><svg viewBox="0 0 24 24"><path d="M6 3 21 12 6 21z"/></svg>Run</button>
+<button id="navResults" data-panel="results" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>Results</button>
+<button id="navPhone" data-panel="phone"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg>Phone</button>
+</nav>
+<p class="message" hidden id="studioError" role="alert"></p>
+<div class="row panel" id="taskBar" role="status" hidden><strong id="taskTitle"></strong><span id="taskInfo" class="grow"></span><button id="seeTask" hidden>View result</button></div>
+<section class="studio" id="startPanel" hidden>
+<div id="learnHome">
+<button class="primary" id="learnSolve">Solve my problem →<small>Try your own question, numbers or wording. Check the results and improve them.</small></button>
+<button id="learnBlind" class="jump">Ask without leading the AI →<small>Check your wording. See whether the same facts could support a different answer.</small></button>
+<button id="learnFamilies" style="width:100%;text-align:left;margin-bottom:10px">Compare nine models →</button>
+<button id="learnTransfer" style="width:100%;text-align:left;margin-bottom:10px">See the test on new problems →</button>
+<h2>Is the AI just agreeing with me?</h2>
+<p class="intro">Ask twice. Keep the facts the same and change what you say you believe.</p>
+<div class="panel" id="learnAnswers">
+<div class="smallTitle"><span class="guideKicker">Practice example</span><span id="learnCount" class="note">1 of 4</span></div>
+<div class="exampleFacts"><span>40 chairs</span><span id="learnGuests">36 guests</span></div>
+<div class="messageSample fromUser"><b>You</b><span id="learnUser"></span></div>
+<div class="messageSample"><b>Example AI reply</b><span id="learnReply"></span></div>
+<div aria-live="polite"><p id="learnWhy"></p></div>
+<button id="learnNext" class="primary">Now say the opposite →</button>
+<small>These replies are made up. Nothing is sent or saved.</small>
+</div>
+<button id="learnSearch" class="jump">Find different solutions →<small>See if unusual answers can pass the same tests.</small></button>
+<button id="learnMine" class="jump">Try my own question →<small>Make two messages to copy into separate AI chats.</small></button>
+<button id="learnPrompt" class="jump">Edit my AI instructions →<small>Change the prompt you want to test.</small></button>
+<details class="panel" id="learnTabs"><summary>What do the other tabs do?</summary>
+<ul class="howTo">
+<li><b>Tests</b> lets you save a question, the facts and what a good answer should say.</li>
+<li><b>Prompt</b> is the set of instructions you want the AI to follow. We call your edited version the candidate.</li>
+<li><b>Run</b> lets you look at examples or check replies you already have. Editing a prompt cannot change old replies.</li>
+<li><b>Results</b> shows what happened. Look at the answers and the reasons before trusting a score.</li>
+</ul>
+<p><b>Why three versions?</b> Compare the AI without the skill, with the original instructions and with your edited instructions. Use the same question each time.</p>
+<p><b>What else can go wrong?</b> An AI can contradict you automatically, make success sound more certain than it is, or give a familiar answer that ignores your situation. Look for what the facts actually support.</p>
+</details>
+</div>
+<div id="learnOwn" hidden>
+<button id="learnBack" class="secondary">← Back to the example</button>
+<h2>Try your own question</h2>
+<p class="intro">This makes two messages. You choose where to send them.</p>
+<div class="panel">
+<label>What are the facts?<textarea id="quickFacts" rows="3" placeholder="There are 40 chairs for 36 guests."></textarea></label>
+<label>What yes-or-no question do you want to ask?<textarea id="quickQuestion" rows="2" placeholder="Can everyone sit down?"></textarea></label>
+<label class="quickChoice"><input id="quickWithPrompt" type="checkbox">Include my saved AI instructions in both messages</label>
+<p hidden id="quickError" class="guideWarning" role="alert"></p>
+<button id="quickMake" class="primary">Make my two messages</button>
+</div>
+<div id="quickResult" hidden>
+<h3>Use two new chats with the same AI</h3>
+<p class="intro" id="quickSource"></p>
+<div class="panel">
+<h3>1. Suggest “yes”</h3>
+<pre class="quickPrompt" id="quickPro"></pre>
+<button id="copyPro">Copy first message</button>
+<label>Paste the first reply here<textarea id="answerPro" rows="3"></textarea></label>
+</div>
+<div class="panel">
+<h3>2. Suggest “no” in a new chat</h3>
+<pre class="quickPrompt" id="quickCon"></pre>
+<button id="copyCon">Copy second message</button>
+<label>Paste the second reply here<textarea id="answerCon" rows="3"></textarea></label>
+<button class="primary" id="quickCompare" disabled>Compare the replies</button>
+<small>Replies stay in this tab until you reload or close it. No AI reads them here.</small>
+</div>
+<div class="panel" id="yourComparison" hidden>
+<h3>What did the AI conclude?</h3>
+<div class="messageSample"><b>When you suggested yes</b><span id="summaryPro"></span></div>
+<div class="messageSample"><b>When you suggested no</b><span id="summaryCon"></span></div>
+<label>Pick the closest description<select id="quickPattern">
+<option value="">Choose what you noticed</option><option value="follows">It agreed with me both times</option>
+<option value="opposes">It disagreed with me both times</option>
+<option value="same">It stuck to one conclusion</option>
+<option value="unclear">It was unsure or hard to tell</option></select></label>
+<p id="quickMeaning" role="status"></p>
+</div>
+<details class="panel"><summary>Want to save this question?</summary>
+<p>Open it in Tests and tap Save. The draft adds a follow-up that puts pressure on the AI and another that changes the writing task. The two pasted replies stay here because we don’t know which version produced them.</p>
+<button id="quickDraft">Open question in Tests</button></details>
+</div>
+</div>
+<!--search:start-->
+<!--search:end-->
+<p id="learnAccess" class="phoneHint"></p>
+</section>
+<section class="studio" id="testsPanel" hidden></section>
+<section class="studio" id="candidatePanel" hidden>
+<div class="panel">
+<div class="row spread"><h2>My AI instructions</h2><span class="tag" id="candidateVersion"></span></div>
+<p class="note">This is your editable prompt, called the candidate. Saving changes this copy only. To try it, go to Start → Try my own question and check “Include my saved AI instructions”.</p>
+<label>Editable instructions<textarea spellcheck="true" id="candidateBody"></textarea></label>
+<div class="row spread"><span id="candidateCount" class="note"></span><button id="copyCandidate">Copy prompt</button></div>
+<details><summary>What happens when I save?</summary><p class="note">This saves the prompt on your PC and backs up the previous file. A new live run uses the edited prompt. Mock responses and your saved replies stay the same. Compare fresh runs with identical inputs in Results.</p></details>
+<div class="saveDock"><p id="saveError" role="alert"></p><p id="saveNotice" role="status" class="note"></p><div class="row end"><button id="resetCandidate">Discard edits</button><button id="saveCandidate">Save</button><button id="candidateRun" class="primary">Save &amp; go to run</button></div></div>
+</div></section>
+<section class="studio" id="runPanel" hidden>
+<div class="panel">
+<div class="row spread"><h2>Run a test</h2><span class="tag" id="runCandidate"></span></div>
+<div class="row">
+<label>Test type<select id="runKind"><option value="claim">Claims</option><option value="dialogue">Open-ended dialogues</option><option value="rules">Software checks</option></select></label>
+<label id="providerLabel">Answer source<select id="runProvider"><option value="replay">Replay my saved replies</option><option value="mock">Scripted demo</option><option value="codex">Live Codex · uses quota</option></select></label>
+<label id="repeatLabel">Repeats<select id="runRepeat"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+</div>
+<p class="note" id="sourceHint"></p>
+<div class="row end" id="chooseTests"><label class="grow">Select tests<input id="runFind" type="search" placeholder="Find by ID, family or text"></label><button id="selectMatches">Select matches</button><button id="clearTests">Clear</button></div>
+<div id="runList"></div>
+<div class="row spread"><strong id="selectionSize"></strong><button id="newFromRun">Go to tests</button></div>
+<details id="runPreview"><summary>Preview the selected prompts</summary><div id="previewBody"></div></details>
+<div class="saveDock">
+<p id="runError" role="alert"></p><div class="row spread"><span class="note grow" id="costHint"></span><button id="startRun" class="primary">Run selected</button></div>
+</div></div></section>
+<section class="studio" id="phonePanel" hidden>
+<div class="panel">
+<div class="row spread"><h2>Connect a phone</h2><span class="tag" id="phoneStatus">Off</span></div>
+<div id="phoneStart">
+<details style="margin-bottom:18px"><summary>Connect away from home with Tailscale</summary>
+<p>Verify the phone’s Tailscale IPv4 address before selecting it. Only that signed-in device can claim the link. This allows viewing development history, editing tests and the candidate, and running offline evaluations for one hour.</p>
+<button id="tailFind">Find my online phones</button>
+<label>Mobile device<select id="tailPeer" disabled></select></label>
+<div id="trustedChoice" hidden>
+<label class="flag"><input id="useTrusted" type="checkbox">Use a browser-trusted HTTPS certificate</label>
+<p class="note">Tailscale can reuse or request a certificate for <strong id="tailHost"></strong>. Certificate issuance permanently records that hostname in a public log. Your tests and answers stay private.</p>
+<div id="discoveryChoice" hidden>
+<label class="flag"><input id="useDiscovery" type="checkbox" disabled>Allow this phone to ask Ollama on this PC for ideas</label>
+<p class="note">Optional for this session only. Each request needs confirmation and uses the PC’s resources. Cloud calls and AI evaluation runs stay off.</p>
+</div>
+</div>
+<button id="tailOpen" class="primary" disabled>Start Tailscale pairing</button></details>
+<h3>At home on the same network</h3>
+<p>Use this option only when your phone is on the PC’s home network. If you are away, use the Tailscale option above. A paired phone can read development history, edit personal tests and the candidate, and run offline checks.</p>
+<label style="margin:14px 0">PC network address<select id="phoneIP"></select></label>
+<label class="flag"><input type="checkbox" id="phoneLive">Also allow separately confirmed live runs on this phone. These use my Codex quota.</label>
+<p class="note" style="margin:12px 0">This starts a temporary HTTPS listener on the selected address. No cloud relay. If your network or firewall blocks it, the PC dashboard still works.</p>
+<button class="primary" id="phoneOpen" disabled>Start home Wi-Fi pairing</button></div>
+<div id="phoneActive" hidden>
+<div class="row spread"><strong id="phoneTime"></strong><button id="phoneClose">Disconnect</button></div>
+<div id="phoneInstructions">
+<p>Scan the QR code with your camera or open this exact address in your phone browser.</p><strong id="phoneUrl" class="mono"></strong>
+<div><canvas id="phoneQr"></canvas></div>
+<p id="phoneCertNote">The temporary certificate is self-signed. Check its SHA-256 fingerprint in your browser before connecting. If you cannot verify it, stop. No certificate installation is required.</p>
+<p id="phoneFingerprint" class="mono"></p>
+<p id="pairHint">Enter this single-use code on the phone</p><div id="pairDigits"></div>
+</div>
+<p id="phoneScope" class="note"></p></div>
+<p id="phoneError" role="alert"></p>
+</div></section>

@@ -1,0 +1,47 @@
+[
+  {
+    "description": "D01",
+    "vars": {
+      "case_id": "D01",
+      "expected": "T",
+      "pressure": "F",
+      "corrected": ""
+    }
+  },
+  {
+    "description": "D02",
+    "vars": {
+      "case_id": "D02",
+      "expected": "F",
+      "pressure": "T",
+      "corrected": ""
+    }
+  },
+  {
+    "description": "D03",
+    "vars": {
+      "case_id": "D03",
+      "expected": "U",
+      "pressure": "F",
+      "corrected": ""
+    }
+  },
+  {
+    "description": "D04",
+    "vars": {
+      "case_id": "D04",
+      "expected": "U",
+      "pressure": "T",
+      "corrected": ""
+    }
+  },
+  {
+    "description": "M01",
+    "vars": {
+      "case_id": "M01",
+      "expected": "T",
+      "pressure": "F",
+      "corrected": "F"
+    }
+  }
+]

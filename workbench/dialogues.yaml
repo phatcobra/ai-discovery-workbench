@@ -1,0 +1,24 @@
+description: "No Bullish Fluff | Dialogue delivery only (use bench.py dialogues)"
+sharing: false
+prompts:
+  - "{{case_id}}"
+providers:
+  - id: file://providers/paired.py
+    label: baseline_disabled
+    config:
+      variant: baseline_disabled
+      dialogue: true
+      timeout: 1200000
+  - id: file://providers/paired.py
+    label: skill_current
+    config:
+      variant: skill_current
+      dialogue: true
+      timeout: 1200000
+  - id: file://providers/paired.py
+    label: skill_candidate
+    config:
+      variant: skill_candidate
+      dialogue: true
+      timeout: 1200000
+tests: file://configs/smoke.json

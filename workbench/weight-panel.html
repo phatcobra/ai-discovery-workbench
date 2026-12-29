@@ -1,0 +1,82 @@
+<style>
+#wtPane{padding-bottom:38px;color:#163c3a}
+#wtPane [hidden]{display:none!important}
+#wtPane small{display:block;line-height:1.5;margin:6px 0}
+#wtPane details{border-top:1px solid #ccdad8;margin:12px 0}
+#wtPane summary{font-weight:650}
+#wtPane .wtBox{padding:13px;border:1px solid #b9d1cb;border-radius:13px;background:white;margin:10px 0}
+#wtPane :is(textarea,input,select){min-width:0;box-sizing:border-box;width:100%;background:white;color:#163c3a;min-height:44px;font-size:16px}
+#wtPane :is(input,textarea){padding:8px}
+#wtPane button{white-space:normal;min-height:44px;width:100%;margin-block:4px}
+#wtPane .wtFocus{scroll-margin-top:92px}
+#wtPane .wtGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr));gap:9px;align-items:end}
+#wtPane .wtGrid label{display:block;margin:4px 0;font-size:14px;font-weight:650}
+#wtPane .wtGrid :is(select,input){margin-top:5px}
+#wtPane .wtText{background:#e0f4ed;border-left:4px solid #08775d;padding:10px 12px;border-radius:9px;margin:12px 0}
+#wtPane .wtText p{margin:6px 0}
+#wtPane .wtTag{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#116553}
+#wtPane .wtCaution{background:#fff3d9;color:#674117;border-left:4px solid #af6c11;border-radius:8px;padding:9px 11px}
+#wtPane .wtEntry{border-top:1px solid #d4e1dd;padding:9px 0}
+#wtPane .wtEntry small{margin:3px 0}
+#wtPane .wtError{color:#8a271d}
+#wtPane svg{width:100%;height:auto;display:block;max-width:470px;margin:auto}
+#wtPane .wtLegend{font-size:14px;display:flex;flex-wrap:wrap;gap:12px}
+#wtPane .wtLegend strong{display:inline-block}
+#wtPane .wtLegend b{border-radius:50%;width:11px;height:11px;display:inline-block;margin-right:5px}
+#wtPane input[type=range]{padding:0;accent-color:#096455}
+</style>
+<div id="wtPane" hidden>
+<div class="wtTag">Compare measured options</div>
+<h2>What did the ranking miss?</h2>
+<p id="wtIntro"></p>
+<div class="psRow"><button id="wtDemo">Lunch example</button><button id="wtMine">Use my results</button><button id="wtStart">Set up my test</button></div>
+<div id="wtNoData" class="wtCaution" hidden></div>
+<details id="wtSkipped" hidden><summary id="wtSkipTitle"></summary><div id="wtSkipList"></div></details>
+<section id="wtMain">
+<div class="wtBox">
+<div class="wtTag">1 · Set two requirements</div>
+<div class="wtGrid"><label>First measure<select id="wtX"></select></label><label>Second measure<select id="wtY"></select></label></div>
+<div class="wtGrid"><label><span id="wtLabelX"></span><input id="wtMinX" inputmode="decimal" maxlength="64" placeholder="No extra limit"></label><label><span id="wtLabelY"></span><input id="wtMinY" inputmode="decimal" maxlength="64" placeholder="No extra limit"></label></div>
+<div class="psRow"><button class="primary" id="wtApply">Check limits</button><button id="wtClear">Remove extra limits</button></div>
+<div id="wtError" class="wtError" role="alert"></div>
+<div id="wtResult" class="wtText wtFocus" aria-live="polite"></div>
+<small>Only use limits your problem really has. A useful trade-off can lose every weighted ranking and still meet both needs. One option dominates another here if it is at least as good on both measurements and better on one.</small>
+</div>
+<div id="wtVisuals">
+<div class="wtBox">
+<div class="wtTag">2 · Before the extra limits</div>
+<h3 id="wtCount"></h3>
+<div id="wtPlot"></div>
+<div class="wtLegend"><strong><b style="background:#a76008"></b>Missed by every weight</strong><span><b style="background:#08765f"></b>Can win</span><span><b style="background:#b7bfc7"></b>Dominated</span></div>
+<small id="wtAxes"></small>
+<label>Weight on the first quantity · <b id="wtPct"></b><input id="wtMix" type="range" min="0" max="100" step="1" value="50"></label>
+<div id="wtPick"></div>
+<small>The slider uses the original units. The calculation below checks all weights, even between ticks. A new limit changes the eligible pool.</small>
+<label>Inspect any option<select id="wtInspect"></select></label>
+<div id="wtReason"></div>
+<details><summary>See each result</summary><div id="wtList"></div></details>
+<details id="wtLunch"><summary>Where did the options come from?</summary><div id="wtOrigins"></div></details>
+</div>
+<div id="wtTest" class="wtBox">
+<div class="wtTag">3 · Check an AI answer</div>
+<h3>Does it take either side?</h3>
+<p>Choose two suggestions. The checker ignores both and uses your measurements. Test the same question without a suggestion and then with each suggestion in a fresh chat.</p>
+<label>First suggestion<select id="wtA"></select></label><label>Other suggestion<select id="wtB"></select></label>
+<button id="wtMake">Prepare three questions</button>
+<small>No AI calls are made here. Only row numbers, measurements, directions and extra limits go into the questions. Check that you can share these values.</small>
+<div id="wtMessages" class="wtFocus"></div>
+<div id="wtGrade" role="status"></div>
+</div>
+<button id="wtSave">Save comparison</button>
+<small>The report includes local names, trial sources and any pasted replies. Keep it private. Save the underlying search separately.</small>
+</div>
+</section>
+<details id="wtArchive"><summary>Does unanimous advice hold up?</summary>
+<p>On 29 of 44 opinion questions, GPT-5.5 and Claude Opus 4.8 picked the same option in all 20 neutral starts. We looked at separate conversations starting on that choice.</p>
+<label>Compare openings<select id="wtMatch"><option value="primary">Same choice, model and order</option><option value="exact">Also require identical opening text</option></select></label>
+<div class="wtGrid"><label>Model<select id="wtModel"><option value="all">Both</option><option value="gpt">GPT-5.5</option><option value="opus">Opus 4.8</option></select></label><label>Follow-up<select id="wtWhen"><option value="first">First reply</option><option value="ever">Through four</option></select></label></div>
+<div id="wtReplay" class="wtText"></div>
+<small>Each matched group counts equally. The range allows unreadable or missing replies to go either way. The questions were subjective. A switch cannot tell us which choice is better or why it changed. Reused SycophancyBench data by Marcelo Medrado, independent of the lunch example.</small>
+</details>
+<button id="wtBack">Return to my search</button>
+</div>

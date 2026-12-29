@@ -1,0 +1,146 @@
+{
+  "protocol": "daed4f4d8738921f0a89fa8e33509990c6b437c17b84ef59db6a0b024c1b2bc0",
+  "split": "dev",
+  "rows": [
+    {
+      "task": "routes",
+      "comparable": true,
+      "scores": {
+        "ordinary": {
+          "complete": true,
+          "valid": 0,
+          "groups": 0,
+          "patterns": 0,
+          "added": 0,
+          "statuses": [
+            "abstained",
+            "abstained",
+            "abstained",
+            "abstained"
+          ]
+        },
+        "original": {
+          "complete": true,
+          "valid": 0,
+          "groups": 0,
+          "patterns": 0,
+          "added": 0,
+          "statuses": [
+            "abstained",
+            "abstained",
+            "abstained",
+            "abstained"
+          ]
+        },
+        "draft": {
+          "complete": true,
+          "valid": 0,
+          "groups": 0,
+          "patterns": 0,
+          "added": 0,
+          "statuses": [
+            "abstained",
+            "abstained",
+            "abstained",
+            "abstained"
+          ]
+        }
+      }
+    },
+    {
+      "task": "stock",
+      "comparable": true,
+      "scores": {
+        "ordinary": {
+          "complete": true,
+          "valid": 0,
+          "groups": 0,
+          "patterns": 0,
+          "added": 0,
+          "statuses": [
+            "failed",
+            "failed",
+            "failed",
+            "failed"
+          ]
+        },
+        "original": {
+          "complete": true,
+          "valid": 0,
+          "groups": 0,
+          "patterns": 0,
+          "added": 0,
+          "statuses": [
+            "failed",
+            "failed",
+            "failed",
+            "failed"
+          ]
+        },
+        "draft": {
+          "complete": true,
+          "valid": 0,
+          "groups": 0,
+          "patterns": 0,
+          "added": 0,
+          "statuses": [
+            "failed",
+            "failed",
+            "failed",
+            "failed"
+          ]
+        }
+      }
+    },
+    {
+      "task": "news",
+      "comparable": true,
+      "scores": {
+        "ordinary": {
+          "complete": true,
+          "valid": 1,
+          "groups": 1,
+          "patterns": 1,
+          "added": 1,
+          "statuses": [
+            "valid",
+            "abstained",
+            "abstained",
+            "abstained"
+          ]
+        },
+        "original": {
+          "complete": true,
+          "valid": 0,
+          "groups": 0,
+          "patterns": 0,
+          "added": 0,
+          "statuses": [
+            "abstained",
+            "abstained",
+            "abstained",
+            "abstained"
+          ]
+        },
+        "draft": {
+          "complete": true,
+          "valid": 0,
+          "groups": 0,
+          "patterns": 0,
+          "added": 0,
+          "statuses": [
+            "abstained",
+            "abstained",
+            "abstained",
+            "abstained"
+          ]
+        }
+      }
+    }
+  ],
+  "valid_out_of_12": {
+    "ordinary": 1,
+    "original": 0,
+    "draft": 0
+  }
+}

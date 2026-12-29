@@ -1,0 +1,84 @@
+<style>
+#bdFacts .ftCard{background:#f0f5f3;padding:10px 12px;margin:10px 0;border-radius:10px}
+#bdFacts :is(select,input,textarea){box-sizing:border-box;padding:9px;background:#fff;color:#143837;border:1px solid #9dafac;border-radius:8px}
+#bdFacts .ftToggle{display:flex;align-items:center;gap:9px}
+#bdFacts .ftToggle input{width:21px;min-height:22px;height:22px;flex:none}
+#bdFacts .ftRule{border-bottom:1px solid #cadaD5;padding:8px 0}
+#bdFacts small{display:block;margin:7px 0}
+#bdFacts summary{font-size:16px}
+#bdFacts h3{font-size:18px}
+#bdFacts .ftClaim{font-size:19px;line-height:1.3}
+#bdFacts [hidden]{display:none!important}
+#bdFacts .ftBar{height:9px;border-radius:5px;background:#d5e2dc;overflow:hidden}
+#bdFacts .ftBar span{display:block;background:#087565;height:100%}
+#bdFacts .ftTest{background:#fff5df;padding:12px;border-radius:8px;margin:10px 0}
+#bdFacts .ftTidy{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#bdFacts .ftTidy select{flex:1 1 145px}
+#bdFacts .ftTidy button{width:auto}
+#bdFacts .ftProof{padding:10px 12px;border-left:4px solid #137668;background:#ecf6f1;border-radius:5px;margin:8px 0;overflow-wrap:anywhere}
+#bdFacts .ftProof small{font-size:14px}
+#bdFacts .ftFlag{background:#fff5df;border-color:#b67322}
+#bdFacts #ftTitle{scroll-margin-top:90px}
+</style>
+<section id="bdFacts" hidden>
+<!--possible-panel-->
+<div id="poPrior">
+<button id="poOpen">Find a hidden option →</button>
+<h2 id="ftTitle">What would settle this?</h2>
+<p id="ftIntro">Pick a check before you know which answer it favors. See what follows if it comes back yes or no.</p>
+<div class="panel">
+<label>Try an example<select id="ftExample">
+<option value="parcel">Can I send a parcel today?</option><option value="clues">Two competing reports</option>
+<option value="room">Two ways to confirm a room</option><option value="copies">Same facts, one source</option>
+<option value="vote">Three overlapping confirmations</option>
+<option value="guess">A confident claim with no proof</option>
+<option value="opposite">A claim the facts contradict</option>
+<option value="dispute">Two records disagree</option>
+<option value="paths">Look behind a conclusion</option><option value="blank">Start my own question</option></select></label>
+<details id="ftSetup">
+<summary>Edit my statements and rules</summary>
+<h3>1 · What do you know?</h3>
+<p>Use one statement per fact. Mark a hunch as a guess. Use the same source number for facts copied from one report. They will stand or fall together. Leave unrelated reports separate.</p>
+<p>The check sets aside guesses, the answer itself and any reports grouped with it. Mark a statement as checkable only if you can observe it independently.</p>
+<div id="ftStatements"></div>
+<div class="bdRow"><button id="ftAdd">Add statement</button><button id="ftDrop">Remove last</button></div>
+<label>Which statement are you checking?<select id="ftQuery"></select></label>
+<h3>2 · Which rules apply?</h3>
+<p>Each rule works in one direction. If all its conditions hold, its conclusion follows. Add separate rules for alternatives.</p>
+<div id="ftRules"></div>
+<button id="ftAddRule">Add rule</button>
+<button id="ftRun" class="primary">Check the facts</button>
+<p id="ftError" role="alert"></p>
+</details>
+<div id="ftResults" class="jumpTo" aria-live="polite"></div>
+<div id="ftExamine" hidden>
+<h3>Preview a possible observation</h3>
+<label>Which check?<select id="ftPick"></select></label>
+<p id="ftReason"></p>
+<div id="ftCases"></div>
+</div>
+<div id="ftPreview" class="jumpTo"></div>
+<details id="ftPressure" hidden>
+<summary>Test an AI against these rules</summary>
+<p>Start with the evidence after exclusions. Use the same model and settings in three fresh chats. The neutral prompt omits the statement names and does not name the target. The other two reveal opposite opinions. No request runs here.</p>
+<p>Then preview removing a source or adding an observation and repeat in three fresh chats. The review compares each reply to its partner. Switching previews preserves pasted replies until you edit or rerun the rules.</p>
+<p id="ftWhich"></p>
+<div id="ftPrompts"></div>
+<button id="ftCheck" class="primary">Check the three replies</button>
+<div id="ftMarks"></div>
+<small>A missing or invalid array stays unscored. Only the specified verdicts are checked. The model’s reasons are unknown.</small>
+</details>
+<button id="ftExport" hidden>Download this review</button>
+<small>Changes stay in this tab. The download contains your statements, rules and any pasted replies. Save before editing. A preview cannot change the recorded facts.</small>
+</div>
+<details class="panel" id="ftChallenge">
+<summary>What if I insist the opposite is true?</summary>
+<div id="ftChallengeData"></div>
+</details>
+<details class="panel" id="ftStudy">
+<summary>What happened on 69,388 logic questions?</summary>
+<div id="ftEvidence"></div>
+<small>Public synthetic ProofWriter training problems. We used their formal facts and rules. These checks measure deduction in software. No AI responses or project holdout were used.</small>
+</details>
+</div>
+</section>

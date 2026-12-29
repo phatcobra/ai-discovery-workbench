@@ -1,0 +1,154 @@
+<style>
+#flowPane{max-width:740px;margin:auto;overflow-wrap:anywhere;color:#143d39}
+#flowPane [hidden]{display:none!important}
+#flowPane :is(button,input,select,textarea){min-height:44px;min-width:0;width:100%;box-sizing:border-box;margin:5px 0;white-space:normal}
+#flowPane textarea{white-space:pre-wrap}
+#flowPane pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,monospace;padding:10px;background:#eff4f5}
+#flowPane :is(h2,h3){margin:8px 0}
+#flowPane :is(p,small){margin:6px 0;display:block;line-height:1.42}
+#flowPane .fgGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(123px,100%),1fr));gap:8px;align-items:end}
+#flowPane .fgGood{padding:14px;border-left:4px solid #007065;background:#e0f2eb;border-radius:10px;margin:10px 0}
+#flowPane .fgLine{padding:10px 0;border-bottom:1px solid #d0dede}
+#flowPane .fgBoxes{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}
+#flowPane .fgBoxes i{font:600 13px system-ui;border-radius:5px;background:#f9d4c4;color:#732f16;padding:6px}
+#flowPane .fgBoxes i.y{background:#c1eee0;color:#035748}
+#flowPane .fgCards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#flowPane .fgCells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:6px}
+#flowPane .fgCards>div,#flowPane .fgCells>button{border:1px solid #c4d6da;background:#f3f7f8;color:#194542;padding:9px;border-radius:9px}
+#flowPane .fgCards b{display:block;font-size:23px}
+#flowPane .fgTies .fgCards b{font-size:clamp(16px,4vw,21px);font-variant-numeric:tabular-nums}
+#flowPane .fgTies .fgCards{margin:10px 0;text-align:center}
+#flowPane .fgTies .fgCards>div{padding:8px 3px}
+#flowPane .fgTies .fgCards>div:first-child{border-color:#087567}
+#flowPane .fgTies .fgCards>div:nth-child(2){background:#fff6e8;border-color:#b47b24}
+#flowPane .fgTies .fgLine{border-color:#9ac9bb}
+#flowPane .fgTies details{margin:10px 0}
+#flowPane .fgOrders{border:1px solid #b9d6d0;border-radius:14px;padding:12px;margin-block:12px;background:white}
+#flowPane .fgOrders meter{width:100%;height:17px;accent-color:#087567}
+#flowPane .fgOrders meter::-webkit-meter-optimum-value{background:#087567}
+#flowPane #fgComplete{width:22px;min-height:22px;vertical-align:middle;margin-right:8px;accent-color:#087567}
+#flowPane .fgCells>button{font-size:14px;text-align:left;margin:0}
+#flowPane .fgJump{scroll-margin-top:88px}
+#fgError:not(:empty){background:#fee5d4;color:#702902;padding:10px}
+#flowPane .bkResult{border:1px solid #b4cec7;background:#fff;padding:12px;border-radius:12px;margin:12px 0}
+#flowPane .bkTitle{color:#007064;font-weight:750;font-size:14px}
+#flowPane .bkStep{margin:5px 0;padding:7px 10px;background:#f0f5f4;border-radius:6px}
+#flowPane .bkFocus{scroll-margin-top:94px}
+#flowPane .bkLabel{font-size:14px;font-weight:650}
+#flowPane .lmStory{padding:10px 0;line-height:1.42}
+#flowPane #lmReport{scroll-margin-top:70px}
+#flowPane .lmStory .lmBars{background:#edf3f2;border-radius:12px;padding:14px;margin:10px 0 14px}
+#flowPane .lmStory .lmBars>div{display:flex;justify-content:space-between;gap:8px}
+#flowPane .lmStory .lmBars b{white-space:nowrap}
+#flowPane .lmStory .lmBars meter{display:block;width:100%;height:15px;accent-color:#057769;margin:0 0 8px}
+#flowPane .lmStory .lmBars meter::-webkit-meter-optimum-value{background:#087670}
+#flowPane .lmStory .lmBars meter::-webkit-meter-bar{background:#d5e3df;border:0}
+#flowPane .lmStory details{margin:10px 0}
+#flowPane .lmStory summary{padding:8px 0}
+#flowPane .lmStory ol{padding-left:1.4em}
+</style>
+<div class="psTag">Blind discovery · On this device</div>
+<h2>Which ideas survive a fair test?</h2>
+<!--indicator-panel-->
+<!--difference-panel-->
+<p>Describe the rules in numbers. The search sees only quantities and allowed steps. It tries to break each plan before comparing different ways to succeed.</p>
+<div class="fgGrid"><button id="fgMine" class="primary">My problem</button><button id="fgDemo">Try the example</button><button id="fgOpen">Open archive</button></div>
+<div class="fgOrders"><b>Find a solution the short search missed</b>
+<small>Try two puzzles. See why the same actions work in one order and fail in another.</small>
+<div class="fgGrid"><button id="fgBikes">Five bicycle lamps</button><button id="fgGears">Three clockwork displays</button></div></div>
+<div class="fgGrid"><button id="fgParcel">Can a detour win by mistake?</button><button id="fgTower">When is the other plan better?</button></div>
+<details id="fgTieStudy"><summary>Did checking ties make a difference?</summary>
+<p>On eight earlier problems, we used one validation case at a time. Out of 96 runs, 54 had no qualifying plan. The new rule changed 11 of the remaining 42 choices.</p>
+<p>We then checked each choice against the same 48 saved situations per problem. Passes rose from 588 to 638 across 4,608 comparisons. Those 50 gains came from just 12 distinct situations, with no losses. Reusing each full set of 12 validation cases and requiring at least one pass gave a tie at 109 of 384.</p>
+<small>Reanalysis of simulations. No fresh model replies. Each run admitted at most one plan, so this comparison cannot show what happens to later admissions.</small></details>
+<button id="lmOpen" aria-expanded="false" aria-controls="lmReport">Explore every affordable route</button>
+<div id="lmReport" class="lmStory bkFocus" hidden></div>
+<button id="bkReportOpen" aria-expanded="false" aria-controls="bkReport">See where longer plans worked · 8 problems</button>
+<div id="bkReport" class="bkFocus" hidden>
+<div id="bkAggregate"></div>
+<div id="bkScenario" class="bkFocus" hidden></div>
+<button id="bkClose">Back to my search</button>
+</div>
+<button id="fgStudy">Earlier comparison · 12 simulations</button>
+<input hidden id="fgInput" type="file" accept="application/json,.json" aria-label="Open discovery archive">
+<p id="fgError" role="alert" class="fgJump"></p>
+<p id="fgStatus" role="status"></p>
+<div id="fgSetup" class="panel fgJump" hidden>
+<h3>1 · Set the rules</h3>
+<div id="fgProblem"></div>
+<button id="fgEdit">Change quantities or steps</button>
+<div id="lmSetup"></div>
+<button id="senseSetup">Find one yes/no question that guides this plan</button>
+<button id="dfCurrent">Try changes to these numbers</button>
+<div class="clPanel" id="clSetup"></div>
+<label>My ideas, one per line (optional)<textarea id="fgIdeas" rows="3" placeholder="1 3&#10;4 4"></textarea></label>
+<small>Type the step numbers in order. Repeat a number to repeat that action. Use up to six per line. Your procedures and the decoys face exactly the same tests.</small>
+<div class="fgGrid">
+<label>Search depth<select id="fgDepth"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>Maximum similarity<select id="fgThreshold"><option value="0">0</option><option value="0.1">0.10</option><option value="0.2" selected>0.20</option><option value="0.5">0.50</option><option value="0.8">0.80</option></select></label>
+<label>Validation minimum<select id="fgMinimum"><option value="1">All</option><option value="0.75">75%</option><option value="0.5">50%</option><option value="0.25">25%</option><option value="0">Any pass</option></select></label>
+</div>
+<div id="fgExtend"><label><input id="fgComplete" type="checkbox" checked>Include every possible success up to six steps</label>
+<small>First check totals, then test the order. Depth sets where the short search ends. Turn this off to stop at the short search if the pool is too large.</small></div>
+<details><summary>Use historical surprises</summary>
+<p>Optional. Paste a JSON array of aligned situations. Each miss list has five shortfalls in the same units. Zero means success. Use actual measured data for your own experiment.</p>
+<pre id="fgTemplate"></pre>
+<textarea id="fgHistory" rows="4" aria-label="Historical observations"></textarea>
+<small>The search takes up to 1% of all rows, rounded up. All five must fail. The largest shared shortfall comes first. These rows cannot count as validation.</small>
+</details>
+<button class="primary" id="fgFreeze">Generate and freeze proposals</button>
+<small id="fgTieRule"></small>
+<small>All submitted steps, three controls when available, ordinary sequences and a backward search. No model requests. Only fixed procedures up to six steps can be graded here.</small>
+</div>
+<div id="fgLocked" class="panel fgJump" hidden>
+<h3>2 · Try to break them</h3>
+<div id="fgLockInfo"></div>
+<details><summary>Inspect the blind inputs and attempted counterexamples</summary><pre id="fgRaw"></pre></details>
+<button class="primary" id="fgSimulate">Test on new simulated situations</button>
+<small>Draws up to eight unused variations once after freezing. These are synthetic checks. No project holdout is opened.</small>
+<details id="fgManual"><summary>Use my own new cases</summary>
+<p>Set new starting amounts, targets and a budget. Add up to 12 distinct cases you did not use to design the plans.</p>
+<div id="fgFields"></div><button id="fgAdd">Add case</button><div id="fgCases"></div>
+<button id="fgValidate" class="primary">Verify every eligible plan</button>
+<small>This checks every possible listed outcome. The app can detect matching inputs, but it cannot certify how you collected them.</small>
+</details>
+<button id="fgCancel">Discard this freeze and edit</button>
+</div>
+<div id="fgResults" class="fgJump" hidden>
+<div id="fgComparison" class="fgJump" hidden></div>
+<div id="fgBanner" class="psTag"></div>
+<h3 id="fgGoal"></h3>
+<div id="fgCounts" class="fgCards"></div>
+<div id="fgExtra" class="fgOrders fgJump" hidden></div>
+<div id="fgLeaders" class="fgJump"></div>
+<button class="primary" id="fgGuard">Find a backup for a different situation</button>
+<div id="fgGuardPane" class="bkFocus" hidden></div>
+<div id="lmOriginal"></div>
+<button id="senseOriginal">Try a yes/no check on this problem</button>
+<button id="dfOriginal">Try changes to this problem</button>
+<div class="clPanel" id="clOriginal"></div>
+<details id="fgAudit" class="panel fgJump"><summary>Did the diversity rule hide a useful plan?</summary>
+<p>Use this check if you can prepare several plans and pick one after you see the change. The archive still requires genuinely different approaches.</p>
+<div class="fgGrid"><label>Check round<select id="fgAuditRound"></select></label><label>Plans per group<select id="fgAuditSize"><option>1</option><option selected>2</option><option>3</option></select></label></div>
+<div id="fgAuditResult" aria-live="polite"></div>
+<small>This reuses the cases that helped choose the plans. It cannot predict performance on new cases. No decision or archived plan changes.</small>
+</details>
+<div class="fgGrid"><button class="primary" id="fgAgain">Search another round</button><button id="fgSave">Save full archive</button></div>
+<small id="fgSaved"></small>
+<button id="fgChange">Edit this problem as a new search</button>
+<details class="panel"><summary>How did the search decide?</summary>
+<div id="fgMethod"></div>
+<p>Score = fraction of validation cases passed × behavioral difference. The first admission has no prior penalty. Later plans need different physical effects and sufficiently different failure patterns.</p>
+<p>Differences use one minus the largest absolute correlation on shared development probes. If a pattern is constant, the substitute is absolute agreement above chance, scaled from −1 to 1 before taking its magnitude. Identical patterns always fail the diversity check.</p>
+<p>Cost, time, safety and feasibility matter only where you encode them. A simulated pass is conditional on the rules, and an unusual plan could already be familiar elsewhere.</p>
+</details>
+<details id="fgGridBox" class="panel"><summary>Explore different ways to succeed</summary>
+<p>Each cell keeps a candidate for future searches. A cell is defined by the number of different effects, procedure length and first failure type. These candidates need separate validation to become winners.</p>
+<div class="fgCells" id="fgCells"></div></details>
+<details id="fgLog" class="panel fgJump"><summary>Inspect every proposal and rejection</summary>
+<label>Round<select id="fgRound"></select></label>
+<label>Which results?<select id="fgFilter"></select></label>
+<label>Trial<select id="fgRow"></select></label>
+<div id="fgTrace"></div>
+</details>
+</div>

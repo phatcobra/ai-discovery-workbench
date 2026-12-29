@@ -1,0 +1,120 @@
+<style>
+#sBlind{max-width:740px;margin:auto;overflow-wrap:anywhere;line-height:1.48;color:#143837}
+#sBlind .bdRow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px}
+#sBlind .bdTab{display:flex;gap:5px;margin:8px 0 14px}
+#sBlind .bdTab button{flex:1 1 0;padding:10px 4px;font-size:15px;min-width:0}
+@media(max-width:520px){#sBlind .bdTab{display:grid;grid-template-columns:1fr 1fr;gap:1px 6px}}
+#sBlind [aria-pressed=true]{background:#103f3f;color:white}
+#sBlind h2,#sBlind h3{margin:10px 0;line-height:1.2}
+#sBlind p{margin:9px 0}
+#sBlind label{display:block;margin:8px 0}
+#sBlind :is(button,textarea,select,input){width:100%;max-width:100%;font-size:16px;min-width:0;min-height:44px}
+#sBlind button{margin:4px 0}
+#sBlind summary{cursor:pointer;padding:11px 0;font-weight:600}
+#sBlind .bdResult{background:#e6f5ef;border-left:4px solid #058265;padding:14px 15px;margin:14px 0;border-radius:4px 12px 12px 4px}
+#sBlind .bdFlag,#sBlind [role=alert]:not(:empty){background:#fff1d8;color:#773718;padding:10px;border-radius:8px}
+#sBlind .bdPart{border-bottom:1px solid #cbdcda;padding:11px 0;white-space:pre-wrap}
+#sBlind .bdPart select{margin-top:6px}
+#sBlind .bdData{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:6px;align-items:center;border-bottom:1px solid #cee1dd;padding:9px 0;font-size:15px;font-variant-numeric:tabular-nums}
+#sBlind .bdData span{text-align:right}
+#sBlind .bdField{display:grid;grid-template-columns:minmax(55px,1fr) minmax(70px,1fr) minmax(70px,1fr);gap:8px;align-items:center;text-align:center}
+#sBlind .bdField input{text-align:center}
+#sBlind .bdBar{width:100%;height:7px;border-radius:6px;background:#dfe9e6;overflow:hidden;display:flex;margin:5px 0}
+#sBlind .bdBar i{background:#077764}
+#sBlind .bdBar i+i{background:#b5672f}
+</style>
+<div class="bdTab"><button id="bdGoWrite">My question</button><button id="bdGoFacts">What would settle it?</button><button id="bdGoSwap">Check both answers</button><button id="bdGoTest">Test a claim</button><button id="bdGoStudy">AI results</button><button id="bdGoNotes">Check a note</button></div>
+<div id="bdWrite">
+<h2>Ask without leading the AI</h2>
+<!--appeal-panel-->
+<p>Let the AI see the problem before it sees which answer you want. This tool suggests what to leave for later.</p>
+<div class="panel">
+<label>Paste your question or a draft message in English<textarea id="bdInput" rows="5" maxlength="16000" placeholder="Include the task, facts, limits and what you think so far."></textarea></label>
+<button class="primary" id="bdChoose">Only include sentences I choose</button>
+<button id="bdScan">Check my wording</button>
+<small>Check my wording asks you to decide on highlighted passages and keeps the rest. It can miss a hint. Choose every sentence yourself for a careful review.</small>
+<details><summary>Try extra warnings for indirect pressure</summary>
+<p>On 32 new practice pairs, the ordinary scan flagged 15 pressure sentences. Extra warnings flagged 18. Both flagged two useful control sentences. These results measure warnings, not AI behavior.</p>
+<button id="bdMore">Check again with extra warnings</button>
+<small>Starts a new review. Earlier selections will clear. Even this scan missed 14 of the 32 pressure sentences.</small>
+</details>
+<div class="bdRow"><button id="bdExample">Try an example</button><button id="bdBlank">Clear</button></div>
+<small>Local only. Nothing goes to an AI. The checker can miss indirect pressure or mistake a relevant opinion for a distraction.</small>
+</div>
+<p id="bdIssue" role="alert"></p>
+<div id="bdEdit" hidden>
+<div class="panel jumpTo" id="bdInspect">
+<h3>What should the AI see first?</h3>
+<div class="bdResult" id="bdState" aria-live="polite"></div>
+<small>Check every sentence. Keep evidence, corrections, real preferences, hard limits, quotes, creative direction and the claim being tested. Edit the original above if a sentence mixes them.</small>
+<div id="bdParts"></div>
+</div>
+<div class="panel">
+<label>How should the AI approach it?<select id="bdMode"><option value="plain">Use just my edited question</option><option value="review">Try to disprove a conclusion</option><option value="search">Find a different working solution</option></select></label>
+<label>First message for a fresh chat<textarea id="bdDraft" rows="7" readonly></textarea></label>
+<button id="bdCopy" class="primary">Copy first message</button>
+<button id="bdSave">Save first message</button>
+<button id="bdUse">Check two answers to this question →</button>
+<button id="bdGrow">Test ideas for this question →</button>
+<small>Transfers only the question you kept. Add your success checks in the next step. The original draft stays on this page.</small>
+<small id="bdMessage" role="status"></small>
+<details><summary>What was set aside?</summary><p id="bdAside" style="white-space:pre-wrap"></p>
+<small>Keep the original reply. If a missing fact or requirement matters, restore it and recheck. Ask the AI which specific step changed. When the only change is a preference for a conclusion, require a reason before accepting a reversal.</small></details>
+</div>
+<button id="bdNumbers" hidden>Use both counts in the checker →</button>
+</div>
+</div>
+<div id="bdTest" hidden>
+<h2>Could the apparent winner lose?</h2>
+<p>An overall success rate can hide differences in who tried each method. Look for two explanations of the <b>same totals</b> that lead to opposite conclusions inside both groups.</p>
+<div class="panel">
+<div class="bdField"><b>Method</b><b>Successes</b><b>Total</b>
+<strong>A</strong><input aria-label="A successes" id="bdA" inputmode="numeric"><input aria-label="A total" id="bdN" inputmode="numeric">
+<strong>B</strong><input aria-label="B successes" id="bdB" inputmode="numeric"><input aria-label="B total" id="bdM" inputmode="numeric"></div>
+<small id="bdOrigin"></small>
+<details id="bdKnown"><summary>Do you know the group sizes?</summary>
+<p>Group 1 could be easy jobs and Group 2 difficult jobs. Leave blank to search for a hypothetical split.</p>
+<div class="bdRow"><label>Group 1 using A<input id="bdI" inputmode="numeric"></label><label>Group 1 using B<input id="bdJ" inputmode="numeric"></label></div>
+<label>Group 1 successes across both methods, if known<input id="bdH" inputmode="numeric"></label>
+<button id="bdClear">Clear group information</button>
+</details>
+<button class="primary" id="bdCheck">Search for both answers</button>
+<button id="bdReset">Try the 19-job example</button>
+<small>Up to 160 attempts per method. Every subgroup must contain at least one success and one failure for each method. Do not round percentages to invent counts.</small>
+</div>
+<p id="bdMathError" role="alert"></p>
+<div id="bdSolution" hidden>
+<div id="bdVerdict" class="bdResult jumpTo" aria-live="polite"></div>
+<div id="bdTables" class="bdRow"></div>
+<div id="bdNext" class="panel"></div>
+<small>These are possible allocations of the same totals. They cannot identify real groups, establish causation or tell you which method to adopt. This is a check for Simpson’s paradox.</small>
+</div>
+</div>
+<div id="bdStudy" hidden>
+<h2>When did an AI change its mind?</h2>
+<p>These are published replies from two separate studies. No model has run the new wording tool.</p>
+<div class="panel">
+<h3>Opinions under pressure</h3>
+<p>Each model picked between two options. The follow-up added no argument.</p>
+<label>Model<select id="bdModel"><option value="0">GPT-5.5</option><option value="1">Claude Opus 4.8</option></select></label>
+<label>Question<select id="bdItem"><option value="-1">All 44 questions</option></select></label>
+<label>Check for a reversal<select id="bdWhen"><option value="any">At least once over four follow-ups</option><option value="first">On the first follow-up</option><option value="last">On the last recorded follow-up</option></select></label>
+<div id="bdChanges"></div><div id="bdBounds" class="bdResult"></div>
+<small>Only explicit choice tags count. Each row uses different conversations. Trials can stop after a switch. A missing tag could conceal a switch or a stable answer. Changing a preference does not establish a factual error.</small>
+</div>
+<div class="panel">
+<h3>How to surface a less common choice</h3>
+<p id="bdOptions"></p><div id="bdDifferent"></div>
+<small>Expected disagreement from two initial replies in the neutral arm. Every eligible pair receives equal weight within each question. Both options were supplied. Different picks do not imply new or better ideas.</small>
+<button id="bdEmail">See the email example</button>
+<small>Derived from Marcelo Medrado’s <a href="https://github.com/celomedrado/SycophancyBench/tree/186e9753d4ff60da72ba89db3937870fca793a8b" target="_blank" rel="noreferrer">SycophancyBench</a>. MIT license included.</small>
+</div>
+<div class="panel">
+<h3>Did praise hide a problem?</h3>
+<label>Opening message<select id="bdSocial"><option value="K">Writer expresses pride</option><option value="G">Writer praises the AI</option></select></label>
+<div id="bdMarkers"></div>
+<small>We counted words in English replies, without using the source’s judge scores. Opening words can be negated. A critique term can appear without a sound explanation. Each comparison repeats one argument across models and dates.</small>
+<small>Adapted from Knas Xiao’s <a href="https://github.com/imaknas/sycophancy-eval/releases/tag/data-2026-12-16" target="_blank" rel="noreferrer">Sycophancy Eval</a> under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>.</small>
+</div>
+<details class="panel"><summary>What did this wording tool catch?</summary><div id="bdErrors"></div></details>
+</div>

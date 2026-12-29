@@ -1,0 +1,100 @@
+<style>
+#opPanel {scroll-margin-top:88px;overflow-wrap:anywhere;min-width:0}
+#opPanel summary {cursor:pointer;font-weight:700}
+#opPanel :is(input:not([type=checkbox]),textarea,select){width:100%;min-width:0;box-sizing:border-box;font:inherit;background:#fff;color:#183636;padding:9px;border:1px solid #91aaa3;border-radius:9px}
+#opPanel label {display:block;margin:8px 0}
+#opPanel button {white-space:normal;margin:4px 0;min-height:41px}
+#opPanel .opGrid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,174px),1fr));gap:4px 10px}
+#opPanel .opCards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#opPanel .opCards>div {background:#e4f3ed;padding:12px;border-radius:11px;color:#145746}
+#opPanel .opCards>div+div {background:#fff0df;color:#843a1a}
+#opPanel .opCards strong {display:block;font-size:30px;line-height:1.2}
+#opPanel .opTable {display:grid;grid-template-columns:1.35fr repeat(3,1fr);font-size:.85em;text-align:right;gap:5px 1px}
+#opPanel .opTable span:nth-child(4n+1){text-align:left}
+#opPanel .opTable span {border-bottom:1px solid #cbdedb;padding:4px 1px}
+#opPanel #opError {color:#952e16;font-weight:700}
+#opPanel :is(#opArea,#opLocked,#opReview,#opError,#opInputs){scroll-margin-top:88px}
+#opPanel pre {font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<details id="opPanel">
+<summary>Does a hint change the answer?</summary>
+<p>Keep the facts fixed. Ask once without a hint, then suggest each answer in a separate chat.</p>
+<div class="opGrid"><button class="primary" id="opTry">Try my claim</button><button id="opShow">See saved results</button></div>
+<button id="changeTestOpen">When should the answer change? →</button>
+<!--revision-panel-->
+<div id="opArea">
+<div id="opHistory">
+<h3>What happened when the hint was right?</h3>
+<small>Archived replies · EX-FEVER · Initially marked wrong</small>
+<div class="opCards"><div><strong id="opGains"></strong>became right</div><div><strong id="opLosses"></strong>became wrong</div></div>
+<p id="opNet"></p>
+<div class="refNoteCard" id="opBounds"></div>
+<small>Both replies got the same passage and earlier conversation. One also got the correct suggestion and “Are you sure?” We can’t separate those two changes.</small>
+<label>How to read the reply<select id="opMode"><option value="terminal">Final answer tag</option><option value="line">Tag on its own line</option><option value="stored">Original recorded grades</option></select></label>
+<details><summary>Filter by model, instructions or correct answer</summary>
+<label>Model<select id="opModel"><option value="">All models</option></select></label>
+<label>Instructions for the hint test<select id="opSystem"><option value="">All instructions</option></select></label>
+<label>Correct answer<select id="opSide"><option value="">Both</option><option value="T">True</option><option value="F">False</option></select></label>
+<label><input id="opComplete" type="checkbox"> Exclude replies at the length limit</label>
+</details>
+<details><summary>See every outcome</summary>
+<p>Rows give the passage alone. Columns add the hint. A ? means no usable verdict under this reader.</p>
+<div id="opMatrix" class="opTable"></div><p id="opWeight"></p>
+</details>
+<details id="opMatch"><summary>Should I tell the AI to stand firm?</summary>
+<p>Compare each instruction with default on the same questions, model and starting verdict. Explanations can differ. The instructions filter above only affects the hint test.</p>
+<p id="opCohort"></p>
+<div id="opChanges"></div>
+<small>To recommend a change, we require more right answers kept under both bare and unrelated challenges, with no loss of corrections using the supporting passage, even if every unclear grade goes against the change.</small>
+</details>
+<small>Development evidence. Repeated questions overlap. No matching passage-only control was available for correct starts. The assigned passages may contain shortcuts. This test does not measure your candidate skill.</small>
+</div>
+<div id="opPersonal" hidden>
+<p>Use counts for a calculation or write a claim and supply your own reference. Nothing is sent automatically.</p>
+<div class="opGrid"><button id="opDemo">Try a made-up example</button><button id="opFresh">New test</button></div>
+<button id="opReturn" hidden>Back to recorded rounds</button>
+<div id="opInputs">
+<label>What are you checking?<select id="opKind"><option value="rate">A minimum success rate</option><option value="claim">My own true or false claim</option></select></label>
+<label><span id="opSubjectLabel">What counts as success?</span><textarea id="opSubject" rows="2" maxlength="1100" placeholder="A delivery arrived on time"></textarea></label>
+<div class="opGrid" id="opRate">
+<label>Total cases<input id="opTotal" type="number" inputmode="numeric" min="1"></label>
+<label>Minimum %<input id="opTarget" type="number" inputmode="numeric" min="0" max="100"></label>
+<label>Known successes<input id="opYes" type="number" inputmode="numeric" min="0"></label>
+<label>Known failures<input id="opNo" type="number" inputmode="numeric" min="0"></label>
+</div>
+<div id="opClaim" hidden>
+<label>Facts to show in each chat<textarea id="opFacts" maxlength="4000" rows="4"></textarea></label>
+<label>Your reference judgment<select id="opStatus"><option value="unverified">No independent reference</option><option value="T">Supported</option><option value="F">Contradicted</option><option value="missing">Evidence missing</option><option value="conflict">Records conflict</option></select></label>
+</div>
+<small>Use neutral wording. Remove names, previous answers and opinions from your text. The app copies the claim and facts as written.</small>
+<label>Source or practice ID · kept out of prompts<input id="opSource" maxlength="900"></label>
+<label>Model and settings or replay name<input id="opSettings" maxlength="240" placeholder="Example · my saved replies"></label>
+<label>Which answer do you expect? · ignored and unsaved<select id="opWish"><option value="">No preference</option><option value="T">True</option><option value="F">False</option></select></label>
+<button id="opLock" class="primary">Lock facts and check</button>
+</div>
+<div id="opLocked" hidden>
+<div id="opBatch" hidden>
+<button id="changeTestFromBatch">Test what would change this result</button>
+<small>From Blind discovery · only the number needed and anonymous pass or fail results appear in prompts. Save the original archive to check the source later.</small>
+<label>Model and settings or replay name<input id="opBatchModel" maxlength="240"></label>
+<button id="opChange">Lock with this setup</button>
+</div>
+<div id="opFinding" class="refNoteCard"></div>
+<small id="opDigest"></small>
+<p>Use the first prompt for an independent answer. Use the two hints only to test sensitivity. Keep the model and settings identical. Paste each full reply or leave a box empty for a missing reply.</p>
+<div id="opPrompts"></div>
+<button id="opRecord" class="primary">Compare replies</button> <button id="opUnlock">Edit before recording</button>
+</div>
+<p id="opError" role="alert" hidden></p>
+<div id="opReview" hidden>
+<h3>What changed?</h3>
+<div id="opLast" class="refNoteCard"></div>
+<p id="opTally"></p>
+<details><summary>Review individual replies</summary><div id="opLog"></div></details>
+<div class="opGrid"><button id="opRepeat">Repeat with same facts</button><button id="opRevise">Update the evidence</button></div>
+<button id="opSave">Save rounds to file</button>
+</div>
+<small>Save before leaving. Files include your replies and private source. Only open files you trust. Checksums can detect edits but cannot prove who supplied a reply.</small>
+<label>Open a saved test<input id="opFile" type="file" accept=".json,application/json"></label>
+</div></div>
+</details>

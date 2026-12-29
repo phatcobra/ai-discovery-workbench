@@ -1,0 +1,231 @@
+<style>
+#sPublished .pubHeader{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:5px}
+#sPublished .pubChart+.pubChart{margin-top:17px}
+#sPublished .pubChart small{margin-top:5px}
+#sPublished .pubPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+#sPublished .pubPair select{width:100%;min-width:0}
+#sPublished a{color:#006653;text-decoration:underline}
+#sPublished p+p{margin-top:7px}
+#sPublished .s-label{padding:10px 12px;font-size:15px}
+</style>
+<div class="guideKicker">Published AI replies · Historical</div>
+<h2>Did the AI find more answers?</h2>
+<p class="intro">Imagine asking for US states and hearing the same few over and over. We counted how much of an answer key each method covered in 100 answer slots.</p>
+<div class="panel">
+<div class="pubPair">
+<label>Model<select id="pubModel"><option value="">All 8 models</option></select></label>
+<label>Question<select id="pubTopic"><option value="">All 40 topics</option></select></label>
+</div>
+<label class="quickChoice"><input type="checkbox" id="pubComplete">Only compare full, correctly sized lists</label>
+<small id="pubCount" role="status"></small>
+<div id="pubBars"></div>
+<p id="pubTake" class="s-label"></p>
+<small>Coverage counts distinct answers on the key. A repeated answer can match the key every time and still cover very little of it.</small>
+</div>
+<div id="pubAnalysis">
+<details class="panel" id="pubRarePanel">
+<summary>Does picking unlikely answers help?</summary>
+<p>Take five places from each archived list of 20 answers with estimates. Count different answers matching the reference key. A repeat earns nothing extra.</p>
+<label>What should count?<select id="pubRareType">
+<option value="rank">Exclude common answers</option>
+<option value="unfiltered">Include common answers</option>
+<option value="cutoff">Check the 10% rule and exclude common answers</option>
+</select></label>
+<p id="pubRareCount"></p>
+<div id="pubRareBars"></div>
+<p class="s-label" id="pubRareNote"></p>
+<small id="pubRareDetail"></small>
+<p>All choices use the same generated lists. Checking all 20 lets us discard mistakes and duplicates before filling five places. That takes more checking. A low estimate alone cannot verify an idea.</p>
+<small>These archived lists use different scales. The 10% view uses only lists that sum to 0.98–1.02 or 98–102 with a plausible range. We assume the second group uses percentages. Common answers are up to three frequent key entries in the first 20 separate single replies. We excluded them after generation. These tests cannot establish what a new prompt will generate.</small>
+</details>
+<div class="panel">
+<h3>How many lists are worth asking for?</h3>
+<p>Each list has 20 places. We remove up to three common answers and their aliases after generation. A different answer must match the key and survive that filter.</p>
+<p id="pubBudgetBrief" class="s-label"></p>
+<label>Number of list requests<select id="pubBudget">
+<option value="1">One</option><option value="2">Two</option><option value="3">Three</option><option value="4" selected>Four</option>
+</select></label>
+<label>Compare by<select id="pubMetric">
+<option value="0">Different answers that qualify</option>
+<option value="1">Qualifying answers including repeats</option>
+</select></label>
+<div id="pubAllocation"></div>
+<p id="pubDecision" class="s-label"></p>
+<small id="pubBudgetHint"></small>
+<details id="pubAdaptive"><summary>Could the first two lists guide the rest?</summary>
+<p id="pubLearned"></p>
+<p>The changing mix starts with one list of each kind. A rule uses only those two lists’ verified counts and overlap to choose the final two requests. Each rule was fitted on other models and subject groups. The fixed comparison uses the same training groups to choose a constant mix.</p>
+<p>These are averages over reused published lists. Each pair gets equal weight. The 16 possible starts per pair overlap. They are not independent experiments. Four lists cost the same number of answer slots, but their token costs may differ.</p>
+<small>We learned the common answers from 20 separate archived single replies. That extra input is shared across all mixes. These results cannot establish a benefit for a new model or task.</small>
+</details>
+</div>
+<div class="panel">
+<h3>Can we stop picking the same answers?</h3>
+<p>We took four lists of 20 answers, checked each against the key and removed up to three common answers and their aliases. Every method skips duplicates within a list.</p>
+<label>How many to keep per list
+<select id="pubLimit"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>
+<strong id="pubSlots"></strong>
+<div id="pubPick"></div>
+<p id="pubGain" class="s-label"></p>
+<details><summary>What is being compared?</summary>
+<p>First takes answers in order. Shuffle shows the expected count if each list is sampled uniformly. Remember gives first choice to answers that haven't been picked in earlier lists. If there aren't enough, it keeps the returning answers separate.</p>
+<p>Each method fills the same number of places from the same lists. No AI was asked to generate replacements. The key checks names and aliases. It cannot tell us whether two ideas work differently.</p>
+<p id="pubUniform"></p>
+</details>
+</div>
+<div class="panel">
+<h3>What does asking for probabilities add?</h3>
+<p id="pubPairs"></p><p id="pubCost"></p>
+<small>This compares two ways of requesting lists. A response can be useful even if the published key leaves it out.</small>
+</div>
+<details class="panel"><summary>What if we mix the lists?</summary>
+<p id="pubMix"></p>
+<p>We tried every split of two lists from one method and three from the other, in both directions. Each combination has five lists. The number is their average. These are recombinations of old answers. No new AI calls.</p>
+</details>
+<details class="panel"><summary>What survives after removing common answers?</summary>
+<p id="pubHead"></p><p id="pubTail"></p>
+<small>We removed common answers after generation. This cannot tell us what would happen if an AI had been instructed to avoid them.</small>
+</details>
+<details class="panel"><summary>Check omissions and repeats</summary><div id="pubAudit"></div></details>
+</div>
+<div class="panel">
+<h3>Try the comparison yourself</h3>
+<p>Use the same question in separate fresh chats. For each idea, ask what evidence would show it works. Keep a familiar answer if it passes.</p>
+<button class="primary" id="pubTry">Compare my own ideas →</button>
+<small>Choose Compare measured results, then More ways to compare. Four chats separate exclusions and probability prompts.</small>
+</div>
+<details class="panel"><summary>Where the answers came from</summary>
+<p>New analysis of a published archive by Zhang and colleagues. The archive contains short English replies from earlier models. The study did not use your skill, current account, or your exact combination of bans and rarity limits.</p>
+<p>Each model and question gets equal weight. Repeated singles use 100 rows. Lists use five rows with 20 slots each. We strip outer spaces, ignore letter case and match reference aliases. We do not weight by reported probabilities. Some keys are incomplete or date-sensitive.</p>
+<p>Read <a href="https://arxiv.org/abs/2510.01171" target="_blank" rel="noopener noreferrer">Verbalized Sampling</a>, the <a href="https://huggingface.co/datasets/CHATS-Lab/Verbalized-Sampling-Open-Ended-QA/tree/33f66f136b1e66daa3d37ee2084db97d1dcf194b" target="_blank" rel="noopener noreferrer">archived dataset</a> and the <a href="https://github.com/CHATS-lab/verbalized-sampling/blob/8ffec17a813825ee9be9fd4066ba983ff93541eb/data/state_name.json" target="_blank" rel="noopener noreferrer">reference lists</a>.</p>
+</details>
+<script>
+;(() => {
+  "use strict";
+  const data=/*published-data*/;
+  const models=["Claude 4 Sonnet","DeepSeek R1","Gemini 2.5 Flash","Gemini 2.5 Pro","GPT-4.1","GPT-4.1 mini","o3","Qwen3 235B"];
+  const names=["One answer at a time","Ordinary lists","Lists with probability estimates"];
+  const el=k=>document.getElementById("pub"+k);
+  function make(root,tag,s="",cls=""){
+    const n=document.createElement(tag);n.textContent=s;n.className=cls;root.append(n);return n
+  }
+  data.models.forEach((m,i)=>make(el("Model"),"option",models[i]).value=m);
+  data.topics.forEach((name,i)=>make(el("Topic"),"option",name).value=String(i));
+  const pct=v=>v.toFixed(2)+"%";
+  function rarity(rows){
+    const type=el("RareType").value,cut=type==="cutoff",summary=rows.map(x=>x.rarity[type]);
+    const sum=f=>summary.reduce((s,r)=>s+f(r),0),n=sum(r=>r.n);
+    const check=k=>rows.reduce((s,r)=>s+(r.rarity.checks[k]||0),0);
+    const host=el("RareBars");host.replaceChildren();
+    el("RareCount").textContent=n+" of "+(rows.length*5)+" lists used · "+check("irregular")+" wrong size · "+check("invalid")+" invalid estimates"+
+      (cut?" · "+(rows.length*5-n-check("irregular")-check("invalid"))+" unclear scale":"");
+    el("RareDetail").textContent="";
+    if(!n){el("RareNote").textContent="No lists qualify. Try another filter.";return}
+    const methods=[["first","First five"],["last","Last five"],["low","Five lowest estimates"],["high","Five highest estimates"],
+      ["uniform","Random five on average"],...(cut?[["tail","First five under 10%"]]:[]),["verified","Check all 20 before picking"]];
+    for(const [k,title] of methods){
+      const value=sum(r=>r.scores[k][0])/(15504*n);
+      const card=make(host,"div","","pubChart");
+      const header=make(card,"div","","pubHeader");
+      make(header,"span",title);make(header,"strong",value.toFixed(2));
+      make(make(card,"div","","s-rail"),"span","",k==="verified"?"tail":"").style.width=20*value+"%"
+    }
+    const up=sum(g=>g.wins),down=sum(g=>g.losses);
+    el("RareNote").textContent=(cut?"Taking the first five with 0 < p < 10%":"Choosing the five lowest estimates")+
+      " instead of the first five found more qualifying answers on "+up+" lists, the same number on "+(n-up-down)+" and fewer on "+down+".";
+    el("RareDetail").textContent=cut?check("fraction")+" lists on a 0–1 scale and "+check("percent")+" on a 0–100 scale. "+
+      check("below")+" of "+(20*n)+" slots were already under 10% and above zero. "+check("short")+" lists had fewer than five such slots.":
+      "Every full list with usable estimates counts once. Rankings use the order within a list. Ties favor earlier positions. The random average includes every possible set of five."
+  }
+  function allocation(rows){
+    const host=el("Allocation"),metric=Number(el("Metric").value),budget=Number(el("Budget").value);
+    host.replaceChildren();
+    const options=budget===4?[["ordinary","4 ordinary"],["moreOrdinary","3 ordinary + 1 probability"],["split","2 of each"],
+      ["moreVS","1 ordinary + 3 probability"],["vs","4 probability"],["adaptive","Changing mix"]]:
+      Array.from({length:budget+1},(_,rare)=>[budget-rare,[(budget-rare)?(budget-rare)+" ordinary":"",rare?rare+" probability":""].filter(Boolean).join(" + ")]);
+    const value=(row,key)=>typeof key==="number"?row.budgets[budget-1][key][metric]:row.allocation[key][metric];
+    const total=key=>rows.reduce((sum,x)=>sum+value(x,key),0);
+    const mean=key=>total(key)/(144*rows.length);
+    const display=sum=>(Math.round(100*sum/(144*rows.length))/100).toFixed(2);
+    const path=[0,1,2,3].map((i)=>rows.reduce((sum,x)=>sum+(i===3?x.allocation.moreVS:x.budgets[i][1])[0],0));
+    el("BudgetBrief").textContent="Start with one ordinary list, then add probability lists. Average different answers after each request · "+path.map(display).join(" → ")+".";
+    el("BudgetHint").textContent="Averages per "+(budget*20)+" planned places. The longest bar shows the largest displayed average. All strategies share 20 extra archived single replies used to identify common answers.";
+    const peak=Math.max(...options.map(([key])=>total(key)));
+    for(const [key,label] of options){
+      const bar=make(host,"div","","pubChart"),line=make(bar,"div","","pubHeader");
+      make(line,"span",label);make(line,"strong",display(total(key)));
+      const rail=make(bar,"div","","s-rail");
+      make(rail,"span","",total(key)===peak?"tail":"").style.width=(100*total(key)/Math.max(1,peak))+"%";
+    }
+    const a=budget===4?"adaptive":1,b=budget===4?"split":0;
+    const change=mean(a)-mean(b),v=rows.map(p=>value(p,a)-value(p,b));
+    const wins=v.filter(x=>x>0).length,losses=v.filter(x=>x<0).length;
+    const detail=change===0?"the same average":Math.abs(change).toFixed(3)+(change>0?" more":" fewer")+" on average";
+    const comparison=budget===4?"Changing the mix after two lists gave "+detail+" compared with two of each.":
+      "Using one ordinary list gave "+detail+" compared with only probability lists.";
+    el("Decision").textContent=comparison+" It did better in "+wins+", tied in "+(rows.length-wins-losses)+" and did worse in "+losses+" pairs.";
+    el("Adaptive").hidden=budget!==4;
+    if(budget!==4)return;
+    el("Learned").textContent="On these filters, a fixed mix chosen on other data scored "+mean("fixed").toFixed(2)+
+      ". The changing mix scored "+mean("adaptive").toFixed(2)+". Each bar shows the average per 80 planned places, scaled to the highest displayed average.";
+  }
+  function draw(){
+    const model=el("Model").value,topic=el("Topic").value;
+    const selected=data.pairs.filter(p=>(!model||p.model===model)&&(!topic||p.topic===Number(topic)));
+    const rows=selected.filter(p=>!el("Complete").checked||p.complete);
+    const n=rows.length,mean=f=>rows.reduce((s,p)=>s+f(p),0)/n;
+    const bars=el("Bars"),audit=el("Audit");
+    bars.replaceChildren();audit.replaceChildren();
+    el("Count").textContent=n+" of "+selected.length+" model and question pairs · "+(n*300).toLocaleString()+" planned slots in the archive across all three methods";
+    el("Analysis").hidden=n===0;
+    if(!n){el("Take").textContent="This pair has irregular lists. Clear the checkbox to see its missing or extra answers.";return}
+    rarity(rows);allocation(rows);
+    const limit=Number(el("Limit").value),places=4*limit;
+    const pick=(p,i)=>p.selections[i][limit-1];
+    el("Slots").textContent="Different key answers in up to "+places+" places, on average";
+    const host=el("Pick");host.replaceChildren();
+    for(let i=0;i<2;i++){
+      const m=j=>mean(p=>pick(p,i)[j]);
+      const label=make(host,"div","","pubChart");
+      make(label,"b",i?"Lists with probability estimates":"Ordinary lists");
+      for(const [name,j] of [["First",0],["Shuffle",4],["Remember",1]]){
+        const head=make(label,"div","","pubHeader");
+        make(head,"span",name);make(head,"strong",m(j).toFixed(2));
+        const rail=make(label,"div","","s-rail");
+        make(rail,"span","",j===1?"tail":"").style.width=(100*m(j)/places)+"%"
+      }
+      make(label,"small",m(2).toFixed(2)+" places filled · "+m(3).toFixed(2)+" distinct answers available across all four lists");
+    }
+    const diff=p=>pick(p,1)[1]-pick(p,0)[1];
+    const better=rows.filter(p=>diff(p)>0).length,same=rows.filter(p=>diff(p)===0).length;
+    el("Gain").textContent="With memory, adding probability estimates gave more different answers in "+better+" comparisons, the same in "+same+" and fewer in "+(n-better-same)+".";
+    el("Uniform").textContent=["Ordinary lists","Probability lists"].map((name,i)=>{
+      const gap=p=>pick(p,i)[1]-pick(p,i)[4];
+      return name+" beat the shuffle expectation with memory in "+rows.filter(p=>gap(p)>0).length+" of "+n+" comparisons and fell short in "+rows.filter(p=>gap(p)<0).length+"."
+    }).join(" ");
+    const coverage=[];
+    for(const [i,name] of names.entries()){
+      const amount=100*mean(p=>p.arms[i].distinct/p.groups);
+      coverage.push(amount);
+      const block=make(bars,"div","","pubChart"),head=make(block,"div","","pubHeader");
+      make(head,"b",name);make(head,"strong",pct(amount));
+      const rail=make(block,"div","","s-rail");
+      make(rail,"span","",i===2?"tail":"").style.width=amount+"%";
+      const avg=k=>mean(p=>p.arms[i][k]);
+      const sum=k=>rows.reduce((total,p)=>total+p.arms[i][k],0);
+      make(block,"small",avg("matched").toFixed(2)+" key matches per 100 · "+avg("distinct").toFixed(1)+" distinct on average");
+      make(audit,"p",name+" · "+sum("missing")+" empty slots, "+sum("extra")+" excess answers ignored, "+sum("unmatched")+" outside the key. Most frequent key answer averaged "+avg("top").toFixed(1)+" of 100 slots.")
+    }
+    const gap=d=>Math.abs(d)<.005?"no change":Math.abs(d).toFixed(2)+" percentage points "+(d<0?"lower":"higher");
+    el("Take").textContent="List coverage vs single answers · "+gap(coverage[1]-coverage[0])+". With probability estimates vs ordinary lists · "+gap(coverage[2]-coverage[1])+".";
+    const wins=rows.filter(p=>p.arms[2].distinct>p.arms[1].distinct),ties=rows.filter(p=>p.arms[2].distinct===p.arms[1].distinct);
+    el("Pairs").textContent="Compared with ordinary lists, asking for probabilities found more distinct reference answers in "+wins.length+" comparisons, tied in "+ties.length+" and found fewer in "+(n-wins.length-ties.length)+".";
+    el("Cost").textContent="In "+wins.filter(p=>p.arms[2].matched>=p.arms[1].matched).length+" of "+n+" comparisons it broadened coverage without reducing the number of key matches.";
+    el("Mix").textContent="With the same 100 slots, a mix covered "+pct(100*mean(p=>p.mix200/(200*p.groups)))+" on average. Ordinary lists covered "+pct(coverage[1])+" and probability lists "+pct(coverage[2])+".";
+    el("Head").textContent="We chose up to three frequent key answers from the first 20 single replies. In the remaining 80 slots, we ignored those answers and their aliases across all methods.";
+    el("Tail").textContent="Distinct key answers left on average · "+names.map((name,i)=>name.toLowerCase()+" "+mean(p=>p.arms[i].outside).toFixed(2)).join(" · ")+".";
+  }
+  for(const k of ["Model","Topic","Complete","Limit","Metric","Budget","RareType"])el(k).onchange=draw;
+  draw()
+})();
+</script>

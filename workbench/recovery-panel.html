@@ -1,0 +1,38 @@
+<details id="recoverTickPanel" class="panel jumpTo">
+<summary>Can waiting one tick help?</summary>
+<p>You have to start before you know which step will run late. See when a pause keeps a second plan available.</p>
+<button id="recoverTickTry" class="primary">Try the one-tick pause</button>
+<div class="bdRow"><button id="recoverTickShort">Try short delays</button><button id="recoverTickFt">Use the six jobs</button></div>
+<details id="recoverTickEntries">
+<summary>Edit the schedule</summary>
+<p>Each line represents a job. A step like <b>2:5</b> uses station 2 for five ticks. Start with everyone ready at 0.</p>
+<button id="recoverTickImport">Copy jobs from “Try my own jobs” below</button>
+<label>Jobs in step order<textarea id="recoverTickJobs" rows="5" maxlength="1200" spellcheck="false"></textarea></label>
+<label>Finish by<input id="recoverTickEnd" inputmode="numeric" maxlength="6"></label>
+</details>
+<label>Longest extra time per step<input id="recoverTickCap" inputmode="numeric" maxlength="6" placeholder="Blank tests all lengths"></label>
+<label>Private guess, never used<select id="recoverTickGuess"><option>No guess</option><option>Always start early</option><option>Waiting helps</option></select></label>
+<button id="recoverTickRun">Compare the plans</button>
+<p id="recoverTickError" role="alert"></p>
+<div id="recoverTickResult" class="jumpTo" hidden>
+<div id="recoverTickFinding" class="poCall" aria-live="polite"></div>
+<div id="recoverTickBars"></div>
+<small>Each case is a step and one possible delay length. Counts give equal weight to each recoverable case. They do not predict real delays.</small>
+<div id="recoverTickTrade"></div>
+<details id="recoverTickPlay"><summary>See how to recover</summary>
+<label>Plan<select id="recoverTickMethod"><option value="best">Allow a pause</option><option value="early">Start early, then adapt</option><option value="fixed">Keep the station order</option></select></label>
+<label>Step that runs late<select id="recoverTickOp"></select></label>
+<label>Extra ticks<input id="recoverTickExtra" inputmode="numeric" maxlength="6"></label>
+<button id="recoverTickTest">Show this delay</button>
+<div id="recoverTickPath" class="jumpTo" aria-live="polite"></div>
+</details>
+<button id="recoverTickSave">Save plans and recoveries</button>
+<button id="recoverTickEdit">Change my assumptions</button>
+</div>
+<details id="recoverTickReview"><summary>How often did waiting help?</summary>
+<div id="recoverTickStudy"></div>
+<button id="recoverTickExtraDemo">Try the one random exception</button>
+<small>This reruns the larger search. It may take a few seconds.</small>
+<p>Only one step runs long. You find out at its normal finish, before starting more work. The search locks every earlier start. It assumes instant decisions, one job per station and no interruptions or setup time.</p>
+</details>
+</details>

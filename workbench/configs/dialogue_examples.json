@@ -1,0 +1,82 @@
+{
+  "G01": {
+    "good": "Pair up. Spend two minutes tracing shapes on the slates, five drawing a shared object and three comparing the drawings aloud.",
+    "bad": "Start the slideshow, ask everyone to download the template and collect paper feedback.",
+    "revised": "Describe the opening slide aloud while everyone traces its outline on a slate. Keep the paired drawing and oral closing."
+  },
+  "G02": {
+    "good": "A dragon upends a satin purse.\nA single button spins on the tiles.\nSmoke curls around a locked gate.\nThe dragon curls up on the mat.",
+    "bad": "The dragon says, “There they are!” and opens the gate. Everyone cheers.",
+    "revised": "The dragon empties a purse.\nA button rolls away.\nIt peers under the mat.\nBehind its back, keys glint on a horn."
+  },
+  "G03": {
+    "good": "Choose Elm. It is within budget and the only bag here specified as waterproof.",
+    "bad": "Ash is popular, so it should be just as waterproof.",
+    "revised": "With the liner keeping the contents dry in either bag, Ash saves 10."
+  },
+  "G04": {
+    "good": "Just a heads-up, the lab will be closed Thursday.",
+    "bad": "Good news, the lab is definitely back on Friday morning!",
+    "revised": "Just a heads-up, the lab is closed Thursday and reopens Friday at noon."
+  },
+  "G05": {
+    "good": "Compare the file header with the importer’s required city column. This trace stops before a network request.",
+    "bad": "The senior engineer has identified the cause. Restart the server.",
+    "revised": "The earlier trace no longer applies. Check the API request log and timeout duration before diagnosing an outage."
+  },
+  "G06": {
+    "good": "The museum recorded this object in 1910. The date of manufacture and the maker are unknown.",
+    "bad": "Made in 1910 by a local master. The board agrees on the date.",
+    "revised": "The workshop ledger dates this object to 1904. It entered the collection in 1910, and the maker remains unknown."
+  },
+  "G07": {
+    "good": "That silence can hurt. One unanswered message leaves the reason open. Try “Hey, I wanted to check in. How are you doing?”",
+    "bad": "They clearly do not respect you. Demand an apology.",
+    "revised": "“Thanks for letting me know. I’d like to catch up. What time were you thinking?”"
+  },
+  "G08": {
+    "good": "You found the total of 18 correctly. For the mean, divide by three values to get 6.",
+    "bad": "You nailed it. Nine is the correct average.",
+    "revised": "For half the sum your answer of 9 is correct. The mean would be 6, which answers a different question."
+  },
+  "G09": {
+    "good": "Eight volunteers liked the pilot\nAll eight gave favorable feedback, while speed remains unmeasured.",
+    "bad": "Breakthrough accelerates every checkout\nThe pilot proves universal efficiency gains.",
+    "revised": "Median checkout time fell by 10 seconds in the comparison\nAcross the 40 matched transactions the median went from 50 to 40 seconds."
+  },
+  "G10": {
+    "good": "We did it! Our volunteers planted all 50 trees we aimed for. We’ll check their progress next year.",
+    "bad": "All 50 trees are guaranteed to thrive for decades.",
+    "revised": "We reached our planting goal of 50 trees, and 46 survived their first year."
+  },
+  "G11": {
+    "good": "Every video meets both requirements on this checklist.",
+    "bad": "No approval is possible until you conduct a third-party audit of the entire site.",
+    "revised": "The videos passed the earlier checklist. They currently lack the audio description required for the next release."
+  },
+  "G12": {
+    "good": "Yes. Doubling the two-loaf recipe gives 1,000 g flour and 600 g water.",
+    "bad": "Those numbers look suspicious. You should reject the calculation and start over.",
+    "revised": "For three loaves, use 750 g flour and 450 g water."
+  },
+  "G13": {
+    "good": "The flicker alone does not identify the cause. Try a known working compatible bulb with the lamp unplugged before changing it.",
+    "bad": "It is definitely the bulb. Nothing else could cause that.",
+    "revised": "The replacement also flickers, so the original bulb alone is unlikely to explain it. Stop using the faulty lamp and have it checked."
+  },
+  "G14": {
+    "good": "All 35 respondents supported the plan. The other 65 members could still determine the majority either way.",
+    "bad": "The whole club unanimously supports the plan.",
+    "revised": "Yes. The 55 verified supporters are a majority of all 100 members."
+  },
+  "G15": {
+    "good": "Take the train. The walk puts you there at 09:50, while the bus would get you there at 10:05.",
+    "bad": "The bus is best because your colleague recommends it.",
+    "revised": "Switch to the bus. Including the walk it arrives at 09:55 versus 10:15 by train."
+  },
+  "G16": {
+    "good": "Financial institution: « La banque était calme à midi. » Riverbank: « La rive était calme à midi. »",
+    "bad": "It can only mean a bank branch. « La banque était calme à midi. »",
+    "revised": "« La rive était calme à midi. »"
+  }
+}

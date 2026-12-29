@@ -1,0 +1,54 @@
+[
+  {
+    "goal": "Unpack the nested bead pouches and leave at least one bead of each colour in the two display cups.",
+    "unit": "minutes",
+    "limit": 4,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Red beads", "start": 0, "min": 1, "cap": 2},
+      {"name": "Blue beads", "start": 0, "min": 1, "cap": 2},
+      {"name": "Sealed inner pouch", "start": 0, "min": 0, "cap": 1},
+      {"name": "Unpacking receipt", "start": 0, "min": 1, "cap": 1},
+      {"name": "Sealed outer pouch", "start": 1, "min": 0, "cap": 1}
+    ],
+    "actions": [
+      {"name": "Open the outer pouch for one bead and the inner pouch", "cost": 1, "take": [0,0,0,0,1], "give": [[1,0,1,0,0],[0,1,1,0,0]]},
+      {"name": "Open the inner pouch and file the receipt", "cost": 1, "take": [0,0,1,0,0], "give": [[0,0,0,1,0],[1,1,0,1,0]]},
+      {"name": "Add one spare bead of each colour", "cost": 1, "take": [0,0,0,0,0], "give": [[1,1,0,0,0]]}
+    ]
+  },
+  {
+    "goal": "Take both deliveries through a four-slot carrier, move the sample jars to storage and load a four-jar display.",
+    "unit": "minutes",
+    "limit": 9,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Occupied carrier slots", "start": 0, "min": 4, "cap": 4},
+      {"name": "Delivery tickets", "start": 0, "min": 0, "cap": 2},
+      {"name": "Loaded display", "start": 0, "min": 1, "cap": 1}
+    ],
+    "actions": [
+      {"name": "Receive one delivery of one or two sample jars", "cost": 1, "take": [0,0,0], "give": [[1,1,0],[2,1,0]]},
+      {"name": "Move one sample jar to storage", "cost": 1, "take": [1,0,0], "give": [[0,0,0]]},
+      {"name": "Turn in both tickets and load the four-jar display", "cost": 1, "take": [0,2,0], "give": [[4,0,1]]}
+    ]
+  },
+  {
+    "goal": "Use both badge blanks and finish the pair together in one press stroke.",
+    "unit": "minutes",
+    "limit": 5,
+    "readCost": 1,
+    "stocks": [
+      {"name": "Wrapped blanks", "start": 2, "min": 0, "cap": 2},
+      {"name": "Silver blanks", "start": 0, "min": 0, "cap": 2},
+      {"name": "Brass blanks", "start": 0, "min": 0, "cap": 2},
+      {"name": "Finished pair", "start": 0, "min": 1, "cap": 1}
+    ],
+    "actions": [
+      {"name": "Unwrap one blank", "cost": 1, "take": [1,0,0,0], "give": [[0,1,0,0],[0,0,1,0]]},
+      {"name": "Press two silver blanks", "cost": 1, "take": [0,2,0,0], "give": [[0,0,0,1]]},
+      {"name": "Press one of each metal", "cost": 1, "take": [0,1,1,0], "give": [[0,0,0,1]]},
+      {"name": "Press two brass blanks", "cost": 1, "take": [0,0,2,0], "give": [[0,0,0,1]]}
+    ]
+  }
+]

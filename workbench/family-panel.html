@@ -1,0 +1,112 @@
+<style>
+#sFamilies{max-width:820px;margin:auto;color:#153a38;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+#sFamilies h2,#sFamilies h3{line-height:1.22;margin:9px 0}
+#sFamilies p{margin:8px 0 14px}
+#sFamilies .fmTag{font:700 12px system-ui;letter-spacing:.08em;color:#276155;text-transform:uppercase}
+#sFamilies .fmIntro{background:#e1f2eb;border-radius:12px;padding:16px;margin:10px 0}
+#sFamilies small{display:block;font-size:14px;line-height:1.45;color:#476060}
+#sFamilies .fmLine{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:baseline;margin:8px 0 4px}
+#sFamilies .fmRank{border-top:1px solid #d1dddf;margin-top:10px;padding-top:4px}
+#sFamilies .fmRail{height:9px;background:#ebf0f2;border-radius:7px;overflow:hidden;margin-bottom:5px}
+#sFamilies .fmRail span{height:100%;background:#4b7191;display:block}
+#sFamilies .fmRail span.fmBest{background:#00765f}
+#sFamilies :is(button,select){max-width:100%;min-height:44px;white-space:normal;font-size:16px;width:100%;box-sizing:border-box}
+#sFamilies select{border-radius:8px;border:1px solid #87a7a6;background:white;color:#163338;padding:9px;margin:5px 0}
+#sFamilies details{margin:8px 0;border-top:1px solid #cfdfdd}
+#sFamilies summary{font-weight:600;cursor:pointer;padding:13px 0}
+#sFamilies pre{color:#223d47;font:14px/1.48 ui-monospace,monospace;background:#eff5f6;padding:11px;border-radius:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+#sFamilies .fmGood{color:#027057}
+#sFamilies .fmBad{color:#994007}
+#sFamilies .fmPin{border-left:4px solid #008670;padding:9px 11px;background:#f0f8f5}
+#sFamilies #fmTeamList label{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}
+#sFamilies #fmTeamList input{width:22px;height:22px;flex:none;accent-color:#06715e}
+#fmMisses{scroll-margin-top:84px}
+#fmMisses>summary{font-weight:650;color:#10584f}
+#fmCounter{margin:12px 0}
+</style>
+<div class="fmTag">Modal · 9 models · 8 families</div>
+<h2>Who found different solutions that worked?</h2>
+<div class="fmIntro"><strong id="fmLead"></strong><p id="fmSub"></p><small id="fmLimit"></small></div>
+<!--rotation-panel-->
+<details class="panel" id="fmOrdering">
+<summary>Did picking rare ideas first work?</summary>
+<div class="fmTag">Replay · Nine individual models</div>
+<p>Each model gets one vote per idea it suggested. This measures how often the models agreed here. A low vote count cannot establish originality.</p>
+<label>Replay which problem?<select id="fmReplayTask"></select></label>
+<label>How many ideas can we show per problem?<select id="fmSlots"></select></label>
+<div id="fmAudit" aria-live="polite"></div>
+<small>The same problems have been studied before. This replay excludes software edits and the relay. Different behavior means passing a different set of stress cases on the same problem. A base pass can still fail a stress case.</small>
+</details>
+<details class="panel" id="fmMisses">
+<summary>What did all nine models and the software miss?</summary>
+<h3>When two plans look the same</h3>
+<p id="fmGapSummary"></p>
+<p>All four missing plans handled the same original change, needing 36 drinks. Two saved plans did too. Asking for more drinks or changing several limits together separates them.</p>
+<p id="fmGapCount"></p>
+<label>Try a combination the archive missed<select id="fmGap"></select></label>
+<div id="fmCounter" class="fmPin" aria-live="polite"></div>
+<button id="fmTestGap">Recheck this mix in the planner →</button>
+<details><summary>Why three of the four matter</summary>
+<p id="fmSole"></p>
+<p>DDDEEE never wins alone. CDDEFF delivers the same amounts in six cartons and costs $1 less. Some of the missed mixes had already appeared in earlier examples or searches.</p>
+<small>The dashboard searched after seeing the results. These are possible requirements, without probabilities. The original tasks, scores and ranks are unchanged.</small>
+</details>
+<h3>What can I buy before I know what changes?</h3>
+<p>In the original five situations, two cartons keep every cheapest option open. A different start commits four cartons with at most $4 extra cost. It assumes you can buy more once you learn which single change applies.</p>
+<button class="primary" id="fmPrepare">See what to buy first →</button>
+</details>
+<div class="panel">
+<h3>Compare individual models</h3>
+<label>Problem<select id="fmTask"><option value="all">All three problems</option><option value="routes">School delivery routes</option><option value="stock">Community lunch supplies</option><option value="news">Accurate workshop news</option></select></label>
+<label>Rank by<select id="fmMeasure"><option value="patterns">Different ways of handling changes</option><option value="codes">Distinct working solutions</option><option value="exclusive">Behaviors no rival model found</option><option value="rescue">Behaviors that fix a default failure</option><option value="assisted">Behaviors after software search</option></select></label>
+<p id="fmMetric"></p>
+<div id="fmRank"></div>
+<details><summary>Compare families, grouping both Llamas</summary>
+<small>Each family is a union of its members' proposals. Llama gets twice as many slots. Compare the individual rows above for equal opportunities.</small>
+<div id="fmFamilies"></div></details>
+</div>
+<div class="panel">
+<h3>Did working together help?</h3>
+<div id="fmTeam"></div>
+<small>The relay used one model per round and passed the checker’s feedback to the next. Each model contributed once across the three tasks. The full pool combines every individual run afterward. It used nine times as many slots. The software-only control has no model suggestions.</small>
+<details><summary>Who handed off to whom?</summary><p id="fmHandoff"></p></details>
+<h3>Which models complement each other?</h3>
+<p id="fmSmall"></p>
+<details><summary>Build a team from saved answers</summary>
+<small>These totals merge recorded model proposals for the selected problem filter. They change as you select members. No new requests or fees.</small>
+<div id="fmTeamList"></div>
+<p id="fmCustom" class="fmPin" role="status"></p>
+<button id="fmFew">Select a smallest matching team</button>
+<button id="fmAll">Select all nine</button>
+<div id="fmSizes"></div>
+</details>
+<button id="fmNeed">Which models can I leave out? →</button>
+<small>All 511 nonempty subsets were checked after the run. This describes which answers overlapped here. A team selected this way can perform differently on new problems.</small>
+</div>
+<div class="panel">
+<h3>Inspect what worked</h3>
+<label>Contributor<select id="fmWho"></select></label>
+<label>Problem to inspect<select id="fmWhich"><option value="routes">School delivery routes</option><option value="stock">Community lunch supplies</option><option value="news">Accurate workshop news</option></select></label>
+<details><summary>Rules and code meanings</summary><pre id="fmRules"></pre></details>
+<label>Include<select id="fmSources"><option value="model">Model suggestions only</option><option value="all">Model and software search</option></select></label>
+<p id="fmBreakdown"></p><div id="fmItems"></div>
+<details id="fmTrace"><summary>Inspect the three rounds</summary><div id="fmHistory"></div></details>
+<h3>Keep the usual plan or switch?</h3>
+<label>Known change<select id="fmScenario"></select></label>
+<p class="fmPin" id="fmChoice"></p>
+<small>This checks the specific change you selected. It keeps a working ordinary plan, otherwise switches to a verified alternative. You must know which change occurred. For decisions with uncertain outcomes, try the separate selector below.</small>
+<button id="fmChoose" class="primary">Try the selector on my data →</button>
+<button id="fmClaim">Check a claim under pressure →</button>
+</div>
+<div class="panel">
+<h3>How the comparison works</h3>
+<p>Every individual got four proposal slots in each of three rounds per problem. The same software checked feasibility and rejected banned defaults. It also tried edits and unexplored candidates. Software discoveries never count as raw model discoveries.</p>
+<small>These are finite development problems with a fixed set of choices. Different behavior means a different set of stress cases passed on the same problem. A working solution must pass the base requirements. It can still fail a stress case. These results cannot establish historical novelty, real-world superiority, or a general family ranking.</small>
+<details><summary>Conditions, versions and exceptions</summary>
+<p>One trial per model with identical base instructions, code format, temperature 0.3, seeds 42–44, 4,096 context and 192 output tokens. Later prompts depend on prior results. Model sizes and templates differ. Thinking was requested off when the runtime advertised support. All accepted replies were checked against the pinned model digest and GPU residency.</p>
+<p id="fmPatch"></p><p id="fmWire"></p><pre id="fmLocks"></pre>
+</details>
+<p id="fmCost"></p>
+<button id="fmVerify">Recheck all rounds on this device</button><p role="status" id="fmStatus"></p>
+<button id="fmDownload">Download full evidence</button>
+</div>

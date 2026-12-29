@@ -1,0 +1,77 @@
+<style>
+#rcRescue .resBars{display:grid;gap:12px;margin:18px 0}
+#rcRescue .resBars>div{font-weight:600}
+#rcRescue .resBars small{display:block;font-weight:400}
+#rcRescue .resTrack{background:#e6ddd3;border-radius:10px;height:9px;margin:5px 0}
+#rcRescue .resTrack>div{background:#007668;border-radius:10px;height:100%}
+#rcRescue .resMonospace{font:16px ui-monospace,monospace;font-variant-numeric:tabular-nums;white-space:pre-wrap}
+#rcRescue h2{font-size:clamp(23px,5vw,31px)}
+#rcRescue .resSteps{display:flex;gap:6px;margin:12px 0}
+#rcRescue .resSteps button{flex:1;padding:9px 4px;font-size:15px}
+#rcRescue .resEntry{border-top:1px solid #cedcda;padding:13px 0}
+#rcRescue .resEntry:first-child{border:0}
+#rcRescue .resEntry>*{display:block}
+#rcRescue .resEntry small{margin:6px 0}
+#rcRescue [hidden]{display:none!important}
+</style>
+<h2>Find a rule that works</h2>
+<div class="resSteps" aria-label="What to try">
+<button id="resTabResults">What worked</button>
+<button id="resTabTry">My own test</button>
+<button id="resTabMath">Check a number</button>
+</div>
+<div id="resResults">
+<div class="rcNote"><strong id="resWins"></strong><p>We tried two approaches on 25 programming tasks where all 16 saved AI attempts per task fell short. Both approaches solved the same tasks.</p><small>Local replay of public cases. No new AI replies or sealed tests.</small></div>
+<h3>Could software find a rule on its own?</h3>
+<p>We turned four tasks into strings of events. The search saw short examples. Its chosen rule matched every public answer on three tasks.</p>
+<div class="resBars" id="resChart"></div>
+<button id="resOwn" class="primary">Try my own examples →</button>
+<details class="panel" id="resVotes"><summary>How often was a lone “yes” right?</summary>
+<p>In the practice example eight rules fit. Only one predicts yes on 010101. We tried every binary sequence through length ten except the four training examples.</p>
+<div id="resVoteCounts" class="rcNote"></div>
+<small>These are votes by related rules, with each sequence counted once. Real events may occur at different rates. Check the evidence before choosing a rare answer.</small></details>
+<details class="panel" id="resWhy"><summary>Why did the bracket test disagree?</summary>
+<p class="resMonospace">[ ] [ ] [ ]<br>1 2 3 4 5 6</p>
+<p>Take positions 1, 3, 4 and 6. You get <b>[[]]</b>. The instructions allow a subsequence, so the rule allows gaps. The reconstructed grader wants a continuous nested block. This string has none.</p>
+<p>That difference accounts for 30 misses across the public bracket cases. Agree on what “counts” before choosing a rule.</p></details>
+<details class="panel"><summary>Compare the automatic searches</summary><div id="resCompare"></div></details>
+<details class="panel" id="resMore"><summary>See all 25 tasks and both approaches</summary><p>These were written by coding assistants from restated requirements. The two implementations for each problem can share an idea. We checked their output values against a separate local reconstruction. An exception counts as a miss.</p><div id="resTable"></div></details>
+<div class="panel"><h3>Can zero be wrong?</h3><p>In four cases the computer reported zero error. Exact arithmetic showed a miss each time. Try the largest one.</p>
+<button id="resToMath">Check the calculation →</button></div>
+<details class="panel"><summary>Where did the cases come from?</summary><p>We selected all 25 tasks with no joint basic and extended pass among eight ChatGPT and eight StarCoder samples in the public WONI archive. The tests come from HumanEval+ v0.1.9. Time limits and original runtime conditions were not reproduced. Repeated cases count. These are development results.</p><p>The rule search tests a fixed menu of patterns. People chose the four representations. No claim of first discovery, universal correctness or immunity to pressure follows.</p></details>
+</div>
+<div id="resTry" hidden>
+<h3>Can one rule explain my examples?</h3>
+<p>For practice, use 0 for open and 1 for close. Put the sequence first, then a space and the outcome. Use 1 for yes and 0 for no.</p>
+<label>Allowed events<select id="resAlpha"><option value="01">0 and 1</option><option value="012">0, 1 and 2</option></select></label>
+<label>Examples, one per line<textarea class="resMonospace" id="resRows" rows="5" maxlength="220000" spellcheck="false">00 0
+11 0
+0011 1
+0101 0</textarea></label>
+<label>New sequence to predict (optional)<input id="resProbe" class="resMonospace" value="010101" maxlength="160" autocomplete="off"></label>
+<small>Leave blank for a short case where matching rules disagree. Each sequence can have up to 160 events. A dot means no events. Use 2–1,300 rows with both outcomes.</small>
+<button id="resRun" class="primary">Test every rule</button>
+<p role="alert" id="resErr"></p>
+<div id="resRunPanel" hidden>
+<div id="resFit" class="rcNote" aria-live="polite"></div>
+<div id="resChallenge" hidden>
+<p>Record what actually happened before seeing the predictions. Choose unknown if you lack evidence.</p>
+<div class="rcGrid"><button id="resYes">Observed yes</button><button id="resNo">Observed no</button></div>
+<button id="resUnknown">Unknown · show predictions</button></div>
+<div id="resOutcome" aria-live="polite" hidden></div>
+<div id="resDetails" hidden><div id="resRules"></div><button id="resDownload">Save rules and results</button></div>
+</div>
+<details class="panel"><summary>What can it learn?</summary><p>The software tries counts, adjacent events, events in order with gaps, beginnings, endings and opposite rules. Each pattern uses up to four events. No opinions or source names enter the search. A vote by similar rules can be misleading. Use a real observation to check them.</p><p>Your inputs stay in this page. Save the results before editing. Changing an example starts a new test.</p></details>
+</div>
+<div id="resMath" hidden>
+<h3>Does this number really work?</h3>
+<p>We need the value of a polynomial to be within 0.0001 of zero. The calculator checks with whole numbers and fractions before it rounds the display.</p>
+<label>Try an example<select id="resWitness"></select></label>
+<label>Coefficients, starting with the constant<textarea class="resMonospace" id="resCoeffs" rows="3" maxlength="1024"></textarea></label>
+<label>Answer to check (optional)<input id="resClaim" class="resMonospace" maxlength="512" autocomplete="off"></label>
+<small>For x² − 2 use −2 0 1. Enter a decimal to test its stored value, or a fraction like 7/5 to test it exactly.</small>
+<button class="primary" id="resCheck">Check and find an answer</button>
+<p id="resMathErr" role="alert"></p>
+<div id="resNumbers" aria-live="polite"></div>
+<details class="panel"><summary>Why the four cases matter</summary><p>Each reconstructed reference calculation gave zero. The two consecutive floating-point numbers bracketing the nearby root both miss by more than 0.0001 when checked exactly. We verified that the polynomial moves in one direction throughout the comparison interval. No other ordinary 64-bit number there can do better.</p><p id="resCert"></p><p>We built the fraction search after seeing the errors. It tries both signs and narrows an interval around a crossing. It can miss a root that just touches zero. A verified fraction can differ from the answer a grader expects.</p></details>
+</div>

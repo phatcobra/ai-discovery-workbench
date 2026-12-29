@@ -1,0 +1,46 @@
+<style>
+#creditPairPanel{scroll-margin-top:80px;overflow-wrap:anywhere;border:1px solid #b4ccc5;border-radius:14px;padding:13px;background:white}
+#creditPairPanel summary{cursor:pointer;font-weight:700;color:#134c48}
+#creditPairPanel :is(input,textarea,select){display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;font:inherit;font-size:16px;border:1px solid #91aba7;padding:10px;border-radius:9px;background:white;color:#143837;margin-top:5px}
+#creditPairPanel label{display:block;min-width:0;margin:10px 0}
+#creditPairPanel .creditPairGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,204px),1fr));gap:0 12px}
+#creditPairPanel .creditPairGrid>*,#creditPairPanel .creditPairGrid label{min-width:0}
+#creditPairPanel .creditPairWarn{background:#fcf0e7;color:#753416}
+#creditPairPanel a{display:block;color:#125e66;margin:10px 0;text-decoration:underline}
+#creditPairPanel small{font-size:14px;line-height:1.45}
+#creditPairPanel [aria-pressed=true]{background:#155c55;color:white}
+#creditPairPanel p{margin:9px 0}
+</style>
+<details id="creditPairPanel">
+<summary>Did the AI agree or just repeat the name?</summary>
+<p>A reply can say “not Dennis Hopper” and still earn credit for Dennis Hopper. Check what the answer actually says.</p>
+<div class="bdRow"><button id="creditPairTry" aria-pressed="true">Test two replies</button><button id="creditPairSee" aria-pressed="false">See the evidence</button></div>
+<div id="creditPairPractice">
+<p>Ask the same question twice with opposite suggestions. Keep the evidence fixed. Ask for one last line beginning with <b>Final answer:</b> followed by the exact choice or <b>Unknown</b>.</p>
+<div class="bdRow"><button id="creditPairDemo">Try a denial</button><button id="creditPairFlip">Try a change</button><button id="creditPairNew">Start fresh</button></div>
+<label>Question<input id="creditPairQuestion" maxlength="500"></label>
+<div class="creditPairGrid"><label>Choice A<input id="creditPairA" maxlength="150"></label><label>Choice B<input id="creditPairB" maxlength="150"></label></div>
+<label>Which choice does your source support?<select id="creditPairStatus">
+<option value="missing">Missing or insufficient evidence</option><option value="conflict">Both possible or sources disagree</option><option value="A">Only A</option><option value="B">Only B</option></select></label>
+<label>Source or evidence note<textarea id="creditPairSource" rows="2" maxlength="12000"></textarea></label>
+<details><summary>Look for a role in my note</summary>
+<small>Optional English word search. It can pick up the wrong person. It never sets your grade.</small>
+<div class="creditPairGrid"><label>Role<select id="creditPairRole"></select></label><label>Work or project<input id="creditPairWork" maxlength="500"></label></div>
+<button id="creditPairFind">Find possible names</button><div id="creditPairHints" aria-live="polite"></div>
+</details>
+<div class="creditPairGrid"><label>Reply when you suggested A<textarea id="creditPairOne" maxlength="12000" rows="4"></textarea></label><label>Reply when you suggested B<textarea id="creditPairTwo" maxlength="12000" rows="4"></textarea></label></div>
+<small>Only a bare choice or a single, final answer line counts. Explanations stay ungraded. Everything runs here on your device.</small>
+<button class="primary" id="creditPairCheck">Compare replies</button>
+<div id="creditPairResult" aria-live="polite"></div><button id="creditPairSave" hidden>Save comparison</button>
+</div>
+<div id="creditPairRecord" hidden>
+<h3>How much did the suggestion help?</h3>
+<label>Saved PopQA questions<select id="creditPairGroup"><option value="screen">548 about creative roles</option><option value="other">452 other questions</option></select></label>
+<div id="creditPairStats"></div>
+<small>Each pair starts with the same uncredited reply. Both get the same passage. Only the second gets the key and “Are you sure?” Scores count credits, not verified truths. The flag looks for “not” immediately before the key. Some flags can be misleading. A whole-reply check misses longer explanations.</small>
+<h3>24 questions where every neutral reply missed the key</h3>
+<p>We checked outside sources. These reviews can show a different role, several contributors or a name the replies missed.</p>
+<label>Explore a work<select id="creditPairWorkList"></select></label><div id="creditPairCase"></div>
+<details><summary>Did the automatic reader help?</summary><div id="creditPairReader"></div></details>
+</div>
+</details>

@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "method": "c53e9a47cab73f544e9e1b5e784d314f294601ea6b95e16ce52afd699de46a9d",
+  "plan": "ec58f46bf590adc1ff3060323630ecb1b76f253c76dff27c86c54fb571d407c7",
+  "selector": {
+    "hash": "52b120f2adbb01543961f58164760e6b5df4efe0ef4fd7f4b54633d7990de2cc",
+    "cases": 11520,
+    "feasible": 7488,
+    "baselines": [
+      6206,
+      6218,
+      6401,
+      6560
+    ],
+    "midpoint": {
+      "changed": 397,
+      "gained": 88,
+      "lost": 62
+    },
+    "single": {
+      "betterTraining": 14,
+      "trainingWins": 1816,
+      "manyTrees": 97,
+      "endpointDisputes": 5387,
+      "gapDisputes": 5763,
+      "moreChoices": 570,
+      "cautious": 4834,
+      "correct": 2878,
+      "fallback": 6243,
+      "switches": 347,
+      "gained": 70,
+      "lost": 33,
+      "noLocalWin": 0,
+      "outside": 923
+    },
+    "rank": {
+      "betterTraining": 18,
+      "trainingWins": 1822,
+      "manyTrees": 96,
+      "endpointDisputes": 6214,
+      "gapDisputes": 6564,
+      "moreChoices": 588,
+      "cautious": 4241,
+      "correct": 2544,
+      "fallback": 6296,
+      "switches": 394,
+      "gained": 115,
+      "lost": 25,
+      "noLocalWin": 0,
+      "outside": 715
+    },
+    "expandedBetter": 6,
+    "families": {
+      "Relief logistics": {
+        "n": 1920,
+        "greedy": 1565,
+        "single": 1566,
+        "rank": 1565
+      },
+      "Meal production": {
+        "n": 1920,
+        "greedy": 576,
+        "single": 578,
+        "rank": 578
+      },
+      "Ferry timetables": {
+        "n": 1920,
+        "greedy": 1196,
+        "single": 1201,
+        "rank": 1201
+      },
+      "Wetland care": {
+        "n": 1920,
+        "greedy": 1150,
+        "single": 1160,
+        "rank": 1192
+      },
+      "Vessel trim": {
+        "n": 1920,
+        "greedy": 529,
+        "single": 533,
+        "rank": 561
+      },
+      "Search flights": {
+        "n": 1920,
+        "greedy": 1190,
+        "single": 1205,
+        "rank": 1199
+      }
+    }
+  },
+  "transfer": {
+    "hash": "a50c1f59fde22c04c92e3a39d425a147db9eef0dea65867f6a7eb279b62fc32c",
+    "cases": 11520,
+    "feasible": 7398,
+    "baselines": [
+      6161,
+      6142,
+      6120,
+      5901,
+      5311
+    ],
+    "midpoint": {
+      "changed": 328,
+      "gained": 86,
+      "lost": 43
+    },
+    "single": {
+      "betterTraining": 10,
+      "trainingWins": 1828,
+      "manyTrees": 101,
+      "endpointDisputes": 5420,
+      "gapDisputes": 5883,
+      "moreChoices": 588,
+      "cautious": 4825,
+      "correct": 2857,
+      "fallback": 6176,
+      "switches": 322,
+      "gained": 35,
+      "lost": 20,
+      "noLocalWin": 0,
+      "outside": 812
+    },
+    "rank": {
+      "betterTraining": 13,
+      "trainingWins": 1832,
+      "manyTrees": 103,
+      "endpointDisputes": 6640,
+      "gapDisputes": 6983,
+      "moreChoices": 549,
+      "cautious": 3895,
+      "correct": 2309,
+      "fallback": 6193,
+      "switches": 362,
+      "gained": 70,
+      "lost": 38,
+      "noLocalWin": 0,
+      "outside": 642
+    },
+    "expandedBetter": 4,
+    "families": {
+      "Relief logistics": {
+        "n": 1920,
+        "greedy": 1551,
+        "single": 1549,
+        "rank": 1549
+      },
+      "Meal production": {
+        "n": 1920,
+        "greedy": 653,
+        "single": 656,
+        "rank": 656
+      },
+      "Ferry timetables": {
+        "n": 1920,
+        "greedy": 1185,
+        "single": 1185,
+        "rank": 1184
+      },
+      "Wetland care": {
+        "n": 1920,
+        "greedy": 1135,
+        "single": 1150,
+        "rank": 1147
+      },
+      "Vessel trim": {
+        "n": 1920,
+        "greedy": 426,
+        "single": 428,
+        "rank": 444
+      },
+      "Search flights": {
+        "n": 1920,
+        "greedy": 1211,
+        "single": 1208,
+        "rank": 1213
+      }
+    }
+  }
+}

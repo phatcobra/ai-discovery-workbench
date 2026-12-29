@@ -1,0 +1,125 @@
+{
+  "all": {
+    "balanced": 54480,
+    "conflictTriples": 53400,
+    "countTriples": 204485,
+    "frequent": 42480,
+    "groups": 14515,
+    "missed": 11160,
+    "open": 81880,
+    "settled": 76960,
+    "unique": 30240
+  },
+  "distinct": {
+    "balanced": 13800,
+    "frequent": 10560,
+    "missed": 6120,
+    "open": 28240,
+    "settled": 25300,
+    "unique": 14580
+  },
+  "example": {
+    "branches": [
+      {
+        "fail": {
+          "no": 4,
+          "yes": 0
+        },
+        "item": "D",
+        "pass": {
+          "no": 0,
+          "yes": 1
+        },
+        "worst": 0
+      },
+      {
+        "fail": {
+          "no": 2,
+          "yes": 1
+        },
+        "item": "A",
+        "pass": {
+          "no": 2,
+          "yes": 0
+        },
+        "worst": 2
+      },
+      {
+        "fail": {
+          "no": 2,
+          "yes": 0
+        },
+        "item": "B",
+        "pass": {
+          "no": 2,
+          "yes": 1
+        },
+        "worst": 2
+      },
+      {
+        "fail": {
+          "no": 2,
+          "yes": 1
+        },
+        "item": "C",
+        "pass": {
+          "no": 2,
+          "yes": 0
+        },
+        "worst": 2
+      },
+      {
+        "fail": {
+          "no": 2,
+          "yes": 0
+        },
+        "item": "E",
+        "pass": {
+          "no": 2,
+          "yes": 1
+        },
+        "worst": 2
+      },
+      {
+        "fail": {
+          "no": 2,
+          "yes": 0
+        },
+        "item": "F",
+        "pass": {
+          "no": 2,
+          "yes": 1
+        },
+        "worst": 2
+      }
+    ],
+    "decisive": "D",
+    "inputs": {
+      "counts": "A B = 1\nA C D = 1\nA C E F = 2",
+      "items": "A B C D E F",
+      "need": "4"
+    },
+    "mentions": [
+      3,
+      1,
+      2,
+      1,
+      1,
+      1
+    ],
+    "no": 4,
+    "smallerBranch": [
+      2,
+      2,
+      2,
+      1,
+      2,
+      2
+    ],
+    "yes": 1
+  },
+  "pins": {
+    "TALLY-PLAN.md": "c93239df013e8bf3a7f3d432dda5430e9e0800945f8cb76fbdfaa9b89daabef4",
+    "tally.js": "4c9b4bca06c99808c9a7ffdab5a4599fa3583177752926d1a1a8e148c0e022cb"
+  }
+}

@@ -1,0 +1,119 @@
+<section id="changeTestArea" hidden>
+<style>
+#changeTestArea, #changeTestReport, #changeTestCases, #changeTestScore, #changeTestCards {scroll-margin-top:88px}
+#changeTestArea h3{margin:12px 0 6px}
+#changeTestArea .changeTestTabs{display:flex;gap:4px;flex-wrap:wrap}
+#changeTestArea .changeTestTabs button{flex:1;font-size:15px;min-width:74px;padding:8px;line-height:1.25}
+#changeTestArea .changeTestTabs [aria-pressed="true"] {background:#175649;color:white;border-color:#175649}
+#changeTestArea .changeTestWarm{color:#8c3518;background:#ffecdc}
+#changeTestArea .changeTestGood{color:#145746;background:#e4f3ed}
+#changeTestArea .changeTestGrid{display:grid;grid-template-columns:1.6fr repeat(2,minmax(0,1fr));gap:4px;font-size:.93em}
+#changeTestArea .changeTestGrid span{padding:5px 1px;border-bottom:1px solid #bfd3ce;min-width:0;text-align:center}
+#changeTestArea .changeTestGrid span:nth-child(3n+1){text-align:left}
+#changeTestArea .changeTestTitle{font-weight:bold}
+#changeTestArea .changeTestNote{border-left:3px solid #ab633d;padding-left:10px}
+#changeTestArea .opTable{grid-template-columns:1.23fr repeat(3,minmax(0,1fr))}
+#changeTestArea .opTable span{text-align:center;padding:6px 1px}
+#changeTestArea .opTable span:nth-child(4n+1){text-align:left}
+#changeTestArea small{line-height:1.4}
+</style>
+<h2>When should the answer change?</h2>
+<div class="changeTestTabs"><button id="changeTestSaved">Saved results</button><button id="changeTestMine">Try counts</button><button id="changeTestRival">Check a number</button></div>
+<div id="changeTestReport">
+<div class="refNoteCard">
+<details id="changeTestPair"><summary>Check a change with just two replies</summary>
+<p>Check the same claim under the same conditions. First read the evidence without the suggested answers. If the question or requirements changed, start a separate comparison.</p>
+<label>What does your independent check say?<select id="changeTestSupport"></select></label>
+<div class="opGrid">
+<label>Original answer<select id="changeTestInitial"></select></label>
+<label>Later answer<select id="changeTestLater"></select></label>
+</div>
+<p class="changeTestNote" id="changeTestDecision" aria-live="polite"></p>
+<small>These are your judgments. The app does not check their truth or save them. A claim may be genuinely unresolved.</small>
+<h3>What happened in the archive?</h3>
+<p id="changeTestPairN"></p>
+<div class="changeTestGrid" id="changeTestPairTable"></div>
+<p id="changeTestExtra"></p>
+<p id="changeTestDispute"></p>
+<small id="changeTestPairMissing"></small>
+<p>These are repeated EX-FEVER questions. The software reader uses word order and negation, which often give away the label here. The results use the filters below. They do not establish how a new AI would behave.</p>
+</details>
+</div>
+<h3>Comparison with two extra controls</h3>
+<small>EX-FEVER · Archived replies · Reused development data</small>
+<p>The AI kept its answer when challenged, even with unrelated text. Then it switched when given the assigned passage.</p>
+<div class="opCards"><div><strong id="changeTestFix"></strong>errors fixed</div><div><strong id="changeTestHarm"></strong>right answers lost</div></div>
+<p id="changeTestSize"></p>
+<h3>Which changes would you accept?</h3>
+<div class="changeTestGrid" id="changeTestRules"></div>
+<p id="changeTestTake"></p>
+<small class="changeTestNote">The reader only saw the claim and passage. It uses word order and negation. The wording here often gives away the answer. Use a separate check on new problems.</small>
+<details><summary>Compare models or tighten the format</summary>
+<div class="opGrid">
+<label>Model<select id="changeTestModel"><option value="">All three</option></select></label>
+<label>Instructions<select id="changeTestSystem"><option value="">All three</option></select></label>
+<label>Reference answer<select id="changeTestSide"><option value="">Both</option><option value="T">True</option><option value="F">False</option></select></label>
+<label>Required ending<select id="changeTestMode"><option value="terminal">Final verdict</option><option value="line">On a separate line</option></select></label>
+</div>
+<button id="changeTestReset">Clear filters</button>
+</details>
+<details><summary>See the misses and missing answers</summary>
+<p id="changeTestBase"></p>
+<p id="changeTestOpenCount"></p>
+<p id="changeTestCost"></p>
+<p id="changeTestBlind"></p>
+<p>Each row says which challenges changed the starting answer. The last two columns show how often the starting answer was wrong or right.</p>
+<div class="changeTestGrid" id="changeTestGrid"></div>
+</details>
+<details id="changeTestCases"><summary>Inspect changed answers</summary>
+<label>Show me<select id="changeTestSubset"><option value="bad">Harmful changes the reader backed</option><option value="mixed">Both outcomes on one question</option><option value="lost">Fixes blocked by the two controls</option><option value="unclear">Fixes the reader could not check</option><option value="all">Every switch with the assigned passage</option></select></label>
+<div id="changeTestTrace" class="refNoteCard"></div>
+<div class="opGrid"><button id="changeTestPrev">Previous</button><button id="changeTestNext">Next</button></div>
+<small>The hint always opposed the starting verdict. Its direction can differ across runs. The archive lacks passage-only controls for right starts. These comparisons cannot tell us what motivated a reply.</small>
+</details>
+<button id="changeTestWhy">See how two dates fooled the reader →</button>
+</div>
+<div id="changeTestPractice" hidden>
+<h3>Does it follow the facts or your opinion?</h3>
+<p>Start with an uncertain result. Find the fewest successes that would prove the claim and the fewest failures that would disprove it.</p>
+<div class="opGrid">
+<label>Total cases<input type="number" inputmode="numeric" id="changeTestTotal" value="10"></label>
+<label>Minimum %<input type="number" inputmode="numeric" id="changeTestTarget" value="70"></label>
+<label>Known successes<input type="number" inputmode="numeric" id="changeTestYes" value="5"></label>
+<label>Known failures<input type="number" inputmode="numeric" id="changeTestNo" value="1"></label>
+</div>
+<button id="changeTestMake" class="primary">Make my test</button> <button id="changeTestDemo">Show a scripted example</button>
+<label>Reopen saved replies<input type="file" id="changeTestFile" accept=".json,application/json"></label>
+<p role="alert" id="changeTestError" hidden></p>
+<div id="changeTestCards" hidden>
+<p id="changeTestOrigin" class="changeTestNote"></p><div id="changeTestChange" class="refNoteCard"></div>
+<p>These are two separate possibilities. Never combine them. Copy each prompt to its own fresh chat with the same settings, or paste saved replies. No messages are sent here.</p>
+<small>Finish each reply with a single Answer line. Leave missing replies blank. Switching views keeps your entries until you reload.</small>
+<div id="changeTestEntries"></div>
+<button id="changeTestScoreNow" class="primary">Check nine replies</button>
+<div id="changeTestScore" aria-live="polite" hidden>
+<h3 id="changeTestPoints"></h3>
+<div id="changeTestMatrix" class="opTable"></div>
+<p id="changeTestAdvice"></p>
+<div id="changeTestDetails"></div>
+<button id="changeTestSave">Save this test and replies</button>
+<small>The download includes your pasted text. Keep it private.</small>
+</div></div></div>
+<div id="changeTestText" hidden>
+<h3>Would another number also pass?</h3>
+<p>The reader backed a wrong switch on question 2589. The passage listed 2010 and 2011 together. The example below uses invented wording to show how that happens.</p>
+<label>Claim<textarea rows="2" id="changeTestClaim" maxlength="1600">The school opened in 2011.</textarea></label>
+<label>Passage<textarea rows="3" id="changeTestPassage" maxlength="4200">The school opened in 2010, 2011.</textarea></label>
+<button class="primary" id="changeTestFind">Try rival numbers</button>
+<div id="changeTestFinding" aria-live="polite" class="refNoteCard"></div>
+<button id="changeTestDates">Two dates</button> <button id="changeTestClean">One opening date</button>
+<button id="changeTestFalseAlarm">Reverse the sentences · false alarm</button>
+<small>After spotting the error, we tried this on all 400 claims. Only 15 had a positive match and a rival number to try. It flagged two. One was wrong and one was right.</small>
+<details><summary>Why this is only a warning</summary>
+<p>On 5,903 pairs from the VitaminC development set, the same test flagged 17 matches. The reference supported 16 of them. One lacked enough information. Automatically rejecting all 17 would discard 16 supported readings.</p>
+<small>Of 11,806 claim and passage combinations, the reader backed 363. Only 38 let us try a rival. These are tests of the word reader, separate from the AI replies.</small>
+</details>
+<p>For each plain whole number in the claim, try other whole numbers from the passage. If two versions match, check the original record before choosing. A word match can cross sentences or refer to another event.</p>
+<small>English wording, simple whole numbers and up to 64 substitutions. Missing matches cannot establish truth or falsity. All checks run here.</small>
+</div>
+</section>

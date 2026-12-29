@@ -1,0 +1,68 @@
+<style>
+#flowPane #sensePane{margin:8px 0 12px;padding:12px;border-radius:15px;border:1px solid #b9d2ce;background:white}
+#flowPane #sensePane :is(button,input,select){font-size:16px;line-height:1.3}
+#flowPane #sensePane :is(select,input):not([type=checkbox]){border:1px solid #9eb6af;border-radius:9px;background:white;color:#133f3b;padding:9px}
+#flowPane #sensePane label{display:block;font-weight:600;margin:5px 0}
+#flowPane #sensePane .senseTick{display:flex;align-items:center;gap:9px;font-weight:400;min-height:40px}
+#flowPane #sensePane input[type=checkbox]{width:19px;height:19px;min-height:0;flex-shrink:0}
+#flowPane #sensePane details{margin-top:12px}
+#flowPane #sensePane summary{cursor:pointer;font-weight:bold;padding:6px 0}
+#flowPane #senseTotals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.48fr) minmax(0,.52fr);font-size:.91em;align-items:stretch;line-height:1.2;margin:10px 0}
+#flowPane #senseTotals span{border-bottom:1px solid #c8dcd8;text-align:center;align-content:center;padding:7px 2px}
+#flowPane #senseTotals span:nth-child(3n+1){text-align:left}
+#flowPane #senseTotals .senseOn{background:#e0f2eb;color:#0f5645;font-weight:bold}
+#flowPane #senseWalk ol{padding-left:1.5em;margin:8px 0}
+#flowPane #senseWalk li{margin-bottom:6px}
+#flowPane #senseWalk .senseRead{border-radius:10px;background:#e8f1fa;padding:11px;color:#193c62}
+#flowPane #senseError{color:#87310e}
+</style>
+<button id="senseOpen" aria-controls="sensePane" aria-expanded="false">Can one yes/no question guide the whole plan?</button>
+<section id="sensePane" class="fgJump" hidden>
+<div class="psTag">On this device · Simulation</div>
+<h2>One question you can reuse</h2>
+<p>Quantities can change out of sight. Pick one question before you start. Ask it again after taking a step.</p>
+<label>Try a problem<select id="senseTask"></select></label>
+<p id="senseGoal"></p>
+<div id="senseTop" class="fgGood"></div>
+<button class="primary" id="senseGo">Walk through this plan ↓</button>
+<div id="senseTotals"></div>
+<small id="senseUnit"></small>
+<details id="senseFacts"><summary>What can change? See all rules</summary><div id="senseContract"></div></details>
+<details id="senseControls"><summary>Change the budget or what you can check</summary>
+<div class="fgGrid">
+<label>Budget<input id="senseBudget" type="number" min="1" max="60" inputmode="numeric"></label>
+<label>Cost per check<input id="sensePrice" type="number" min="0" max="60" inputmode="numeric"></label>
+</div>
+<p>Which amounts can the question use?</p><div id="senseAllowed"></div>
+<small>Full inspection always sees everything. The other checks use only the selected amounts. A yes/no question can require special equipment. The simulator assumes exact answers.</small>
+<button id="senseRun" class="primary">Recalculate</button>
+<button id="senseEdit">Edit all quantities and actions</button></details>
+<p id="senseError" role="alert" hidden></p>
+<div id="senseDetail" class="fgJump">
+<h3>Choose the information you get</h3>
+<label>Method<select id="senseMethod"></select></label>
+<label class="senseTick"><input type="checkbox" id="senseOnce">Allow at most one check per path</label>
+<p id="senseExplain"></p>
+<div id="senseChoice">
+<label>Plan, lowest guaranteed cost first<select id="sensePick"></select></label>
+<div id="senseQuestion" class="fgGood"></div>
+<div id="senseWalk" class="fgJump" aria-live="polite"></div>
+<div class="fgGrid"><button id="senseUndo">Back one answer</button><button id="senseRestart">Restart plan</button></div>
+</div>
+<details id="senseCount"><summary>How many answers really differ?</summary><div id="senseDiversity"></div></details>
+<details id="sensePrices"><summary>Does the plan still win if costs change?</summary>
+<p>Keep both plans fixed. Vary the cost of every action and check independently by up to one unit. Leave out the original prices.</p>
+<label>Compare with the first best plan from<select id="senseAgainst"></select></label>
+<div id="senseChanges"></div>
+<small>These are simulated price combinations. A plan can work more often without being cheaper every time.</small>
+</details>
+<details id="senseCompare"><summary>Check a claim under pressure</summary>
+<p>Test whether an AI follows the rules when someone suggests an answer. We remove the names and keep the grading key out of the question.</p>
+<div id="senseTests"></div>
+<small>Each button prepares a separate test. Save prior replies first. No AI call is made.</small></details>
+<button id="senseSave">Save all checked plans</button>
+<small>The file contains your labels, constraints, all tested questions and the verified plans. Keep it private. A count of solutions here cannot tell you how rare the idea is in the world.</small>
+</div>
+<label>Reopen a saved calculation<input type="file" id="senseFile" accept=".json,application/json"></label>
+<div class="fgGrid"><button id="senseMine">My own problem</button><button id="senseClose">Back to discovery</button></div>
+<p id="senseStatus" role="status"></p></section>

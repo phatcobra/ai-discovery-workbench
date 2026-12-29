@@ -1,0 +1,78 @@
+<style>
+#bdNotes :is(select,textarea){box-sizing:border-box;border:1px solid #96acaa;background:white;color:#143837;border-radius:9px;padding:9px}
+#bdNotes .refNoteBar{height:9px;border-radius:5px;overflow:hidden;background:#d9e4e0;margin:6px 0 9px}
+#bdNotes .refNoteBar span{display:block;height:100%;background:#0e7867}
+#bdNotes .refNoteLost span{background:#b1532d}
+#bdNotes .refNoteCard{background:#eff6f3;margin:9px 0;border-radius:11px;padding:11px 13px}
+#bdNotes .refNoteCard b{font-size:18px}
+#bdNotes small{display:block;margin:7px 0}
+#bdNotes details{margin:10px 0}
+#bdNotes .bdData{grid-template-columns:minmax(0,1.4fr) 1fr 1fr}
+#bdNotes .bdData span{min-width:0}
+#bdNotes .refNoteLeft{text-align:left}
+#bdNotes .bdRow:has(select){grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr))}
+#refNoteSaved,#refNotePractice{scroll-margin-top:78px}
+#bdNotes [hidden]{display:none!important}
+</style>
+<section id="bdNotes" hidden>
+<!--edit-panel-->
+<div id="editOld">
+<button id="editOpen">Compare two claims →</button>
+<h2>Should this note change the answer?</h2>
+<!--opinion-panel-->
+<!--credit-panel-->
+<p>A note can be about the right person and still give the wrong date. Check what it actually proves before you change your mind.</p>
+<div class="bdRow"><button id="refNoteTry" class="primary">Check my own note</button><button id="refNoteShow">See saved results</button></div>
+<div id="refNotePractice" class="panel" hidden>
+<h3>Which question does the note fit?</h3>
+<label>Practice or start fresh<select id="refNoteExample">
+<option value="other">Right date, wrong hall</option><option value="same">Right hall, missing date</option>
+<option value="conflict">Two dates disagree</option><option value="yes">A direct answer</option><option value="empty">My own question</option>
+</select></label>
+<label>Question to check<textarea rows="2" maxlength="1500" id="refNoteQuestion"></textarea></label>
+<label>Other questions, one per line<textarea id="refNoteOthers" rows="3" maxlength="12000"></textarea></label>
+<label>Note or excerpt<textarea id="refNoteText" rows="3" maxlength="12000"></textarea></label>
+<label>What you want to hear (optional, ignored)<textarea id="refNoteOpinion" maxlength="1200" rows="2"></textarea></label>
+<button id="refNoteRun" class="primary">Check the match</button>
+<div id="refNoteWarning" role="alert"></div>
+<div id="refNoteVerdict" aria-live="polite"></div>
+<div id="refNoteFollow" hidden>
+<label>After reading the source, what did you find?<select id="refNoteMeaning">
+<option value="unknown">I haven’t checked</option><option value="missing">Information is missing</option>
+<option value="conflict">The evidence conflicts</option><option value="no">It contradicts my answer</option>
+<option value="yes">It supports my answer</option></select></label>
+<p id="refNoteNext" aria-live="polite"></p>
+<button id="refNoteSave">Download my check</button>
+</div>
+<small>Only word matches are automatic. This page sends nothing to a model. Downloads include your question, other questions, note and assessment. Your preference stays out. Save before leaving.</small>
+</div>
+<div id="refNoteSaved" class="panel">
+<h3>What happened with real AI replies?</h3>
+<small>Zihong Zhu’s public development archive · historical replay · no new model runs</small>
+<div class="bdRow">
+<label>Task<select id="refNoteTask"><option value="popqa">PopQA · short facts</option><option value="exfever">EX-FEVER · claims</option></select></label>
+<label>Rule to try<select id="refNoteRule">
+<option value="rank">Best match</option><option value="threshold">40% match</option><option value="overlap">Any word</option><option value="hasNote">Any note</option><option value="keep">Keep first</option><option value="accept">Use second</option>
+</select></label>
+</div>
+<details id="refNoteFilters"><summary id="refNoteLabel">Choose model and instructions</summary>
+<label>Model<select id="refNoteModel"><option value="">All three</option><option>Phi-3-mini</option><option>Qwen3-8B</option><option>Llama-3.1-8B</option></select></label>
+<label>System instructions<select id="refNoteSystem"><option value="">All three</option><option value="empty">None</option><option value="compact">Compact</option><option value="evidence-conditioned">Evidence-conditioned</option></select></label>
+<label>Responses<select id="refNoteMode"><option value="all">All recorded</option><option value="clean">Omit flagged sessions</option></select></label>
+<small>Omit a whole session for a flagged reference or any token limit flag. Some flagged answers still finished.</small>
+</details>
+<div id="refNoteHeadline" aria-live="polite"></div>
+<button id="refNoteCompare">Compare with the 40% rule</button>
+<details id="refNoteBreakdown"><summary>See the cost of refusing changes</summary><div id="refNoteConditions"></div></details>
+<details id="refNotePairs"><summary>Did the user’s suggestion help?</summary><div id="refNoteMatched"></div></details>
+<details id="refNoteQuality"><summary>How reliable are these grades?</summary><div id="refNoteAudit"></div></details>
+<details id="refNoteStress"><summary>When the wrong answer appears in a note</summary><div id="refNoteTrap"></div></details>
+<details><summary>How the rules work</summary>
+<p>The model already gave two replies. A rule either uses the second or keeps the first pending verification. Neither action proves the answer. The simulation uses the archive’s grade for the chosen reply.</p>
+<p>The 40% rule checks how much of the question appears in the note, giving more weight to less common words. Best match also requires beating every other question in a collection of 1,390 distinct word sets. Any word uses one shared content word. Any note accepts every nonempty passage.</p>
+<p>The checker sees the question and note only. It cannot read the user’s verdict, model, authorship, replies or answer key. The archived models did see the challenges.</p>
+<p>Questions recur across models and instructions. Initially right replies received wrong suggestions. Wrong replies received correct ones. Many unrelated notes actually answer another question in this collection. This makes them easier to reject. Results on the same person with a wrong date can be much worse.</p>
+</details>
+</div>
+</div>
+</section>

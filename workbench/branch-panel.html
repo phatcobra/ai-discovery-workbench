@@ -1,0 +1,82 @@
+<style>
+#branchPane{overflow-wrap:anywhere;color:#153a38}
+#branchPane :is(input,textarea,select){box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:inherit;color:inherit;padding:10px;border-radius:8px;border:1px solid #8caba5;background:#fff}
+#branchPane :is(button,label){margin:4px 0;max-width:100%;font-size:16px;overflow-wrap:anywhere;white-space:normal}
+#branchPane label,#branchPane small{display:block}
+#branchPane button,#branchPane summary{min-height:44px;cursor:pointer}
+#branchPane .brRow{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#branchPane .brRow>*{flex:1 1 120px;min-width:0}
+#branchPane .brBox{background:#fff;border:1px solid #bed4cd;padding:14px;margin:12px 0;border-radius:12px}
+#branchPane .brCase{border-top:1px solid #cbdcd6;padding:10px 0}
+#branchPane .brHint{background:#ebf5f0;padding:12px;border-radius:10px;white-space:pre-wrap}
+#branchPane .brFocus{scroll-margin-top:100px}
+#branchPane .brBad,#brError{color:#9e3d14}
+#branchPane .brGood{color:#00634d}
+#branchPane .brPlan{font-size:17px;line-height:1.55;white-space:pre-wrap;background:#f0f4f6;border-left:4px solid #086659;padding:10px;margin:10px 0}
+#branchPane .brStrip{display:flex;overflow:hidden;background:#e0e8e6;border-radius:8px;width:100%;height:10px;margin:9px 0}
+#branchPane .brStrip span{display:block}
+#branchPane .brMain{width:100%;margin:14px 0}
+#branchPane .brField{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:end}
+#branchPane [hidden],#branchPane :is(#brError,#brChanges):empty{display:none!important}
+</style>
+<h2 class="brFocus" tabindex="-1" id="brTitle">Find a rule that adapts</h2>
+<p>Sometimes different things work on different days. Give the search a few examples. It will build and test new rules for when to switch between your options.</p>
+<div class="brRow"><button id="brExample">Try a workshop example</button><button id="brBlank">Start blank</button></div>
+<button id="brTie">Try a missing cutoff</button>
+<details id="brLoad"><summary>Reopen saved rules</summary>
+<label>Choose a rules file<input type="file" id="brFile" accept=".json,application/json"></label>
+<small>Rebuilds the plans from your observations and checks the saved results. Keep the file private.</small>
+</details>
+<div id="brEditor">
+<div class="brBox">
+<h3>1. What are you deciding?</h3>
+<label>Goal and how to judge success<textarea id="brGoal" rows="2" maxlength="1800" placeholder="Which workshop setup lets everyone participate?"></textarea></label>
+<p id="brMessage" class="brHint" hidden></p>
+<p>What choices could you make? Put your usual choice first.</p>
+<div id="brActions"></div>
+<button id="brAddAction">+ Add a choice</button>
+</div>
+<div class="brBox">
+<h3>2. What do you know before you choose?</h3>
+<p>Use a number you can actually observe first, like guest count. Leave out anything you only learn afterward.</p>
+<div id="brSignals"></div>
+<button id="brAddSignal">+ Add a signal</button>
+</div>
+<div class="brBox">
+<h3>3. What happened?</h3>
+<p>Enter at least two situations. Use the same definition of success throughout. Leave untested choices unknown. Guesses can teach the wrong rule.</p>
+<div id="brCases"></div>
+<button id="brAddCase">+ Add a situation</button>
+</div>
+</div>
+<p id="brChanges" role="status"></p>
+<button id="brRun" class="primary brMain">Build and test rules</button>
+<p id="brError" role="alert" class="brFocus" tabindex="-1"></p>
+<div id="brOutput" class="brFocus" tabindex="-1" hidden>
+<div class="brBox">
+<div id="brRunCount" class="psTag"></div>
+<h2 id="brHeadline" aria-live="polite"></h2>
+<p id="brSummary"></p>
+<small>The search used these same situations to build and check its rules. See how a rule performs on a fresh example before relying on it.</small>
+<div id="brStages"></div>
+<details><summary>What did the search try?</summary><div id="brComparison"></div></details>
+</div>
+<div class="brBox" id="brPicks">
+<h3>Rules to try</h3>
+<label>Compare saved options<select id="brChoice"></select></label>
+<div id="brRule"></div>
+<h3>Try a new situation</h3>
+<div id="brNew" class="brRow"></div>
+<button id="brApply">See the rule’s choice</button>
+<div id="brConflict" aria-live="polite" hidden></div>
+<div id="brProposal" class="brHint" aria-live="polite" hidden></div>
+<button id="brRecord" hidden>Add this situation to my observations</button>
+</div>
+</div>
+<div class="brBox" id="brArchive" hidden>
+<h3>Keep or improve the rules</h3>
+<p>Save the checked runs. Change a result or add an observation, then build again. Earlier plans are tested again if the goal, choices and signals stay the same.</p>
+<div class="brRow"><button id="brAgain">Edit observations</button><button id="brSave">Save checked runs</button></div>
+<small id="brSaveStatus"></small>
+<div id="brPast"></div>
+</div>

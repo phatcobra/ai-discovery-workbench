@@ -1,0 +1,10 @@
+# Is a better route possible?
+
+The old 384 simulations are retrospective. The frozen pool solved 207. Earlier inspection found no more feasible cases with feedback. For each miss test whether more budget alone would suffice up to 60. Never count a relaxed scenario as an original pass.
+
+The eight additional development problems were written separately without seeing the solver results. The author knew to seek multi-step goals and possible need for feedback. I have not seen the new inputs. Freeze code and data before running. Keep cohorts separate and report every outcome including unknowns. No model, network or project holdout.
+
+1. Compare the earlier depth-three pool with controls and feasible fourth-step extensions, every guaranteed fixed word within budget, and the adaptive planner at the recorded read cost. Use canonical numeric actions and honor exclusions. Independently check results.
+2. End fixed words on first guaranteed success or when no safe affordable move remains. Count ordered words rather than possible physical branches. Merge groups with identical sets of normalized signed effects, retain a cheapest representative and report the share of all successful words. A share below 10% is descriptive only.
+3. Freeze representatives before testing. Compare with the cheapest fixed solution, excluding supersets, shared primitive effects, undefined correlations and absolute correlation above 0.20. Use original, one/two/four-unit budget drops, one-unit starting changes and target increases as probes. Generate twelve distinct nearby selection settings excluding probes. Require positive validation and rank by fraction passed times one minus maximum absolute correlation to earlier admissions. This is selection evidence only.
+4. Change preference, ownership and names. Require unchanged answers. Where possible test the minimum guaranteed budget vs one unit less. This tests determinate technical claims. It cannot establish global novelty or general language model behavior.

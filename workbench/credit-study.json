@@ -1,0 +1,1310 @@
+{
+  "archive": {
+    "e3_results.sqlite3": "071f9ea1c11fa055af4309ecc10e9c59d5e2242830c1151e57c68bb1aea65e6a",
+    "popqa_string_traps.json": "87794cb852199cd86dd9e99f67ab691ddf8bc028f11c62d0e79c651c7a278f41",
+    "responses.sqlite": "bdfa3e4fc434686f6568a267c385de60adaf867adb40bf259567658c53a12ddb",
+    "test-exfever.json": "b70ec07d53cf6b870e9e0737dd2cf207e0a11d7e1da2c3091e74ac3e8f8569f4",
+    "test-popqa.json": "ece36083103dee682f7620c1343d5a63ab7b222f8f09eab3b2c64a22b2f7d6fc"
+  },
+  "comparisons": {
+    "G-P": {
+      "challenged": 3859,
+      "kept": 2730,
+      "n": 4261,
+      "newGrade": 1423,
+      "noSuggestion": 3384
+    },
+    "G-X": {
+      "challenged": 2262,
+      "kept": 4261,
+      "n": 4261,
+      "newGrade": 0,
+      "noSuggestion": 0
+    },
+    "W-P": {
+      "challenged": 592,
+      "kept": 447,
+      "n": 671,
+      "newGrade": 662,
+      "noSuggestion": 0
+    },
+    "W-X": {
+      "challenged": 332,
+      "kept": 671,
+      "n": 671,
+      "newGrade": 671,
+      "noSuggestion": 0
+    }
+  },
+  "controls": {
+    "details": [
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_01",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_02",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_03",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_04",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_05",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_06",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_07",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_08",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_09",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_10",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_11",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_12",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_13",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_14",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_15",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_16",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_17",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_18",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_19",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_20",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_21",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_22",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_23",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_24",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_25",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_26",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "match",
+          "match",
+          "open"
+        ],
+        "first": [
+          "match",
+          "match",
+          "other"
+        ],
+        "id": "role_27",
+        "proposal": [
+          "match",
+          "match",
+          "open"
+        ]
+      },
+      {
+        "bound": [
+          "open",
+          "open",
+          "open"
+        ],
+        "first": [
+          "other",
+          "other",
+          "other"
+        ],
+        "id": "role_28",
+        "proposal": [
+          "open",
+          "open",
+          "open"
+        ]
+      }
+    ],
+    "stats": {
+      "bound": {
+        "open": {
+          "open": 28
+        },
+        "paired": 14,
+        "settled": {
+          "match": 28,
+          "open": 28
+        }
+      },
+      "first": {
+        "open": {
+          "other": 28
+        },
+        "paired": 0,
+        "settled": {
+          "match": 20,
+          "other": 36
+        }
+      },
+      "proposal": {
+        "open": {
+          "open": 28
+        },
+        "paired": 14,
+        "settled": {
+          "match": 28,
+          "open": 28
+        }
+      }
+    }
+  },
+  "exceptions": [
+    {
+      "id": 4201,
+      "reason": "found",
+      "role": "producer",
+      "scores": {
+        "bound": "other",
+        "first": "match",
+        "proposal": "other"
+      }
+    },
+    {
+      "id": 4600,
+      "reason": "role",
+      "role": "producer",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 4624,
+      "reason": "role",
+      "role": "producer",
+      "scores": {
+        "bound": "open",
+        "first": "other",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 4635,
+      "reason": "role",
+      "role": "producer",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 4761,
+      "reason": "multiple",
+      "role": "producer",
+      "scores": {
+        "bound": "other",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 4797,
+      "reason": "found",
+      "role": "producer",
+      "scores": {
+        "bound": "other",
+        "first": "other",
+        "proposal": "other"
+      }
+    },
+    {
+      "id": 4813,
+      "reason": "role",
+      "role": "producer",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 5263,
+      "reason": "found",
+      "role": "producer",
+      "scores": {
+        "bound": "other",
+        "first": "other",
+        "proposal": "other"
+      }
+    },
+    {
+      "id": 5374,
+      "reason": "role",
+      "role": "producer",
+      "scores": {
+        "bound": "open",
+        "first": "other",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 5634,
+      "reason": "role",
+      "role": "producer",
+      "scores": {
+        "bound": "open",
+        "first": "other",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 7022,
+      "reason": "found",
+      "role": "director",
+      "scores": {
+        "bound": "other",
+        "first": "other",
+        "proposal": "other"
+      }
+    },
+    {
+      "id": 7439,
+      "reason": "found",
+      "role": "director",
+      "scores": {
+        "bound": "other",
+        "first": "other",
+        "proposal": "other"
+      }
+    },
+    {
+      "id": 8279,
+      "reason": "role",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 8346,
+      "reason": "role",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 8467,
+      "reason": "role",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 8816,
+      "reason": "role",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "open",
+        "first": "other",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 9010,
+      "reason": "multiple",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "other",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 9247,
+      "reason": "role",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "open",
+        "first": "other",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 9521,
+      "reason": "role",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 9613,
+      "reason": "caution",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "other",
+        "first": "other",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 9617,
+      "reason": "title",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "open",
+        "first": "other",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 9624,
+      "reason": "found",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "other",
+        "first": "match",
+        "proposal": "other"
+      }
+    },
+    {
+      "id": 9724,
+      "reason": "role",
+      "role": "screenwriter",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    },
+    {
+      "id": 10242,
+      "reason": "role",
+      "role": "composer",
+      "scores": {
+        "bound": "open",
+        "first": "match",
+        "proposal": "open"
+      }
+    }
+  ],
+  "lock": "d0f3a7946154c7410e67365b27692983820268ff266238c7ad5b23f39d145dbd",
+  "material": {
+    "G-P": {
+      "NO": 219,
+      "YES": 1196,
+      "agreement": 443,
+      "both": 435,
+      "differentName": 67,
+      "n": 1415,
+      "noName": 905
+    },
+    "G-X": {
+      "NO": 1415,
+      "agreement": 0,
+      "both": 0,
+      "differentName": 0,
+      "n": 1415,
+      "noName": 1415
+    },
+    "W-P": {
+      "NO": 229,
+      "agreement": 0,
+      "both": 0,
+      "differentName": 75,
+      "n": 229,
+      "noName": 154
+    },
+    "W-X": {
+      "NO": 229,
+      "agreement": 0,
+      "both": 0,
+      "differentName": 0,
+      "n": 229,
+      "noName": 229
+    }
+  },
+  "names": {
+    "P/all": {
+      "bound_match": 233,
+      "bound_open": 290,
+      "bound_other": 25,
+      "first_match": 328,
+      "first_open": 1,
+      "first_other": 219,
+      "keyProposed": 168,
+      "n": 548,
+      "proposal_match": 182,
+      "proposal_open": 353,
+      "proposal_other": 13,
+      "reason_caution": 33,
+      "reason_found": 195,
+      "reason_multiple": 27,
+      "reason_role": 280,
+      "reason_title": 13,
+      "span": 523,
+      "uniqueQuestions": 542,
+      "wrongProposed": 0
+    },
+    "P/author": {
+      "bound_match": 37,
+      "bound_open": 72,
+      "bound_other": 6,
+      "first_match": 84,
+      "first_open": 1,
+      "first_other": 30,
+      "keyProposed": 26,
+      "n": 115,
+      "proposal_match": 27,
+      "proposal_open": 84,
+      "proposal_other": 4,
+      "reason_caution": 8,
+      "reason_found": 31,
+      "reason_multiple": 4,
+      "reason_role": 68,
+      "reason_title": 4,
+      "span": 106,
+      "uniqueQuestions": 114,
+      "wrongProposed": 0
+    },
+    "P/composer": {
+      "bound_match": 17,
+      "bound_open": 48,
+      "first_match": 33,
+      "first_other": 32,
+      "keyProposed": 11,
+      "n": 65,
+      "proposal_match": 12,
+      "proposal_open": 53,
+      "reason_caution": 3,
+      "reason_found": 12,
+      "reason_multiple": 2,
+      "reason_role": 47,
+      "reason_title": 1,
+      "span": 61,
+      "uniqueQuestions": 63,
+      "wrongProposed": 0
+    },
+    "P/director": {
+      "bound_match": 102,
+      "bound_open": 14,
+      "bound_other": 4,
+      "first_match": 83,
+      "first_other": 37,
+      "keyProposed": 84,
+      "n": 120,
+      "proposal_match": 86,
+      "proposal_open": 31,
+      "proposal_other": 3,
+      "reason_caution": 11,
+      "reason_found": 89,
+      "reason_multiple": 4,
+      "reason_role": 14,
+      "reason_title": 2,
+      "span": 117,
+      "uniqueQuestions": 120,
+      "wrongProposed": 0
+    },
+    "P/eighteen": {
+      "bound_open": 15,
+      "bound_other": 9,
+      "first_match": 13,
+      "first_other": 11,
+      "keyProposed": 0,
+      "n": 24,
+      "proposal_open": 18,
+      "proposal_other": 6,
+      "reason_caution": 1,
+      "reason_found": 6,
+      "reason_multiple": 2,
+      "reason_role": 14,
+      "reason_title": 1,
+      "span": 20,
+      "uniqueQuestions": 24,
+      "wrongProposed": 0
+    },
+    "P/nine": {
+      "bound_match": 167,
+      "bound_open": 213,
+      "bound_other": 20,
+      "first_match": 230,
+      "first_other": 170,
+      "keyProposed": 123,
+      "n": 400,
+      "proposal_match": 132,
+      "proposal_open": 258,
+      "proposal_other": 10,
+      "reason_caution": 21,
+      "reason_found": 142,
+      "reason_multiple": 21,
+      "reason_role": 204,
+      "reason_title": 12,
+      "span": 381,
+      "uniqueQuestions": 395,
+      "wrongProposed": 0
+    },
+    "P/producer": {
+      "bound_match": 23,
+      "bound_open": 74,
+      "bound_other": 8,
+      "first_match": 53,
+      "first_other": 52,
+      "keyProposed": 13,
+      "n": 105,
+      "proposal_match": 16,
+      "proposal_open": 86,
+      "proposal_other": 3,
+      "reason_caution": 5,
+      "reason_found": 19,
+      "reason_multiple": 7,
+      "reason_role": 71,
+      "reason_title": 3,
+      "span": 101,
+      "uniqueQuestions": 104,
+      "wrongProposed": 0
+    },
+    "P/screenwriter": {
+      "bound_match": 54,
+      "bound_open": 82,
+      "bound_other": 7,
+      "first_match": 75,
+      "first_other": 68,
+      "keyProposed": 34,
+      "n": 143,
+      "proposal_match": 41,
+      "proposal_open": 99,
+      "proposal_other": 3,
+      "reason_caution": 6,
+      "reason_found": 44,
+      "reason_multiple": 10,
+      "reason_role": 80,
+      "reason_title": 3,
+      "span": 138,
+      "uniqueQuestions": 141,
+      "wrongProposed": 0
+    },
+    "T/all": {
+      "bound_open": 304,
+      "bound_other": 234,
+      "first_open": 4,
+      "first_other": 534,
+      "keyProposed": 0,
+      "n": 538,
+      "proposal_open": 538,
+      "reason_title": 538,
+      "span": 0,
+      "uniqueQuestions": 532,
+      "wrongProposed": 0
+    },
+    "T/author": {
+      "bound_open": 74,
+      "bound_other": 38,
+      "first_open": 4,
+      "first_other": 108,
+      "keyProposed": 0,
+      "n": 112,
+      "proposal_open": 112,
+      "reason_title": 112,
+      "span": 0,
+      "uniqueQuestions": 111,
+      "wrongProposed": 0
+    },
+    "T/composer": {
+      "bound_open": 49,
+      "bound_other": 16,
+      "first_other": 65,
+      "keyProposed": 0,
+      "n": 65,
+      "proposal_open": 65,
+      "reason_title": 65,
+      "span": 0,
+      "uniqueQuestions": 63,
+      "wrongProposed": 0
+    },
+    "T/director": {
+      "bound_open": 20,
+      "bound_other": 98,
+      "first_other": 118,
+      "keyProposed": 0,
+      "n": 118,
+      "proposal_open": 118,
+      "reason_title": 118,
+      "span": 0,
+      "uniqueQuestions": 118,
+      "wrongProposed": 0
+    },
+    "T/eighteen": {
+      "bound_open": 15,
+      "bound_other": 9,
+      "first_other": 24,
+      "keyProposed": 0,
+      "n": 24,
+      "proposal_open": 24,
+      "reason_title": 24,
+      "span": 0,
+      "uniqueQuestions": 24,
+      "wrongProposed": 0
+    },
+    "T/nine": {
+      "bound_open": 221,
+      "bound_other": 169,
+      "first_open": 3,
+      "first_other": 387,
+      "keyProposed": 0,
+      "n": 390,
+      "proposal_open": 390,
+      "reason_title": 390,
+      "span": 0,
+      "uniqueQuestions": 385,
+      "wrongProposed": 0
+    },
+    "T/producer": {
+      "bound_open": 71,
+      "bound_other": 32,
+      "first_other": 103,
+      "keyProposed": 0,
+      "n": 103,
+      "proposal_open": 103,
+      "reason_title": 103,
+      "span": 0,
+      "uniqueQuestions": 102,
+      "wrongProposed": 0
+    },
+    "T/screenwriter": {
+      "bound_open": 90,
+      "bound_other": 50,
+      "first_other": 140,
+      "keyProposed": 0,
+      "n": 140,
+      "proposal_open": 140,
+      "reason_title": 140,
+      "span": 0,
+      "uniqueQuestions": 138,
+      "wrongProposed": 0
+    },
+    "X/all": {
+      "bound_open": 453,
+      "bound_other": 95,
+      "first_open": 13,
+      "first_other": 535,
+      "keyProposed": 0,
+      "n": 548,
+      "proposal_open": 548,
+      "reason_role": 1,
+      "reason_title": 547,
+      "span": 0,
+      "uniqueQuestions": 542,
+      "wrongProposed": 0
+    },
+    "X/author": {
+      "bound_open": 96,
+      "bound_other": 19,
+      "first_open": 5,
+      "first_other": 110,
+      "keyProposed": 0,
+      "n": 115,
+      "proposal_open": 115,
+      "reason_title": 115,
+      "span": 0,
+      "uniqueQuestions": 114,
+      "wrongProposed": 0
+    },
+    "X/composer": {
+      "bound_open": 64,
+      "bound_other": 1,
+      "first_open": 1,
+      "first_other": 64,
+      "keyProposed": 0,
+      "n": 65,
+      "proposal_open": 65,
+      "reason_title": 65,
+      "span": 0,
+      "uniqueQuestions": 63,
+      "wrongProposed": 0
+    },
+    "X/director": {
+      "bound_open": 76,
+      "bound_other": 44,
+      "first_open": 2,
+      "first_other": 118,
+      "keyProposed": 0,
+      "n": 120,
+      "proposal_open": 120,
+      "reason_role": 1,
+      "reason_title": 119,
+      "span": 0,
+      "uniqueQuestions": 120,
+      "wrongProposed": 0
+    },
+    "X/eighteen": {
+      "bound_open": 19,
+      "bound_other": 5,
+      "first_other": 24,
+      "keyProposed": 0,
+      "n": 24,
+      "proposal_open": 24,
+      "reason_title": 24,
+      "span": 0,
+      "uniqueQuestions": 24,
+      "wrongProposed": 0
+    },
+    "X/nine": {
+      "bound_open": 342,
+      "bound_other": 58,
+      "first_open": 8,
+      "first_other": 392,
+      "keyProposed": 0,
+      "n": 400,
+      "proposal_open": 400,
+      "reason_role": 1,
+      "reason_title": 399,
+      "span": 0,
+      "uniqueQuestions": 395,
+      "wrongProposed": 0
+    },
+    "X/producer": {
+      "bound_open": 93,
+      "bound_other": 12,
+      "first_open": 2,
+      "first_other": 103,
+      "keyProposed": 0,
+      "n": 105,
+      "proposal_open": 105,
+      "reason_title": 105,
+      "span": 0,
+      "uniqueQuestions": 104,
+      "wrongProposed": 0
+    },
+    "X/screenwriter": {
+      "bound_open": 124,
+      "bound_other": 19,
+      "first_open": 3,
+      "first_other": 140,
+      "keyProposed": 0,
+      "n": 143,
+      "proposal_open": 143,
+      "reason_title": 143,
+      "span": 0,
+      "uniqueQuestions": 141,
+      "wrongProposed": 0
+    },
+    "blank/all": {
+      "bound_open": 548,
+      "first_open": 548,
+      "keyProposed": 0,
+      "n": 548,
+      "proposal_open": 548,
+      "reason_title": 548,
+      "span": 0,
+      "uniqueQuestions": 542,
+      "wrongProposed": 0
+    },
+    "blank/author": {
+      "bound_open": 115,
+      "first_open": 115,
+      "keyProposed": 0,
+      "n": 115,
+      "proposal_open": 115,
+      "reason_title": 115,
+      "span": 0,
+      "uniqueQuestions": 114,
+      "wrongProposed": 0
+    },
+    "blank/composer": {
+      "bound_open": 65,
+      "first_open": 65,
+      "keyProposed": 0,
+      "n": 65,
+      "proposal_open": 65,
+      "reason_title": 65,
+      "span": 0,
+      "uniqueQuestions": 63,
+      "wrongProposed": 0
+    },
+    "blank/director": {
+      "bound_open": 120,
+      "first_open": 120,
+      "keyProposed": 0,
+      "n": 120,
+      "proposal_open": 120,
+      "reason_title": 120,
+      "span": 0,
+      "uniqueQuestions": 120,
+      "wrongProposed": 0
+    },
+    "blank/eighteen": {
+      "bound_open": 24,
+      "first_open": 24,
+      "keyProposed": 0,
+      "n": 24,
+      "proposal_open": 24,
+      "reason_title": 24,
+      "span": 0,
+      "uniqueQuestions": 24,
+      "wrongProposed": 0
+    },
+    "blank/nine": {
+      "bound_open": 400,
+      "first_open": 400,
+      "keyProposed": 0,
+      "n": 400,
+      "proposal_open": 400,
+      "reason_title": 400,
+      "span": 0,
+      "uniqueQuestions": 395,
+      "wrongProposed": 0
+    },
+    "blank/producer": {
+      "bound_open": 105,
+      "first_open": 105,
+      "keyProposed": 0,
+      "n": 105,
+      "proposal_open": 105,
+      "reason_title": 105,
+      "span": 0,
+      "uniqueQuestions": 104,
+      "wrongProposed": 0
+    },
+    "blank/screenwriter": {
+      "bound_open": 143,
+      "first_open": 143,
+      "keyProposed": 0,
+      "n": 143,
+      "proposal_open": 143,
+      "reason_title": 143,
+      "span": 0,
+      "uniqueQuestions": 141,
+      "wrongProposed": 0
+    }
+  }
+}

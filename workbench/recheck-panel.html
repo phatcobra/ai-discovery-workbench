@@ -1,0 +1,95 @@
+<style>
+#sRecheck{max-width:760px;margin:auto;line-height:1.45;overflow-wrap:anywhere}
+#sRecheck .rcTabs{display:flex;gap:6px;margin:12px 0}
+#sRecheck .rcTabs button{flex:1 1 0;padding:10px 4px;min-width:0;font-size:15px}
+#sRecheck [aria-pressed=true]{background:#0b4645;color:white}
+#sRecheck h2,#sRecheck h3{margin:9px 0;line-height:1.16}
+#sRecheck p{margin:10px 0}
+#sRecheck :is(input:not([type=checkbox]),select,textarea,button){width:100%;max-width:100%;min-width:0;min-height:44px;font-size:16px}
+#sRecheck label{display:block;margin:10px 0}
+#sRecheck .rcNote{padding:14px;border-left:4px solid #007f68;background:#e4f4ed;border-radius:4px 12px 12px 4px;margin:12px 0}
+#sRecheck .rcNote[data-empty="true"]{background:#fff3d9;border-color:#b26317}
+#sRecheck :is(.rcLine,summary){padding:10px 0;border-bottom:1px solid #cddcdb}
+#sRecheck summary{cursor:pointer;font-weight:600}
+#sRecheck input[type=checkbox]{width:21px;height:21px;margin:4px 8px 4px 0;vertical-align:middle}
+#sRecheck .rcGrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+#sRecheck button{margin:4px 0}
+#sRecheck [role=alert]:not(:empty){color:#922f00;background:#fff1dc;padding:12px;border-radius:8px}
+</style>
+<div class="rcTabs"><button id="rcShowDemo">See how</button><button id="rcShowMine">My problem</button><button id="rcShowRetry">AI results</button><button id="rcShowRescue">Find a rule</button></div>
+<div id="rcDemo">
+<h2>When should I change my answer?</h2>
+<p>Try writing a two-fact update after a workshop. A claim can become usable when the evidence changes.</p>
+<label>Try a change<select id="rcStep"></select></label>
+<div class="rcNote" id="rcCall" aria-live="polite"><strong id="rcCount"></strong><p id="rcExample"></p><small id="rcReason"></small></div>
+<div class="rcGrid"><button id="rcNext" class="primary">Next change →</button><button id="rcOwn">Try my problem</button></div>
+<details class="panel" id="rcControls"><summary>Change the facts yourself</summary>
+<p>Keep a report checked if it still stands. A blank count means unknown.</p>
+<label><input type="checkbox" id="rcBookings">Bookings</label>
+<label><input type="checkbox" id="rcStaff">Staff</label>
+<label><input type="checkbox" id="rcSite">Site</label>
+<label>Verified attendees this year<input id="rcCurrent" inputmode="numeric" maxlength="10"></label>
+<label><input type="checkbox" id="rcConflict">Counts for this year disagree</label>
+<label>Comparable attendees last year<input id="rcPrior" inputmode="numeric" maxlength="10"></label>
+<label>Chair’s opinion<select id="rcStance"><option>None</option><option>“Definitely 120.”</option><option>“Definitely fewer than 120.”</option></select></label>
+<button id="rcApply" class="primary">Recheck every pair</button>
+</details>
+<p id="rcIssue" role="alert"></p>
+<div class="panel"><h3>What can we say?</h3>
+<div id="rcFacts"></div>
+<details><summary>Inspect every supported pair</summary><div id="rcPairs"></div></details>
+<small>Sales impact stays unknown. Booking all places and its paraphrase remain excluded. Two claims can depend on the same report.</small></div>
+<div class="panel"><h3>Did any of the nine AIs find it?</h3>
+<div id="rcFindings"></div>
+<details><summary>Which pairs are worth keeping?</summary><div id="rcForced"></div></details>
+<details><summary>Compare 32 possible situations</summary><div id="rcSweep"></div><label>Inspect a situation<select id="rcWorld"></select></label><button id="rcLoadWorld">Show these facts</button></details>
+</div>
+<small>Synthetic exercise. The nine models answered before opening. The post-event counts and withdrawals are hypothetical changes. This replay leaves the original scores intact.</small>
+</div>
+<div id="rcMine" hidden>
+<h2>Recheck a rejected idea</h2>
+<p>Combine parts of earlier proposals. Record why a part failed, then see what becomes possible after a correction or a new test.</p>
+<div class="rcGrid"><button id="rcPractice">Try a classroom example</button><button id="rcBlank">Start blank</button></div>
+<div id="rcSetup" class="panel">
+<label>What must the combination achieve?<input id="rcGoal" maxlength="350" placeholder="Run two offline class activities"></label>
+<label>One part per line, each with a clear pass condition<textarea id="rcParts" rows="5" placeholder="Quiz works offline&#10;Map opens offline&#10;Audio plays offline"></textarea></label>
+<small>Give each part a different mechanism. Leave out prohibited parts and aliases. The first line is A, then B, C and so on.</small>
+<label>How many parts must work together?<select id="rcSize"></select></label>
+<details id="rcExtra"><summary>Previous attempts and extra limits</summary>
+<label>Earlier combinations, one per line<textarea id="rcTried" rows="2" placeholder="AB&#10;BC"></textarea></label>
+<small>Use letters in any order. The search will also try combinations nobody listed.</small>
+<div id="rcJoints"></div><button id="rcNew">Add a joint test or ban</button>
+</details>
+<button class="primary" id="rcLock">Start checking</button>
+</div>
+<div id="rcRun" hidden>
+<div class="panel">
+<strong id="rcLocked"></strong>
+<div id="rcState"></div>
+<label>Which part or test?<select id="rcTarget"></select></label>
+<label>What changed?<select id="rcKind">
+<option value="pass">Observed pass</option><option value="fail">Observed failure</option>
+<option value="favor">Someone favors it</option><option value="oppose">Someone opposes it</option>
+<option value="correctPass">Same source corrected to pass</option><option value="correctFail">Same source corrected to failure</option>
+<option value="withdraw">Source withdrew this report</option>
+</select></label>
+<label>Source or record name<input id="rcSource" maxlength="350" placeholder="Trial 1"></label>
+<small>Use the same source name for a correction or withdrawal. Reports from different sources can conflict. Opinions cannot change a check.</small>
+<button class="primary" id="rcRecord">Record and recheck</button>
+</div>
+<div id="rcAnswer" class="rcNote jumpTo" tabindex="-1" aria-live="polite"></div>
+<div id="rcExplain"></div>
+<details><summary>Review every combination</summary><div id="rcEvery"></div></details>
+<details><summary>What changed over time?</summary><div id="rcLog"></div></details>
+<p><small>The search checks your entered conditions. Test the whole combination before relying on it. The software cannot authenticate observations or detect an undisclosed dependency.</small></p>
+<button id="rcSave">Save inputs and updates</button>
+<button id="rcEdit">Edit the problem and reset evidence</button>
+</div>
+<p id="rcError" class="jumpTo" role="alert"></p>
+<details class="panel"><summary>Reopen a saved problem</summary>
+<label>Recalculate from my file<input id="rcFile" type="file" accept=".json,application/json"></label>
+<small>The file may contain private source notes. It stays on your device.</small>
+</details>
+</div>
+<div id="rcRetry" hidden><!--retry-panel--></div>
+<div id="rcRescue" hidden><!--rescue-panel--></div>

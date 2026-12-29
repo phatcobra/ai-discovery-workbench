@@ -1,0 +1,63 @@
+{
+  "version": "personal-search-1",
+  "rules": {
+    "mode": "grow",
+    "goal": "Move parcels",
+    "facts": "",
+    "baseline": "",
+    "bans": [],
+    "seeds": [
+      "Cart",
+      "Ramp"
+    ],
+    "contexts": [],
+    "checks": [
+      {
+        "type": "<=",
+        "name": "Minutes",
+        "target": "5"
+      }
+    ],
+    "independent": true,
+    "blindFollowup": true,
+    "pathEvidence": true
+  },
+  "lock": "142151d55569d59d5a948c1171c201a0413b80636d7fe215f86e4a43783d4ef3",
+  "head": "565d5fd3dffdeb2e77e83115a761208d82c4cec41658baed5d90524c68cb8dd6",
+  "events": [
+    {
+      "type": "round",
+      "more": [],
+      "checked": true,
+      "hash": "f9e7fcac0089c876cc222d2f17f328dda9a373df540ae721525a3f9a715adc92"
+    },
+    {
+      "type": "observe",
+      "id": "R1.1",
+      "source": "Trial 1",
+      "values": [
+        "4"
+      ],
+      "path": "0",
+      "hash": "613b5379feacac744c8cd0ef03043181f21befcdbed0e85b5d8487ccad067dc4"
+    },
+    {
+      "type": "observe",
+      "id": "R1.1",
+      "source": "Trial 1.",
+      "values": [
+        "4"
+      ],
+      "path": "1",
+      "hash": "7d55dd177f8d636a2b723b3fff99b5cbd84ac837cf5a7401f83f1d8ab280192d"
+    },
+    {
+      "type": "round",
+      "more": [
+        "Elevator"
+      ],
+      "checked": true,
+      "hash": "565d5fd3dffdeb2e77e83115a761208d82c4cec41658baed5d90524c68cb8dd6"
+    }
+  ]
+}

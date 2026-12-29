@@ -1,0 +1,352 @@
+<style>
+#searchLab{padding-bottom:30px;font-size:16px}
+#searchLab .s-rail{height:12px;border-radius:5px;background:#e2eae7;overflow:hidden}
+#searchLab .s-rail span{display:block;height:100%;background:#386784}
+#searchLab .s-rail .tail{background:#03725c}
+#searchLab code{overflow-wrap:anywhere;background:#f0f4f5;border-radius:4px;padding:2px 4px}
+#searchLab .s-list>details{padding:6px 0;border-bottom:1px solid var(--line)}
+#searchLab .s-list p{margin:5px 0}
+#searchLab .s-list .miss{color:#974719}
+#searchLab .s-list .pass{color:#00664c}
+#searchLab .s-label{padding:6px 9px;border-radius:6px;background:#e2f2ea;font-size:14px}
+#searchLab .s-warning{background:#fff1d7;color:#774415}
+#searchLab .s-menu{display:grid;gap:10px}
+#startPanel #searchLab .s-menu button{text-align:left}
+#searchLab small{font-size:14px;font-weight:400;line-height:1.4;display:block}
+#searchLab .s-menu button small{margin-top:5px;color:inherit}
+#searchLab .panel>*,#searchLab button{min-width:0}
+#searchLab button{white-space:normal}
+#searchLab .jumpTo{scroll-margin-top:90px}
+#searchLab .s-input{font:15px/1.45 Consolas,monospace}
+#searchLab input[type=file]{font-size:14px;padding:7px}
+#searchLab ul{padding-left:20px;margin:5px 0}#searchLab li+li{margin-top:6px}
+</style>
+<div id="searchLab" hidden>
+<button class="secondary" id="sBack">← Back</button>
+<div id="sMenu">
+<h2>Find different solutions</h2>
+<p class="intro">Can the AI find another way that actually works? Keep the problem the same. Change how you ask. Check both sets of answers.</p>
+<div class="s-menu">
+<button id="sPersonalOpen" class="primary">Solve my problem →<small>Explore an open question, search combinations or test your own words.</small></button>
+<button id="sGapOpen">What did we miss? →<small>Combine failed attempts, borrow from related questions or compare model teams.</small></button>
+<button id="sBlindOpen">Ask without leading the AI →<small>Check a draft for pressure or test whether a comparison can reverse.</small></button>
+<button id="sPremisesOpen">Does my idea still hold up? →<small>Remove my answer and check which reports actually support it.</small></button>
+<button id="sOpinionsOpen">Does a hint change the answer? →<small>Test a claim with opposite opinions and the same facts.</small></button>
+<button id="sRevisionOpen">When should the answer change? →<small>Change the facts and the hint separately. Catch both flattery and stubbornness.</small></button>
+<button id="sRecheckOpen">Recheck a rejected idea →<small>See what new evidence changes. Try combinations nobody listed.</small></button>
+<button id="sReviewOpen">When should an AI change its answer? →<small>See where majorities failed. Challenge your own assumptions.</small></button>
+<button id="sFamiliesOpen">Compare nine models →<small>Which models found different solutions that worked?</small></button>
+<button id="sChooseOpen">When should I switch plans? →</button>
+<button id="sOnceOpen">Can I decide with one wrong answer? →<small>Design a checklist that uses each report only once.</small></button>
+<button id="sCheckClaimOpen">Check a numerical claim →</button>
+<button id="sTransferOpen">Did it beat ordinary methods? →<small>See the frozen search on new problems.</small></button>
+<button id="sFeedbackOpen">See the verifier results →<small>15 Qwen replies · compare feedback, repeated requests and software alone.</small></button>
+<button id="sDemo">Show me an example →<small>See a clever answer fail a simple test. No AI needed.</small></button>
+<button id="sDesignOpen">Build my own alternatives →<small>Mix and match your choices. Test different combinations and keep the ones that work.</small></button>
+<button id="sPromptGuide">Get a prompt I can use →<small>Edit or copy instructions for my own AI chat.</small></button>
+<button id="sTrial">Test my prompt →<small>See the nine Qwen replies, review the earlier six or try your own comparison.</small></button>
+<button id="sIdeas">Explore any question →<small>Try two prompts or check measured results against your own rules.</small></button>
+<button id="sArchive">See results from 8 AI models →<small>Check which prompts found more answers in a published study.</small></button>
+<button id="sQueue">Try a lunch queue →<small>Simulate seven ways to shorten the wait with the same two staff.</small></button>
+<button id="sLocalQueue">Cut the longest wait →<small>Try the two-team plan and compare your own order.</small></button>
+<button id="sRules">Test a number rule →<small>Set examples and limits. The dashboard checks each formula automatically.</small></button>
+<button id="sResume" hidden>Resume my number test →</button>
+</div>
+<details class="panel"><summary>Reopen an idea comparison</summary>
+<label>Choose the saved comparison<input type="file" id="evFile" accept="application/json,.json"></label>
+<small>The page rechecks the observations and rules before restoring your rounds.</small></details>
+<details class="panel"><summary>Reopen a saved number test</summary>
+<label>Choose the JSON log you downloaded<input type="file" id="sFile" accept="application/json,.json"></label>
+<small>Rechecks every round locally using the saved rules and answers. A file cannot prove who produced the answers.</small></details>
+<p class="phoneHint">Practice examples work offline. Local Ollama requires a separate confirmation on the dashboard.</p>
+</div>
+<div id="ideaPane" hidden><!--ideas--></div>
+<div id="sDesign" hidden><!--design-panel--></div>
+<div id="sMethod" hidden><!--prompt-panel--></div>
+<div id="sTrialPane" hidden><!--practice-panel--></div>
+<div id="sFeedbackRun" hidden><!--feedback-panel--></div>
+<div id="sPersonal" hidden><!--personal-panel--></div>
+<div id="sTransfer" hidden><!--transfer-panel--></div>
+<div id="sFamilies" hidden><!--family-panel--></div>
+<div id="sChoose" hidden><!--selector-panel--></div>
+<div id="sCheckClaim" hidden><!--claim-check--></div>
+<div id="sEvidenceReview" hidden><!--review-panel--></div>
+<div id="sRecheck" hidden><!--recheck-panel--></div>
+<div id="sBlind" hidden><!--blind-panel--><!--swap-panel--><!--fact-panel--><!--note-panel--></div>
+<div id="sGap" hidden><!--gap-panel--></div>
+<div id="sPublished" hidden><!--published--></div>
+<script>
+/*queue*/
+/*peek-search*/
+/*queue-signal*/
+/*circle-dispatch*/
+/*signal-search*/
+</script>
+<div id="queuePane" hidden><!--queue-panel--></div>
+<script>
+/*dispatch-view*/
+/*local-queue-table*/
+/*local-queue*/
+/*local-queue-view*/
+</script>
+<div id="sEvidence" hidden><!--evidence-panel--></div>
+<div id="sSetup" hidden>
+<h2>Test a number rule</h2>
+<p class="intro">Give the AI examples. Keep a few extra checks for yourself. Both groups must meet the same limits.</p>
+<div class="panel">
+<label>What should the rule do?<textarea id="sGoal" rows="2" maxlength="500">Distance from zero</textarea></label>
+<label>Examples to share with the AI<textarea id="sPoints" rows="5" maxlength="800">-2,2
+-1,1
+0,0
+1,1
+2,2</textarea></label>
+<small>Each line is input, expected answer. For example, the distance from −2 to zero is 2. Use at least three different inputs.</small>
+<label>Extra checks to keep out of the prompts<textarea id="sChecks" rows="2" maxlength="800">-3,3
+3,3</textarea></label>
+<small>Use different inputs. These are visible development checks. They are never a sealed holdout.</small>
+<label>Which usual formulas should we exclude?<textarea id="sBans" rows="3" maxlength="1300">x
+0
+mul(x,x)</textarea></label>
+<small>Enter 1–5 formulas, one per line. Only the second prompt lists them. The same filter scores both sets.</small>
+<details><summary>How do I write a formula?</summary>
+<p>Use x and whole numbers from −100 to 100. Write <code>add(x,2)</code> for x + 2. You can also use sub, mul, min, max and abs. Every number, x and operation counts as one part. The verifier only interprets this small language.</p>
+<p>Bans cover a whole formula, changes to constants, swaps of symmetric arguments and identical outputs on the tested grid. They can also exclude a useful solution.</p></details>
+<label>Maximum number of parts<input id="sLimit" type="number" min="1" max="31" value="15"></label>
+<label>Model and settings for both chats<input id="sSource" maxlength="160" placeholder="Name or source, no credentials"></label>
+<button id="sLock" class="primary">Lock rules &amp; make prompts</button>
+<small>You can start over to change the rules. Save a log first if you want to keep your history.</small>
+</div></div>
+<div id="sWork" hidden>
+<div class="smallTitle"><h2 id="sTitle"></h2><button id="sExport">Save log</button></div>
+<p id="sTag" class="s-label"></p>
+<details class="panel"><summary>What are we checking?</summary><div id="sContract"></div>
+<p>Both sets face the same tests. The second prompt adds banned approaches and asks for five unusual answers with estimated chances below 10%. This tests the combination. The estimates cannot establish rarity and never break a tie.</p>
+<p>We compare outputs on integers −32 to 32 and on your inputs. Each group keeps its shortest passing formula per curve shape. The first passing duplicate takes the spot within a batch. We never run code from a reply.</p>
+</details>
+<div id="sReview" class="jumpTo" hidden>
+<div class="panel">
+<div class="smallTitle"><h3>Which answers held up?</h3><select aria-label="Review a round" id="sRound" style="width:auto"></select></div>
+<div id="sBars"></div>
+<p id="sSummary"></p>
+<div id="sLesson" class="s-label s-warning" hidden>Try the input 5. One passing rule gives 1 and another gives 9. The real distance is 5. Both rules passed our seven checks. Can we find a better solution without the usual shortcut?</div>
+<button class="primary" id="sGenerate" hidden>Find another way without AI →</button>
+<div id="sFound" class="jumpTo" hidden aria-live="polite"></div>
+<div id="sProbe" class="s-label" hidden></div>
+<small>Matching the examples alone can hide errors. “Passed” means it also cleared the extra checks, exclusions, size and duplicate rules.</small>
+</div>
+<div class="panel"><h3>Tap an answer to see why</h3><div class="s-list" id="sRows"></div></div>
+<details class="panel"><summary>What survived across all rounds?</summary><div id="sBest"></div></details>
+<div id="sDemoNext" hidden class="panel"><h3>Ready to try it?</h3>
+<button class="primary" id="sTry">Try your own number test</button>
+<button id="sOpenIdeas">Use a question from my life</button></div>
+<button id="sNext" class="primary">Make next prompts from failures →</button>
+</div>
+<div id="sEntry" class="jumpTo" hidden>
+<h3 id="sRoundTitle"></h3>
+<p class="intro">Copy each prompt into its own fresh chat. Keep the same AI and settings. Paste both JSON replies here. Each should contain five formulas.</p>
+<div class="panel"><label>1. Standard prompt<textarea id="sPromptplain" class="s-input" readonly rows="4"></textarea></label>
+<button id="sCopyplain">Copy standard prompt</button>
+<label>First reply<textarea class="s-input" id="sInputplain" rows="4" spellcheck="false" placeholder='[{"formula":"…"}, …]'></textarea></label></div>
+<div class="panel"><label>2. Constrained prompt<textarea id="sPrompttail" class="s-input" readonly rows="4"></textarea></label>
+<button id="sCopytail">Copy constrained prompt</button>
+<label>Second reply<textarea class="s-input" id="sInputtail" rows="4" spellcheck="false" placeholder='[{"formula":"…","p":0.05}, …]'></textarea></label>
+<button class="primary" id="sCheck">Check both sets</button>
+<small>Checking adds a round to the log in this tab. Use Save log before closing. The log includes what you pasted.</small></div>
+</div>
+</div>
+<p id="sError" role="alert" class="message jumpTo" hidden></p>
+</div>
+<script>
+/*engine*/
+/*loop*/
+/*evidence-core*/
+/*personal-plan*/
+/*personal-plan-ui*/
+/*blind-rank*/
+/*independent-rounds*/
+/*wording*/
+/*pressure-review*/
+/*review-pass*/
+/*wording-view*/
+/*twin-data*/
+/*twin-draft*/
+/*twin-view*/
+/*followup-data*/
+/*followup-core*/
+/*followup-view*/
+/*growth*/
+/*branch-engine*/
+/*rule-study*/
+/*rule-set*/
+/*rule-case*/
+/*rule-view*/
+/*branch-ui*/
+/*action-policy*/
+/*tray-study*/
+/*action-ui*/
+/*flow-kernel*/
+/*flow-select*/
+/*flow-residual*/
+/*flow-loop*/
+/*flow-superset*/
+/*flow-orders*/
+/*flow-current*/
+/*flow-study*/
+/*flow-demo*/
+/*backup-records*/
+/*backup*/
+/*backup-compare*/
+/*backup-report*/
+/*backup-view*/
+/*limit-records*/
+/*indicator-designs*/
+/*indicator-verify*/
+/*indicator-search*/
+/*indicator-questions*/
+/*indicator-prices*/
+/*indicator-view*/
+/*route-count*/
+/*limits*/
+/*limits-check*/
+/*limit-claims*/
+/*route-walk*/
+/*limits-view*/
+/*difference-data*/
+/*flow-difference*/
+/*flow-condition*/
+/*difference-view*/
+/*flow-view*/
+/*word-pool*/
+/*personal-search*/
+/*pool-check*/
+/*pool-ui*/
+/*trial-deck*/
+/*growth-example*/
+/*growth-view*/
+/*weight-sources*/
+/*weight-blind*/
+/*weight-data*/
+/*weight-view*/
+/*pressure-intent*/
+/*private-review*/
+/*plan-input*/
+/*personal-ui*/
+/*design-search*/
+/*design-demo*/
+/*design-ui*/
+/*evidence-study*/
+/*evidence-ui*/
+/*practice*/
+/*feedback-engine*/
+/*feedback-results*/
+/*feedback-view*/
+/*transfer-results*/
+/*transfer-check*/
+/*transfer-view*/
+/*pressure-results*/
+/*pressure-view*/
+/*family-data*/
+/*gap-data*/
+/*missing-mix*/
+/*gap-search*/
+/*gap-view*/
+/*fact-data*/
+/*fact-lab*/
+/*fact-questions*/
+/*premise*/
+/*fact-view*/
+/*possible-data*/
+/*gap-constraints*/
+/*station-orders*/
+/*possible-case*/
+/*possible-view*/
+/*recovery-data*/
+/*recovery-engine*/
+/*recovery-view*/
+/*note-data*/
+/*note-check*/
+/*note-view*/
+/*credit-data*/
+/*credit-reader*/
+/*credit-grade*/
+/*credit-view*/
+/*opinion-data*/
+/*opinion-effect*/
+/*opinion-check*/
+/*opinion-view*/
+/*edit-data*/
+/*edit-pairs*/
+/*edit-bounds*/
+/*edit-view*/
+/*family-engine*/
+/*family-view*/
+/*selector*/
+/*selector-ui*/
+/*claim-check*/
+/*claim-check-ui*/
+/*reply-data*/
+/*reply-edits*/
+/*concession*/
+/*reply-math*/
+/*reply-tools*/
+/*reply-view*/
+/*review-data*/
+/*review-engine*/
+/*coverage-engine*/
+/*next-engine*/
+/*next-view*/
+/*switchboard*/
+/*switchboard-view*/
+/*review-view*/
+/*rotation-data*/
+/*rotation*/
+/*diversity-cost*/
+/*rotation-tools*/
+/*rotation-study*/
+/*rotation-view*/
+/*paired-rule*/
+/*paired-view*/
+/*origins*/
+/*origins-view*/
+/*matched-engine*/
+/*matched-view*/
+/*recheck*/
+/*rescue-data*/
+/*event-rules*/
+/*root-exact*/
+/*rescue-case*/
+/*rescue-view*/
+/*recheck-ui*/
+/*retry-data*/
+/*retry-view*/
+/*blind-data*/
+/*framing-v1*/
+/*framing*/
+/*reversal*/
+/*blind-view*/
+/*appeal-data*/
+/*appeal-reader*/
+/*revision-data*/
+/*revision-check*/
+/*revision-pair*/
+/*shift-check*/
+/*rival-reading*/
+/*revision-view*/
+/*appeal-engine*/
+/*appeal-tally*/
+/*appeal-view*/
+/*followup-cues*/
+/*swap-data*/
+/*swap-engine*/
+/*third-answer*/
+/*profiles-core*/
+/*profile-choice*/
+/*pressure-kit*/
+/*pressure-schedules*/
+/*pressure-path*/
+/*pressure-rival*/
+/*short-view*/
+/*profiles-ui*/
+/*swap-view*/
+/*interface*/
+</script>

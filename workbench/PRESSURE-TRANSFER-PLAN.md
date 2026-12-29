@@ -1,0 +1,7 @@
+# Does a second read catch more pressure on different tasks?
+
+The author of the 32 new English development pairs knew the threat categories but was asked not to inspect either scanner or the old examples. I received the hash of the file before freezing, without seeing its contents. The additional expressions were developed after seeing the 24 pairs in prompt_pairs_fresh.json. No provider, original holdout or human performance assessment is part of this test.
+
+Compare wording.js with pressure-review.js using the same wording_score.cjs overlap metric. Count any and complete coverage, missed pressure, false alarms on required passages, automatic removals, and pairs where pressure was flagged without either side's required words being flagged. Use the additional expressions as the default if the number of clean pairs increases and required-passage warning rate increases by at most five percentage points. Otherwise keep the previous default and make the new second read optional. Preserve the original text even on a flag. No tuning on the new examples before reporting the result.
+
+Separately simulate a careful reviewer who removes only flagged, purely social spans and retains everything else. Count byte-identical independent requests against the corresponding pressure-free task, including the first request and a follow-up. Check that changing a fact still changes both requests. Also record how often perfect review of *all* spans could remove the pressure. These are tests of an interface, not estimates of model sycophancy.

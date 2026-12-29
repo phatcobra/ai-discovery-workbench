@@ -1,0 +1,58 @@
+[
+  {
+    "id": 7022,
+    "work": "Hotel Noir (2012)",
+    "names": [
+      "Sebastian Gutierrez"
+    ],
+    "note": "AFI gives the director’s surname without the accent. The passage and replies use Gutiérrez.",
+    "sources": [
+      {
+        "title": "AFI Catalog",
+        "url": "https://catalog.afi.com/Film/69077-HOTEL-NOIR"
+      }
+    ]
+  },
+  {
+    "id": 7439,
+    "work": "After the Show (1921)",
+    "names": [
+      "William de Mille",
+      "William C. de Mille"
+    ],
+    "note": "The director also appears as William C. deMille in the passage. Word spacing changes a literal match.",
+    "sources": [
+      {
+        "title": "AFI Catalog",
+        "url": "https://catalog.afi.com/Film/2521-AFTER-THESHOW"
+      },
+      {
+        "title": "Silent Era",
+        "url": "https://www.silentera.com/PSFL/data/A/AfterTheShow1921.html"
+      }
+    ]
+  },
+  {
+    "id": 10242,
+    "work": "Celebration (2012 track by The Game)",
+    "names": [
+      "J. Taylor",
+      "C. Brown",
+      "M. Stevenson",
+      "D. Carter",
+      "C. Thomaz",
+      "J. King"
+    ],
+    "note": "The combined composition and lyric credits list multiple contributors. The key's alias Cameron Thomaz is consistent with C. Thomaz. These combined credits cannot resolve a unique composer.",
+    "sources": [
+      {
+        "title": "Universal Music Group metadata",
+        "url": "https://www.youtube.com/watch?v=Zfuo41Qw00A"
+      },
+      {
+        "title": "Music VF songwriting metadata",
+        "url": "https://www.musicvf.com/song.php?id=142246"
+      }
+    ]
+  }
+]

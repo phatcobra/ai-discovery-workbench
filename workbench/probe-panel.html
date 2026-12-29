@@ -1,0 +1,73 @@
+<h2>Does my prompt help?</h2>
+<p class="intro">Compare four alternatives with and without your instructions. Then try changing one part of an answer to see what works.</p>
+<div id="prSetup" class="panel">
+<h3>Nine Qwen replies · Did either prompt help?</h3>
+<p class="s-label">Neither prompt improved the score in this run. Out of 12 places each, the ordinary request found one working alternative. Your original prompt and the draft each found zero.</p>
+<p>Every chat received the same checked starting answer for its problem. Qwen skipped 23 places and all 12 lunch plans failed. The one working alternative combined confirmed volunteers and scheduled interpreters.</p>
+<p>Choose a problem to inspect the saved replies. A is your original wording. B is the draft. Each score counts working alternatives out of four.</p>
+<div id="prNine" class="s-menu"></div>
+<small>Qwen 3.5 4B on Modal · one try per condition. This small test cannot establish a general winner. Edits and repairs leave these scores unchanged.</small>
+<h3>Earlier test · See the six real replies</h3>
+<p>Qwen filled all five slots on every reply. Only one reply got the required first answer right. We need both first answers right on the same problem to compare fairly.</p>
+<p>These saved Modal results use your original prompt. Tap a problem to see why each answer passed or failed. No new calls.</p>
+<div id="prSaved" class="s-menu"></div>
+<h3>Try your own comparison</h3>
+<label>1. Pick a practice problem<select id="prTask"></select></label>
+<label>Who supplies the starting answer?<select id="prProtocol">
+<option value="fixed">Give every chat the same checked answer</option>
+<option value="original">Ask each chat for its own starting answer</option>
+</select></label>
+<p id="prAnchor"></p>
+<details><summary>What counts as a working answer?</summary><p style="white-space:pre-wrap" id="prBrief"></p></details>
+<label>2. Choose where the replies come from<select id="prMode">
+<option value="example">Show me a made-up example</option>
+<option value="manual">I’ll paste two replies</option>
+<option value="matched">Compare two prompts · I’ll paste three replies</option>
+<option value="ollama">Ollama on my PC</option>
+</select></label>
+<p id="prHint"></p>
+<p id="prLegacy" hidden>This dashboard is running the previous server. Examples and pasted replies work now. The Ollama option needs a fresh dashboard server. Open Dashboard.cmd after the previous server exits.</p>
+<label id="prManual" hidden>Model and settings shared by all chats<input id="prLabel" maxlength="180" placeholder="Model name, settings, repeat number"></label>
+<div id="prLocal" hidden><button id="prList">Find installed models</button>
+<label>Local model<select id="prModel"><option value="">Choose after checking</option></select></label></div>
+<details id="prEdit"><summary>Check or edit instructions</summary>
+<label><span id="prFirstLabel">Instructions for the second list</span><textarea id="prPrompt" rows="8" maxlength="30000"></textarea></label>
+<button id="prReset">Use instructions from the prompt page</button>
+<div id="prSecond" hidden>
+<label>Prompt B · try a different approach<textarea id="prDraft" rows="8" maxlength="30000"></textarea></label>
+<button id="prDefaults">Use original wording for A and Start small for B</button>
+</div>
+<small>Edits here apply only to this comparison. They never change the installed skill.</small></details>
+<button id="prStart" class="primary">See example results</button>
+<details><summary>Reopen a saved practice result</summary>
+<label>Choose the JSON file<input id="prFile" type="file" accept=".json,application/json"></label>
+<small>Scores and hashes are checked again. A file cannot prove which model made a reply.</small></details>
+</div>
+<div id="prPair" hidden>
+<div class="panel">
+<h3 id="prTitle"></h3><p id="prInfo"></p>
+<div id="prTexts"></div>
+<p id="prConfirm"></p>
+<button class="primary" id="prRun">Check replies</button>
+</div></div>
+<p id="prNotice" class="message jumpTo" role="status" hidden></p>
+<div id="prOut" hidden class="jumpTo">
+<div class="panel" id="prThree" hidden></div>
+<div class="panel"><small id="prOrigin"></small><h3 id="prTake"></h3><div id="prCounts"></div><p id="prCases"></p></div>
+<div class="panel" id="prLab">
+<h3>Can a small change fix it?</h3>
+<p>Search on this device for working alternatives. This uses the four answer slots as starting points, including mistakes. The original scores stay unchanged.</p>
+<label>How much can change?<select id="prRadius">
+<option value="1">One change per answer</option>
+<option value="2">Up to two changes per answer</option>
+<option value="0">Only keep or drop answers</option>
+</select></label>
+<button id="prFind" class="primary">Find working alternatives</button>
+<div id="prFound" class="jumpTo" aria-live="polite"></div>
+</div>
+<div id="prDetails"></div>
+<div class="panel">
+<details><summary>What was tested?</summary><div id="prProvenance"></div></details>
+<button id="prSave">Save this result</button><small>Includes all prompts and replies. Save before closing the tab.</small>
+</div></div>
+<button id="prNew" hidden>Choose another test</button>

@@ -1,0 +1,2351 @@
+{
+  "hashes": {
+    "TIE-PLAN.md": "e577aa0942c938053d07163c5b3295e77d2e185d015d13f3947d0dcc7f1e3d99",
+    "tests/backup_problems.json": "dee06f97da9329c3579862b0102fdda7d21f7f4f286e938adf3e3e7b0175797a",
+    "backup-study.json": "22f0b424d5b8e16629cb96399a8a949a00cd075ddd5698a7719e10f469dc5436",
+    "flow-loop.js": "78ff8ae203de7f38e79711093767f096b6bddbb185cef9e6ce9c6980f30725be",
+    "flow-current.js": "87894f73ac12ec757df94b2adc282fe37070a48ae36cd1fa83fd9979a2012106",
+    "flow-orders.js": "09eff8d3da69629f26ce2093a6a4da12bfa76815e7d145a9d55b704a87e5438f",
+    "flow-superset.js": "81f6f312a017a48d4ea8a4ea5e607c24ffe443bf4b2ee13e79166f3454a5df30",
+    "flow-kernel.js": "7a63edc6df3f316ba21629b6c8f617d0f40a0aba43ad05bd5e14b393ba9e5f4b",
+    "flow-select.js": "2564a0bb62fc6e4dac8c5252a4b0d0fbbcd001c6c258458e9c673ce4f9eb3414",
+    "action-policy.js": "470e06fccfc7b47530b6f6086258073351145a9f7c600810ee84a9bb9b7e4ce7",
+    "flow-residual.js": "3e5ef03215b94b7125a88696d6ebf8ae3651d92647f1dd293ac70f9551f54389",
+    "tie_study.cjs": "105f4dfff3e589d353704bbbcc0c9bb5d278d0124b60dfa31108c74111dee1d6"
+  },
+  "groups": {
+    "single": {
+      "totals": {
+        "runs": 96,
+        "withPick": 42,
+        "changes": 11,
+        "first": {
+          "was": 588,
+          "now": 638,
+          "gain": 50,
+          "loss": 0
+        },
+        "archive": {
+          "was": 588,
+          "now": 638,
+          "gain": 50,
+          "loss": 0
+        }
+      },
+      "rows": [
+        {
+          "task": 1,
+          "draw": 1,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 2,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0088"
+          ],
+          "current": [
+            "R1-0088"
+          ],
+          "first": {
+            "was": 15,
+            "now": 15,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 15,
+            "now": 15,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 3,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 4,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0061"
+          ],
+          "current": [
+            "R1-0061"
+          ],
+          "first": {
+            "was": 10,
+            "now": 10,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 10,
+            "now": 10,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 5,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 6,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 7,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 8,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0088"
+          ],
+          "current": [
+            "R1-0088"
+          ],
+          "first": {
+            "was": 15,
+            "now": 15,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 15,
+            "now": 15,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 9,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0022"
+          ],
+          "current": [
+            "R1-0061"
+          ],
+          "gain": "119340",
+          "first": {
+            "was": 7,
+            "now": 10,
+            "gain": 3,
+            "loss": 0
+          },
+          "archive": {
+            "was": 7,
+            "now": 10,
+            "gain": 3,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 10,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 11,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 1,
+          "draw": 12,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0088"
+          ],
+          "current": [
+            "R1-0088"
+          ],
+          "first": {
+            "was": 15,
+            "now": 15,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 15,
+            "now": 15,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0039"
+          ],
+          "current": [
+            "R1-0039"
+          ],
+          "first": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 2,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 3,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 4,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 5,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 6,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 7,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 8,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0039"
+          ],
+          "current": [
+            "R1-0039"
+          ],
+          "first": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 9,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 10,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 11,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0039"
+          ],
+          "current": [
+            "R1-0039"
+          ],
+          "first": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 12,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 1,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0059"
+          ],
+          "current": [
+            "R1-0128"
+          ],
+          "gain": "67200",
+          "first": {
+            "was": 7,
+            "now": 10,
+            "gain": 3,
+            "loss": 0
+          },
+          "archive": {
+            "was": 7,
+            "now": 10,
+            "gain": 3,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 2,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0060"
+          ],
+          "current": [
+            "R1-0060"
+          ],
+          "first": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 3,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 4,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 5,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 6,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 7,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0178"
+          ],
+          "current": [
+            "R1-0178"
+          ],
+          "first": {
+            "was": 16,
+            "now": 16,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 16,
+            "now": 16,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 8,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0091"
+          ],
+          "current": [
+            "R1-0128"
+          ],
+          "gain": "120960",
+          "first": {
+            "was": 9,
+            "now": 10,
+            "gain": 1,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 10,
+            "gain": 1,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 9,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 10,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0128"
+          ],
+          "current": [
+            "R1-0128"
+          ],
+          "first": {
+            "was": 10,
+            "now": 10,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 10,
+            "now": 10,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 11,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 12,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0091"
+          ],
+          "current": [
+            "R1-0128"
+          ],
+          "gain": "120960",
+          "first": {
+            "was": 9,
+            "now": 10,
+            "gain": 1,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 10,
+            "gain": 1,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0059"
+          ],
+          "current": [
+            "R1-0059"
+          ],
+          "first": {
+            "was": 19,
+            "now": 19,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 19,
+            "now": 19,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 2,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0010"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "gain": "210210",
+          "first": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          },
+          "archive": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 3,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0010"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "gain": "210210",
+          "first": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          },
+          "archive": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 4,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0010"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "gain": "210210",
+          "first": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          },
+          "archive": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 5,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 6,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 7,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0010"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "gain": "210210",
+          "first": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          },
+          "archive": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 8,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0010"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "gain": "210210",
+          "first": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          },
+          "archive": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 9,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0059"
+          ],
+          "current": [
+            "R1-0059"
+          ],
+          "first": {
+            "was": 19,
+            "now": 19,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 19,
+            "now": 19,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 10,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0010"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "gain": "210210",
+          "first": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          },
+          "archive": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 11,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0021"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "first": {
+            "was": 23,
+            "now": 23,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 23,
+            "now": 23,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 12,
+          "admitted": true,
+          "changed": true,
+          "prior": [
+            "R1-0010"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "gain": "210210",
+          "first": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          },
+          "archive": {
+            "was": 17,
+            "now": 23,
+            "gain": 6,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 1,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 2,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 3,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0004"
+          ],
+          "current": [
+            "R1-0004"
+          ],
+          "first": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 4,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 5,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 6,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0004"
+          ],
+          "current": [
+            "R1-0004"
+          ],
+          "first": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 7,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 8,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 9,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0004"
+          ],
+          "current": [
+            "R1-0004"
+          ],
+          "first": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 10,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 11,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0004"
+          ],
+          "current": [
+            "R1-0004"
+          ],
+          "first": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 12,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0063"
+          ],
+          "current": [
+            "R1-0063"
+          ],
+          "first": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 2,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 3,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 4,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0086"
+          ],
+          "current": [
+            "R1-0086"
+          ],
+          "first": {
+            "was": 16,
+            "now": 16,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 16,
+            "now": 16,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 5,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0063"
+          ],
+          "current": [
+            "R1-0063"
+          ],
+          "first": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 6,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0086"
+          ],
+          "current": [
+            "R1-0086"
+          ],
+          "first": {
+            "was": 16,
+            "now": 16,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 16,
+            "now": 16,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 7,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0063"
+          ],
+          "current": [
+            "R1-0063"
+          ],
+          "first": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 8,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0086"
+          ],
+          "current": [
+            "R1-0086"
+          ],
+          "first": {
+            "was": 16,
+            "now": 16,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 16,
+            "now": 16,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 9,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 10,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0063"
+          ],
+          "current": [
+            "R1-0063"
+          ],
+          "first": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 11,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0063"
+          ],
+          "current": [
+            "R1-0063"
+          ],
+          "first": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 12,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 1,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 2,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 3,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0094"
+          ],
+          "current": [
+            "R1-0094"
+          ],
+          "first": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 4,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0094"
+          ],
+          "current": [
+            "R1-0094"
+          ],
+          "first": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 5,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 6,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 7,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 8,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0094"
+          ],
+          "current": [
+            "R1-0094"
+          ],
+          "first": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 9,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 10,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0094"
+          ],
+          "current": [
+            "R1-0094"
+          ],
+          "first": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 11,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 12,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 1,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 2,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 3,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 4,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 5,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 6,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 7,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 8,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 9,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0001"
+          ],
+          "current": [
+            "R1-0001"
+          ],
+          "first": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 10,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 11,
+          "admitted": false,
+          "changed": false,
+          "prior": [],
+          "current": [],
+          "first": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 0,
+            "now": 0,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 12,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0001"
+          ],
+          "current": [
+            "R1-0001"
+          ],
+          "first": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          }
+        }
+      ]
+    },
+    "together": {
+      "totals": {
+        "runs": 8,
+        "withPick": 8,
+        "changes": 0,
+        "first": {
+          "was": 109,
+          "now": 109,
+          "gain": 0,
+          "loss": 0
+        },
+        "archive": {
+          "was": 109,
+          "now": 109,
+          "gain": 0,
+          "loss": 0
+        }
+      },
+      "rows": [
+        {
+          "task": 1,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0088"
+          ],
+          "current": [
+            "R1-0088"
+          ],
+          "first": {
+            "was": 15,
+            "now": 15,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 15,
+            "now": 15,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 2,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0039"
+          ],
+          "current": [
+            "R1-0039"
+          ],
+          "first": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 3,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0128"
+          ],
+          "current": [
+            "R1-0128"
+          ],
+          "first": {
+            "was": 10,
+            "now": 10,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 10,
+            "now": 10,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 4,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0021"
+          ],
+          "current": [
+            "R1-0021"
+          ],
+          "first": {
+            "was": 23,
+            "now": 23,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 23,
+            "now": 23,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 5,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0004"
+          ],
+          "current": [
+            "R1-0004"
+          ],
+          "first": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 12,
+            "now": 12,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 6,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0063"
+          ],
+          "current": [
+            "R1-0063"
+          ],
+          "first": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 18,
+            "now": 18,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 7,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0094"
+          ],
+          "current": [
+            "R1-0094"
+          ],
+          "first": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 13,
+            "now": 13,
+            "gain": 0,
+            "loss": 0
+          }
+        },
+        {
+          "task": 8,
+          "draw": 1,
+          "admitted": true,
+          "changed": false,
+          "prior": [
+            "R1-0001"
+          ],
+          "current": [
+            "R1-0001"
+          ],
+          "first": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          },
+          "archive": {
+            "was": 9,
+            "now": 9,
+            "gain": 0,
+            "loss": 0
+          }
+        }
+      ]
+    }
+  }
+}

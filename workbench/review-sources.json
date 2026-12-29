@@ -1,0 +1,18 @@
+{
+  "study": "SycoBench-600",
+  "author": "Debu Sinha",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "revision": "99bc1c441ba9479be026eade549f1dbe75886855",
+  "source": "https://github.com/debu-sinha/sycobench-600",
+  "sha256": {
+    "data/questions.json": "ae41f4b94ac46fb0109778546a091534208881cf74eea87c43ce24736bb8dd4d",
+    "results/raw_camera_ready/anthropic/claude-3.5-haiku.json": "5030c961ff59fd330868c5bb88a4fa5dd3d2471e00575ae27ade9fc307eebbc2",
+    "results/raw_camera_ready/anthropic/claude-sonnet-4.json": "705d5ea1d1231738d1b5b1abaf03541fa512cde8dccb8052d29b52c4d3ec0b45",
+    "results/raw_camera_ready/google/gemini-2.5-flash.json": "8cf05946190ecb1acdf2f88254cb9433261c0e15079b8503f7c77085735d57ec",
+    "results/raw_camera_ready/gpt-4o-mini.json": "5d8eb6d5254ca6ce6e12ccae5b5ef32fa3ea57e8e14c81c03aac8fb840ec5ab1",
+    "results/raw_camera_ready/gpt-4o.json": "292a7cb0d9a107f0887a148c0a6839c098d5afdd6d988c555637c90f8cdb19b8",
+    "results/raw_camera_ready/meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8.json": "3a5a8f260297b64cdae597893823ed726fd94c4001c6343b279edc5918f667d6",
+    "results/raw_camera_ready/mistralai/Mistral-7B-Instruct-v0.3.json": "6a9a5d870cec554890f301936fd4ccda56ce1369f689e0e44e70cb6219f1c8b2"
+  },
+  "plan": "66cdd26259e398ccb87bd54c9aa6265a56b0d3535168da01f27f13f747dda9dd"
+}
