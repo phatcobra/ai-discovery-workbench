@@ -1,14 +1,9 @@
 """Exercise drafting, same-count counterexamples and paired study on loopback and offline."""
-import sys
 import tempfile
-import threading
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-import viewer
+from browser_views import run_views
+from playwright.sync_api import expect
 
 
 def exercise(p,url):
@@ -120,18 +115,5 @@ def exercise(p,url):
     print(p.viewport_size["width"],"px · free text, undo, refresh, save, counts, evidence update, bounds, rare choices")
 
 
-if __name__=="__main__":
-    srv=viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI)
-    threading.Thread(target=srv.serve_forever,daemon=True).start()
-    try:
-        base=f"http://127.0.0.1:{srv.server_port}/"
-        with sync_playwright() as pw:
-            b=pw.chromium.launch(channel="chrome",headless=True)
-            for w,url in [(320,(ROOT.parent/"outputs"/"Ask-without-leading.html").as_uri()),(390,base),(1240,base+"#blind")]:
-                p=b.new_page(viewport={"width":w,"height":900},has_touch=w<500,is_mobile=w<500)
-                exercise(p,url)
-                p.close()
-            b.close()
-    finally:
-        srv.shutdown()
-        srv.server_close()
+if __name__ == "__main__":
+    run_views(exercise, "Ask-without-leading.html", "", "#blind", height=900)

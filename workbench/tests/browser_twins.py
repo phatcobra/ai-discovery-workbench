@@ -1,15 +1,10 @@
 """No model calls. Check draft disagreements, mixed claims and saved-state privacy."""
 import json
-import sys
 import tempfile
-import threading
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import run_views
+from playwright.sync_api import expect
 
 
 def exercise(p, url):
@@ -125,18 +120,6 @@ def exercise(p, url):
     assert not errors, errors
     print(p.viewport_size["width"], "px, unresolved, mixed, changed, restore, review and save OK")
 
-if __name__ == "__main__":
-    with viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI) as server, sync_playwright() as pw:
-        threading.Thread(target=server.serve_forever,daemon=True).start()
-        try:
-            browser = pw.chromium.launch(channel="chrome",headless=True)
-            for width in (320,390,1240):
-                url = (ROOT.parent/"outputs"/"Independent-idea-search.html").as_uri() if width==320 else f"http://127.0.0.1:{server.server_port}/"
-                page = browser.new_page(viewport={"width":width,"height":880},
-                                        is_mobile=width<500,has_touch=width<500)
-                exercise(page,url)
-                page.close()
-            browser.close()
-        finally:
-            server.shutdown()
 
+if __name__ == "__main__":
+    run_views(exercise, "Independent-idea-search.html", "", "")

@@ -1,14 +1,8 @@
 """Exercise the offline report, the Start button and direct links without any live inference."""
 import json
-import sys
-import threading
-from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import ROOT, run_views
+from playwright.sync_api import expect
 
 
 def check(p, url):
@@ -70,17 +64,4 @@ def check(p, url):
 
 
 if __name__ == "__main__":
-    with viewer.ThreadingHTTPServer(("127.0.0.1", 0), viewer.UI) as server, sync_playwright() as pw:
-        threading.Thread(target=server.serve_forever, daemon=True).start()
-        try:
-            browser = pw.chromium.launch(channel="chrome", headless=True)
-            base = f"http://127.0.0.1:{server.server_port}/"
-            offline = (ROOT.parent/"outputs"/"Grid-choices.html").as_uri()
-            for width, url in [(320, offline), (390, base+"#start"), (1240, base+"#grid")]:
-                page = browser.new_page(viewport={"width":width,"height":880},
-                                        is_mobile=width<500,has_touch=width<500)
-                check(page, url)
-                page.close()
-            browser.close()
-        finally:
-            server.shutdown()
+    run_views(check, "Grid-choices.html", "#start", "#grid")

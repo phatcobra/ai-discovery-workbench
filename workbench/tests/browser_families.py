@@ -1,15 +1,10 @@
 """Complete mobile workflow and conservation of recorded results. Never contacts a provider."""
 import json
-import sys
 import tempfile
-import threading
 from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT))
-import viewer
+from browser_views import ROOT, run_views
+from playwright.sync_api import expect
 
 
 def exercise(p,url,preview=None):
@@ -86,19 +81,10 @@ def exercise(p,url,preview=None):
     assert not errors,errors
     print(p.viewport_size["width"],"px passed. Model ranks, every switch, audit, export, selector and claim check.")
 
-def main():
-    server=viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI)
-    threading.Thread(target=server.serve_forever,daemon=True).start()
-    home=f"http://127.0.0.1:{server.server_port}/"
-    try:
-        with sync_playwright() as pw:
-            b=pw.chromium.launch(channel="chrome",headless=True)
-            for width,url in [(320,(ROOT.parent/"outputs"/"Compare-nine-models.html").as_uri()),(390,home),(1240,home+"#families")]:
-                p=b.new_page(viewport={"width": width,"height": 930},has_touch=width<500,is_mobile=width<500)
-                exercise(p,url)
-                p.close()
-            b.close()
-    finally:
-        server.shutdown();server.server_close()
 
-if __name__=="__main__":main()
+def main():
+    run_views(exercise, "Compare-nine-models.html", "", "#families", height=930)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,13 +1,7 @@
 """Check both entry points, data edits and the pressure-test transfer. Deny external traffic."""
-import sys
-import threading
-from pathlib import Path
 
-from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-import viewer
+from browser_views import run_views
+from playwright.sync_api import expect
 
 
 def exercise(p, url):
@@ -124,19 +118,4 @@ def exercise(p, url):
 
 
 if __name__ == "__main__":
-    server = viewer.ThreadingHTTPServer(("127.0.0.1", 0), viewer.UI)
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    try:
-        base = f"http://127.0.0.1:{server.server_port}/"
-        with sync_playwright() as pw:
-            browser = pw.chromium.launch(channel="chrome", headless=True)
-            for width, url in [(320, (ROOT.parent/"outputs"/"Question-the-key.html").as_uri()),
-                               (390, base), (1240, base+"#assumptions")]:
-                p = browser.new_page(viewport={"width":width, "height":920},
-                                     has_touch=width < 500, is_mobile=width < 500)
-                exercise(p, url)
-                p.close()
-            browser.close()
-    finally:
-        server.shutdown()
-        server.server_close()
+    run_views(exercise, "Question-the-key.html", "", "#assumptions", height=920)
