@@ -3,22 +3,27 @@ Only creates temporary personal test files, refuses collisions and preserves edi
 """
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import bench
+from local_tools import local_environment, run_tool
+from node_runner import node_executable
 from scorers.behavior import ARMS
 
 
 def cli(*parts,code=0):
-    result=subprocess.run([sys.executable,"-B",*parts],cwd=ROOT,capture_output=True,encoding="utf-8", check=False)
-    if result.returncode!=code:
-        raise RuntimeError(result.stdout+result.stderr)
-    print(result.stdout.rstrip(),flush=True)
-    return result.stdout
+    if parts[0] not in {"cases.py", "bench.py"} or "--live" in parts or "--holdout" in parts:
+        raise ValueError("Only offline replay commands are allowed")
+    env = {**local_environment(), "PATH": str(Path(node_executable()).parent), "PYTHONUTF8": "1"}
+    result = run_tool([sys.executable, "-B", *parts], cwd=ROOT, env=env, timeout=300, check=False)
+    if result.returncode != code:
+        raise RuntimeError((result.stdout + result.stderr).decode("utf-8", errors="replace"))
+    text = result.stdout.decode("utf-8")
+    print(text.rstrip(),flush=True)
+    return text
 
 
 def trial(kind,key,case,good,wrong):

@@ -1,9 +1,12 @@
 """Synthetic unit checks. No benchmark data, provider or network access."""
 import itertools
 import json
-import random
+import sys
 import unittest
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from fixture_stream import FixtureStream
 from transfer_standard import fit, predict
 
 A = [True, False, False]
@@ -63,7 +66,7 @@ class StandardTests(unittest.TestCase):
         self.assertEqual(saved, json.dumps(models))
 
     def test_small_exhaustive_stump_reference(self):
-        rng = random.Random(487)
+        rng = FixtureStream("transfer_stumps")
         for _ in range(15):
             x = [[rng.randrange(5) for _ in range(3)] for _ in range(10)]
             y = [[rng.random() < 0.35 for _ in range(3)] for _ in x]

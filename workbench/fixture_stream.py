@@ -17,6 +17,9 @@ STREAMS = {
     "next_check": (872993, 0x67308ecaa6de29d2),
     "third_answer": (81574, 0x1e14ace4fc46cebd),
     "weights": (481929, 0xd1cc33ecd7f4a528),
+    "decimal_thresholds": (91235, 0xa0d5334eab881080),
+    "integer_totals": (662, 0x1d1f2b96a274f31b),
+    "transfer_stumps": (487, 0xe10b83a8d18e8204),
 }
 
 

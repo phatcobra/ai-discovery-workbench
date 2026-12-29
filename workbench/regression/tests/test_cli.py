@@ -1,7 +1,6 @@
 """Use the delivered files from a different working directory, without inherited imports."""
 import json
 import os
-import random
 import re
 import sys
 import unittest
@@ -11,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from fixture_stream import FixtureStream
 from local_tools import run_tool
 
 SKILL = Path(os.environ.get("NBF_TEST_ROOT", Path(__file__).resolve().parents[1] / "no-bullish-fluff"))
@@ -223,7 +223,7 @@ class IndependentOracle(unittest.TestCase):
         from fractions import Fraction
 
         from decision import decide
-        rng = random.Random(662)
+        rng = FixtureStream("integer_totals")
         p, r = map(json.loads, blocks("cli.md"))
         for j in range(240):
             direction = 1 if j % 2 else -1

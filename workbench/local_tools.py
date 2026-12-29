@@ -24,12 +24,20 @@ class ToolResult:
     stderr: bytes | str | None = field(repr=False)
 
 
-async def _read_limited(stream, limit):
+async def _read_limited(stream, limit, log=None):
+    if stream is None:
+        return b""
     buf = bytearray()
+    size = 0
     while chunk := await stream.read(65536):
-        if len(buf) + len(chunk) > limit:
+        size += len(chunk)
+        if size > limit:
             raise ValueError("Local checker exceeded the output limit")
-        buf.extend(chunk)
+        if log is None:
+            buf.extend(chunk)
+        else:
+            log.write(chunk)
+            log.flush()
     return bytes(buf)
 
 
@@ -44,17 +52,18 @@ async def _send(writer, data):
         await writer.wait_closed()
 
 
-async def _execute(command, cwd, env, data, timeout, limit):
+async def _execute(command, cwd, env, data, timeout, limit, log):
     # Drain both pipes while sending the input. Checkers can emit output
     # before consuming a full batch, including during error handling.
     pipe = asyncio.subprocess.PIPE
     process = await asyncio.create_subprocess_exec(
-        *command, cwd=cwd, env=env, stdin=pipe if data is not None else asyncio.subprocess.DEVNULL, stdout=pipe, stderr=pipe,
+        *command, cwd=cwd, env=env, stdin=pipe if data is not None else asyncio.subprocess.DEVNULL, stdout=pipe,
+        stderr=pipe if log is None else asyncio.subprocess.STDOUT,
         creationflags=CREATE_NO_WINDOW,
     )
     workers = [
         asyncio.create_task(_send(process.stdin, data)),
-        asyncio.create_task(_read_limited(process.stdout, limit)),
+        asyncio.create_task(_read_limited(process.stdout, limit, log)),
         asyncio.create_task(_read_limited(process.stderr, limit)),
     ]
     try:
@@ -96,11 +105,13 @@ def _validate(command, timeout, limit):
         raise ValueError("Invalid tool budget")
 
 
-def run_tool(command, *, cwd, timeout, stdin_data=None, limit=MAX_OUTPUT, env=None, check=True):
+def run_tool(command, *, cwd, timeout, stdin_data=None, limit=MAX_OUTPUT, env=None, check=True, log=None):
     """No shell. No stdin unless an explicit byte payload is supplied.
 
     Hosts with an active event loop run this synchronous operation on a
     separate thread. Never include arguments or tool output in exceptions.
+    A caller-owned binary log receives merged output in arrival order.
+    Logged bytes count against the same ceiling and are not kept in RAM.
     """
     _validate(command, timeout, limit)
     if stdin_data is not None and not isinstance(stdin_data, bytes):
@@ -108,7 +119,7 @@ def run_tool(command, *, cwd, timeout, stdin_data=None, limit=MAX_OUTPUT, env=No
     child_env = local_environment() if env is None else env
 
     def call():
-        return asyncio.run(_execute(command, cwd, child_env, stdin_data, timeout, limit))
+        return asyncio.run(_execute(command, cwd, child_env, stdin_data, timeout, limit, log))
 
     try:
         asyncio.get_running_loop()

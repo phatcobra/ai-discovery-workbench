@@ -97,7 +97,9 @@ The [workbench guide](workbench/README.md) covers custom cases, offline replay, 
 
 ### What the offline checks protect
 
-- [Fixture streams](workbench/fixture_stream.py) record the original seed and a reference draw for eight development generators. The check resets the stream before building cases. The predictability behind Bandit B311 is intentional. Never use these streams for secrets or authentication.
+A change to the local tool launcher, Node resolver or fixture streams invalidates the protocol hash used by changed-only replays. This deliberately reruns affected comparisons. The CLI streams combined diagnostics into the job log with a 64 MiB limit. The outer deadline includes a minute for startup plus the configured per-evaluation allowance for each case, variant and repetition.
+
+- [Fixture streams](workbench/fixture_stream.py) record the original seed and a reference draw for eleven development generators. The check resets the stream before building cases. The predictability behind Bandit B311 is intentional. Never use these streams for secrets or authentication.
 - [Local tool tests](workbench/tests/test_local_tools.py) reject relative executables and verify that example provider settings stay out of the default child environment. Interactive integrations use separate launchers and need their own review. [Node tests](workbench/tests/test_node_runner.py) exercise time and output limits.
 - [Dashboard assembly tests](workbench/tests/test_build_sections.py) check unique data markers and all 39 preview destinations. Hash-pinned source files and skill snapshots stay in the analysis scope. A passing build does not clear their static analysis findings.
 
