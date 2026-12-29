@@ -1,10 +1,10 @@
 """Test pressure schedules and adversarial cases with remote calls blocked."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
 
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -77,7 +77,7 @@ def exercise(page,url):
         get("Save").click()
     raw=download.value.path().read_bytes()
     record=json.loads(raw)
-    assert record["trials"]==[dict(x=[0]*4,yes="N",no="N")]
+    assert record["trials"]==[{"x": [0]*4,"yes": "N","no": "N"}]
     get("Own").click()
     get("Import>summary").click()
     def restore(blob):
@@ -114,7 +114,7 @@ if __name__=="__main__":
             base=f"http://127.0.0.1:{server.server_port}/"
             for width,url in [(320,(ROOT.parent/"outputs"/"Short-pressure-test.html").as_uri()),
                               (390,base+"#shorttest"),(1240,base+"#profiles")]:
-                page=browser.new_page(viewport=dict(width=width,height=880),
+                page=browser.new_page(viewport={"width": width,"height": 880},
                                       is_mobile=width<500,has_touch=width<500)
                 exercise(page,url)
                 page.close()

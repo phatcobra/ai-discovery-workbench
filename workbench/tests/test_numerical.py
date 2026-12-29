@@ -1,15 +1,14 @@
 """Offline tests for Promptfoo's deterministic assertion and Python test router."""
-from copy import deepcopy
 import importlib.util
 import json
-from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 from unittest.mock import patch
-
 
 BASE = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("numerical_rules", BASE / "scorers/numerical_rules.py")

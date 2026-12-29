@@ -1,7 +1,8 @@
 """Offline-only checks for the approved question, native copy and domain handoffs."""
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -118,7 +119,7 @@ if __name__ == "__main__":
             standalone = (ROOT.parent/"outputs"/"Ask-without-leading.html").as_uri()
             browser = pw.chromium.launch(channel="chrome", headless=True)
             for width, url in ((320, standalone), (390, dashboard), (1240, dashboard)):
-                p = browser.new_page(viewport=dict(width=width, height=880),
+                p = browser.new_page(viewport={"width": width, "height": 880},
                                      is_mobile=width < 500, has_touch=width < 500)
                 exercise(p, url)
                 p.close()

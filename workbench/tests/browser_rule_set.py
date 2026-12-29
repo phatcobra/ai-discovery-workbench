@@ -1,7 +1,7 @@
 """Check the numeric disagreement and simulation workflow offline."""
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -124,7 +124,7 @@ if __name__=="__main__":
             base=f"http://127.0.0.1:{server.server_port}/"
             for width,url in [(320,(ROOT.parent/"outputs"/"When-rules-disagree.html").as_uri()),
                               (390,base+"#rulecheck"),(1240,base+"#solve")]:
-                page=browser.new_page(viewport=dict(width=width,height=880),
+                page=browser.new_page(viewport={"width": width,"height": 880},
                                       is_mobile=width<500,has_touch=width<500)
                 exercise(page,url)
                 page.close()

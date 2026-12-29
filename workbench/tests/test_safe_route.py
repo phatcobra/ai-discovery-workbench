@@ -4,11 +4,10 @@ The six hubs and travel times come from probe-routes.js. We allow *up to two*
 simultaneous closures here. The reports are binary and the error budget is
 global, including reports obtained by asking again.
 """
-from functools import lru_cache
-from fractions import Fraction
-from itertools import combinations, combinations_with_replacement
 import unittest
-
+from fractions import Fraction
+from functools import lru_cache
+from itertools import combinations, combinations_with_replacement
 
 HUBS = "BCDEFG"
 TO = {"B": 4, "C": 5, "D": 6}

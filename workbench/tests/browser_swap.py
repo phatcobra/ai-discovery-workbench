@@ -1,10 +1,11 @@
 """Use a custom problem, manual sentence decisions and recorded answers, without inference."""
-from pathlib import Path
+import json
 import sys
 import tempfile
 import threading
-import json
-from playwright.sync_api import expect,sync_playwright
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))

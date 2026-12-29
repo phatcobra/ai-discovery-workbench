@@ -1,11 +1,10 @@
 """Offline transcript tests. All requests end in memory. Process launches are forbidden."""
+import importlib.util
+import unittest
 from contextlib import contextmanager, nullcontext
 from copy import deepcopy
-import importlib.util
 from pathlib import Path
-import unittest
 from unittest.mock import Mock, patch
-
 
 SPEC = importlib.util.spec_from_file_location(
     "dialogue_host", Path(__file__).resolve().parents[1] / "providers/codex_host.py")
@@ -54,7 +53,7 @@ class DialogueHost(unittest.TestCase):
     def fake_rpc(self, method, params, pending=None):
         if method == "thread/start":
             self.threads.append(params)
-            fields = dict(model=MODEL, reasoningEffort=EFFORT, modelProvider="openai", cwd=str(self.cwd))
+            fields = {"model": MODEL, "reasoningEffort": EFFORT, "modelProvider": "openai", "cwd": str(self.cwd)}
             result = dict(fields, approvalPolicy="never", sandbox={"type": "readOnly", "networkAccess": False},
                           thread=dict(fields, id=f"thread{len(self.threads)}", ephemeral=True, turns=[]))
             self.change_thread(result)

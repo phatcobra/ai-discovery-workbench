@@ -1,10 +1,16 @@
 """End-to-end checks of the recorded experiment. Never submit a model request."""
-import sys, tempfile, json, threading
+import json
+import sys
+import tempfile
+import threading
 from pathlib import Path
-from playwright.sync_api import sync_playwright, expect
+
+from playwright.sync_api import expect, sync_playwright
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import viewer
+
 
 def exercise(page,url,preview=None):
     page.set_default_timeout(8000)
@@ -99,7 +105,7 @@ def main():
         with sync_playwright() as pw:
             browser=pw.chromium.launch(channel="chrome",headless=True)
             for url,width in ((home+"#transfer",390),(file,320),(home,412)):
-                p=browser.new_page(viewport=dict(width=width,height=890),is_mobile=True,has_touch=True)
+                p=browser.new_page(viewport={"width": width,"height": 890},is_mobile=True,has_touch=True)
                 exercise(p,url)
                 p.close()
             browser.close()

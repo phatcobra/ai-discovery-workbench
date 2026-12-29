@@ -1,11 +1,11 @@
 """Discovery permission boundaries. Synthetic identities and loopback HTTP only."""
 import http.client
 import json
-from pathlib import Path
 import sys
 import threading
 import time
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -14,7 +14,6 @@ import phone
 import phone_tail
 import trusted_phone
 import viewer
-
 
 MODELS = "/api/discovery/models"
 GENERATE = "/api/discovery/generate"

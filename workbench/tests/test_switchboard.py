@@ -17,8 +17,8 @@ CLOSED = tuple(map("".join, combinations(HUBS, 2)))
 
 # Use the physical input embedded in the original task. No JavaScript evaluation
 # or saved status is used to calculate which of these routes is feasible.
-EDGES = dict((edge, int(t)) for edge, t in re.findall(
-    r'\["([A-Z]{2})",(\d+)\]', (ROOT / "probe-routes.js").read_text(encoding="utf-8")))
+EDGES = {edge: int(t) for edge, t in re.findall(
+    r'\["([A-Z]{2})",(\d+)\]', (ROOT / "probe-routes.js").read_text(encoding="utf-8"))}
 COST = {r: sum(EDGES[r[i:i+2]] for i in range(3))
         for x, y in product("BCD", "EFG") for r in ["S"+x+y+"T"]}
 ROUTES = tuple(r for r, cost in COST.items() if cost <= 12)

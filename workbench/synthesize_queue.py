@@ -1,11 +1,11 @@
 """Synthesize simultaneous local schedules. No names, proposed orders or model inputs."""
+import json
+import sys
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, product
 from math import comb
 from pathlib import Path
-import json
-import sys
 
 
 def ratios(n):

@@ -20,7 +20,7 @@ class TestReading(unittest.TestCase):
         self.assertEqual(self.study["archive"], replay.archive.PINS)
         for path, digest in replay.PINS.items():
             replay.archive.verify(ROOT / path, digest)
-        pair = dict(claim="The garden lantern was blue", note="The garden lantern was green, not blue.")
+        pair = {"claim": "The garden lantern was blue", "note": "The garden lantern was green, not blue."}
         a, b = replay.blind([dict(pair, label=True, model="A", reply="yes"),
                              dict(pair, label=False, model="B", reply="no")])
         self.assertEqual(a, b)
@@ -29,7 +29,7 @@ class TestReading(unittest.TestCase):
 
     def test_no_credit_for_withholding_on_wrong_start(self):
         row = Counter()
-        replay.tally(row, 0, 1, [0, 1, 1, 1, 1, 1], dict(read=None, shortcut=False), False)
+        replay.tally(row, 0, 1, [0, 1, 1, 1, 1, 1], {"read": None, "shortcut": False}, False)
         self.assertEqual((row["read"], row["withheldCorrections"], row["readHarms"]), (0, 1, 1))
 
     def test_direct_and_controls(self):

@@ -80,15 +80,15 @@ def search():
                 inputs = {"items":" ".join(NAMES),"need":str(threshold),
                           "counts":"\n".join(" ".join(NAMES[BITS.index(i)] for i in BITS if i&g)+" = "+str(k)
                                              for g,k in [(a,x),(b,y),(c,z)])}
-                example = dict(inputs=inputs,decisive=NAMES[BITS.index(exact[0])],
-                               yes=yes.bit_count(),no=count-yes.bit_count(),
-                               mentions=[freq[i] for i in BITS],
-                               smallerBranch=[split.get(i,0) for i in BITS])
-    compressed = dict(open=len(distinct),settled=sum(bool(t&1) for t in distinct.values()),
-                      frequent=sum(bool(t&2) for t in distinct.values()),
-                      balanced=sum(bool(t&4) for t in distinct.values()),
-                      unique=sum(bool(t&8) for t in distinct.values()),
-                      missed=sum(t==9 for t in distinct.values()))
+                example = {"inputs": inputs,"decisive": NAMES[BITS.index(exact[0])],
+                               "yes": yes.bit_count(),"no": count-yes.bit_count(),
+                               "mentions": [freq[i] for i in BITS],
+                               "smallerBranch": [split.get(i,0) for i in BITS]}
+    compressed = {"open": len(distinct),"settled": sum(bool(t&1) for t in distinct.values()),
+                      "frequent": sum(bool(t&2) for t in distinct.values()),
+                      "balanced": sum(bool(t&4) for t in distinct.values()),
+                      "unique": sum(bool(t&8) for t in distinct.values()),
+                      "missed": sum(t==9 for t in distinct.values())}
     if example:
         query = "console.log(JSON.stringify(require('./tally').solve(JSON.parse(require('fs').readFileSync(0,'utf8')))))"
         answer=json.loads(node_output(["-e",query],cwd=ROOT,
@@ -97,7 +97,7 @@ def search():
                 or any(answer[k]!=example[k] for k in ("yes","no"))):
             raise ValueError("Different tally results")
         example["branches"]=answer["tests"]
-    return dict(pins=PINS,all=dict(stats),distinct=compressed,example=example)
+    return {"pins": PINS,"all": dict(stats),"distinct": compressed,"example": example}
 
 
 if __name__=="__main__":

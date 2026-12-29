@@ -56,9 +56,9 @@ class Swaps(unittest.TestCase):
                     swap=pair[0] if pair[0]==pair[1] else "?"
                     for j,first in enumerate("AB"):
                         arm="retain" if first==key else "correct"
-                        outputs=dict(keep=first,reply=pair[j],swap=swap,neutral=r["neutral"],
-                                     same=swap if swap==r["neutral"] else "?",
-                                     fallback=swap if swap!="?" else r["neutral"])
+                        outputs={"keep": first,"reply": pair[j],"swap": swap,"neutral": r["neutral"],
+                                     "same": swap if swap==r["neutral"] else "?",
+                                     "fallback": swap if swap!="?" else r["neutral"]}
                         for name,val in outputs.items():
                             scores[name,arm,grade(val,key)]+=1
             for name,cells in summary["marks"].items():

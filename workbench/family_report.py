@@ -1,11 +1,13 @@
 """Build or independently replay the frozen tournament. No cloud calls."""
-import json,sys
-from collections import Counter
-from pathlib import Path
+import json
 import subprocess
-import family_trial as f
+import sys
+from collections import Counter
+
 import family_repair as patch
-from family_trial import check,h,raw
+import family_trial as f
+from family_trial import check, h, raw
+
 OUT=f.ROOT/"family-results.json"
 MODELS=list(f.MODELS)
 TASKS=f.TASKS
@@ -32,8 +34,8 @@ def evidence():
         return {**a,"model":k,"thinking":ready["thinking"],"start":b["time"]}
     for k in MODELS:
         d=patch.OUT if k=="glimmer" else f.OUT
-        meta[k]=dict(version=patch.VERSION if k=="glimmer" else f.base.SOURCE["version"],
-                     gpu=f.config(k)["gpu"],closed=get(d,k+"-closed")["terminated"])
+        meta[k]={"version": patch.VERSION if k=="glimmer" else f.base.SOURCE["version"],
+                     "gpu": f.config(k)["gpu"],"closed": get(d,k+"-closed")["terminated"]}
         inputs[k]={t:[extract(k,t,j) for j in range(3)] for t in TASKS}
     inputs["relay"]={t:[inputs[chain[0]][t][0]]+[extract(chain[j],t,j,True) for j in (1,2)] for t,chain in zip(TASKS,f.CHAINS)}
     # Preserve and clearly label both handoffs from the failed Glimmer setup, never used to rank.
@@ -44,7 +46,7 @@ def evidence():
             r=get(f.OUT,tag)
             interrupted.append({**r,"model":k,"thinking":get(f.OUT,k+"-ready")["thinking"],"start":get(f.OUT,tag+"-start")["time"]})
     check(all(get(d,k+"-closed")["terminated"] for d,keys in ((f.OUT,MODELS),(patch.OUT,f.CHAINS[2])) for k in keys))
-    return dict(inputs=inputs,meta=meta,job=job,interrupted=interrupted)
+    return {"inputs": inputs,"meta": meta,"job": job,"interrupted": interrupted}
 
 def history(t,inputs,expected):
     replies=[]
@@ -73,9 +75,9 @@ def summarize(runs):
     scores={}
     for k in (*ARMS,"pool"):
         pats=set(pure[k].values())
-        scores[k]=dict(codes=len(pure[k]),patterns=len(pats),
-            exclusive=sum(owners[x]==1 for x in pats) if k in MODELS else 0,
-            assisted=len(set(combined[k].values())),assistedCodes=len(combined[k]))
+        scores[k]={"codes": len(pure[k]),"patterns": len(pats),
+            "exclusive": sum(owners[x]==1 for x in pats) if k in MODELS else 0,
+            "assisted": len(set(combined[k].values())),"assistedCodes": len(combined[k])}
     return scores
 
 def derive(info):
@@ -95,8 +97,8 @@ def derive(info):
     for entry in info["interrupted"]:
         check(h(f.request(entry["model"],"news",prior,entry["thinking"]))==entry["hash"])
         prior.append(entry["reply"])
-    return dict(protocol=h(p),plan=p,amendment=patch.plan(),amendmentHash=h(patch.plan()),
-                evidence=info,runs=runs,scores=summarize(runs))
+    return {"protocol": h(p),"plan": p,"amendment": patch.plan(),"amendmentHash": h(patch.plan()),
+                "evidence": info,"runs": runs,"scores": summarize(runs)}
 
 def main():
     if sys.argv[1:]==["--collect"]:

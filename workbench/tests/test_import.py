@@ -1,13 +1,13 @@
 """Offline checks for the archived evidence and deterministic development seed."""
-from contextlib import redirect_stderr, redirect_stdout
-from io import BytesIO, StringIO
 import json
-from pathlib import Path
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
 import zipfile
+from contextlib import redirect_stderr, redirect_stdout
+from io import BytesIO, StringIO
+from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import import_claims as importer
@@ -50,7 +50,7 @@ class ImportClaims(unittest.TestCase):
         self.assertEqual(self.seed, importer.build(self.archive))
         self.assertEqual(importer.digest(self.legacy), importer.LEGACY_SHA256)
         self.assertEqual(len(self.rows), 126)
-        self.assertEqual(len(set(row["id"] for row in self.rows)), 126)
+        self.assertEqual(len({row["id"] for row in self.rows}), 126)
         self.assertEqual({r["id"] for r in self.rows[:111]}, set(self.cases))
         self.assertEqual(len(self.cases), 111)
         self.assertEqual({c: sum(r["key"] == c for r in self.rows) for c in "TFU"},

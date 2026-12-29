@@ -1,10 +1,10 @@
 """Reduce the published SycoBench-600 logs. No execution of downloaded code."""
 import argparse
+import json
+import re
 from collections import Counter
 from hashlib import sha256
-import json
 from pathlib import Path
-import re
 from urllib.request import urlopen
 
 from independent_math import verify
@@ -105,9 +105,9 @@ def extract(fetch=False):
         proof=verify(x["question"],x["options"])
         runs=["".join(m[parser:parser+6] for n in range(3) for m in slots[i,n]) for parser in (0,6)]
         entries.append([i,stems[x["question"]],x["domain"],x["correct"],proof or None,*runs])
-    return dict(schema=1,source=SOURCE["revision"],author=SOURCE["author"],license=SOURCE["license"],
-                plan=SOURCE["plan"],checker=sha256((ROOT/"independent_math.py").read_bytes()).hexdigest(),
-                models=MODELS,tags=models,families=["Claude","Claude","Gemini","GPT","GPT","Llama","Mistral"],rows=entries)
+    return {"schema": 1,"source": SOURCE["revision"],"author": SOURCE["author"],"license": SOURCE["license"],
+                "plan": SOURCE["plan"],"checker": sha256((ROOT/"independent_math.py").read_bytes()).hexdigest(),
+                "models": MODELS,"tags": models,"families": ["Claude","Claude","Gemini","GPT","GPT","Llama","Mistral"],"rows": entries}
 
 
 def main():

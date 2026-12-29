@@ -3,9 +3,9 @@
 The domain and independent travel time calculation are shared with
 test_safe_route.py. Nothing is read from the planner or its saved results.
 """
+import unittest
 from functools import lru_cache
 from itertools import combinations, combinations_with_replacement
-import unittest
 
 if __package__:
     from .test_safe_route import ALL, CLOSED, HUBS, PATHS, WORLDS, settled

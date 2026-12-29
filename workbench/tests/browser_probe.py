@@ -1,14 +1,20 @@
 """Check phone-size UI and authenticated routes. All model access uses mocks."""
+import json
+import sys
+import tempfile
+import threading
 from pathlib import Path
-import json, sys, tempfile, threading
-from unittest.mock import patch, MagicMock
+from unittest.mock import MagicMock, patch
+
 from playwright.sync_api import sync_playwright
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-import viewer, probe_run
 import matched_search
+import probe_run
+import viewer
 from test_matched import mock_run
-from test_probe_run import PROFILE, ANSWER
+from test_probe_run import ANSWER, PROFILE
 
 
 def main():

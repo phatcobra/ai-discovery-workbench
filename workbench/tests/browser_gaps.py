@@ -1,10 +1,10 @@
 """Exercise discovery with new user inputs in Chrome without contacting a model."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
 
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -35,7 +35,7 @@ def exercise(page,url):
     get("MixReport summary").first.click()
     assert fits()
     get("Edit").click()
-    for key,item in dict(Items="B 1 0 0 1\nC 0 1 0 2\nD 0 0 1 3",Min="1 2 2",Budget="11",Limit="5",Seeds="BCC\nBDD\nB").items():
+    for key,item in {"Items": "B 1 0 0 1\nC 0 1 0 2\nD 0 0 1 3","Min": "1 2 2","Budget": "11","Limit": "5","Seeds": "BCC\nBDD\nB"}.items():
         get(key).fill(item)
     get("Run").click()
     expect(get("MixReport")).to_contain_text("BCC + BDD − B = BCCDD")
@@ -104,7 +104,7 @@ if __name__=="__main__":
             base=f"http://127.0.0.1:{server.server_port}/"
             for width,url in [(320,(ROOT.parent/"outputs"/"Find-missed-answers.html").as_uri()),
                               (390,base+"#gaps"),(1240,base+"#search")]:
-                page=browser.new_page(viewport=dict(width=width,height=880),
+                page=browser.new_page(viewport={"width": width,"height": 880},
                                       is_mobile=width<500,has_touch=width<500)
                 exercise(page,url)
                 page.close()

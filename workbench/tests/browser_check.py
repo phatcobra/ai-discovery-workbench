@@ -3,6 +3,7 @@ Requires an existing Playwright Python runtime and Chrome. Makes only local requ
 """
 import json
 from urllib.request import urlopen
+
 from playwright.sync_api import sync_playwright
 
 base = "http://127.0.0.1:15503"

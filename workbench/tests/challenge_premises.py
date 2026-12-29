@@ -48,7 +48,7 @@ def sample(rng):
     for _ in range(rng.randint(1, 14)):
         body = [rng.choice([2*x+1,2*x+2]) for x in rng.sample(range(n),rng.randint(1,3))]
         rules.append(body+[rng.randint(1,n*2)])
-    return dict(claims=labels,observed=obs,checkable=[False]*n,query=2*q+1,rules=rules,links=links)
+    return {"claims": labels,"observed": obs,"checkable": [False]*n,"query": 2*q+1,"rules": rules,"links": links}
 
 
 def exhaustive(d):
@@ -118,7 +118,7 @@ def main():
             if update is not None:
                 raise ValueError("Unexpected update")
     counts["pairs"] = len(docs)
-    raw = json.dumps(dict(seed=107307, counts=counts),sort_keys=True,indent=2)+"\n"
+    raw = json.dumps({"seed": 107307, "counts": counts},sort_keys=True,indent=2)+"\n"
     path = ROOT/"premise-challenge.json"
     if "--record" in sys.argv:
         with path.open("xb") as out:

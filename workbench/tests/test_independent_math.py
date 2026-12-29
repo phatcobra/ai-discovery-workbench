@@ -1,6 +1,6 @@
 """Synthetic substitutions for the key-blind verifier. No archive access."""
-from itertools import permutations
 import unittest
+from itertools import permutations
 
 from independent_math import verify
 

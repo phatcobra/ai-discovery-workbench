@@ -1,22 +1,20 @@
 """Safety properties at the boundary of a completed local invocation."""
-from contextlib import redirect_stdout
-from decimal import Decimal
-from io import BytesIO
-from pathlib import Path
-from unittest.mock import patch
 import ast
 import json
-import os
 import re
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from decimal import Decimal
+from io import BytesIO
+from unittest.mock import patch
 
 import audit
 from decision import decide
 from editorial import inspect_text
-from test_cli import blocks, CLI, SKILL
+from test_cli import CLI, SKILL, blocks
 
 
 class Boundary(unittest.TestCase):

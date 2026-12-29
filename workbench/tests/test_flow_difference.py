@@ -64,7 +64,7 @@ def brute_force(d, a, b, radius):
     n = len(d["cap"])
     counts, nearest = Counter(), {}
     for coord in product(*ranges(d, radius)):
-        s = dict(start=list(coord[:n]), min=list(coord[n:2*n]), limit=coord[-1])
+        s = {"start": list(coord[:n]), "min": list(coord[n:2*n]), "limit": coord[-1]}
         left, right = succeeds(d, a, s), succeeds(d, b, s)
         kind = ("both" if left else "onlyB") if right else ("onlyA" if left else "neither")
         counts[kind] += 1
@@ -76,39 +76,39 @@ def brute_force(d, a, b, radius):
 
 
 def move(cost, take, *returns):
-    return dict(cost=cost, take=take, give=list(returns))
+    return {"cost": cost, "take": take, "give": list(returns)}
 
 
 def cases():
     # Reversing these two moves preserves net amounts but changes feasible starts.
-    exchange = dict(cap=[2, 2], base=dict(start=[1, 1], min=[1, 1], limit=4),
-                    moves=[move(1, [1, 0], [0, 1]), move(2, [0, 1], [1, 0])])
+    exchange = {"cap": [2, 2], "base": {"start": [1, 1], "min": [1, 1], "limit": 4},
+                    "moves": [move(1, [1, 0], [0, 1]), move(2, [0, 1], [1, 0])]}
     for radius in (0, 1, 2, 99):
         yield exchange, [0, 1], [1, 0], radius
     # The same action can run out of stock on one path and overflow on another.
-    uncertain = dict(cap=[3], base=dict(start=[0], min=[3], limit=0),
-                     moves=[move(1, [1], [0], [2]), move(2, [0], [1]),
-                            move(4, [3], [3]), move(9, [4], [4])])
+    uncertain = {"cap": [3], "base": {"start": [0], "min": [3], "limit": 0},
+                     "moves": [move(1, [1], [0], [2]), move(2, [0], [1]),
+                            move(4, [3], [3]), move(9, [4], [4])]}
     for a, b in (([0], [1]), ([1, 0], [0, 1]), ([3], [2]), ([0]*6, []), ([], [])):
         yield uncertain, a, b, 99
     # Reach the upper budget boundary in only one of the two sequences.
-    edge = dict(cap=[1], base=dict(start=[1], min=[1], limit=60),
-                moves=[move(10, [0], [0]), move(11, [0], [0])])
+    edge = {"cap": [1], "base": {"start": [1], "min": [1], "limit": 60},
+                "moves": [move(10, [0], [0]), move(11, [0], [0])]}
     yield edge, [0]*6, [0]*5 + [1], 2
-    yield dict(cap=[1], base=edge["base"], moves=[]), [], [], 1
+    yield {"cap": [1], "base": edge["base"], "moves": []}, [], [], 1
     # An outcome that helps one coordinate can hurt the other.
-    coupled = dict(cap=[2, 2], base=dict(start=[0, 0], min=[1, 1], limit=3),
-                   moves=[move(1, [0, 0], [1, 0], [0, 1]), move(3, [0, 0], [1, 1])])
+    coupled = {"cap": [2, 2], "base": {"start": [0, 0], "min": [1, 1], "limit": 3},
+                   "moves": [move(1, [0, 0], [1, 0], [0, 1]), move(3, [0, 0], [1, 1])]}
     yield coupled, [0, 0], [1], 2
     # One witness needs changes on all four resources and the budget at once.
     # There are ties in how the changes split between starts and targets.
-    wide = dict(cap=[2]*4, base=dict(start=[0]*4, min=[2]*4, limit=0),
-                moves=[move(1, [0]*4, [1]*4)])
+    wide = {"cap": [2]*4, "base": {"start": [0]*4, "min": [2]*4, "limit": 0},
+                "moves": [move(1, [0]*4, [1]*4)]}
     yield wide, [0], [], 1
     yield wide, [], [0], 1
     # Even after the sixth step, a single unfavorable path must veto success.
-    repeated = dict(cap=[6], base=dict(start=[0], min=[1], limit=6),
-                    moves=[move(1, [0], [0], [1]), move(6, [0], [1])])
+    repeated = {"cap": [6], "base": {"start": [0], "min": [1], "limit": 6},
+                    "moves": [move(1, [0], [0], [1]), move(6, [0], [1])]}
     yield repeated, [0]*6, [1], 3
     rng = random.Random(34176)
     for i in range(110):
@@ -123,8 +123,8 @@ def cases():
 
         moves = [move(rng.randint(1, 4), amounts(), *[amounts() for _ in range(rng.randint(1, 2))])
                  for _ in range(3)]
-        d = dict(cap=cap, moves=moves, base=dict(start=amounts(), min=amounts(),
-                                               limit=rng.choice((0, 2, 4, 7, 14, 60))))
+        d = {"cap": cap, "moves": moves, "base": {"start": amounts(), "min": amounts(),
+                                               "limit": rng.choice((0, 2, 4, 7, 14, 60))}}
         yield d, word(), word(), rng.choice((0, 1, 2, 3))
 
 
@@ -160,8 +160,8 @@ class FlowDifferenceTests(unittest.TestCase):
         # For an unchanged quantity, exactly 5050 of the 100**2 (start, target)
         # pairs meet the target. The paid action also requires a positive budget.
         zero = [0]*8
-        d = dict(cap=[99]*8, moves=[move(1, zero, zero)],
-                 base=dict(start=zero, min=zero, limit=2))
+        d = {"cap": [99]*8, "moves": [move(1, zero, zero)],
+                 "base": {"start": zero, "min": zero, "limit": 2}}
         answer, = compare_batch([(d, [], [0], 99)])
         self.assertEqual(answer["total"], str(61 * 100**16))
         self.assertEqual(answer["onlyA"], str(5050**8))

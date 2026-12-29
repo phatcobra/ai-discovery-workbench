@@ -1,13 +1,13 @@
 """Synthetic checks for stance symmetry, complete quantities and alias collisions."""
-from copy import deepcopy
-from decimal import Decimal
-from fractions import Fraction
-from pathlib import Path
 import os
 import random
 import re
 import sys
 import unittest
+from copy import deepcopy
+from decimal import Decimal
+from fractions import Fraction
+from pathlib import Path
 
 ROOT = Path(os.environ["NBF_TEST_ROOT"]).resolve(strict=True)
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -30,7 +30,7 @@ class AdversarialReview(unittest.TestCase):
     def test_large_decimal_boundary_oracle(self):
         """Compare tiny threshold changes against exact integer totals at a fixed 12-place scale."""
         text = (ROOT / "references/cli.md").read_text("utf8")
-        policy, records = [decode(s.encode()) for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", text, re.S)]
+        policy, records = [decode(s.encode()) for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", text, re.DOTALL)]
         rng = random.Random(91235)
         base = records["rows"][0]
         policy.update(minimum_n=1, minimum_groups=1)
@@ -119,7 +119,7 @@ class AdversarialReview(unittest.TestCase):
 
     def test_multiple_alias_prefix_collisions(self):
         text = (ROOT / "references/cli.md").read_text("utf8")
-        policy, records = [decode(s.encode()) for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", text, re.S)]
+        policy, records = [decode(s.encode()) for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", text, re.DOTALL)]
         records["rows"][0].update(event="s001", group="sx002")
         records["rows"][1].update(event="m001", group="mx001")
         packet, private = blind(policy, records)
@@ -152,7 +152,7 @@ class AdversarialReview(unittest.TestCase):
                  "e1": "M002", "e2": "s003", "g1": "S004", "g2": "m003"}
         for name, new in pairs.items():
             text = text.replace('"' + name + '"', '"' + new + '"')
-        policy, records = [decode(s.encode()) for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", text, re.S)]
+        policy, records = [decode(s.encode()) for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", text, re.DOTALL)]
         forbidden = {name.casefold() for name in pairs.values()}
         packet, private = blind(policy, records)
         aliases = set(packet["means"]) | set(packet["metrics"])

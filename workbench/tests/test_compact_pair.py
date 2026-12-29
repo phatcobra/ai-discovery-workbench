@@ -100,7 +100,7 @@ class CompactPairs(unittest.TestCase):
     def test_every_feasible_history(self):
         self.assertEqual((len(GRAPHS), len(CLOSURES)), (34, 22))
         limit = 5
-        payload = dict(graphs=GRAPHS, closures=CLOSURES, limit=limit)
+        payload = {"graphs": GRAPHS, "closures": CLOSURES, "limit": limit}
         result = node_output(
             ["-e", WALK], input=json.dumps(payload).encode(),
             cwd=ROOT, timeout=30)

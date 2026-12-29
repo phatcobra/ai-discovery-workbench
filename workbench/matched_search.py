@@ -1,9 +1,9 @@
 """Three-way fixed-start development comparison. Default is local verification only."""
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import time
+from hashlib import sha256
+from pathlib import Path
 
 import modal_trial as base
 from probe_run import ROOT, bridge, save
@@ -30,12 +30,12 @@ def prepare():
             s["prompted"] == variants[k] + "\n\n" + a["ordinary"] and len(s["prompted"].encode()) <= 3750
             for k, s in specs.items()), "Incorrect treatment.")
         plans.append(dict(id=task, order=list(ARMS[index:] + ARMS[:index]), **specs))
-    plan = dict(protocol="three-fixed-v1", split="dev", platform="Modal", gpu="L4", image=base.IMAGE,
-                sandbox_seconds=1200, max_calls=9, retries=0, plans=plans,
-                primary="Number of distinct feasible non-default alternatives out of four per task.",
-                secondary="Groups, new success patterns, coverage beyond the supplied control, abstentions and failures.",
-                comparisons="Require all three complete for each task. Require all tasks complete for aggregate counts.",
-                limits="First replies only. Single seed. Known development tasks. No repair or outside text scored.")
+    plan = {"protocol": "three-fixed-v1", "split": "dev", "platform": "Modal", "gpu": "L4", "image": base.IMAGE,
+                "sandbox_seconds": 1200, "max_calls": 9, "retries": 0, "plans": plans,
+                "primary": "Number of distinct feasible non-default alternatives out of four per task.",
+                "secondary": "Groups, new success patterns, coverage beyond the supplied control, abstentions and failures.",
+                "comparisons": "Require all three complete for each task. Require all tasks complete for aggregate counts.",
+                "limits": "First replies only. Single seed. Known development tasks. No repair or outside text scored."}
     base.require(digest(plan)==EXPECTED,"Prompt, settings or protocol changed.")
     return plan
 
@@ -62,14 +62,14 @@ def evaluate(remote, plan, folder):
             base.require(count<9,"Request limit reached.")
             prefix=folder / (task+"-"+arm)
             count+=1
-            save(prefix.with_suffix(".started.json"),dict(attempt=count,lock=digest(request)))
+            save(prefix.with_suffix(".started.json"),{"attempt": count,"lock": digest(request)})
             start=time.monotonic()
             data=remote.rpc("/api/chat",request)
             seconds=round(time.monotonic()-start,3)
             replies[arm]=base.ollama.parse_reply(base.SOURCE,data)
-            save(prefix.with_suffix(".json"),dict(reply=replies[arm],seconds=seconds))
+            save(prefix.with_suffix(".json"),{"reply": replies[arm],"seconds": seconds})
             used=remote.check_model(running=True)
-            save(prefix.with_suffix(".gpu.json"),dict(size_vram=used))
+            save(prefix.with_suffix(".gpu.json"),{"size_vram": used})
             print(task,arm,"seconds",seconds,flush=True)
         for arm in ARMS[1:]:
             rec=bridge("fixedRecord",spec=item[arm],replies={"ordinary":replies["ordinary"],"prompted":replies[arm]})
@@ -92,10 +92,10 @@ def summarize(records):
             scores[k]={"complete":complete,"valid":r["alternatives"] if complete else None,
                        "groups":r["families"] if complete else None,"patterns":r["patterns"] if complete else None,
                        "added":r["added"] if complete else None,"statuses":[x["status"] for x in r["rows"][1:]]}
-        result.append(dict(task=expected_task,comparable=all(s["complete"] for s in scores.values()),scores=scores))
+        result.append({"task": expected_task,"comparable": all(s["complete"] for s in scores.values()),"scores": scores})
     complete=all(row["comparable"] for row in result)
     totals={arm:sum(r["scores"][arm]["valid"] for r in result) for arm in ARMS} if complete else None
-    return dict(protocol=EXPECTED,split="dev",rows=result,valid_out_of_12=totals)
+    return {"protocol": EXPECTED,"split": "dev","rows": result,"valid_out_of_12": totals}
 
 
 def _verified_records(folder):
@@ -104,7 +104,7 @@ def _verified_records(folder):
         return base.decode((folder/name).read_text(encoding="utf8"))
     plan=prepare()
     base.require(load("protocol.json")==plan and load("attempt.json")=={"protocol":EXPECTED},"Unexpected experiment.")
-    base.require(load("closed.json")==dict(complete=True,requested=9,pairs=6,termination_confirmed=True) and
+    base.require(load("closed.json")=={"complete": True,"requested": 9,"pairs": 6,"termination_confirmed": True} and
                  (folder/"terminated.json").is_file(),"Incomplete experiment.")
     count=0
     pairs=[]
@@ -115,13 +115,13 @@ def _verified_records(folder):
             count+=1
             stem=task+"-"+arm
             gpu=load(stem+".gpu.json")["size_vram"]
-            base.require(load(stem+".started.json")==dict(attempt=count,lock=digest(body(item,arm))) and
+            base.require(load(stem+".started.json")=={"attempt": count,"lock": digest(body(item,arm))} and
                          type(gpu) is int and gpu>0,"Missing request evidence.")
             replies[arm]=load(stem+".json")["reply"]
         pair=[]
         for arm in ARMS[1:]:
             doc=load(task+"-"+arm+".record.json")
-            base.require(doc["spec"]==item[arm] and doc["replies"]==dict(ordinary=replies["ordinary"],prompted=replies[arm])
+            base.require(doc["spec"]==item[arm] and doc["replies"]=={"ordinary": replies["ordinary"],"prompted": replies[arm]}
                          and bridge("fixedRestore",record=doc)==doc,"Edited comparison.")
             pair.append(doc)
         pairs.append(pair)
@@ -143,7 +143,7 @@ def export(folder, destination):
     for a,b in pairs:
         version="ollama-three-v1"
         key=sha256("/".join((version,a["hash"],b["hash"])).encode("ascii")).hexdigest()
-        save(destination/(a["spec"]["id"]+".three.json"),dict(version=version,a=a,b=b,hash=key))
+        save(destination/(a["spec"]["id"]+".three.json"),{"version": version,"a": a,"b": b,"hash": key})
     save(destination/"summary.json",report)
     return report
 

@@ -4,10 +4,10 @@ Run with python -B tests/verify_rule_pairs.py in an environment with PyArrow.
 Uses the independent parser and classic forward-chaining oracle for starting
 theories. Every possible intervention gets its own bit in a parallel replay.
 """
+import json
 from collections import Counter, defaultdict
 from hashlib import sha256
 from itertools import combinations
-import json
 from pathlib import Path
 
 if __package__:

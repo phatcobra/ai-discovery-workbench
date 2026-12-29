@@ -55,8 +55,8 @@ def check():
         cert.verify(best,orders)
         if (first.score,best.score)!=(early,flex):
             raise ValueError("Different optima")
-        return dict(index=i,jobs=jobs,h=h,orders=count,scores=[fixed,early,flex,ceiling],
-                    first=first._asdict(),best=best._asdict())
+        return {"index": i,"jobs": jobs,"h": h,"orders": count,"scores": [fixed,early,flex,ceiling],
+                    "first": first._asdict(),"best": best._asdict()}
     finally:
         cert.JOBS,cert.DEADLINE,cert.MACHINE,cert.D,cert.HEAD,cert.LAST=old
 

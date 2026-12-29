@@ -4,22 +4,21 @@ This audit enumerates the original choices in Python and treats every reported
 weight as an integer. No optimization library, browser or model is required.
 """
 import copy
-from fractions import Fraction
 import hashlib
-from itertools import combinations, combinations_with_replacement, product
 import json
+import unittest
+from fractions import Fraction
+from itertools import combinations, combinations_with_replacement, product
 from math import comb
 from pathlib import Path
-import unittest
-
 
 ROOT = Path(__file__).resolve().parents[1]
 MODELS = ("deepseek", "gemma", "glimmer", "granite", "llama1", "llama3",
           "mistral", "phi", "qwen")
 HUBS = "BCDEFG"
 PAIRS = list(combinations(HUBS, 2))
-SUPPLIES = dict(B=(12, 0, 0, 30), C=(0, 16, 0, 13), D=(0, 0, 16, 10),
-                E=(8, 8, 0, 26), F=(8, 0, 8, 24), G=(0, 10, 10, 15))
+SUPPLIES = {"B": (12, 0, 0, 30), "C": (0, 16, 0, 13), "D": (0, 0, 16, 10),
+                "E": (8, 8, 0, 26), "F": (8, 0, 8, 24), "G": (0, 10, 10, 15)}
 
 
 def original_tasks():
@@ -96,9 +95,9 @@ class TestRotation(unittest.TestCase):
                          {"routes": 7, "pairs": 7, "stock": 24, "news": 6})
         self.assertEqual(self.voters["routes"], self.voters["pairs"])
         for task, votes in [
-            ("routes", dict(SBET=3, SBFT=4, SBGT=3, SCET=3, SCGT=4, SDET=2, SDFT=5)),
-            ("stock", dict(BCDEF=1, BDEEG=1, EEFGG=1)),
-            ("news", dict(BC=4, BD=2, BE=3, CD=8, CE=4, DE=4)),
+            ("routes", {"SBET": 3, "SBFT": 4, "SBGT": 3, "SCET": 3, "SCGT": 4, "SDET": 2, "SDFT": 5}),
+            ("stock", {"BCDEF": 1, "BDEEG": 1, "EEFGG": 1}),
+            ("news", {"BC": 4, "BD": 2, "BE": 3, "CD": 8, "CE": 4, "DE": 4}),
         ]:
             self.assertEqual({key: len(names) for key, names in self.voters[task].items()
                               if names}, votes)

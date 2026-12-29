@@ -86,7 +86,7 @@ class MissingMix(unittest.TestCase):
         raw = [r["code"] for r in rows if r["via"] == "model"]
         seeds = [s for s in raw if 0 < len(s) <= 6 and set(s) <= ITEMS.keys()]
         self.assertEqual((len(raw), len(seeds), len(set(map(canonical, seeds)))), (120, 60, 35))
-        result = self.check_all(dict(items=ITEMS, min=[24]*3, budget=110, limit=6, seeds=seeds), expected_triples=54)
+        result = self.check_all({"items": ITEMS, "min": [24]*3, "budget": 110, "limit": 6, "seeds": seeds}, expected_triples=54)
         self.assertEqual((result["tried"], result["eligible"]), (14880, 2045))
         census = result["rows"]
         self.assertEqual((len(census), sum(r["pass"] for r in census)), (923, 24))
@@ -101,9 +101,9 @@ class MissingMix(unittest.TestCase):
         self.assertFalse(edited & MISSED)
 
     def test_change_pressure_then_change_budget(self):
-        problem = dict(items={"B":[1,0,0,1], "C":[0,1,0,2], "D":[0,0,1,3]},
-                       min=[1,2,2], budget=11, limit=5, seeds=["BCC","BDD","B"],
-                       opinion="BCCDD cannot work")
+        problem = {"items": {"B":[1,0,0,1], "C":[0,1,0,2], "D":[0,0,1,3]},
+                       "min": [1,2,2], "budget": 11, "limit": 5, "seeds": ["BCC","BDD","B"],
+                       "opinion": "BCCDD cannot work"}
         result = self.check_all(problem)
         winner, = [r for r in result["rows"] if r["pass"]]
         self.assertEqual((winner["code"], winner["ways"], winner["edit"]), ("BCCDD", 1, False))

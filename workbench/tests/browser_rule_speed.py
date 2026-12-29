@@ -1,8 +1,9 @@
 """Check the recorded speed panel on the offline file and an isolated local dashboard."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]

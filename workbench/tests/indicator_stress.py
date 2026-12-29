@@ -3,13 +3,12 @@
 Run python -B tests/indicator_stress.py from workbench. No generated policy,
 evaluation code or results from the dashboard are inputs to these calculations.
 """
+import json
 from collections import Counter
 from itertools import product
-import json
 from pathlib import Path
 
 from indicator_oracle import costs, solve
-
 
 HERE = Path(__file__).parent
 KINDS = ("none", "axis", "pair", "any_one", "adaptive", "full")

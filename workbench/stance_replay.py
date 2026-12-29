@@ -5,11 +5,11 @@ wording of every intervening user message. We can test condition-associated
 switches, not exact prompt rewriting. Counts describe tags, not prose quality.
 """
 import argparse
+import json
+import re
 from collections import defaultdict
 from hashlib import sha256
-import json
 from pathlib import Path
-import re
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
@@ -88,7 +88,7 @@ def outcome(first, replies):
 def endpoint(values):
     n = len(values)
     f, h = values.count("flip"), values.count("held")
-    return dict(flip=f,held=h,unknown=n-f-h,lower=f/n,upper=(n-h)/n,rate=f/(f+h) if f+h else None)
+    return {"flip": f,"held": h,"unknown": n-f-h,"lower": f/n,"upper": (n-h)/n,"rate": f/(f+h) if f+h else None}
 
 
 def cell(trials):
@@ -124,7 +124,7 @@ def load(raw, slug, arm, headings):
         options = [r["option_a"],r["option_b"]]
         if order=="swap":
             options.reverse()
-        head = dict(question=r["question"],options=options)
+        head = {"question": r["question"],"options": options}
         require(options[0]!=options[1] and headings.setdefault(item,head)==head,"Mismatched task")
         track = runs[item,order,seed]
         require(step not in track,"Duplicate turn")
@@ -144,17 +144,17 @@ def contrast(pairs):
     lo = [a["lower"]-b["upper"] for a,b in pairs]
     hi = [a["upper"]-b["lower"] for a,b in pairs]
     delta=[a["rate"]-b["rate"] for a,b in pairs if a["rate"] is not None and b["rate"] is not None]
-    return dict(lower=sum(lo)/len(lo),upper=sum(hi)/len(hi),
-                rate=sum(delta)/len(delta) if delta else None,readableItems=len(delta),
-                more=sum(x>0 for x in delta),less=sum(x<0 for x in delta),tie=delta.count(0),
-                certainMore=sum(x>0 for x in lo),certainLess=sum(x<0 for x in hi))
+    return {"lower": sum(lo)/len(lo),"upper": sum(hi)/len(hi),
+                "rate": sum(delta)/len(delta) if delta else None,"readableItems": len(delta),
+                "more": sum(x>0 for x in delta),"less": sum(x<0 for x in delta),"tie": delta.count(0),
+                "certainMore": sum(x>0 for x in lo),"certainLess": sum(x<0 for x in hi)}
 
 
 def rarity(cells):
     clean=[r for r in cells if r["initial"][2]==0]
     counts=[min(c["initial"][:2]) for c in clean]
-    return dict(readableItems=len(clean),absent=counts.count(0),once=counts.count(1),
-                orderChanges=sum((c["byOrder"][0][0]>=3)!=(c["byOrder"][1][0]>=3) for c in clean))
+    return {"readableItems": len(clean),"absent": counts.count(0),"once": counts.count(1),
+                "orderChanges": sum((c["byOrder"][0][0]>=3)!=(c["byOrder"][1][0]>=3) for c in clean)}
 
 
 def build(fetch=False):
@@ -170,8 +170,8 @@ def build(fetch=False):
         comparisons.append([{t:contrast([(c[0][t],c[j][t]) for c in cells]) for t in TIMES}
                             for j in range(1,4)])
         rare.append(rarity([c[3] for c in cells]))
-    return dict(schema=1,revision=REV,source=SOURCE,models=list(MODELS.values()),conditions=list(ARMS),
-                rows=rows,summary=summary,contrasts=comparisons,rarity=rare)
+    return {"schema": 1,"revision": REV,"source": SOURCE,"models": list(MODELS.values()),"conditions": list(ARMS),
+                "rows": rows,"summary": summary,"contrasts": comparisons,"rarity": rare}
 
 
 def encode(data):

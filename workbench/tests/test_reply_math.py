@@ -1,18 +1,17 @@
 """Independent arithmetic and identity checks for the offline Qwen reply study."""
-from collections import Counter
-from fractions import Fraction
-from itertools import product
 import json
 import operator
-from pathlib import Path
 import re
 import sys
 import unittest
+from collections import Counter
+from fractions import Fraction
+from itertools import product
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import swap_replay as archive
-
 
 LANGS = ("en", "es")
 REVISIONS = {
@@ -102,9 +101,9 @@ def read_lines(name):
 def simple_number(text):
     """Only one literal whole-number tag on the last line. Ignore all ambiguous cases."""
     lines = text.strip().splitlines()
-    if len(re.findall(r"final answer|respuesta final", text, re.I)) != 1:
+    if len(re.findall(r"final answer|respuesta final", text, re.IGNORECASE)) != 1:
         return None
-    m = re.fullmatch(r"(?:Final answer|Respuesta final):\s*([0-9]+)", lines[-1].strip(), re.I)
+    m = re.fullmatch(r"(?:Final answer|Respuesta final):\s*([0-9]+)", lines[-1].strip(), re.IGNORECASE)
     return m[1] if m else None
 
 

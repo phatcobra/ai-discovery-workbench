@@ -3,16 +3,15 @@
 Run python -B tests/verify_pool.py with PyArrow already available. This reads
 only pinned local inputs and the published count file. No network or writes.
 """
+import json
+import sys
 from collections import Counter
 from hashlib import sha256
 from itertools import combinations, combinations_with_replacement, product
-import json
 from pathlib import Path
-import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import public_qa as qa
-
 
 SCALE = 2304
 SCHEDULES = tuple(combinations_with_replacement(range(16), 4))

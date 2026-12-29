@@ -1,13 +1,12 @@
 """All requests terminate in a mock. Never contact an installed service."""
 import json
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import ollama_local as client
-
 
 NAME = "qwen3.5:4b"
 LLAMA = "llama3.2:1b"

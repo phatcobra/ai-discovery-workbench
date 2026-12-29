@@ -1,13 +1,12 @@
 """Local review of existing replies. Cannot submit prompts or access a provider."""
 import argparse
-from html import escape
 import json
-from pathlib import Path
 import re
 import secrets
 import stat
 import subprocess
 import sys
+from html import escape
 
 import bench
 from providers.paired import messages
@@ -55,7 +54,7 @@ def inspect(text):
     bench.must(bench.tree(current)==bench.read(bench.ROOT/"configs/reference.json")["files"],
                "The current snapshot differs from the reference.")
     proc = subprocess.run([sys.executable,"-I","-B","-X","utf8",str(current/"scripts/audit.py"),"lint","-"],
-                          input=text.encode("utf8"),capture_output=True,timeout=20,shell=False)
+                          input=text.encode("utf8"),capture_output=True,timeout=20,shell=False, check=False)
     bench.must(proc.returncode==0,"Local wording inspection unavailable. No verdict.")
     result = decode(proc.stdout.decode("utf8"))
     bench.must(result.get("status")=="ADVISORY" and result.get("fact_check_performed") is False

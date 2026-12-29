@@ -4,15 +4,15 @@ Reads no project code. Derives labels from the published problem descriptions,
 traverses the recorded rules, recomputes nearest neighbors, and reconstructs
 all four paired comparisons. This cannot attest who generated a result.
 """
+import itertools
+import json
+import math
 from collections import Counter
 from datetime import datetime
 from fractions import Fraction
 from hashlib import sha256
-import json
-import math
 from pathlib import Path
 from random import Random
-
 
 ARMS = ["search", "greedy", "nearest", "stump", "fixed"]
 FAMILIES = ["Relief logistics", "Meal production", "Ferry timetables",
@@ -102,7 +102,7 @@ def policy(problem):
     scale = [max(col) - min(col) for col in zip(*xs)]
     common = math.lcm(*(n for n in scale if n))
     weights = [common**2 // (n*n) if n else 0 for n in scale]
-    check(m["nearest"] == dict(x=xs, y=ys, totals=totals, weights=weights), "nearest training")
+    check(m["nearest"] == {"x": xs, "y": ys, "totals": totals, "weights": weights}, "nearest training")
     preferred = choose(ys, totals)
     check(preferred == m["fixed"], "fixed selection")
     has_fit = any(totals)
@@ -184,14 +184,14 @@ def verify(data):
           "protocol digest")
     check(digest(r) == data["output"], "result digest")
     dates = list(map(datetime.fromisoformat, [receipt["at"], r["locked"], r["drawn"], r["completed"]]))
-    check(all(t < u for t, u in zip(dates, dates[1:])), "timestamps")
+    check(all(t < u for t, u in itertools.pairwise(dates)), "timestamps")
     problems = r["results"]
     check(digest(r["trainSeed"]) == receipt["commit"], "training seed commitment")
-    check(digest([dict(id=p["id"], x=p["x"], y=p["y"]) for p in problems]) ==
+    check(digest([{"id": p["id"], "x": p["x"], "y": p["y"]} for p in problems]) ==
           receipt["training"], "training data digest")
-    check(digest(dict(training=receipt["training"], protocol=r["protocol"],
-                      models=[p["models"] for p in problems])) == r["lock"], "policy digest")
-    check([p["id"] for p in problems] == ["Workshop"] + ["P%03d" % i for i in range(1, 121)],
+    check(digest({"training": receipt["training"], "protocol": r["protocol"],
+                      "models": [p["models"] for p in problems]}) == r["lock"], "policy digest")
+    check([p["id"] for p in problems] == ["Workshop"] + [f"P{i:03d}" for i in range(1, 121)],
           "problem list")
     check(len({digest(p["task"]) for p in problems}) == 121, "duplicate problem definition")
     check([p["task"]["family"] for p in problems] == ["Workshop"] + [f for f in FAMILIES for _ in range(20)],
@@ -226,9 +226,9 @@ def verify(data):
     lower_bounds = []
     for i, ((lo, hi), metric) in enumerate(zip(intervals(deltas, n), summary["metrics"]), 1):
         lower_bounds.append(lo)
-        expected = dict(arm=ARMS[i], tasks=outcomes([d[i-1] for d in deltas]),
-                        cases=outcomes([v[0] - v[i] for v in observed]),
-                        delta=(totals[0] - totals[i]) * 100 / n, lower=lo, upper=hi)
+        expected = {"arm": ARMS[i], "tasks": outcomes([d[i-1] for d in deltas]),
+                        "cases": outcomes([v[0] - v[i] for v in observed]),
+                        "delta": (totals[0] - totals[i]) * 100 / n, "lower": lo, "upper": hi}
         check(expected == metric, "comparison " + ARMS[i] + " expected " + str(expected))
     check(min(lower_bounds) <= 0 and summary["verdict"] == "inconclusive", "saved verdict")
     return totals, dict(rare), problems[0]["scores"]

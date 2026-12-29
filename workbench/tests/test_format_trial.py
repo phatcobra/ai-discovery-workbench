@@ -1,20 +1,20 @@
 """Offline checks for the five-code comparison. No sandbox or model required."""
+import json
+import unittest
 from contextlib import nullcontext, redirect_stdout
 from copy import deepcopy
 from io import StringIO
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
 from unittest.mock import MagicMock, patch
 
 import modal_trial as trial
-from probe_run import bridge
 import structured_trial
+from probe_run import bridge
 
 
 def reply(text, stop="stop"):
-    return dict(text=text, done_reason=stop, eval_count=20, prompt_eval_count=500)
+    return {"text": text, "done_reason": stop, "eval_count": 20, "prompt_eval_count": 500}
 
 
 class FiveCodes(unittest.TestCase):
@@ -47,7 +47,7 @@ class FiveCodes(unittest.TestCase):
     def test_replay_counts_valid_alternatives_and_preserves_raw(self):
         first = reply(' {"codes": ["FB","CD","DC","FC","BG"]} ')
         second = reply('{"codes":["AB","BC","BD","BE","-"]}')
-        rec = bridge("formatRecord", spec=self.specs["news"], replies=dict(ordinary=first, prompted=second))
+        rec = bridge("formatRecord", spec=self.specs["news"], replies={"ordinary": first, "prompted": second})
         self.assertEqual(rec["replies"]["ordinary"], first)
         self.assertTrue(rec["results"]["comparable"])
         a, b = rec["results"]["ordinary"], rec["results"]["prompted"]
@@ -66,14 +66,14 @@ class FiveCodes(unittest.TestCase):
                     reply(good.replace("SBET", "SXXT")), reply(good + " more")):
             with self.subTest(bad=bad):
                 r = bridge("formatRecord", spec=self.specs["routes"],
-                           replies=dict(ordinary=reply(good), prompted=bad))["results"]
+                           replies={"ordinary": reply(good), "prompted": bad})["results"]
                 self.assertFalse(r["comparable"])
                 self.assertFalse(r["prompted"]["complete"])
                 self.assertEqual(r["prompted"]["alternatives"], 0)
 
     def test_wrong_control_with_five_slots_still_incomparable(self):
-        answers = dict(ordinary=reply('{"codes":["AF","BE","-","-","-"]}'),
-                       prompted=reply('{"codes":["AB","BE","-","-","-"]}'))
+        answers = {"ordinary": reply('{"codes":["AF","BE","-","-","-"]}'),
+                       "prompted": reply('{"codes":["AB","BE","-","-","-"]}')}
         r = bridge("formatRecord", spec=self.specs["news"], replies=answers)["results"]
         self.assertTrue(r["ordinary"]["complete"])
         self.assertFalse(r["ordinary"]["control"])
@@ -84,8 +84,8 @@ class FiveCodes(unittest.TestCase):
         modal.App.return_value.run.return_value = nullcontext()
         remote = MagicMock()
         remote.check_model.return_value = 1024
-        remote.rpc.return_value = dict(model=trial.SOURCE["model"], done=True, done_reason="stop",
-                                       message=dict(role="assistant", content='{"codes":["-","-","-","-","-"]}'))
+        remote.rpc.return_value = {"model": trial.SOURCE["model"], "done": True, "done_reason": "stop",
+                                       "message": {"role": "assistant", "content": '{"codes":["-","-","-","-","-"]}'}}
         with TemporaryDirectory() as tmp, patch.object(trial, "Remote", return_value=remote), redirect_stdout(StringIO()):
             dest = Path(tmp) / "demo"
             altered = deepcopy(self.plan)
@@ -104,4 +104,4 @@ class FiveCodes(unittest.TestCase):
             self.assertEqual(sent, [dict(trial.ollama.chat_body(trial.SOURCE, s[k]), format=s["format"])
                                     for s in self.plan["plans"] for k in ("ordinary", "prompted")])
             self.assertEqual(json.loads((dest / "closed.json").read_bytes()),
-                             dict(complete=True, requested=6, pairs=3, termination_confirmed=True))
+                             {"complete": True, "requested": 6, "pairs": 3, "termination_confirmed": True})

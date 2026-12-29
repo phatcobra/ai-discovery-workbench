@@ -1,9 +1,13 @@
 """Optional full dashboard check against a disposable project and existing Promptfoo.
 Uses only loopback. No installed skills, real personal tests, LAN or model calls.
 """
+import os
+import shutil
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import subprocess,sys,os,shutil,time,json,http.client
+
 from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]

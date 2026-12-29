@@ -2,10 +2,10 @@
 No prompt changes, provider access, probability calibration or expert scoring.
 """
 import argparse
+import json
 from collections import Counter, defaultdict
 from decimal import Decimal
 from math import comb
-import json
 
 import public_qa as qa
 from selection_replay import BASE_HASH
@@ -47,7 +47,7 @@ def tally(labels,estimates,banned,direct):
     # Extra checking effort. Read all 20, reject failures, collapse aliases,
     # then take at most five distinct surviving keys, in their original order.
     scores["verified"]=[min(5,len(set(pool)))*DEN]*2
-    out=dict(scores=scores)
+    out={"scores": scores}
     if unit:
         # Separate diagnostic before excluding common answers. Zero estimates
         # and unmatched labels are separate from either side of the cutoff.
@@ -65,7 +65,7 @@ def tally(labels,estimates,banned,direct):
 
 
 def empty(methods):
-    return dict(n=0,scores={m:[0,0] for m in methods},wins=0,losses=0)
+    return {"n": 0,"scores": {m:[0,0] for m in methods},"wins": 0,"losses": 0}
 
 
 def add(group,trial,choice):
@@ -102,7 +102,7 @@ def analyze(lists,labels,direct):
         checks["below"]+=trial["below"]
         checks["short"]+=int(trial["below"]<5)
         checks.update(trial["checks"])
-    return dict(rank=rank,unfiltered=unfiltered,cutoff=cutoff,checks=dict(checks))
+    return {"rank": rank,"unfiltered": unfiltered,"cutoff": cutoff,"checks": dict(checks)}
 
 
 def calculate():
@@ -132,7 +132,7 @@ def calculate():
             qa.require(not scored[0][1]["irregular"] and not scored[0][1]["missing"],"Incomplete direct records.")
             result.append(dict(model=model,topic=i,**analyze(values[q],scored[1][0],scored[0][0])))
     qa.require(len(result)==len(refs)==320,"Missing model or question.")
-    return dict(schema=1,base=BASE_HASH,denominator=DEN,rows=result)
+    return {"schema": 1,"base": BASE_HASH,"denominator": DEN,"rows": result}
 
 
 def summary(doc):

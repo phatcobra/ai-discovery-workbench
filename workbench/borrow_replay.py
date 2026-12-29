@@ -1,9 +1,10 @@
 """Cross-question transfer on existing files. Export counts only."""
+import json
+import sys
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
-import json
-import sys
+
 import public_qa as q
 from pool_replay import LOCK
 
@@ -30,7 +31,7 @@ def rank(pools, i):
                 bridge[name] = max(bridge.get(name,0),links[j])
     def ordered(count):
         return sorted(count,key=lambda x:(-count[x],x))
-    return dict(popular=ordered(pop),direct=ordered(near),bridge=ordered(bridge))
+    return {'popular': ordered(pop),'direct': ordered(near),'bridge': ordered(bridge)}
 
 
 def records():
@@ -60,7 +61,7 @@ def assess(sequences,keys,i):
     # Every occurrence faces the same key before grouping or measuring novelty.
     grades=[[labels.get(t) for t in row] for row in sequences]
     start = set(grades[i])-{None}
-    allhits=set(v for row in grades for v in row)-{None}
+    allhits={v for row in grades for v in row}-{None}
     pools=[set(row)-{''} for row in sequences]
     methods={}
     for method,ordered in rank(pools,i).items():
@@ -74,16 +75,16 @@ def assess(sequences,keys,i):
                 if tag not in covered:
                     recovered.append(j)
                     covered.add(tag)
-        methods[method]=dict(offered=len(ordered),positions=recovered,hits=hits)
+        methods[method]={'offered': len(ordered),'positions': recovered,'hits': hits}
     q.require(len(methods['popular']['positions'])==len(allhits-start),'Incomplete union')
-    return dict(topic=i,groups=n,start=len(start),extra=len(allhits-start),methods=methods)
+    return {'topic': i,'groups': n,'start': len(start),'extra': len(allhits-start),'methods': methods}
 
 
 def calculate():
     keys,seq=records()
     indices=[q.index_groups(obj['answers']) for obj in keys.values()]
-    return dict(schema=1,plan=PLAN,base=LOCK['published-qa.json'],
-                rows=[assess(seq,indices,i) for i in range(len(seq))])
+    return {'schema': 1,'plan': PLAN,'base': LOCK['published-qa.json'],
+                'rows': [assess(seq,indices,i) for i in range(len(seq))]}
 
 
 def summary(study):

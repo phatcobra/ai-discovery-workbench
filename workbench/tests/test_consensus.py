@@ -1,10 +1,10 @@
 """Check the portable stance archive and matched-choice bounds, no network."""
-from collections import Counter
-from hashlib import sha256
 import json
-from pathlib import Path
 import sys
 import unittest
+from collections import Counter
+from hashlib import sha256
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))

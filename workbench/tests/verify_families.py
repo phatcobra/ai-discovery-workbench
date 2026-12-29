@@ -5,13 +5,13 @@ Python reference from verify_feedback. This file reconstructs every software
 trial from the parsed reply and previous records before checking score sets.
 Run with --self-test to check old fixtures and deliberate corruptions only.
 """
+import json
+import sys
 from collections import Counter, deque
 from functools import lru_cache
 from hashlib import sha256
-from itertools import product, combinations_with_replacement
-import json
+from itertools import combinations_with_replacement, product
 from pathlib import Path
-import sys
 
 if __package__:
     from .verify_feedback import CONTROL, _score, best_shortlist, require, submissions
@@ -173,13 +173,13 @@ def audit(data):
     share = Counter(sig for arm in INDIVIDUALS for sig in patterns[arm])
     for arm, codes in raw.items():
         exclusive = sum(share[sig] == 1 for sig in patterns[arm]) if arm in INDIVIDUALS else 0
-        expected = dict(codes=len(codes), patterns=len(patterns[arm]), exclusive=exclusive,
-                        assisted=len(signatures(assisted[arm])), assistedCodes=len(assisted[arm]))
+        expected = {"codes": len(codes), "patterns": len(patterns[arm]), "exclusive": exclusive,
+                        "assisted": len(signatures(assisted[arm])), "assistedCodes": len(assisted[arm])}
         for metric, value in expected.items():
             actual = data["scores"][arm][metric]
             require(type(actual) is int and actual == value,
                     f"{arm} {metric}: expected {value}, saw {actual}")
-    return dict(trials=trials, slots=replies, missing=missing, malformed=invalid-missing)
+    return {"trials": trials, "slots": replies, "missing": missing, "malformed": invalid-missing}
 
 
 def self_test():
@@ -202,27 +202,27 @@ def self_test():
             raise ValueError("Missed a corrupted " + key)
         finally:
             row[key] = old
-    require(submissions(task, dict(text="", done_reason="missing")) is None, "missing reply")
+    require(submissions(task, {"text": "", "done_reason": "missing"}) is None, "missing reply")
     # Make a synthetic nine-arm cohort from the archived fixture. The routes
     # domain is exhausted in 36 trials even with all model replies missing.
     def samples(arm):
         return {t["id"]: t["arms"][arm] for t in fixture["tasks"]}
 
     def scores(codes, patterns, exclusive, assisted_codes, assisted):
-        return dict(codes=codes, patterns=patterns, exclusive=exclusive,
-                    assistedCodes=assisted_codes, assisted=assisted)
+        return {"codes": codes, "patterns": patterns, "exclusive": exclusive,
+                    "assistedCodes": assisted_codes, "assisted": assisted}
 
-    plan = dict(models=dict.fromkeys(INDIVIDUALS), chains=CHAINS)
+    plan = {"models": dict.fromkeys(INDIVIDUALS), "chains": CHAINS}
     runs = {k: samples("feedback") for k in ALL}
     runs["solo"] = samples("solo")
     runs["phi"] = samples("repeat")
     runs["granite"]["routes"] = [
-        dict(r, reply=dict(text="", done_reason="missing"), invalid=True)
+        dict(r, reply={"text": "", "done_reason": "missing"}, invalid=True)
         for r in runs["solo"]["routes"]]
     expected = {k: scores(3, 3, 0, 19, 14) for k in ALL}
     expected.update(solo=scores(0, 0, 0, 22, 16), phi=scores(4, 4, 2, 20, 15),
                     granite=scores(2, 2, 0, 19, 14), pool=scores(5, 5, 0, 22, 15))
-    mock = dict(protocol=digest(plan), plan=plan, runs=runs, scores=expected)
+    mock = {"protocol": digest(plan), "plan": plan, "runs": runs, "scores": expected}
     require(audit(mock)["missing"] == 3, "missing count")
     expected["phi"]["exclusive"] = 0
     try:

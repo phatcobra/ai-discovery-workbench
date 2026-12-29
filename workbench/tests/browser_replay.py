@@ -1,8 +1,9 @@
 """Run after replay_walkthrough.py, a 16-case mock dialogue demo and bench.py view."""
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import urlopen
-import json
+
 from playwright.sync_api import sync_playwright
 
 base="http://127.0.0.1:15503/"

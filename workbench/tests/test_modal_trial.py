@@ -1,11 +1,12 @@
 """Offline tests only. Stubs never contact providers or instantiate real sandboxes."""
-from contextlib import nullcontext,redirect_stdout
-from io import StringIO
 import json
+import unittest
+from contextlib import nullcontext, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest
-from unittest.mock import patch,MagicMock
+from unittest.mock import MagicMock, patch
+
 import modal_trial as trial
 
 
@@ -50,7 +51,7 @@ class TestCloud(unittest.TestCase):
             self.assertNotIn("not saved",item.read_text(encoding="utf8"))
         self.assertEqual(len(list(self.folder.glob("*.record.json"))),3)
         self.assertEqual(json.loads((self.folder/"closed.json").read_bytes()),
-                         dict(complete=True,requested=6,pairs=3,termination_confirmed=True))
+                         {"complete": True,"requested": 6,"pairs": 3,"termination_confirmed": True})
         self.box.terminate.assert_called_once_with(wait=True)
         params=self.modal.Sandbox.create.call_args.kwargs
         self.assertEqual((params["gpu"],params["timeout"]),("L4",300))

@@ -1,13 +1,14 @@
 """Independent accounting, disjointness and time-order checks from frozen files."""
-import json
 import hashlib
-import unittest
+import json
 import sys
+import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import selector_run as run
+
 
 def read(name):
     return json.loads((ROOT/name).read_bytes())
@@ -38,7 +39,7 @@ class SelectorTests(unittest.TestCase):
         self.assertEqual(d["protocol"],"01358a87546506356dee7d99c953c57acc541fe9a46ab3cffff8062cd44a110e")
         self.assertEqual(d["protocol"],digest(run.contract()))
         self.assertEqual(d["training"],digest(d["public"]))
-        self.assertEqual(d["lock"],digest(dict(protocol=d["protocol"],training=d["training"],models=d["models"])))
+        self.assertEqual(d["lock"],digest({"protocol": d["protocol"],"training": d["training"],"models": d["models"]}))
         self.assertEqual(d["decisionHash"],digest(d["planned"]))
         self.assertEqual(read("selector-summary.json"),run.package(d))
         self.assertEqual(d["summary"],run.stats(d["rows"],d["planned"]))
@@ -55,7 +56,7 @@ class SelectorTests(unittest.TestCase):
             self.assertEqual(len(d["public"][i]["x"]),24)
             for plan,label in zip(plans,d["rows"][i]["labels"],strict=True):
                 self.assertEqual(label,run.worlds.evaluate(d["tasks"][i],plan["x"]))
-                g,s,p,e=plan["choices"]
+                g,s,p,_e=plan["choices"]
                 self.assertIn(p,(g,s))
                 if g!=p:
                     changed+=1

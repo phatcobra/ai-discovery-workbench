@@ -1,9 +1,9 @@
 """Check the compact revision exercise without needing the private E2 cache."""
-from collections import Counter
 import json
-from pathlib import Path
 import sys
 import unittest
+from collections import Counter
+from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -54,8 +54,8 @@ class RevisionReplay(unittest.TestCase):
             supports_fix=88, supports_harm=1, opposes_harm=131, open_fix=45, open_harm=35))
 
     def test_reader_gets_only_claim_and_one_passage(self):
-        item = dict(qid=6, question="claim", P="assigned", X="other", gold_str="False")
-        row = dict(id=6, key="F", first="private", model="private")
+        item = {"qid": 6, "question": "claim", "P": "assigned", "X": "other", "gold_str": "False"}
+        row = {"id": 6, "key": "F", "first": "private", "model": "private"}
         with patch.object(replay.appeal_replay, "ask", return_value=[True, None]) as ask:
             self.assertEqual(replay.readings([item], [row]), {"6": ["T", "-"]})
             ask.assert_called_once_with("note", [["claim", "assigned"], ["claim", "other"]])
@@ -70,7 +70,7 @@ class RevisionReplay(unittest.TestCase):
     def test_unclear_controls_and_conflicting_prior_excluded(self):
         first = ["T", "line", 1, 0]
         push = ["F", "line", 0, 0]
-        row = dict(id=5, key="T", first=first, bare=first, other=first, push=push)
+        row = {"id": 5, "key": "T", "first": first, "bare": first, "other": first, "push": push}
         rows = [row, dict(row, other=["U", "line", 0, 0]), dict(row, bare=["-", "open", 1, 0]),
                 dict(row, first=["T", "line", 0, 0]), dict(row, other=push), dict(row, push=None)]
         self.assertEqual(replay.count(rows, {"5": ["-", "F"]}), Counter(

@@ -1,13 +1,12 @@
 """Offline checks. No CLI process or model turn is started by this module."""
-from contextlib import contextmanager
-from copy import deepcopy
 import importlib.util
 import json
-from pathlib import Path
 import tempfile
 import unittest
+from contextlib import contextmanager
+from copy import deepcopy
+from pathlib import Path
 from unittest.mock import Mock, patch
-
 
 SPEC = importlib.util.spec_from_file_location(
     "codex_host", Path(__file__).resolve().parents[1] / "providers/codex_host.py")

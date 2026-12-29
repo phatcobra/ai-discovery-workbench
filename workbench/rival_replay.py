@@ -49,7 +49,7 @@ def replay():
             counts["reader_" + outcome] += 1
             if both:
                 counts["both_" + outcome] += 1
-    return dict(counts=counts, flagged=sorted(flagged))
+    return {"counts": counts, "flagged": sorted(flagged)}
 
 
 def transfer():

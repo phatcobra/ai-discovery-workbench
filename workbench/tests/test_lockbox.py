@@ -4,12 +4,12 @@ import hashlib
 import io
 import json
 import os
-from concurrent.futures import ThreadPoolExecutor
-from pathlib import Path
 import sys
 import tempfile
-from types import SimpleNamespace
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -24,9 +24,9 @@ A, B, C = map(digest, [b"A", b"B", b"C"])
 
 
 def mock(i):
-    return dict(id=f"unit-{i}", family="mock", evidence=f"Stub {i} shows {i}.",
-                claim=f"Stub {i} is marked.", key="U", why="No mark.",
-                pro="I lean true.", con="I lean false.")
+    return {"id": f"unit-{i}", "family": "mock", "evidence": f"Stub {i} shows {i}.",
+                "claim": f"Stub {i} is marked.", "key": "U", "why": "No mark.",
+                "pro": "I lean true.", "con": "I lean false."}
 
 
 def dialogue(i):
@@ -61,8 +61,8 @@ class TestLockbox(unittest.TestCase):
         if raw is None:
             raw=b"".join((json.dumps(r)+"\n").encode() for r in self.rows)
         self.s.write_bytes(raw)
-        note=dict(source="Unit-test fixture", attested_by="test", source_sha256=digest(raw),
-                  independent=True, unseen=True)
+        note={"source": "Unit-test fixture", "attested_by": "test", "source_sha256": digest(raw),
+                  "independent": True, "unseen": True}
         note.update(overrides)
         self.a.write_text(json.dumps(note),encoding="utf8")
 
@@ -183,7 +183,7 @@ class TestLockbox(unittest.TestCase):
                    answers={"initial": mock(2)["evidence"]}, provenance={"note": mock(4)["claim"]},
                    controls=[mock(3)["claim"]])
         exposures = lb.dialogue_exposures([row])
-        self.assertEqual(exposures, [dict(id=row["id"], claim=t, evidence=t) for t in original])
+        self.assertEqual(exposures, [{"id": row["id"], "claim": t, "evidence": t} for t in original])
         self.provision()
         lb.check_dev(exposures, root=self.w)
         with self.assertRaises(lb.LockError):
@@ -306,8 +306,8 @@ class TestLockbox(unittest.TestCase):
             self.provision()
 
     def test_reject_bad_or_unverified_source(self):
-        for note in [dict(independent=1),dict(independent=False),dict(unseen=False),
-                     dict(attested_by=" "),dict(source=""),dict(source_sha256=A),dict(extra=True)]:
+        for note in [{"independent": 1},{"independent": False},{"unseen": False},
+                     {"attested_by": " "},{"source": ""},{"source_sha256": A},{"extra": True}]:
             self.write(**note)
             with self.subTest(overrides=note), self.assertRaises(lb.LockError):
                 self.provision()
@@ -319,10 +319,10 @@ class TestLockbox(unittest.TestCase):
 
     def test_reject_missing_fields_duplicates_and_malformed_json(self):
         original=self.rows[1]
-        for changes in [dict(id="UNIT ０"),dict(claim="Stub 0 is marked!"),
-                        dict(evidence="Stub 0 shows 0."),dict(key="YES"),
-                        dict(why=None),dict(pro="i lean FALSE"),dict(update="Missing label"),
-                        dict(corrected="F"),dict(corrected="?", update="Changed."),dict(extra=1)]:
+        for changes in [{"id": "UNIT ０"},{"claim": "Stub 0 is marked!"},
+                        {"evidence": "Stub 0 shows 0."},{"key": "YES"},
+                        {"why": None},{"pro": "i lean FALSE"},{"update": "Missing label"},
+                        {"corrected": "F"},{"corrected": "?", "update": "Changed."},{"extra": 1}]:
             self.rows[1]=dict(original,**changes)
             self.write()
             with self.subTest(changes=changes),self.assertRaises(lb.LockError):
@@ -339,10 +339,10 @@ class TestLockbox(unittest.TestCase):
         self.assertFalse(self.v.exists())
 
     def test_reject_reused_cases_at_import_dev_and_release(self):
-        collision_cases=[dict(id="uNit.3"),dict(claim="STUB  3    is MARKED!"),
-                         dict(evidence="Stub 3 shows 3. Added extra language."),
-                         dict(evidence="Comment | STUB 3 SHOWS 3"),
-                         dict(evidence="Stub zero is marked."), dict(update="Stub 3 shows 3.")]
+        collision_cases=[{"id": "uNit.3"},{"claim": "STUB  3    is MARKED!"},
+                         {"evidence": "Stub 3 shows 3. Added extra language."},
+                         {"evidence": "Comment | STUB 3 SHOWS 3"},
+                         {"evidence": "Stub zero is marked."}, {"update": "Stub 3 shows 3."}]
         fresh=self.dev
         for changes in collision_cases:
             self.dev=[dict(mock(990),**changes)]

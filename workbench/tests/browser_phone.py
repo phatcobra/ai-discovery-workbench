@@ -2,12 +2,20 @@
 The generated cert is for an example private address. This test browser alone
 allows that localhost mismatch. test_studio.py separately pins the fingerprint.
 """
+import sys
+import threading
 from pathlib import Path
 from unittest.mock import patch
-import threading,sys
+
 from playwright.sync_api import sync_playwright
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import viewer,phone,phone_tls,phone_tail,trusted_phone
+import phone
+import phone_tail
+import phone_tls
+import trusted_phone
+import viewer
+
 
 def main():
     factory=phone.PhoneServer
@@ -63,7 +71,7 @@ def main():
             print("PC pairing, single-use login, HTTPS cookie, 375px phone, offline limits and disconnect passed on loopback.")
             device="100.64.1.3"
             peer=phone_tail.Peer("100.64.1.2",device,1,"demo")
-            with patch.object(phone_tail,"candidates",return_value=[dict(ip=device,os="iOS")]), \
+            with patch.object(phone_tail,"candidates",return_value=[{"ip": device,"os": "iOS"}]), \
                  patch.object(trusted_phone,"available_domain",return_value="demo.example.ts.net"), \
                  patch.object(trusted_phone,"context",side_effect=lambda name,p:phone_tls.tail_context(p)) as issue, \
                  patch.object(phone_tail,"select",return_value=peer), \

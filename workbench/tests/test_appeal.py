@@ -1,8 +1,8 @@
 """Tests for the private projection and the public development replays."""
 import json
 import sys
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))

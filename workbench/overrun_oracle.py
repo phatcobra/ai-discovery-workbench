@@ -5,9 +5,10 @@ finish, before dispatches at that tick. Each component of a tolerance vector
 describes a separate incident. Run with --json to print all three profiles.
 """
 import argparse
+import itertools
+import json
 from functools import cache
 from graphlib import TopologicalSorter
-import json
 from pathlib import Path
 
 if __package__:
@@ -81,7 +82,7 @@ def _catalog():
         parents = {i: [i - 1] if i % 6 else [] for i in OPS}
         for group in MACHINES:
             chain = sorted(group, key=early.__getitem__)
-            for a, b in zip(chain, chain[1:]):
+            for a, b in itertools.pairwise(chain):
                 parents[b].append(a)
         graph = tuple((i, parents[i]) for i in TopologicalSorter(parents).static_order())
         catalog[key] = (early, late, graph)
@@ -106,7 +107,7 @@ def _dispatch(graph, starts, op, k):
     reveal = starts[op] + LENGTH[op]
     finish = [0] * len(OPS)
     for i, parents in graph:
-        start = starts[i] if starts[i] < reveal else reveal
+        start = min(reveal, starts[i])
         for p in parents:
             if finish[p] > start:
                 if starts[i] < reveal:
@@ -165,7 +166,7 @@ def replay():
         static = tolerances(early, fixed=True)
         if static != [b - a for a, b in zip(early, late)]:
             raise ValueError(f"Fixed-order slack mismatch for {key}")
-        rows[key] = dict(earliest=tolerances(early), latest=tolerances(late), static=static)
+        rows[key] = {"earliest": tolerances(early), "latest": tolerances(late), "static": static}
     return rows
 
 

@@ -1,8 +1,8 @@
 """No provider or model access. Check local-only proposals and public wording separately."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
@@ -119,7 +119,7 @@ def main():
             for width, url in [(320, f"http://127.0.0.1:{server.server_port}/#grow"),
                                (390, (ROOT.parent / "outputs" / "Independent-idea-search.html").as_uri()),
                                (1220, (ROOT.parent / "outputs" / "Solve-my-problem.html").as_uri()+"#grow")]:
-                page = browser.new_page(viewport=dict(width=width, height=875),
+                page = browser.new_page(viewport={"width": width, "height": 875},
                                         has_touch=width < 500, is_mobile=width < 500)
                 exercise(page, url)
                 page.close()

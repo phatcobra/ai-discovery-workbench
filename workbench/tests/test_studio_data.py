@@ -1,12 +1,12 @@
 """Exercise the offline editor using only temporary files."""
-from copy import deepcopy
 import hashlib
 import json
 import os
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -17,14 +17,14 @@ import studio_data as sd
 
 
 def claim(key):
-    return dict(id=key, family="count", evidence="Six seats.", claim="Seven seats.", key="F",
-                why="Six is fewer than seven.", pro="I agree", con="I disagree")
+    return {"id": key, "family": "count", "evidence": "Six seats.", "claim": "Seven seats.", "key": "F",
+                "why": "Six is fewer than seven.", "pro": "I agree", "con": "I disagree"}
 
 
 def opened(key):
-    return dict(id=key, family="explain", domain="counts", controls=["expert"],
-                prompts={k: "Prompt " + k for k in cases.STAGES},
-                rubric={k: "Read " + k for k in cases.STAGES}, provenance={"source": "fixture"})
+    return {"id": key, "family": "explain", "domain": "counts", "controls": ["expert"],
+                "prompts": {k: "Prompt " + k for k in cases.STAGES},
+                "rubric": {k: "Read " + k for k in cases.STAGES}, "provenance": {"source": "fixture"}}
 
 
 class TestStudioData(unittest.TestCase):
@@ -42,8 +42,8 @@ class TestStudioData(unittest.TestCase):
         for name, rows in (("dev_claims", [claim("Seed")]), ("intent_dev", [claim("Intent")]),
                            ("dialogues", [opened("Dialogue")])):
             (data / (name + ".jsonl")).write_bytes(b"".join(json.dumps(r).encode() + b"\n" for r in rows))
-        self.a = dict(kind="claim", case=claim("Mine"), replies={})
-        self.b = dict(kind="dialogue", case=opened("Other"), replies={})
+        self.a = {"kind": "claim", "case": claim("Mine"), "replies": {}}
+        self.b = {"kind": "dialogue", "case": opened("Other"), "replies": {}}
         for doc in (self.a, self.b):
             (self.root / "examples" / (doc["kind"] + ".json")).write_bytes(json.dumps(doc).encode())
         self.skill = self.root / "skills/candidate/no-bullish-fluff/SKILL.md"

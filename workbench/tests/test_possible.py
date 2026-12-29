@@ -1,8 +1,8 @@
 import hashlib
 import json
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -19,7 +19,7 @@ class TestSchedules(unittest.TestCase):
     def test_sources(self):
         for name,key in self.doc["files"].items():
             self.assertEqual(hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),key,name)
-        self.assertEqual(self.doc["reading"]["counts"],dict(yes=8,no=8,open=8))
+        self.assertEqual(self.doc["reading"]["counts"],{"yes": 8,"no": 8,"open": 8})
 
     def test_alternative_by_enumeration(self):
         options=ref.all_orders(self.jobs,55)

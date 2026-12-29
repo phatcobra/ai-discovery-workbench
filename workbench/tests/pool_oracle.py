@@ -10,11 +10,10 @@ is the original situation. Word indices refer to the actions list, starting
 at zero. The map field gives original one-based action numbers.
 """
 
+import json
 from hashlib import sha256
 from itertools import permutations, product
-import json
 from pathlib import Path
-
 
 HERE = Path(__file__).resolve().parent
 PINS = {
@@ -25,8 +24,8 @@ PINS = {
 
 def numeric_order(action):
     """Match the public numbering only. The verifier never reads labels."""
-    return json.dumps(dict(cost=action["cost"], take=action["take"],
-                           give=sorted(action["give"], key=json.dumps)),
+    return json.dumps({"cost": action["cost"], "take": action["take"],
+                           "give": sorted(action["give"], key=json.dumps)},
                       separators=(",", ":"))
 
 
@@ -38,10 +37,10 @@ def probes(problem):
     limit = problem["limit"]
     budgets = {limit, 0, *(limit-2**i for i in range(6) if limit > 2**i)}
     for budget in sorted(budgets, reverse=True):
-        yield dict(start=start.copy(), min=need.copy(), limit=budget)
+        yield {"start": start.copy(), "min": need.copy(), "limit": budget}
     for i, stock in enumerate(stocks):
         for field, delta in (("start", -1), ("start", 1), ("min", 1)):
-            state = dict(start=start.copy(), min=need.copy(), limit=limit)
+            state = {"start": start.copy(), "min": need.copy(), "limit": limit}
             state[field][i] += delta
             if 0 <= state[field][i] <= stock["cap"]:
                 yield state
@@ -75,8 +74,8 @@ def evaluate(identifier, problem):
     words = [list(w) for size in (1, 2) for w in permutations(range(len(actions)), size)]
     matrix = [[passes([actions[i] for i in w], state, caps)
                for state in situations] for w in words]
-    return dict(id=identifier, goal=problem["goal"], actions=[a["name"] for a in actions],
-                map=[i+1 for i in active], probes=situations, words=words, matrix=matrix)
+    return {"id": identifier, "goal": problem["goal"], "actions": [a["name"] for a in actions],
+                "map": [i+1 for i in active], "probes": situations, "words": words, "matrix": matrix}
 
 
 def study():
@@ -90,8 +89,8 @@ def study():
             raise ValueError("Unexpected problem count")
         for number, task in enumerate(tasks, 1):
             problems.append(evaluate(f"{family}-{number}", task))
-    counts = dict(problems=len(problems), probes=0, plans=0, tests=0, passes=0,
-                  solved=0, baseSolved=0)
+    counts = {"problems": len(problems), "probes": 0, "plans": 0, "tests": 0, "passes": 0,
+                  "solved": 0, "baseSolved": 0}
     for p in problems:
         solved = [any(column) for column in zip(*p["matrix"], strict=True)]
         counts["probes"] += len(p["probes"])
@@ -100,7 +99,7 @@ def study():
         counts["passes"] += sum(map(sum, p["matrix"]))
         counts["solved"] += sum(solved)
         counts["baseSolved"] += solved[0]
-    return dict(problems=problems, counts=counts)
+    return {"problems": problems, "counts": counts}
 
 
 if __name__ == "__main__":

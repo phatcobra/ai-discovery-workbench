@@ -1,8 +1,11 @@
 """Independent whole-list subsets on a small fixture, plus source integrity checks."""
+import functools
 import json
-from itertools import combinations, product
-from fractions import Fraction
+import operator
 import unittest
+from fractions import Fraction
+from itertools import combinations, product
+
 import budget_replay as m
 
 
@@ -13,7 +16,7 @@ class TestBudget(unittest.TestCase):
         rows=m.tally(a,b)
         for n in range(1,5):
             for k in range(n+1):
-                draws=[sum(x+y,[]) for x,y in product(combinations(a,k),combinations(b,n-k))]
+                draws=[functools.reduce(operator.iadd, x+y, []) for x,y in product(combinations(a,k),combinations(b,n-k))]
                 expected=[Fraction(sum(len(set(x)) for x in draws),len(draws)),
                           Fraction(sum(map(len,draws)),len(draws))]
                 self.assertEqual(rows[n-1][k],[x*m.DEN for x in expected])
@@ -38,7 +41,8 @@ class TestBudget(unittest.TestCase):
                 self.assertEqual(sum(p["budgets"][i][j][0] for p in saved["rows"]),t*m.DEN)
 
     def test_new_prompt_fits_both_legacy_and_checked_inputs(self):
-        import probe_run, modal_trial
+        import modal_trial
+        import probe_run
         text=(m.qa.ROOT/"search-with-checks.md").read_text(encoding="utf8")
         for mode in ("plan","fixedPlan"):
             for task in probe_run.TASKS:

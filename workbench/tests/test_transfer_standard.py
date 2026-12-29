@@ -6,7 +6,6 @@ import unittest
 
 from transfer_standard import fit, predict
 
-
 A = [True, False, False]
 B = [False, True, False]
 C = [False, False, True]

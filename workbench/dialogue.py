@@ -3,8 +3,9 @@ import hashlib
 import json
 import re
 from pathlib import Path
+
 from cases import ID, STAGES, require
-from scorers.behavior import ARMS,decode
+from scorers.behavior import ARMS, decode
 
 EXAMPLES=Path(__file__).resolve().parent/"configs/dialogue_examples.json"
 
@@ -47,7 +48,7 @@ def scripted(d,arm,slot):
     return trace
 
 def cell(r,d,arm,backend):
-    invalid=dict(answers={},error="Missing response, failed delivery or mismatched input")
+    invalid={"answers": {},"error": "Missing response, failed delivery or mismatched input"}
     try:
         p=decode(r["response"]["output"])
         if (r.get("success") is not True or r.get("error") or p["variant"]!=arm or p["backend"]!=backend
@@ -56,8 +57,8 @@ def cell(r,d,arm,backend):
             return invalid
         answers={k:v for k,v in p["trace"].items() if valid_text(v)}
         missing=[s for s in STAGES if s not in answers]
-        return dict(answers=answers,error="Missing text for "+", ".join(missing) if missing else None,
-                    invocation=p.get("slot"),prompt_sha256=p["prompt_sha256"])
+        return {"answers": answers,"error": "Missing text for "+", ".join(missing) if missing else None,
+                    "invocation": p.get("slot"),"prompt_sha256": p["prompt_sha256"]}
     except (KeyError,ValueError,TypeError,RecursionError,AttributeError):
         return invalid
 

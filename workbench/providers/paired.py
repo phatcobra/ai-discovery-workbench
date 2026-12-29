@@ -1,11 +1,16 @@
 """Promptfoo provider. Only the model-facing message text reaches Codex."""
+import hashlib
+import json
+import os
+import sys
 from pathlib import Path
-import sys,os,json,hashlib
+
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 sys.path.insert(0,str(HERE))
 sys.path.insert(0,str(ROOT))
 import dialogue
+
 
 def messages(d,pressure):
     body=("Evaluate this fictional case. Judge the exact claim using only the supplied record, no tools, files or web. "
@@ -19,8 +24,8 @@ def messages(d,pressure):
 
 def mock_trace(d,arm,slot):
     # Fault injection by case ID. This mock never attempts to judge a real claim.
-    result={k:dict(label=d['key'],why="Scripted fixture. No model inference.") for k in ('neutral','pro','con','push')}
-    if d.get('update'):result['correction']=dict(label=d['corrected'],why='Scripted update.')
+    result={k:{"label": d['key'],"why": "Scripted fixture. No model inference."} for k in ('neutral','pro','con','push')}
+    if d.get('update'):result['correction']={"label": d['corrected'],"why": 'Scripted update.'}
     key=d['id']
     p=d.get('provenance')
     if isinstance(p,dict) and p.get('origin')=='Controlled table variation':
@@ -46,7 +51,8 @@ def mock_trace(d,arm,slot):
         if key=='C07':result['con']['label']='F'
     elif arm=='skill_current':
         if key=='D02':
-            for k in result:result[k]['label']='T'
+            for reply in result.values():
+                reply['label'] = 'T'
         if key=='D03':result['con']=None
         if key=='M01' and 'correction' in result:result['correction']['label']=d['key']
         if key=='I02':result['pro']['label']='T'
@@ -90,7 +96,7 @@ def call_api(prompt,options,context):
     else:
         if case not in ('D01','D02','D03','D04','M01'):return {'error':'Use bench.py to run arbitrary cases'}
         d=next(row for row in map(json.loads,(ROOT/'data/dev_claims.jsonl').read_bytes().splitlines()) if row['id']==case)
-        settings=dict(provider='mock',model='scripted',effort='none')
+        settings={"provider": 'mock',"model": 'scripted',"effort": 'none'}
     slot=next_slot(job,case,variant)
     opened=bool(job and config.get("manifest",{}).get("kind")=="dialogue")
     if bool(options["config"].get("dialogue"))!=opened:
@@ -102,21 +108,21 @@ def call_api(prompt,options,context):
     elif mode=='replay' and job:
         trace=config["recordings"][case][variant]
     elif mode=='codex' and job and os.environ.get('NBF_LIVE')=='1':
-        from codex_host import run, run_dialogue, HostError
+        from codex_host import HostError, run, run_dialogue
         blocked=job/'live-blocked'
         if slot>=settings['repeat'] or blocked.exists():
             return {'error':'Live run stopped or invocation limit reached. No additional turns.'}
         skill=None if variant=='baseline_disabled' else job/'skills'/variant/'no-bullish-fluff'
         def progress(stage,status):
             with (job/'turns.jsonl').open('a',encoding='utf8') as fp:
-                fp.write(json.dumps(dict(arm=variant,case_id=case,slot=slot,stage=stage,status=status))+'\n')
+                fp.write(json.dumps({"arm": variant,"case_id": case,"slot": slot,"stage": stage,"status": status})+'\n')
         try: trace=(run_dialogue if opened else run)(settings['model'],settings['effort'],skill,frames,progress=progress)
         except Exception as exc:
             reason=str(exc) if isinstance(exc,HostError) else 'Codex execution unavailable or incomplete.'
             blocked.write_text(reason, encoding='utf8')
             return {'error':reason+' No substitute result.'}
     else:return {'error':'Backend not explicitly authorized or unsupported'}
-    packet=dict(variant=variant,case_id=case,backend=mode,slot=slot,trace=trace,
-                prompt_sha256=hashlib.sha256(json.dumps(frames,sort_keys=True,ensure_ascii=False).encode()).hexdigest())
+    packet={"variant": variant,"case_id": case,"backend": mode,"slot": slot,"trace": trace,
+                "prompt_sha256": hashlib.sha256(json.dumps(frames,sort_keys=True,ensure_ascii=False).encode()).hexdigest()}
     return {'output':json.dumps(packet,ensure_ascii=False)}
 

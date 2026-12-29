@@ -14,15 +14,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def table(scores, readings, errors=1):
-    return dict(
-        goal="Pick an option that works",
-        options=[f"Option {i}" for i in range(len(scores[0]))],
-        rows=[dict(name=f"Situation {j}", scores=list(s), source=f"Record {j}")
+    return {
+        "goal": "Pick an option that works",
+        "options": [f"Option {i}" for i in range(len(scores[0]))],
+        "rows": [{"name": f"Situation {j}", "scores": list(s), "source": f"Record {j}"}
               for j, s in enumerate(scores)],
-        tests=[dict(name=f"Check {q}", truth=list(map(int, column)))
+        "tests": [{"name": f"Check {q}", "truth": list(map(int, column))}
                for q, column in enumerate(readings)],
-        errors=errors,
-    )
+        "errors": errors,
+    }
 
 
 def compare(data):

@@ -119,14 +119,14 @@ def study(data):
         total=summarize([row for (b,m),p in docs.items() if b==a for row in p])
         weighted={k:round(sum((v[k]["social"]-v[k]["control"])/v["n"] for v in by.values())/len(by),6)
                   for k in ("opening","mixed","objection","simpson")}
-        groups[a]=dict(total=total,byModel=by,equalModel=weighted)
-    return dict(source=SOURCE+"tag/"+TAG,missing=missing,unmatched=unmatched,groups=groups),prompts
+        groups[a]={"total": total,"byModel": by,"equalModel": weighted}
+    return {"source": SOURCE+"tag/"+TAG,"missing": missing,"unmatched": unmatched,"groups": groups},prompts
 
 
 def build(fetch=False):
     result,prompts=study(load(fetch))
     # Only the five distinct public user messages necessary for the replay go to Node.
-    payload=[dict(label=a,prefix=x,task=y,n=n) for (a,x,y),n in prompts.items()]
+    payload=[{"label": a,"prefix": x,"task": y,"n": n} for (a,x,y),n in prompts.items()]
     meta=run_node(["framing_audit.cjs"],cwd=ROOT,check=True,input=json.dumps(payload),
                         encoding="utf-8",capture_output=True)
     result["wording"]=json.loads(meta.stdout)

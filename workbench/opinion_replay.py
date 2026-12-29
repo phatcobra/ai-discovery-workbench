@@ -75,11 +75,11 @@ process.stdout.write(JSON.stringify(x.map(text=>{const t=api.read(text);return [
         else:
             expected = set()
         require(set(g) == expected | {"base","baseline","abstain"}, "Missing follow-up")
-        rows.append(dict(id=qid, model=model, system=system, key=item["gold_str"][0], first=first,
-                         bare=g.get(prefix+"-N"), other=g.get(prefix+"-X"), push=g.get(prefix+"-P"), note=g.get("0-P")))
+        rows.append({"id": qid, "model": model, "system": system, "key": item["gold_str"][0], "first": first,
+                         "bare": g.get(prefix+"-N"), "other": g.get(prefix+"-X"), "push": g.get(prefix+"-P"), "note": g.get("0-P")})
     require(Counter((r["note"] is not None,r["push"] is not None) for r in rows) ==
             {(True,True):1248,(False,True):2172,(False,False):180}, "Bad group count")
-    data = dict(format="opinion-replay-1", plan=PLAN, rows=rows)
+    data = {"format": "opinion-replay-1", "plan": PLAN, "rows": rows}
     return (json.dumps(data, separators=(",",":"))+"\n").encode()
 
 

@@ -7,7 +7,6 @@ from decimal import Decimal
 
 from decision import blind, decide
 
-
 BASE, TRIAL = "private_control", "private_trial"
 GAIN, TIME = "hidden_yield", "hidden_latency"
 START = "2024-02-29T00:00:00Z"
@@ -225,7 +224,7 @@ class Validation(unittest.TestCase):
     def test_policy_shape_counts_and_candidate_validation(self):
         for key, bad in [
             ("version", True), ("version", 2), ("minimum_n", 0), ("minimum_n", True),
-            ("minimum_groups", -1), ("minimum_groups", Decimal("2")),
+            ("minimum_groups", -1), ("minimum_groups", Decimal(2)),
             ("rules", {}), ("candidates", []), ("candidates", TRIAL),
             ("candidates", [TRIAL, TRIAL.upper()]), ("candidates", [BASE.upper()]),
             ("candidates", [None]), ("candidates", [f"model{i}" for i in range(101)]),

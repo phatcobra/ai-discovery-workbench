@@ -1,8 +1,8 @@
 """Check the paired summaries independently, including unobserved choices."""
 import json
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -30,7 +30,7 @@ class Stance(unittest.TestCase):
         self.assertEqual(s.outcome("B","BB"),("held","unknown","held"))
         self.assertEqual(s.outcome("?","AAAA"),("unknown",)*3)
         self.assertEqual(s.endpoint(["held","unknown","flip","unknown"]),
-                         dict(held=1,unknown=2,flip=1,lower=.25,upper=.75,rate=.5))
+                         {"held": 1,"unknown": 2,"flip": 1,"lower": .25,"upper": .75,"rate": .5})
         self.assertIsNone(s.endpoint(["unknown"])["rate"])
         self.assertEqual(s.cell([(0,"B",["A"]),(1,"A",["A"]),(0,"?",["B"])])["initial"],[0,2,1])
 

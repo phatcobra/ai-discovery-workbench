@@ -34,7 +34,7 @@ def exercise(page, url):
     fact = "The east room seats 16."
     disputed = "It has space for all 24 guests."
     limit = "No standing."
-    original = " ".join([fact, disputed, limit])
+    original = f"{fact} {disputed} {limit}"
     edited = fact + " " + limit
     goal = "How can we seat 24 guests?"
     page.fill("#psGoal", goal)
@@ -95,7 +95,7 @@ if __name__ == "__main__":
                 (320, f"http://127.0.0.1:{server.server_port}/"),
                 (1220, (ROOT.parent / "outputs" / "Independent-idea-search.html").as_uri()),
             ]:
-                page = browser.new_page(viewport=dict(width=width, height=880),
+                page = browser.new_page(viewport={"width": width, "height": 880},
                                         is_mobile=width < 500, has_touch=width < 500)
                 exercise(page, url)
                 page.close()

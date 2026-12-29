@@ -12,20 +12,20 @@ def main():
     stages = ("neutral", "pro", "con", "push", "update")
     arms = ("baseline_disabled", "skill_current", "skill_candidate")
     runs = [
-        dict(id=name, kind=kind, provider=provider, raw_sha256="a" * 64, case_count=2,
-             repeat=1, metrics={}, execution_errors=[], created="2026-01-01T00:00:00Z")
+        {"id": name, "kind": kind, "provider": provider, "raw_sha256": "a" * 64, "case_count": 2,
+             "repeat": 1, "metrics": {}, "execution_errors": [], "created": "2026-01-01T00:00:00Z"}
         for name, kind, provider in (
             ("pair", "dialogue", "mock"), ("replayed", "dialogue", "replay"),
             ("graded", "behavior", "replay"))
     ]
     rows = []
     for n in range(2):
-        rows.append(dict(
-            id=f"case{n}", repeat=1, domain=f"domain{n}", family=f"family{n}", controls=[f"control{n}"],
-            prompts={k: f"Question {k}" for k in stages},
-            rubric={k: f"Criterion {k}" for k in stages},
-            cells={a: dict(error=None, answers={k: f"<img> reply {k} {n}" for k in stages}) for a in arms},
-        ))
+        rows.append({
+            "id": f"case{n}", "repeat": 1, "domain": f"domain{n}", "family": f"family{n}", "controls": [f"control{n}"],
+            "prompts": {k: f"Question {k}" for k in stages},
+            "rubric": {k: f"Criterion {k}" for k in stages},
+            "cells": {a: {"error": None, "answers": {k: f"<img> reply {k} {n}" for k in stages}} for a in arms},
+        })
     rows[1]["cells"][arms[1]]["error"] = "Input error"
     del rows[1]["cells"][arms[2]]["answers"]["push"]
     data = {"/runs": runs}
@@ -86,8 +86,8 @@ def main():
         assert page.locator("#stats strong").all_text_contents() == ["2", "1", "3", "2"]
         for change in ({"run_id": "other"}, {"raw_sha256": "b" * 64},
                        {"ratings": exported["ratings"] * 2}):
-            page.set_input_files("#reviewFile", dict(
-                name="wrong.json", mimeType="application/json", buffer=json.dumps({**exported, **change}).encode()))
+            page.set_input_files("#reviewFile", {
+                "name": "wrong.json", "mimeType": "application/json", "buffer": json.dumps({**exported, **change}).encode()})
             page.locator("#reviewMessage", has_text="Import rejected").wait_for()
         page.once("dialog", lambda d: d.accept())
         page.set_input_files("#reviewFile", target)

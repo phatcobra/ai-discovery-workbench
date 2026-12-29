@@ -1,15 +1,15 @@
 """Optional short-lived paired HTTPS endpoint. The desktop is the only controller."""
 import hmac
-from http.cookies import SimpleCookie, CookieError
-from http.server import ThreadingHTTPServer
 import json
-from pathlib import Path
 import re
 import secrets
 import shutil
 import subprocess
 import threading
 import time
+from http.cookies import CookieError, SimpleCookie
+from http.server import ThreadingHTTPServer
+from pathlib import Path
 
 PORT=15502
 COOKIE="__Host-NBF"
@@ -70,11 +70,11 @@ class Phone:
             if not self.active(self.server):
                 return {"active":False}
             peer=getattr(self.server,"peer",None)
-            return dict(active=True,url=self.url,qr=self.qr if not self.secret else [],
-                        device=peer.ip if peer else None,trusted=bool(getattr(self.server,"trusted",False)),
-                        discovery=getattr(self.server,"discovery",False) is True,
-                        fingerprint=self.fingerprint,paired=bool(self.secret),code=self.code,
-                        seconds=max(0,int(self.expires-time.monotonic())),allow_live=self.allow_live)
+            return {"active": True,"url": self.url,"qr": self.qr if not self.secret else [],
+                        "device": peer.ip if peer else None,"trusted": bool(getattr(self.server,"trusted",False)),
+                        "discovery": getattr(self.server,"discovery",False) is True,
+                        "fingerprint": self.fingerprint,"paired": bool(self.secret),"code": self.code,
+                        "seconds": max(0,int(self.expires-time.monotonic())),"allow_live": self.allow_live}
 
     def start(self,ip,live,handler,*,device=None,approved_domain=None,discovery=False):
         import phone_tls

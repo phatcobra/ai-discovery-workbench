@@ -1,10 +1,10 @@
 """Exercise private challenges and tally checks in Chrome without contacting a model."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
 
-from playwright.sync_api import sync_playwright, expect
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -103,7 +103,7 @@ if __name__=="__main__":
             base=f"http://127.0.0.1:{server.server_port}/"
             for width,url in [(320,(ROOT.parent/"outputs"/"Ask-without-leading.html").as_uri()),
                               (390,base+"#blind"),(1240,base+"#blind")]:
-                page=browser.new_page(viewport=dict(width=width,height=880),
+                page=browser.new_page(viewport={"width": width,"height": 880},
                                       is_mobile=width<500,has_touch=width<500)
                 exercise(page,url)
                 page.close()

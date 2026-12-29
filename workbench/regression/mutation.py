@@ -1,9 +1,11 @@
 """Negative controls. Run single-test witnesses against a fresh temporary copy per edit."""
-from pathlib import Path
-import tempfile
-import subprocess
-import os, sys, shutil
 import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
 
 root=Path(__file__).resolve().parent
 skill=(Path(sys.argv[1]) if len(sys.argv)>1 else root / 'no-bullish-fluff').resolve(strict=True)
@@ -44,7 +46,7 @@ for what,script,source,change,test in changes:
         f.write_text(edited,"utf8")
         cmd=[sys.executable,"-B","-m","unittest",test]
         env=dict(os.environ,PYTHONPATH=str(copy/"scripts"),NBF_TEST_ROOT=str(copy),PYTHONUTF8="1")
-        p=subprocess.run(cmd,cwd=root/"tests",capture_output=True,env=env,encoding="utf8",timeout=30)
+        p=subprocess.run(cmd,cwd=root/"tests",capture_output=True,env=env,encoding="utf8",timeout=30, check=False)
         caught=p.returncode==1 and "AssertionError" in p.stderr and "FAILED (failures=" in p.stderr
         if not caught:
             print(what,p.returncode,p.stderr[-600:],file=sys.stderr)

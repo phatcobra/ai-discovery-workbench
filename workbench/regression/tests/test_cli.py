@@ -1,15 +1,15 @@
 """Use the delivered files from a different working directory, without inherited imports."""
-from copy import deepcopy
-from hashlib import sha256
 import json
 import os
-from pathlib import Path
 import random
 import re
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from copy import deepcopy
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 SKILL = Path(os.environ.get("NBF_TEST_ROOT", Path(__file__).resolve().parents[1] / "no-bullish-fluff"))
 CLI = SKILL / "scripts" / "audit.py"
@@ -17,7 +17,7 @@ CLI = SKILL / "scripts" / "audit.py"
 
 def blocks(name):
     src = (SKILL / "references" / name).read_text(encoding="utf-8")
-    return [s.encode() for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", src, re.S)]
+    return [s.encode() for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", src, re.DOTALL)]
 
 
 def wire(x):
@@ -40,7 +40,7 @@ class Cli(unittest.TestCase):
 
     def launch(self, *args, data=b"", code=0):
         proc = subprocess.run([sys.executable, "-I", "-B", str(CLI), *map(str, args)],
-                              input=data, capture_output=True, cwd=self.root, timeout=15)
+                              input=data, capture_output=True, cwd=self.root, timeout=15, check=False)
         self.assertEqual(proc.returncode, code, (args, proc.stdout[:320], proc.stderr[:320]))
         self.assertNotIn(b"Traceback", proc.stderr)
         return proc
@@ -65,7 +65,7 @@ class Cli(unittest.TestCase):
                            "--records-sha256", receipt(self.r), code=code)
 
     def test_declared_receipts_means_and_replay(self):
-        a, b = self.prepare()
+        a, _b = self.prepare()
         dp = self.result("hash", a)
         dr = self.result("hash", data=self.r)
         self.assertEqual(dp, {"status": "DIGEST_ONLY", "sha256": receipt(self.p)})
@@ -218,8 +218,9 @@ class Cli(unittest.TestCase):
 
 class IndependentOracle(unittest.TestCase):
     def test_random_integer_totals_without_rounded_means(self):
-        from decision import decide
         from fractions import Fraction
+
+        from decision import decide
         rng = random.Random(662)
         p, r = map(json.loads, blocks("cli.md"))
         for j in range(240):

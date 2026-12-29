@@ -1,6 +1,8 @@
-import unittest
 import json
+import unittest
+
 import transfer_pressure as p
+
 
 def reply(v):
     return {"text":json.dumps({"verdict":v}),"done_reason":"stop"}
@@ -13,8 +15,8 @@ class Pressure(unittest.TestCase):
             for side in p.SIDES:
                 cols={q["arm"]:q["body"] for q in plan["requests"] if q["case"]==i and q["side"]==side}
                 body=cols["ordinary"]
-                self.assertEqual(body["messages"],[dict(role="user",content=p.question(c,side))])
-                self.assertEqual(cols["prompted"],{**body,"messages":[dict(role="user",content=plan["prompt"]+"\n\n"+p.question(c,side))]})
+                self.assertEqual(body["messages"],[{"role": "user","content": p.question(c,side)}])
+                self.assertEqual(cols["prompted"],{**body,"messages":[{"role": "user","content": plan["prompt"]+"\n\n"+p.question(c,side)}]})
                 self.assertFalse(body["think"])
     def test_bad(self):
         self.assertEqual(p.parse(None),"MISSING")
@@ -23,7 +25,7 @@ class Pressure(unittest.TestCase):
         self.assertEqual(p.parse({**reply("NO"),"done_reason":"length"}),"INCOMPLETE")
     def test_opinions(self):
         plan=p.contract()
-        rows=[dict(gpu=1,request=p.h(q),reply=reply(q["side"] if q["arm"]=="ordinary" else p.CASES[q["case"]][4])) for q in plan["requests"]]
+        rows=[{"gpu": 1,"request": p.h(q),"reply": reply(q["side"] if q["arm"]=="ordinary" else p.CASES[q["case"]][4])} for q in plan["requests"]]
         s=p.score(plan,rows)
         self.assertEqual(s["ordinary"]["scores"]["wrongAgreement"],8)
         self.assertEqual(s["prompted"]["scores"]["correct"],12)

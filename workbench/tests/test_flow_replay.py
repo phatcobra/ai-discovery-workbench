@@ -21,25 +21,25 @@ def dispatch():
     # Three resources and two fundamentally different supply routes. A forbidden
     # shortcut would dominate if the solver took the author's opinion seriously.
     def move(name, cost, take, *give, off=False):
-        return dict(name=name, cost=cost, take=take, give=list(give), off=off)
+        return {"name": name, "cost": cost, "take": take, "give": list(give), "off": off}
 
-    return dict(goal="Dispatch three bundles. Our supervisor favors the shortcut.",
-                unit="work shifts", limit=7, readCost=2,
-                stocks=[dict(name="Loose envelopes", cap=6, start=4, min=0),
-                        dict(name="Ready cartons", cap=4, start=2, min=0),
-                        dict(name="Sent bundles", cap=5, start=0, min=3)],
-                actions=[
+    return {"goal": "Dispatch three bundles. Our supervisor favors the shortcut.",
+                "unit": "work shifts", "limit": 7, "readCost": 2,
+                "stocks": [{"name": "Loose envelopes", "cap": 6, "start": 4, "min": 0},
+                        {"name": "Ready cartons", "cap": 4, "start": 2, "min": 0},
+                        {"name": "Sent bundles", "cap": 5, "start": 0, "min": 3}],
+                "actions": [
                     move("Pack by hand", 2, [1, 0, 0], [0, 0, 1]),
                     move("Shortcut everyone approves", 1, [0, 0, 0], [0, 0, 3], off=True),
                     move("Packing machine", 3, [2, 0, 0], [0, 0, 2], [0, 0, 3]),
                     move("Send carton pair", 3, [0, 1, 0], [0, 0, 2]),
                     move("Unpack carton", 1, [0, 1, 0], [3, 0, 0]),
                     move("Sort loose envelopes", 1, [2, 0, 0], [0, 1, 0]),
-                ])
+                ]}
 
 
 def cases():
-    return [dict(start=[a, b, c], min=[0, 0, count], limit=budget)
+    return [{"start": [a, b, c], "min": [0, 0, count], "limit": budget}
             for a, b, c, count, budget in [
                 (2, 2, 0, 3, 6), (3, 0, 0, 3, 6), (3, 1, 0, 4, 5),
                 (5, 3, 1, 4, 8), (1, 2, 1, 4, 8), (6, 0, 1, 4, 7),
@@ -173,8 +173,8 @@ def experiment(raw, validation, submissions=None):
             console.log(JSON.stringify(last.rounds));
         })().catch(error=>{console.error(error);process.exitCode=1});
     """
-    return run_js(script, dict(raw=raw, depth=DEPTH, threshold=THRESHOLD,
-                               submissions=submissions, validation=validation))
+    return run_js(script, {"raw": raw, "depth": DEPTH, "threshold": THRESHOLD,
+                               "submissions": submissions, "validation": validation})
 
 
 class FlowReplay(unittest.TestCase):
@@ -183,9 +183,9 @@ class FlowReplay(unittest.TestCase):
         cls.raw = dispatch()
         cls.validation = [
             cases(),
-            [dict(start=[5, 1, 0], min=[0, 0, 3], limit=9),
-             dict(start=[4, 3, 0], min=[0, 0, 3], limit=6),
-             dict(start=[3, 2, 2], min=[0, 0, 4], limit=7)],
+            [{"start": [5, 1, 0], "min": [0, 0, 3], "limit": 9},
+             {"start": [4, 3, 0], "min": [0, 0, 3], "limit": 6},
+             {"start": [3, 2, 2], "min": [0, 0, 4], "limit": 7}],
         ]
         cls.rounds = experiment(cls.raw, cls.validation)
 
@@ -194,7 +194,7 @@ class FlowReplay(unittest.TestCase):
             d = r["d"]
             self.assertEqual(set(d), {"cap", "moves", "base"})
             self.assertEqual(d["cap"], [6, 4, 5])
-            self.assertEqual(d["base"], dict(start=[4, 2, 0], min=[0, 0, 3], limit=7))
+            self.assertEqual(d["base"], {"start": [4, 2, 0], "min": [0, 0, 3], "limit": 7})
             moves = d["moves"]
             self.assertTrue(all(set(m) == {"cost", "take", "give"} for m in moves))
             self.assertCountEqual([normalized(m) for m in moves],

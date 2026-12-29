@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,7 +60,7 @@ def exercise(p, temp):
     p.click("#brBlank")
     p.click("#brLoad summary")
     data["runs"][0]["kept"][0]["tree"] = "location.href='http://invalid.test'"
-    p.set_input_files("#brFile", dict(name="changed.json", mimeType="application/json", buffer=json.dumps(data).encode()))
+    p.set_input_files("#brFile", {"name": "changed.json", "mimeType": "application/json", "buffer": json.dumps(data).encode()})
     expect(el("#brError")).to_contain_text("Could not verify")
     p.set_input_files("#brFile", str(path))
     expect(el("#brHeadline")).to_have_text("Worked on all 5 situations")

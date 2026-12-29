@@ -1,10 +1,16 @@
 """Complete mobile workflow and conservation of recorded results. Never contacts a provider."""
-import sys,threading,json,tempfile
+import json
+import sys
+import tempfile
+import threading
 from pathlib import Path
-from playwright.sync_api import sync_playwright,expect
+
+from playwright.sync_api import expect, sync_playwright
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import viewer
+
 
 def exercise(p,url,preview=None):
     p.set_default_timeout(6500)
@@ -88,7 +94,7 @@ def main():
         with sync_playwright() as pw:
             b=pw.chromium.launch(channel="chrome",headless=True)
             for width,url in [(320,(ROOT.parent/"outputs"/"Compare-nine-models.html").as_uri()),(390,home),(1240,home+"#families")]:
-                p=b.new_page(viewport=dict(width=width,height=930),has_touch=width<500,is_mobile=width<500)
+                p=b.new_page(viewport={"width": width,"height": 930},has_touch=width<500,is_mobile=width<500)
                 exercise(p,url)
                 p.close()
             b.close()

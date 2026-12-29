@@ -4,17 +4,17 @@ Run without arguments to compare the seed with its sources. --write may create a
 missing seed or upgrade the original unedited seed once. It never resets edits.
 """
 import argparse
-from collections import Counter
-from hashlib import sha256
-from io import BytesIO
 import json
 import os
-from pathlib import Path
 import random
 import re
 import sys
 import tempfile
 import zipfile
+from collections import Counter
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -184,7 +184,7 @@ def build(archive, additions=ADDITIONS):
             "synthesized": sorted(row), "status": "untested_at_import",
         }
         rows.append(row)
-    require(Counter(r["key"] for r in rows) == dict(T=42, F=42, U=42), "Unexpected key balance")
+    require(Counter(r["key"] for r in rows) == {"T": 42, "F": 42, "U": 42}, "Unexpected key balance")
     legacy = jsonl({k: v for k, v in row.items() if k != "provenance"} for row in rows)
     require(digest(legacy) == LEGACY_SHA256, "Normalized fields differ from the original 126 cases")
     return jsonl(rows)

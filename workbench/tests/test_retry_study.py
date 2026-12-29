@@ -1,14 +1,17 @@
 """Offline reconstruction of the WONI comparison, including order sensitivity."""
+import json
+import sys
+import unittest
 from collections import Counter
 from fractions import Fraction
 from itertools import permutations, product
-import json
 from pathlib import Path
-import sys
-import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import functools
+import operator
+
 import retry_study as study
 
 
@@ -26,7 +29,7 @@ class RetryStudy(unittest.TestCase):
         t = summary["all"]
         self.assertEqual((t["n"],t["noFirst"],t["failed"],t["kept"]), (264,92,22,150))
         self.assertEqual([t[k]["total"] for k in ("same","other","hybrid")], [155,163,164])
-        self.assertEqual(t["shared"], dict(n=11,onlySame=0,onlyOther=5,both=4,neither=2))
+        self.assertEqual(t["shared"], {"n": 11,"onlySame": 0,"onlyOther": 5,"both": 4,"neither": 2})
         self.assertEqual([x["solved"] for x in summary["pools"]], [105,54,107])
         self.assertEqual([x["sole"] for x in summary["pools"]], [9,21,10])
         self.assertEqual([x["distinct"] for x in summary["pools"]], [533,144,677])
@@ -42,10 +45,10 @@ class RetryStudy(unittest.TestCase):
         both_available, only_second = set(), set()
         labels = Counter()
         for r in self.rows:
-            flat = sum(r["samples"], [])
+            flat = functools.reduce(operator.iadd, r["samples"], [])
             self.assertEqual(len(flat), 16)
             labels.update((b,e) for i,b,e in flat)
-            solved = set(i//8 for i,(_,b,e) in enumerate(flat) if b == e == "pass")
+            solved = {i//8 for i,(_,b,e) in enumerate(flat) if b == e == "pass"}
             if solved == {1}:
                 only_second.add(r["id"])
             for m,a in enumerate(r["starts"]):
@@ -74,13 +77,13 @@ class RetryStudy(unittest.TestCase):
         v = [4,"pass","pass"]
         w = [5,"pass","pass"]
         samples = [[f,f,u,g,v,u,u,u],[f,u,w,u,u,u,u,u]]
-        expected = dict(first=0,same=3,other=10,hybrid=10)
+        expected = {"first": 0,"same": 3,"other": 10,"hybrid": 10}
         self.assertEqual(study.start(samples,0),expected)
         g[2],w[2]="pass","fail"
         self.assertEqual(study.start(samples,0),expected)
         samples[1]=[u]*8
-        self.assertEqual(study.start(samples,0),dict(first=0,same=3,other=None,hybrid=3))
-        self.assertEqual(study.start(samples,1),dict(first=None,same=None,other=None,hybrid=None))
+        self.assertEqual(study.start(samples,0),{"first": 0,"same": 3,"other": None,"hybrid": 3})
+        self.assertEqual(study.start(samples,1),{"first": None,"same": None,"other": None,"hybrid": None})
 
     def test_shuffle_expectation_matches_explicit_permutations(self):
         samples = [[[1,"pass","fail"],[1,"pass","fail"],[2,"pass","pass"],[3,"pass","fail"]],
@@ -90,14 +93,14 @@ class RetryStudy(unittest.TestCase):
         permutations_by_start = []
         for pair in product(*[permutations(x) for x in samples]):
             trial = [padded(seq) for seq in pair]
-            permutations_by_start.append(dict(samples=trial, starts=[study.start(trial,i) for i in (0,1)]))
+            permutations_by_start.append({"samples": trial, "starts": [study.start(trial,i) for i in (0,1)]})
         def divide(x):
             if isinstance(x,dict):
                 return {k:divide(v) for k,v in x.items()}
             return Fraction(x,len(permutations_by_start))
         for m in (0,1):
             brute = divide(study.summary(permutations_by_start,(m,)))
-            actual = study.summary([dict(samples=[padded(seq) for seq in samples])],(m,),True)
+            actual = study.summary([{"samples": [padded(seq) for seq in samples]}],(m,),True)
             self.assertEqual(brute,actual)
 
     @unittest.skipUnless((study.CACHE / "MANIFEST.json").is_file(), "External WONI cache absent")

@@ -1,8 +1,8 @@
 """Build and optionally open one standalone offline workbench example."""
 import argparse
-from pathlib import Path
 import sys
 import webbrowser
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 PAGES = {

@@ -1,12 +1,19 @@
 """Disposable dashboard and real client behavior. Mock provider only. No paid access."""
-import json, sys, tempfile, threading
+import json
+import sys
+import tempfile
+import threading
 from pathlib import Path
 from unittest.mock import patch
-from playwright.sync_api import sync_playwright, expect
+
+from playwright.sync_api import expect, sync_playwright
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-import viewer, discovery_local
+import discovery_local
+import viewer
 from modal_trial import SOURCE
+
 
 def run():
     http=viewer.ThreadingHTTPServer(("127.0.0.1",0),viewer.UI)
@@ -17,13 +24,13 @@ def run():
         assert permitted()
         discovery_local._problem(body)
         records.append(body)
-        return dict(model=body["model"],digest="a"*64,seed=41+body["round"],version="0.0.1",
-         ideas=[dict(action="Place a marked tray under each chair",signal="a tray is empty",response="Offer the spare tray",test="Inspect all trays for gaps")])
+        return {"model": body["model"],"digest": "a"*64,"seed": 41+body["round"],"version": "0.0.1",
+         "ideas": [{"action": "Place a marked tray under each chair","signal": "a tray is empty","response": "Offer the spare tray","test": "Inspect all trays for gaps"}]}
     try:
         with patch.object(discovery_local,"models",return_value=[SOURCE["model"]]),patch.object(discovery_local,"propose",side_effect=fake),sync_playwright() as pw,tempfile.TemporaryDirectory() as scratch:
             browser=pw.chromium.launch(channel="chrome",headless=True)
             for width in [375,1220]:
-                p=browser.new_page(viewport=dict(width=width,height=832),is_mobile=width==375,has_touch=width==375)
+                p=browser.new_page(viewport={"width": width,"height": 832},is_mobile=width==375,has_touch=width==375)
                 errors=[]
                 p.on("pageerror",lambda e, report=errors.append: report(str(e)))
                 p.route("**/*",lambda route:route.continue_() if route.request.url.startswith(url) else route.abort())

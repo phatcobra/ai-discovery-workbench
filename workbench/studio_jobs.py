@@ -1,10 +1,10 @@
 """Dashboard development runs. Only fixed, validated bench.py actions reach a subprocess."""
-from pathlib import Path
 import re
 import subprocess
 import sys
 import threading
 import time
+from pathlib import Path
 
 import bench
 import studio_data
@@ -152,8 +152,8 @@ class Runner:
                 exact(report["id"]==ident and report["split"]=="dev" and report["provider"]==self.current["provider"],
                       "Unexpected result identity.")
                 if report["execution_errors"] or rc not in (0,1):
-                    return dict(state="incomplete",message="Incomplete delivery. Open the result to check missing responses or errors.")
-                return dict(state="complete",message="Ready for human review." if report["kind"]=="dialogue"
-                            else f'{report["passed"]} of {report["total"]} checks passed.')
-        return dict(state="blocked",message=reason,id=None)
+                    return {"state": "incomplete","message": "Incomplete delivery. Open the result to check missing responses or errors."}
+                return {"state": "complete","message": "Ready for human review." if report["kind"]=="dialogue"
+                            else f'{report["passed"]} of {report["total"]} checks passed.'}
+        return {"state": "blocked","message": reason,"id": None}
 

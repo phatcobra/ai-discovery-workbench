@@ -68,7 +68,7 @@ def replay():
         check(tasks, stats)
     if len(seen) != 4816 or stats["questions"] != 69388:
         raise ValueError("Training coverage changed")
-    return dict(trainingSha256=DIGEST, counts=stats)
+    return {'trainingSha256': DIGEST, 'counts': stats}
 
 
 if __name__ == "__main__":

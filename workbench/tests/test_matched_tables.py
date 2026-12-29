@@ -77,8 +77,8 @@ class MatchedTables(unittest.TestCase):
         requests = []
         expected = []
         for total, a, b, known in cases:
-            requests.append(dict(sizes=sizes, total=total, a=a, b=b,
-                                 increasing=increasing, known=known))
+            requests.append({"sizes": sizes, "total": total, "a": a, "b": b,
+                                 "increasing": increasing, "known": known})
             lo, hi = known or (0, total)
             matches = [(z, sign) for z, sign in indexed.get((total, a, b), ())
                        if lo <= z <= hi]

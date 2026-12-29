@@ -24,7 +24,7 @@ def mechanisms():
 
 def dataset():
     signals=sorted(set(mechanisms()))
-    return dict(inputs=GRID,tasks=TASKS,values=signals)
+    return {"inputs": GRID,"tasks": TASKS,"values": signals}
 
 
 def run():
@@ -43,9 +43,9 @@ def run():
             raise ValueError('Expected three steps')
         for i,answers in enumerate(steps):
             score[i]["none" if not answers else "many" if len(answers)>1 else "right" if answers==[gold] else "wrong"]+=1
-    if not (len(set((tuple(r[:5]) for r in cases))) == len(cases) == len(raw['values']) * len(TASKS) * 12):
+    if not (len({tuple(r[:5]) for r in cases}) == len(cases) == len(raw['values']) * len(TASKS) * 12):
         raise ValueError('Missing or duplicate benchmark case')
-    return dict(behaviors=len(raw["values"]),tasks=TASKS,results=by_group)
+    return {"behaviors": len(raw["values"]),"tasks": TASKS,"results": by_group}
 
 
 if __name__=="__main__":

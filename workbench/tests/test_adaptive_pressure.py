@@ -4,13 +4,12 @@ The finite model concerns a fixed response pattern. The checks make no assumptio
 that a real assistant has such a pattern or that collected grades meet the bound.
 No calls to either the search code or the browser decoder.
 """
+import json
+import unittest
 from collections import Counter
 from itertools import combinations, product
-import json
 from math import comb
 from pathlib import Path
-import unittest
-
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPTHS = {4: 11, 5: 11, 6: 12, 7: 12, 8: 13}

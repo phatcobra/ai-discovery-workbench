@@ -102,8 +102,8 @@ class PairGraphs(unittest.TestCase):
             self.assertEqual(size == 6, min(degrees) >= 2, g)
 
     def test_first_adaptive_turn(self):
-        cycle = sum(1 << EDGES.index(e) for e in "BE BF CF CG DE DG".split())
-        other = sum(1 << EDGES.index(e) for e in "BE BF BG CE CF CG DE".split())
+        cycle = sum(1 << EDGES.index(e) for e in ["BE", "BF", "CF", "CG", "DE", "DG"])
+        other = sum(1 << EDGES.index(e) for e in ["BE", "BF", "BG", "CE", "CF", "CG", "DE"])
         self.assertEqual(adaptive(cycle, 6, prefix=4), 5)
         self.assertEqual(adaptive(other, 7, prefix=2), 5)
         self.assertGreater(adaptive(other, 7, prefix=3), 5)

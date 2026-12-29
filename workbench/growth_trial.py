@@ -1,7 +1,10 @@
 """Synthetic, single-reply smoke check. Default CLI verifies the fixed request offline."""
-from pathlib import Path
+import json
+import sys
+import time
 from hashlib import sha256
-import json, time, sys
+from pathlib import Path
+
 import discovery_local as dl
 import modal_trial as base
 import ollama_local as ollama
@@ -9,11 +12,11 @@ import ollama_local as ollama
 HERE=Path(__file__).resolve().parent
 OUT=HERE/".lab"/"growth-one-v1"
 MODEL=base.SOURCE["model"]
-BODY=dict(model=MODEL,round=1,goal="How can one volunteer get craft kits to all 24 guests within six minutes?",
-          limits="Six tables seat four guests each. Kits may be placed before guests arrive. Handing out one kit takes the volunteer 30 seconds. No extra staff.",
-          checks=["Minutes until everyone has a kit <= 6","Did each guest get exactly one kit?"],avoid=[],
-          tried=["Hand one kit to each guest at the entrance","Put four kits on each table","Let guests pick up their own kits","a table has too few kits"],
-          failures=[],confirm=True)
+BODY={"model": MODEL,"round": 1,"goal": "How can one volunteer get craft kits to all 24 guests within six minutes?",
+          "limits": "Six tables seat four guests each. Kits may be placed before guests arrive. Handing out one kit takes the volunteer 30 seconds. No extra staff.",
+          "checks": ["Minutes until everyone has a kit <= 6","Did each guest get exactly one kit?"],"avoid": [],
+          "tried": ["Hand one kit to each guest at the entrance","Put four kits on each table","Let guests pick up their own kits","a table has too few kits"],
+          "failures": [],"confirm": True}
 REQUEST=dl.chat_request(base.SOURCE,BODY)
 APP="private-ideas-smoke-one"
 def digest(value):
@@ -26,17 +29,19 @@ def record(name,doc):
 
 def collect(where,raw,elapsed):
     reply=ollama.parse_reply(base.SOURCE,raw)
-    record(where+"-raw",dict(reply=reply,seconds=round(elapsed,3),request=digest(REQUEST)))
+    record(where+"-raw",{"reply": reply,"seconds": round(elapsed,3),"request": digest(REQUEST)})
     if reply["done_reason"]!="stop" or not ollama._local(raw) or not ollama._local(raw["message"]):
         raise ValueError("Incomplete model output.")
     ideas=dl._ideas(reply["text"],BODY)
     if not ideas:raise ValueError("No new ideas")
-    return dict(ideas=ideas,model=MODEL,seed=42,version=base.SOURCE["version"],digest=base.SOURCE["digest"])
+    return {"ideas": ideas,"model": MODEL,"seed": 42,"version": base.SOURCE["version"],"digest": base.SOURCE["digest"]}
 
 def local():
     """One click on the actual UI and one real HTTP call. No retry on failure."""
+    import threading
+
+    import viewer
     from playwright.sync_api import sync_playwright
-    import threading, viewer
     profile=ollama.profile(MODEL)
     if not (all((profile[k] == base.SOURCE[k] for k in ('model', 'digest', 'version', 'think')))):
         raise ValueError('Model identity or settings changed')
@@ -46,7 +51,7 @@ def local():
     def observe(path,body=None):
         if path!="/api/chat":return old(path,body)
         if body!=REQUEST:raise ValueError("Unexpected input.")
-        record("local-start",dict(request=digest(REQUEST)))
+        record("local-start",{"request": digest(REQUEST)})
         start=time.monotonic()
         raw=old(path,body)
         collect("local",raw,time.monotonic()-start)
@@ -57,7 +62,7 @@ def local():
         try:
             with sync_playwright() as pw:
                 browser=pw.chromium.launch(channel="chrome",headless=True)
-                page=browser.new_page(viewport=dict(width=390,height=844),is_mobile=True,has_touch=True)
+                page=browser.new_page(viewport={"width": 390,"height": 844},is_mobile=True,has_touch=True)
                 page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(url) else route.abort())
                 page.set_default_timeout(12000)
                 page.goto(url+"#grow")
@@ -89,7 +94,7 @@ def remote():
     import modal
     if modal.__version__!="1.6.4":raise ValueError("Modal client mismatch")
     if not (OUT/"local-start.json").exists():raise ValueError("Check local run first")
-    record("modal-start",dict(request=digest(REQUEST),limit_seconds=300,app=APP,image=base.IMAGE))
+    record("modal-start",{"request": digest(REQUEST),"limit_seconds": 300,"app": APP,"image": base.IMAGE})
     image=modal.Image.from_registry(base.IMAGE,setup_dockerfile_commands=["ENTRYPOINT []"])
     app=modal.App(APP)
     with app.run():
@@ -101,17 +106,17 @@ def remote():
             backend=base.Remote(box)
             backend.setup()
             backend.check_model()
-            record("modal-call",dict(request=digest(REQUEST)))
+            record("modal-call",{"request": digest(REQUEST)})
             start=time.monotonic()
             raw=backend.rpc("/api/chat",REQUEST)
             batch=collect("modal",raw,time.monotonic()-start)
-            gpu=backend.check_model(running=True)
+            backend.check_model(running=True)
             record("modal",batch)
             print("One Modal reply.",len(batch["ideas"]),"proposals. Checked Qwen digest and GPU residency.",flush=True)
         finally:
             if box is not None:
                 box.terminate(wait=True)
-                record("terminated",dict(confirmed=True))
+                record("terminated",{"confirmed": True})
                 print("Sandbox terminated.",flush=True)
 
 if __name__=="__main__":

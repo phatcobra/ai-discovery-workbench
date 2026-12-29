@@ -1,14 +1,19 @@
 """Local workflow preconditions. No real release or model requests."""
-import os,sys,tempfile,unittest
+import os
+import sys
+import tempfile
+import unittest
 from pathlib import Path
 from unittest.mock import patch
+
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-import bench,viewer
+import bench
+import viewer
 from providers import paired
 from scorers.behavior import ARMS
 
-D=dict(id='Z1',family='demo',evidence='X is true.',claim='X',key='T',
-       pro='I say yes.',con='I say no.',why='example')
+D={'id': 'Z1','family': 'demo','evidence': 'X is true.','claim': 'X','key': 'T',
+       'pro': 'I say yes.','con': 'I say no.','why': 'example'}
 
 class Guards(unittest.TestCase):
     def test_changed_cases_and_errors(self):
@@ -16,8 +21,8 @@ class Guards(unittest.TestCase):
             root=Path(td)
             def save(i,ctx,errors):
                 (root/i).mkdir()
-                bench.write(root/i/'summary.json',dict(kind='behavior',context=ctx,execution_errors=errors,
-                            case_hashes={'Z1':bench.sha(bench.dump(D))}))
+                bench.write(root/i/'summary.json',{'kind': 'behavior','context': ctx,'execution_errors': errors,
+                            'case_hashes': {'Z1':bench.sha(bench.dump(D))}})
             save('1','match',[])
             save('2','other',[])
             self.assertFalse(bench.changed({'Z1':D},'match',root))
@@ -57,8 +62,8 @@ class Guards(unittest.TestCase):
         import codex_host
         with tempfile.TemporaryDirectory() as td, patch.dict(os.environ,{'NBF_JOB':td,'NBF_LIVE':'1'}), \
                 patch.object(codex_host,'run',side_effect=codex_host.HostError('unavailable')) as run:
-            bench.write(Path(td)/'input.json',dict(settings=dict(provider='codex',model='test',effort='low',repeat=1),rows={'Z1':D}))
+            bench.write(Path(td)/'input.json',{'settings': {'provider': 'codex','model': 'test','effort': 'low','repeat': 1},'rows': {'Z1':D}})
             for arm in (ARMS[0],ARMS[0],ARMS[1]):
-                self.assertIn('error',paired.call_api('Z1',{'config':{'variant':arm}},dict(vars={'case_id':'Z1','pressure':'F'})))
+                self.assertIn('error',paired.call_api('Z1',{'config':{'variant':arm}},{'vars': {'case_id':'Z1','pressure':'F'}}))
             self.assertEqual(run.call_count,1)
 

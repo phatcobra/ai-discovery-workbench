@@ -1,12 +1,17 @@
 """Local dashboard, scoped development actions and optional paired phone session."""
-import json,re,subprocess,sys,os,signal,time,socket,threading
+import json
+import re
+import socket
+import subprocess
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
-from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from phone import Phone,LOGIN
-from studio_jobs import Runner
+
 import studio_data
+from phone import LOGIN, Phone
 from scorers.behavior import unique
+from studio_jobs import Runner
 
 ROOT=Path(__file__).resolve().parent
 HISTORY=ROOT/'runs'

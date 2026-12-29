@@ -1,9 +1,10 @@
 """Offline arithmetic and archive checks, no provider or PyArrow needed."""
+import json
+import unittest
 from collections import Counter
 from decimal import Decimal as D
 from itertools import combinations
-import json
-import unittest
+
 import rarity_replay as rr
 
 
@@ -29,7 +30,7 @@ class RarityTests(unittest.TestCase):
         b=rr.tally(list(range(20)),[x*100 for x in p],{2},direct)
         self.assertEqual((a["unit"],b["unit"]),(1,100))
         self.assertEqual(a["scores"],b["scores"])
-        self.assertEqual(a["checks"],dict(zero=1,highFrequent=1,lowInfrequent=18))
+        self.assertEqual(a["checks"],{"zero": 1,"highFrequent": 1,"lowInfrequent": 18})
         self.assertEqual(a["scores"]["tail"],[4*rr.DEN]*2)  # no refill after excluding 2
         self.assertEqual(a["below"],18)
 

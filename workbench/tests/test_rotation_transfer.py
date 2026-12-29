@@ -1,16 +1,16 @@
 """Reconstruct the practice examples and replay the model splits without JS."""
-from fractions import Fraction
-from itertools import combinations, combinations_with_replacement, product
 import json
-from math import comb
-from pathlib import Path
 import re
 import unittest
+from fractions import Fraction
+from itertools import combinations, combinations_with_replacement, product
+from math import comb
+from pathlib import Path
 
 if __package__:
-    from .test_rotation import MODELS, PAIRS, original_tasks, all_payoffs, raw_voters
+    from .test_rotation import MODELS, PAIRS, all_payoffs, original_tasks, raw_voters
 else:
-    from test_rotation import MODELS, PAIRS, original_tasks, all_payoffs, raw_voters
+    from test_rotation import MODELS, PAIRS, all_payoffs, original_tasks, raw_voters
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -67,13 +67,13 @@ def team(patterns, tasks, rounds, omit=()):
                for s, offers in patterns.items() if json.loads(s)[0] in tasks and s not in omit}
     keys = sorted(s for s, models in matches.items() if models)
     passes = ["".join("1" if model in matches[s] else "0" for s in keys) for model in MODELS]
-    return dict(codes=list(MODELS), scenarios=keys, passes=passes, votes=[s.count("1") for s in passes])
+    return {"codes": list(MODELS), "scenarios": keys, "passes": passes, "votes": [s.count("1") for s in passes]}
 
 
 def judge(data, groups):
     coverage = [sum(any(data["passes"][i][j] == "1" for i in group) for group in groups)
                 for j in range(len(data["scenarios"]))]
-    return dict(counts=coverage, total=sum(coverage), worst=min(coverage), denominator=len(groups))
+    return {"counts": coverage, "total": sum(coverage), "worst": min(coverage), "denominator": len(groups)}
 
 
 class TestRotationTransfer(unittest.TestCase):
@@ -101,12 +101,12 @@ class TestRotationTransfer(unittest.TestCase):
         self.assertEqual(len(plans), d)
         self.assertEqual(judge(data, plans)["worst"], n)
         fixed = max(table, key=lambda ids: sum(table[ids]))
-        self.assertEqual(report["fixed"], dict(ids=list(fixed), covered=sum(table[fixed])))
-        self.assertEqual(report["uniform"], dict(numerator=min(map(sum, zip(*table.values()))),
-                                                 denominator=len(table)))
+        self.assertEqual(report["fixed"], {"ids": list(fixed), "covered": sum(table[fixed])})
+        self.assertEqual(report["uniform"], {"numerator": min(map(sum, zip(*table.values()))),
+                                                 "denominator": len(table)})
         patterns = set(table.values())
         total = comb(len(patterns)+d-1, d)
-        rarity = dict(length=d, patterns=len(patterns))
+        rarity = {"length": d, "patterns": len(patterns)}
         if total > 150000:
             rarity["limited"] = True
         else:
@@ -114,11 +114,11 @@ class TestRotationTransfer(unittest.TestCase):
             rarity["optimal"] = sum(min(map(sum, zip(*groups))) == n
                                     for groups in combinations_with_replacement(patterns, d))
         self.assertEqual(report["rarity"], rarity)
-        methods = dict(schedule=plans, fixed=[fixed], uniform=list(table))
+        methods = {"schedule": plans, "fixed": [fixed], "uniform": list(table)}
         if "votes" in data:
             top = sorted(range(len(data["codes"])), key=lambda i: -data["votes"][i])[:k]
             popular = tuple(sorted(top))
-            self.assertEqual(report["popular"], dict(ids=list(popular), covered=sum(table[popular])))
+            self.assertEqual(report["popular"], {"ids": list(popular), "covered": sum(table[popular])})
             methods["popular"] = [popular]
         return methods
 
@@ -156,8 +156,8 @@ class TestRotationTransfer(unittest.TestCase):
                 continue
             expected.remove((name, scope))
             codes = sorted(c for c in tasks[name] if scope == "full" or votes[name][c])
-            data = dict(codes=codes, scenarios=labels[name], votes=[len(votes[name][c]) for c in codes],
-                        passes=["".join(str(int(x)) for x in tasks[name][c]) for c in codes])
+            data = {"codes": codes, "scenarios": labels[name], "votes": [len(votes[name][c]) for c in codes],
+                        "passes": ["".join(str(int(x)) for x in tasks[name][c]) for c in codes]}
             self.assertEqual({key: row[key] for key in data}, data)
             self.check_solution(data, 3, row)
         self.assertFalse(expected)
@@ -186,7 +186,7 @@ class TestRotationTransfer(unittest.TestCase):
                     value = Fraction(score["total"], score["denominator"])
                     totals[method] = totals.get(method, 0) + value
         self.assertFalse(expected)
-        self.assertEqual(totals, dict(schedule=9, fixed=10, popular=11, uniform=Fraction(299, 36)))
+        self.assertEqual(totals, {"schedule": 9, "fixed": 10, "popular": 11, "uniform": Fraction(299, 36)})
 
 
 if __name__ == "__main__":

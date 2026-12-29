@@ -1,10 +1,10 @@
 """Check the critique study and the minimal pair using independent table enumeration."""
-from collections import defaultdict
-from itertools import combinations
 import json
 import sys
-from pathlib import Path
 import unittest
+from collections import defaultdict
+from itertools import combinations
+from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))

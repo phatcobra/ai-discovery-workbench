@@ -1,12 +1,12 @@
 """Test the portable results and, when present, the read-only development archive."""
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 W = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(W))
-import credit_replay as study
 import credit_audit as audit
+import credit_replay as study
 
 
 class Credits(unittest.TestCase):

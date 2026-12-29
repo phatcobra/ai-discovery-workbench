@@ -1,8 +1,9 @@
 """Exercise the complete decision workflow, local viewer and portable page."""
 import json
-from pathlib import Path
 import sys
 import threading
+from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,7 +126,7 @@ def main():
             for width, url in [(320, f"http://127.0.0.1:{http.server_port}/#differences"),
                                (390, (ROOT.parent / "outputs" / "When-to-change-plans.html").as_uri()),
                                (1240, (ROOT.parent / "outputs" / "Blind-discovery.html").as_uri()+"#differences")]:
-                page = browser.new_page(viewport=dict(width=width, height=880),
+                page = browser.new_page(viewport={"width": width, "height": 880},
                                         is_mobile=width < 500, has_touch=width < 500)
                 exercise(page, url)
                 page.close()

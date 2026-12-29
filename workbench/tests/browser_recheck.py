@@ -1,10 +1,11 @@
 """Offline examples and user-created evidence timelines at three widths."""
-from pathlib import Path
 import json
 import sys
 import tempfile
 import threading
-from playwright.sync_api import sync_playwright, expect
+from pathlib import Path
+
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))

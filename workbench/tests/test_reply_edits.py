@@ -1,11 +1,11 @@
 """Independent finite checks, with no JavaScript scorer."""
-from fractions import Fraction
 import json
 import operator
-from pathlib import Path
 import re
 import sys
 import unittest
+from fractions import Fraction
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))

@@ -1,6 +1,8 @@
 """Offline replay of a fixed-size shortlist. Only summary counts leave the cache."""
 import argparse
+import functools
 import json
+import operator
 from collections import Counter
 
 import public_qa as qa
@@ -50,7 +52,7 @@ def verified_batches():
             qa.require((model,i,len(banned))==(ref["model"],ref["topic"],ref["excluded"]),"Pair mismatch.")
             inputs = [candidates(seq,banned) for seq in labels[1:]]
             for arm,batches in zip(ref["arms"][1:],inputs,strict=True):
-                flat = sum(batches,[])
+                flat = functools.reduce(operator.iadd, batches, [])
                 qa.require((len(flat),len(set(flat)))==(arm["retained"],arm["outside"]),"Verifier mismatch.")
             masked.append(inputs)
     qa.require(len(masked)==len(reference)==320,"Missing comparison.")

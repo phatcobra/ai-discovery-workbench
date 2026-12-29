@@ -26,7 +26,7 @@ def run():
     mapping=dict(zip(old,expanded))
     if not (len(set(expanded)) == len(mapping)):
         raise ValueError('Duplicate expanded mechanism')
-    raw=dict(inputs=probes,tasks=TASKS,values=[mapping[f] for f in common])
+    raw={'inputs': probes,'tasks': TASKS,'values': [mapping[f] for f in common]}
     run=run_node(["third-guard.cjs"],input=json.dumps(raw),text=True,cwd=ROOT,
                        check=True,capture_output=True,timeout=120)
     data=json.loads(run.stdout)
@@ -46,9 +46,9 @@ def run():
             c=counts.setdefault(kind,{}).setdefault(name,Counter())
             c["open" if out=="open" else "none" if not out else "many" if len(out)>1 else
               "right" if out==[gold] else "wrong"]+=1
-            if kind!="joint" and name in ("before","one","allExpanded") and out!="open":
-                if not (gold in out):
-                    raise ValueError('Answer missing from the feasible set')
+            if (kind != "joint" and name in ("before", "one", "allExpanded")
+                    and out != "open" and gold not in out):
+                raise ValueError('Answer missing from the feasible set')
     return counts
 
 

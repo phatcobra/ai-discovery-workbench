@@ -2,6 +2,7 @@
 import json
 import unittest
 from collections import Counter
+
 import allocation_replay as study
 
 
@@ -13,7 +14,7 @@ class AllocationTests(unittest.TestCase):
         self.assertEqual(len(history),16)
         observed,score=history[0]
         self.assertEqual(observed,(2,2,0,1,3,3,2,-1))
-        changed=list(study.histories([a[0],[],[],[]],[b[0],[4],[5],[6]]))[0]
+        changed=next(iter(study.histories([a[0],[],[],[]],[b[0],[4],[5],[6]])))
         self.assertEqual(changed[0],observed)
         self.assertNotEqual(changed[1],score)
         # After those pilots, only an ordinary follow-up can add group 3.
@@ -35,7 +36,7 @@ class AllocationTests(unittest.TestCase):
         with self.assertRaises(ValueError):study.learn([])
 
     def test_both_group_boundaries_are_respected(self):
-        rows=[dict(model=m,family=f) for m in ("A","B") for f in ("topic","other")]
+        rows=[{"model": m,"family": f} for m in ("A","B") for f in ("topic","other")]
         self.assertEqual(study.training_pairs(rows,"A","topic"),[rows[3]])
         self.assertEqual(sorted(x for group in study.FAMILIES.values() for x in group),list(range(40)))
 
@@ -60,7 +61,7 @@ class AllocationTests(unittest.TestCase):
             for j,k in enumerate(("ordinary","vs"),1):
                 self.assertEqual(r[k],[ref["arms"][j][f]*144 for f in ("outside","retained")])
         self.assertEqual(len(seen),320)
-        for key,total in dict(ordinary=6634,vs=6933,split=7147,moreOrdinary=112237/16,moreVS=114577/16).items():
+        for key,total in {"ordinary": 6634,"vs": 6933,"split": 7147,"moreOrdinary": 112237/16,"moreVS": 114577/16}.items():
             self.assertEqual(sum(x[key][0] for x in d["rows"]),total*144)
         self.assertEqual(Counter((a>b)-(a<b) for r in d["rows"]
                                  for a,b in [(r["adaptive"][0],r["split"][0])]),{1:122,0:113,-1:85})

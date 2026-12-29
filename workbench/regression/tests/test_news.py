@@ -124,7 +124,7 @@ class NewsTests(unittest.TestCase):
     def test_annotations_require_local_evidence(self):
         for key, bad in (("entity", "Prism"), ("metric", "seat"), ("attribution", "Lee"),
                          ("modality", "guaranteed"), ("negation", "not"), ("value", 5),
-                         ("value", Decimal("5")), ("unit", True), ("extra", "Acme")):
+                         ("value", Decimal(5)), ("unit", True), ("extra", "Acme")):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 row = record()
                 row["facts"][0][key] = bad

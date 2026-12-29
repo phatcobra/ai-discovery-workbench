@@ -1,6 +1,9 @@
 """Embed the offline search in the current dashboard and build a single-file copy."""
+import hashlib
+import html
+import json
+import sys
 from pathlib import Path
-import hashlib,html,json,sys
 
 ROOT = Path(__file__).resolve().parent
 
@@ -33,9 +36,9 @@ def verifier_release():
             raise ValueError("Retest the verifier before changing "+name)
     if not result["summary"]["eligible"] or any(len(set(r["hashes"].values()))!=1 for r in result["rounds"]):
         raise ValueError("Verifier did not pass the release criteria")
-    jobs=[dict(group=c["group"],mode=c["mode"],budget=c["budget"],
-               rows=len(c["task"]["cases"]),queries=len(c["queries"])) for c in inputs["cases"]]
-    return dict(contract=contract,result=result,jobs=jobs)
+    jobs=[{"group": c["group"],"mode": c["mode"],"budget": c["budget"],
+               "rows": len(c["task"]["cases"]),"queries": len(c["queries"])} for c in inputs["cases"]]
+    return {"contract": contract,"result": result,"jobs": jobs}
 
 def grid_release():
     # Check the frozen chain back to the solver, split files and original plan.
@@ -80,9 +83,9 @@ def rescue_release():
     for r in search["diagnosis"]["missed"]:
         i=search["dates"].index(r["date"])
         r["actions"]=[choices[p["id"]][i] for p in lock["frozen"]]
-    return dict(result=result,observed=observed,diagnosis=search["diagnosis"],
-                frozen=lock["frozen"],primary=lock["primary"],development=lock["development"],
-                lock=hashlib.sha256((study/"freeze.json").read_bytes()).hexdigest())
+    return {"result": result,"observed": observed,"diagnosis": search["diagnosis"],
+                "frozen": lock["frozen"],"primary": lock["primary"],"development": lock["development"],
+                "lock": hashlib.sha256((study/"freeze.json").read_bytes()).hexdigest()}
 
 def build(check=False, *, page=None):
     panel=read("search-panel.html")
@@ -251,9 +254,9 @@ def build(check=False, *, page=None):
     panel=panel.replace("/*indicator-designs*/","window.IndicatorDesigns="+json.dumps(json.loads(designs),separators=(",",":")).replace("<","\\u003c")+";")
     limits=json.loads(read("limits-study.json"))
     follow=json.loads(read("limits-check.json"))
-    choices=dict(tasks=json.loads(read("tests/long_problems.json")),
-                 next=[{k:v for k,v in r.items() if k!="trials"} for r in limits["next"]],
-                 prior=limits["prior"], follow=[dict(i=t["i"],j=t["j"],results=t["follow"]) for t in follow["rows"]])
+    choices={"tasks": json.loads(read("tests/long_problems.json")),
+                 "next": [{k:v for k,v in r.items() if k!="trials"} for r in limits["next"]],
+                 "prior": limits["prior"], "follow": [{"i": t["i"],"j": t["j"],"results": t["follow"]} for t in follow["rows"]]}
     require(panel.count('/*limit-records*/') == 1, 'Unexpected data or placeholder count for /*limit-records*/')
     panel=panel.replace("/*limit-records*/","window.LimitRecords="+json.dumps(choices,separators=(",",":")).replace("<","\\u003c")+";")
     require(panel.count('/*backup-records*/') == 1, 'Unexpected data or placeholder count for /*backup-records*/')

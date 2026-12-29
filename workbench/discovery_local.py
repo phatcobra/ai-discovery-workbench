@@ -6,7 +6,6 @@ import ollama_local
 from probe_run import mutex
 from scorers.behavior import decode
 
-
 _FIELDS = ("action", "signal", "response", "test")
 _LISTS = {"checks": (1, 6, 240), "avoid": (0, 12, 600),
           "tried": (0, 16, 600), "failures": (0, 12, 600)}

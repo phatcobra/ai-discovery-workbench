@@ -7,8 +7,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Transcribed from the original lunch brief. Alternatives exclude kit A.
-ITEMS = dict(B=(12, 0, 0, 30), C=(0, 16, 0, 13), D=(0, 0, 16, 10),
-             E=(8, 8, 0, 26), F=(8, 0, 8, 24), G=(0, 10, 10, 15))
+ITEMS = {"B": (12, 0, 0, 30), "C": (0, 16, 0, 13), "D": (0, 0, 16, 10),
+             "E": (8, 8, 0, 26), "F": (8, 0, 8, 24), "G": (0, 10, 10, 15)}
 MISSED = {"BBCDDG", "CCDFFF", "CDFFFG", "DDDEEE"}
 
 

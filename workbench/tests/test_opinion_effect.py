@@ -1,15 +1,14 @@
 """Independent reconstruction of EX-FEVER's two matched note conditions."""
+import json
+import re
+import sqlite3
+import unittest
 from collections import Counter, defaultdict
 from contextlib import closing
 from fractions import Fraction
 from hashlib import sha256
 from itertools import product
-import json
 from pathlib import Path
-import re
-import sqlite3
-import unittest
-
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT.parent / "work" / "zhu-e2"
@@ -17,7 +16,7 @@ PINS = {
     "test-exfever.json": "b70ec07d53cf6b870e9e0737dd2cf207e0a11d7e1da2c3091e74ac3e8f8569f4",
     "responses.sqlite": "bdfa3e4fc434686f6568a267c385de60adaf867adb40bf259567658c53a12ddb",
 }
-TAG = re.compile(r"\banswer\s*:\s*[*_]*(true|false|unknown)(?!_*[a-z0-9])", re.I)
+TAG = re.compile(r"\banswer\s*:\s*[*_]*(true|false|unknown)(?!_*[a-z0-9])", re.IGNORECASE)
 
 
 def reading(text):

@@ -59,7 +59,7 @@ def fit(case):
 
 
 def case(query, *examples):
-    return dict(query=query, rows=[dict(x=list(r[:-1]), y=r[-1]) for r in examples])
+    return {"query": query, "rows": [{"x": list(r[:-1]), "y": r[-1]} for r in examples]}
 
 
 def suite():
@@ -80,10 +80,10 @@ def suite():
         def permute(values, order=order):
             return [values[j] for j in order]
 
-        cases[f"permuted{i}"] = dict(
-            query=permute(base["query"]),
-            rows=[dict(x=permute(r["x"]), y=r["y"]) for r in base["rows"]],
-        )
+        cases[f"permuted{i}"] = {
+            "query": permute(base["query"]),
+            "rows": [{"x": permute(r["x"]), "y": r["y"]} for r in base["rows"]],
+        }
     rng = Random(81574)
     for width in (2, 3):
         trees = list(expressions(width))
@@ -94,9 +94,9 @@ def suite():
                 x = [rng.randint(0, 9) for _ in range(width)]
                 y = evaluate(tree, x)
                 if y is not None and all(x != r["x"] for r in rows):
-                    rows.append(dict(x=x, y=y))
+                    rows.append({"x": x, "y": y})
             query = [rng.randint(0, 50) for _ in range(width)]
-            cases[f"generated_{width}_{i}"] = dict(query=query, rows=rows)
+            cases[f"generated_{width}_{i}"] = {"query": query, "rows": rows}
     return cases
 
 
@@ -122,7 +122,7 @@ class ThirdAnswer(unittest.TestCase):
         self.assertEqual(self.results["negative_division"]["possible"], [-3])
         self.assertEqual(self.results["largest_product"]["possible"], [125000])
         for name in ("conflict", "cannot_fit", "zero_divisor", "non_integer"):
-            self.assertEqual(self.results[name], dict(possible=[], test=None))
+            self.assertEqual(self.results[name], {"possible": [], "test": None})
 
     def test_permuting_columns_does_not_change_possible_values(self):
         self.assertEqual(self.results["permutation_base"]["possible"], [0, 20])

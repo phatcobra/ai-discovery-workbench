@@ -4,6 +4,7 @@ import sys
 import tempfile
 import threading
 from pathlib import Path
+
 from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]

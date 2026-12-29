@@ -1,13 +1,12 @@
 """Replay ordered WONI labels. Never download or execute submitted programs."""
 import argparse
+import json
+import re
 from collections import Counter
 from fractions import Fraction
 from hashlib import sha256
-import json
 from pathlib import Path
-import re
 from urllib.request import urlopen
-
 
 ROOT = Path(__file__).resolve().parent
 CACHE = ROOT.parent / "work" / "woni"
@@ -69,7 +68,7 @@ def extract(docs):
                 require(set(pair) <= {"pass", "fail"}, "Unrecognized status")
                 require(labels.setdefault(h, pair) == pair, "Conflicting duplicate")
                 samples[m].append([ids.setdefault(h, len(ids)+1), *pair])
-        rows.append(dict(id=task, samples=samples))
+        rows.append({"id": task, "samples": samples})
     return rows
 
 
@@ -87,7 +86,7 @@ def start(samples, model):
     hashes = [x[0] for x in flat]
     basic = [x[1] == "pass" for x in flat]
     first = next(iter(choices(hashes, basic, model)), None)
-    action = dict(first=first, same=None, other=None, hybrid=None)
+    action = {"first": first, "same": None, "other": None, "hybrid": None}
     if first is not None and flat[first][2] == "fail":
         same, other = choices(hashes, basic, model, first)
         action.update(same=next(iter(same), None), other=next(iter(other), None),
@@ -117,7 +116,7 @@ def events(row, model, shuffled):
         weight = Fraction(1, max(1,len(initial)) * max(1,len(s)) * max(1,len(o)))
         for i in s or [None]:
             for j in o or [None]:
-                yield weight, dict(first=first, same=i, other=j, hybrid=i if j is None else j)
+                yield weight, {"first": first, "same": i, "other": j, "hybrid": i if j is None else j}
 
 
 def summary(rows, models=(0, 1), shuffled=False):
@@ -155,20 +154,20 @@ def summary(rows, models=(0, 1), shuffled=False):
 def pool(rows, models):
     successes = [len({x[0] for m in models for x in r["samples"][m] if passed(x)})
                  for r in rows]
-    return dict(tasks=len(rows), solved=sum(n>0 for n in successes),
-                sole=successes.count(1), distinct=sum(successes))
+    return {"tasks": len(rows), "solved": sum(n>0 for n in successes),
+                "sole": successes.count(1), "distinct": sum(successes)}
 
 
 def build(rows):
     for r in rows:
         r["starts"] = [start(r["samples"], m) for m in (0, 1)]
     def report(shuffled):
-        return dict(all=summary(rows, shuffled=shuffled),
-                    byModel=[summary(rows,(m,),shuffled) for m in (0, 1)])
+        return {"all": summary(rows, shuffled=shuffled),
+                    "byModel": [summary(rows,(m,),shuffled) for m in (0, 1)]}
     result = report(False)
     result["pools"] = [pool(rows,g) for g in [(0,), (1,), (0,1)]]
-    return dict(schema=1, revision=REV, source=SOURCE, models=list(MODELS),
-                rows=rows, summary=result, sensitivity=report(True))
+    return {"schema": 1, "revision": REV, "source": SOURCE, "models": list(MODELS),
+                "rows": rows, "summary": result, "sensitivity": report(True)}
 
 
 def encode(doc):

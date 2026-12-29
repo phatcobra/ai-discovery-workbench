@@ -1,7 +1,7 @@
 """Standalone offline mobile check for the selector. No servers or network requests."""
-import json
 from pathlib import Path
-from playwright.sync_api import sync_playwright,expect
+
+from playwright.sync_api import expect, sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(name):
@@ -14,7 +14,7 @@ def main():
     with sync_playwright() as pw:
         browser=pw.chromium.launch(channel="chrome",headless=True)
         for width in [320,390]:
-            p=browser.new_page(viewport=dict(width=width,height=800),is_mobile=True,has_touch=True)
+            p=browser.new_page(viewport={"width": width,"height": 800},is_mobile=True,has_touch=True)
             errors=[]
             p.on("pageerror",lambda e, report=errors.append: report(str(e)))
             p.route("**/*",lambda route:route.abort())

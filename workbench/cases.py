@@ -1,11 +1,12 @@
 """Create a private editable test, or print the portable candidate prompt. No model calls."""
-from pathlib import Path
 import argparse
 import json
 import re
 import stat
 import sys
-from scorers.behavior import ARMS,unique
+from pathlib import Path
+
+from scorers.behavior import ARMS, unique
 
 ROOT=Path(__file__).resolve().parent
 ID=r'[A-Za-z0-9_][A-Za-z0-9_-]{0,63}'

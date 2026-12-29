@@ -64,7 +64,7 @@ def check_archive():
 
 
 def census():
-    counts = dict(total=0, fixed=0, variable=0, robustFixed=0, robustVariable=0)
+    counts = {"total": 0, "fixed": 0, "variable": 0, "robustFixed": 0, "robustVariable": 0}
     schedules = [(tuple(accumulate(plan)), plan in CONTROLS)
                  for plan in product(STEPS, repeat=5)]
     require(len(schedules) == 243, "Incomplete schedule space")

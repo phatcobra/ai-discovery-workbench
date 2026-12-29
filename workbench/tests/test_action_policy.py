@@ -15,9 +15,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def example(limit, stocks, moves):
     return {
         "goal": "Meet every minimum", "unit": "minutes", "limit": limit,
-        "stocks": [dict(name=f"Stock {i + 1}", start=start, min=need, cap=cap)
+        "stocks": [{"name": f"Stock {i + 1}", "start": start, "min": need, "cap": cap}
                    for i, (start, need, cap) in enumerate(stocks)],
-        "actions": [dict(name=f"Move {i + 1}", cost=cost, take=take, give=list(give))
+        "actions": [{"name": f"Move {i + 1}", "cost": cost, "take": take, "give": list(give)}
                     for i, (cost, take, *give) in enumerate(moves)],
     }
 
