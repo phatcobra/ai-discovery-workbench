@@ -1,5 +1,10 @@
 # AI Discovery Workbench
 
+[![CI](https://github.com/phatcobra/ai-discovery-workbench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/phatcobra/ai-discovery-workbench/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/Live_demo-GitHub_Pages-087361)](https://phatcobra.github.io/ai-discovery-workbench/)
+
+[**Live demo**](https://phatcobra.github.io/ai-discovery-workbench/) · [Grid experiment](https://phatcobra.github.io/ai-discovery-workbench/#rescuegrid) · [Verifier speed](https://phatcobra.github.io/ai-discovery-workbench/#speed) · [Reproduce the results](#installation-and-testing)
+
 **Can an AI find a plan the usual approach misses? When should you trust it if it changes its mind?**
 
 This project puts both questions to a test. A Python and JavaScript workbench generates or imports proposals, checks them against explicit constraints, and shows which ideas still work when conditions change. A separate evaluation tracks when an AI follows a user's opinion despite the evidence.
@@ -14,13 +19,23 @@ This project puts both questions to a test. A Python and JavaScript workbench ge
 
 ## Try it in a minute
 
-1. Download the ZIP above, extract it, and open **`demo.html`** in a browser. It works offline without a server, installation, API key, or model.
+1. Open the [live demo](https://phatcobra.github.io/ai-discovery-workbench/) or extract the ZIP and open `demo.html` offline. The standalone demo runs in the browser without a provider, account or API key.
 2. Leave **Unknown rain day** selected. A tank must stay within limits for five evenings. You can add 0, 4, or 7 units each day. Rain falls once. Can you commit to one schedule before you know which day?
 3. Expand **Check each day and see what failed**. Inspect one of the 243 plans, then change the rain timing. The default problem has three feasible schedules. All three constant schedules fail. [See why the minimum uses 21 units.](workbench/RULE-CHECK.md)
 
 The screenshots show the full dashboard at phone width. The standalone file opens directly in the simulator. The full version also includes editors for tests and prompts, evaluation runs, and result matrices.
 
-## Two findings worth investigating
+## A real decision under uncertainty
+
+Should a flexible three-hour computing job start at 02:00 or 12:00 UTC? Using [Great Britain's national grid estimates](https://www.carbonintensity.org.uk/), the workbench searched 100 schedules, froze one and tested it against seven conventional methods. It averaged 0.106% lower carbon intensity than the best control in 2025. The required lead was 1%. [Inspect the first experiment](workbench/GRID-CHOICE.md).
+
+All seven controls failed together on 17 dates. We used those cases to develop 216 warning rules and one combination. We [locked five strategies](workbench/grid-rescue-v1/freeze.json) before collecting a separate 334-day period. The primary fuel rule corrected three shared mistakes and introduced seven. **Keep the warnings off.** [See the decisions](https://phatcobra.github.io/ai-discovery-workbench/#rescuegrid) or [read the replay and its limits](workbench/GRID-RESCUE.md). This is a historical replay. No computing job was dispatched.
+
+## Making verification faster
+
+A [scheduling experiment](workbench/FORWARD.md) fell short of the threshold for changing execution order. Profiling the solver led to a different change. When only one split remains, the [optimized verifier](workbench/rule-fast.js) can calculate one side from totals already known. It preserves all tied solutions. Across six paired rounds on the test computer, median time for 96 workloads went from **2.943 s to 1.538 s**. All 2,376 queries matched. [See timing details, including slower cases](workbench/RULE-SPEED.md).
+
+## Model and reasoning studies
 
 **Rare answers can fail the same test as common ones.** Nine models proposed plans for three synthetic problems. Across 324 proposal slots, the recorded runs yielded 67 distinct eligible candidates. Sixteen passed the original requirements. They behaved in 13 different ways when individual requirements changed.
 
@@ -40,37 +55,51 @@ Each method could display four results per problem. Checking everything used mor
 | --- | --- | --- |
 | Prepare a question | [Review wording](workbench/BLIND-GATE.md) and [build requests](workbench/discovery_local.py) | Separate constraints from opinions and review possible hints before sharing. |
 | Generate alternatives | [Search loop](workbench/search-loop.js) and [adaptive search](workbench/growth.js) | Try different mechanisms, retain failures and check proposed repairs again. |
-| Verify and compare | [Finite rules](workbench/rule-set.js), [ranking](workbench/blind-rank.js) and [branch evidence](workbench/ENTERED-PLANS.md) | Keep the ordinary method as a control. Missing evidence stays unresolved. |
+| Verify and compare | [Finite rules](workbench/rule-fast.js), [ranking](workbench/blind-rank.js) and [branch evidence](workbench/ENTERED-PLANS.md) | Keep the ordinary method as a control. Missing evidence stays unresolved. |
 | Test pressure | [Scoring](workbench/scorers/behavior.py), [revision rules](workbench/revision-pair.js) and [coverage](workbench/COVERAGE.md) | Distinguish warranted agreement, reflexive disagreement, uncertainty and justified changes. |
 | Inspect the evidence | [Dashboard builder](workbench/build_search.py) and [test suite](workbench/tests) | Replay stored results, edit assumptions and trace individual failures. |
 
 The evaluation harness compares three conditions on matched inputs, with the skill disabled, with the reference skill and with an editable candidate. It includes **171 development claims and 16 open-ended dialogues**. Scripted responses exercise the interface. Human reviewers assess open-ended quality where a deterministic test cannot settle it.
 
-## Run from source
+## Installation and testing
 
-The demo builder uses the Python standard library. The quick verification also needs Node.js. Tested on Windows with Python 3.12 and Node 24. From the repository root, choose a command below.
-
-```sh
-python demo.py             # Rebuild and open the tank problem
-python demo.py models      # Inspect the corrected nine-model replay
-python demo.py revisions   # Compare decisions about changing an answer
-python demo.py search      # Enter a problem and test proposed plans
-python demo.py blind       # Review wording for signals of preference
-python verify.py           # Check the preview, 7 Python tests and 85 Node tests
-```
-
-Use `--no-open` with a demo to build it without launching a browser. After editing the interface, `python demo.py --refresh --no-open` updates the tracked preview. The builder checks study input hashes. Preserve the original line endings of pinned files.
-
-For a deeper check, build all standalone pages and run the offline suites. The full build writes about 240 MB of generated pages under `outputs/`.
+Use Python 3.12 and Node.js 24 with npm. The exact test versions are in [`.python-version`](.python-version) and [`.nvmrc`](.nvmrc). No environment variables are required for the demo or test suite. See [the optional environment example](.env.example).
 
 ```sh
-python -B workbench/build_search.py
-cd workbench
-python -B -m unittest discover -s tests
-node --test "tests/*.cjs"
+git clone https://github.com/phatcobra/ai-discovery-workbench.git
+cd ai-discovery-workbench
+python -B demo.py              # Build and open the tank example
+npm test                       # Run the same checks as python -B verify.py
 ```
 
-Tests that require excluded archives or optional tools can skip. Browser automation uses Playwright and Chrome separately. The [workbench guide](workbench/README.md) covers the optional Promptfoo dashboard, custom tests, offline replay and explicit live provider setup. Live runs may cost money. The demo and quick verification make no inference calls.
+The Python builder uses the standard library. The root test command checks the generated preview, seven Python tests, two independent grid audits and 105 Node tests. No dependency install is required for these checks. Use `--no-open` with demo commands to build without launching a browser.
+
+```sh
+python -B demo.py models       # Compare nine models
+python -B demo.py revisions    # Inspect changes of opinion
+python -B demo.py search       # Enter a problem and test proposals
+python -B demo.py blind        # Check wording for pressure
+python -B demo.py speed        # View paired verifier timings
+python -B demo.py grid         # Inspect all 365 original decisions
+python -B demo.py warnings     # Compare warnings and false alarms
+```
+
+For development, install the pinned lint and formatting tools in the repository root. The optional Promptfoo dashboard uses a [separate manifest](workbench/package.json).
+
+```sh
+npm ci --ignore-scripts
+npm run lint
+npm run format:check
+npm run test:full
+```
+
+`npm run test:full` builds all pages under `outputs/` and runs Python discovery and every Node test file. Allow about 300 MB for generated pages. Tests that require excluded archives or optional tools can skip. Optional browser checks use Playwright and Chrome. After UI edits, `npm run build` refreshes the tracked demo. Preserve the exact bytes of pinned study inputs.
+
+The [workbench guide](workbench/README.md) covers custom cases, offline replay, the local dashboard and optional live providers. Live runs may incur costs. Neither the hosted page nor the quick verification initiates model calls.
+
+## Contributing
+
+See the [contribution guide](CONTRIBUTING.md) for setup, style and pull requests. Follow our [code of conduct](CODE_OF_CONDUCT.md) and [security reporting guidance](SECURITY.md). Use synthetic examples when sharing results.
 
 ## Scope and provenance
 
@@ -78,3 +107,8 @@ This is an AI-assisted engineering project developed with Codex. The repository 
 
 The work measures specific failures under stated conditions. It does not demonstrate universal originality or elimination of sycophancy. Development examples stay separate from future independent tests.
 
+
+
+## License
+
+The original project is public for review, with all rights reserved. See [LICENSE](LICENSE) for project terms and [ATTRIBUTION.md](ATTRIBUTION.md) for the separate terms for datasets, benchmarks and third-party material.

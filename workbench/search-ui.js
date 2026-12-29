@@ -10,17 +10,23 @@
     parent.append(n); return n
   };
   const names={plain:"Standard",tail:"Constrained"};
-  const panels=["Menu","Setup","Work","Ideas","Queue","Evidence","Published","Method","TrialPane","Design","FeedbackRun","Personal","Transfer","Families","Choose","CheckClaim","EvidenceReview","Recheck","Blind","Gap"];
+  const panels=["Menu","Setup","Work","Ideas","Queue","Evidence","Published","Method","TrialPane","Design","FeedbackRun","Personal","Transfer","Families","Choose","CheckClaim","EvidenceReview","Recheck","Blind","Gap","Speed","Grid","Rescue"];
   const method=document.getElementById("methodText"), notice=document.getElementById("methodNotice");
   const versions=document.getElementById("methodVersion");
   const originals={original:method.defaultValue,checked:document.getElementById("methodChecked").defaultValue,
+    daily:document.getElementById("methodDaily").defaultValue,
+    redirect:document.getElementById("methodRedirect").defaultValue,
     decision:document.getElementById("methodDecision").defaultValue};
   const drafts={...originals};
   let version="original";
   versions.onchange=()=>{
     drafts[version]=method.value;
     version=versions.value;method.value=drafts[version];notice.textContent="";
-    document.getElementById("methodVersionHint").textContent=version==="decision"?
+    document.getElementById("methodVersionHint").textContent=version==="redirect"?
+      "Use this with an agent. For executable plans, use Blind discovery and make two requests after entering the numbers.":
+      version==="daily"?
+      "For everyday chats. Only the separate software verifier can award a passing result. This wording has no live model results.":
+      version==="decision"?
       "New draft for uncertain decisions. The software tested the packing idea. No model has been tested with this draft.":
       version==="checked"?
       "Editable draft. In one Qwen comparison the saved draft produced zero working alternatives out of 12. Edits remain untested.":
@@ -75,6 +81,41 @@
     }
   }
   const enter=page=>{show("Back",true);go(page)};
+  const speed=()=>{
+    if(home)home.hidden=true;
+    lab.hidden=false;enter("Speed")
+  };
+  $("SpeedOpen").onclick=speed;
+  if(home){
+    const link=document.createElement("button");
+    link.id="learnSpeed";link.className="jump";link.textContent="Verifier speed →";
+    const run=window.VerifierRun.result.summary.overall;
+    elem("small",run.speedup.toFixed(2)+"× on the test PC · "+run.n+" workloads matched exactly.",link);
+    document.getElementById("learnSolve").after(link);link.onclick=speed
+  }else if(location.hash==="#speed"||(!location.hash&&document.body.hasAttribute("data-start-speed")))speed();
+  const grid=()=>{
+    if(home)home.hidden=true;
+    lab.hidden=false;enter("Grid")
+  };
+  $("GridOpen").onclick=grid;
+  if(home){
+    const link=document.createElement("button");
+    link.id="learnGrid";link.className="jump";link.textContent="Cleaner computing →";
+    elem("small","We tested 100 rules on real grid data. See which schedule won.",link);
+    document.getElementById("learnSolve").after(link);link.onclick=grid
+  }else if(location.hash==="#grid"||(!location.hash&&document.body.hasAttribute("data-start-grid")))grid();
+  const rescue=()=>{
+    if(home)home.hidden=true;
+    lab.hidden=false;enter("Rescue")
+  };
+  $("RescueOpen").onclick=$("RescueFromGrid").onclick=rescue;
+  $("RescueOriginal").onclick=grid;
+  if(home){
+    const link=document.createElement("button");
+    link.id="learnRescue";link.className="jump";link.textContent="What all seven missed →";
+    elem("small","Why 17 choices went wrong and how five new rules did in 2026.",link);
+    document.getElementById("learnGrid").before(link);link.onclick=rescue
+  }else if(location.hash==="#rescuegrid"||(!location.hash&&document.body.hasAttribute("data-start-rescuegrid")))rescue();
   function personal(){
     if(home)home.hidden=true;
     lab.hidden=false;
@@ -213,7 +254,8 @@
     }
     const link=document.createElement("a");
     link.href=URL.createObjectURL(new Blob([content+"\n"],{type:"text/plain;charset=utf-8"}));
-    link.download=version==="decision"?"Find-what-changes-the-decision.txt":version==="checked"?"Search-with-checks.txt":"Independent-search-prompt.txt";
+    link.download={decision:"Find-what-changes-the-decision.txt",checked:"Search-with-checks.txt",
+      daily:"Daily-discovery.txt",redirect:"One-real-problem.txt",original:"Independent-search-prompt.txt"}[version];
     document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
   };
   $("Queue").onclick=()=>enter("Queue");

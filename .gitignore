@@ -16,6 +16,10 @@
 
 # Local results, inputs and credentials
 .env*
+!/.env.example
+/.site/
+/.eslintcache
+/coverage/
 *.pem
 *.pfx
 *.crt

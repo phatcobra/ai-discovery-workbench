@@ -90,9 +90,13 @@ function study(key){
  }
  return results
 }
+// Allow timing the same verification jobs without running a second replay on import.
+module.exports={source,fit};
+if(require.main===module){
 const results={version:1,method:digest(fs.readFileSync(__dirname+"/rule-set.js")),
  plan:digest(fs.readFileSync(__dirname+"/RULE-SET-PLAN.md")),selector:study("selector"),transfer:study("transfer")};
 const raw=JSON.stringify(results,null,2)+"\n",dest=__dirname+"/rule-replay.json";
 if(process.argv.includes("--record"))fs.writeFileSync(dest,raw,{flag:"wx"});
 assert.equal(fs.readFileSync(dest,"utf8"),raw);
 console.log(digest(raw));console.log(raw);
+}

@@ -41,6 +41,7 @@
      indicators.close();
      differences.hide();
      problem=data;locked=null;run=prior;sampleRun=false;
+     clearPackets();show("Packets",prior?.version!=="blind-flow-1");
      const last=active();mode("Setup");fields(clear("Problem"),data);
      show("Extend",prior?.version!=="blind-flow-1");
      $("Complete").checked=!last||!!last.settings.complete;
@@ -393,7 +394,7 @@
      const menu=clear("Round");run.rounds.forEach((_,i)=>menu.add(new Option(String(i+1),i)));
      menu.value=String(run.rounds.length-1);
      const options=clear("Filter");
-     for(const [k,v] of Object.entries({all:"All proposals",mine:"Includes my submission",...names}))options.add(new Option(v,k));
+     for(const [k,v] of Object.entries({all:"All proposals",mine:"Includes a submitted plan",...names}))options.add(new Option(v,k));
      $("Filter").onchange=()=>choices();$("Round").onchange=()=>{options.value="all";choices()};$("Row").onchange=inspect;choices();
      txt("Saved","Includes every trial and its verification record. Keep it private. Reopening replays every check.");
      const isStudy=run.rounds.length===2&&run.rounds.every((t,i)=>t.digest===window.FlowRecord.rounds[i].digest);
@@ -447,11 +448,29 @@
      page("Action");document.getElementById("apEdit").scrollIntoView({block:"start"})
    }
    bind("Mine",()=>edit(null));bind("Edit",()=>edit(problem));bind("Change",()=>edit(problem));
+   const replies=()=>[$("ReplyA").value.trim(),$("ReplyB").value.trim()];
+   function clearPackets(){
+     for(const k of ["Ordinary","Alternative","ReplyA","ReplyB"])$(k).value="";
+     show("Requests",false)
+   }
+   bind("ClearReplies",clearPackets);
+   bind("Prepare",async()=>{
+     const config=read();
+     const pair=await window.BlindPacket.prepare(problem,config,run);
+     if(json(config)!==json(read()))throw Error("Rules changed. Prepare the requests again.");
+     $("Ordinary").value=pair.ordinary;$("Alternative").value=pair.alternate;
+     show("Requests",true);txt("Status","Ready. Review each request before copying.")
+   });
+   for(const k of ["Ordinary","Alternative"])bind("Copy"+k,async()=>{
+     try{await navigator.clipboard.writeText($(k).value);txt("Status","Copied. Use a new chat.")}
+     catch{$(k).focus();$(k).select();txt("Status","Choose Copy for the selected text.")}
+   });
    $("Setup").oninput=()=>{dirty=true};
    bind("Freeze",async()=>{
      const config=read();txt("Status","Freezing rules and proposals…");
-     const snap=await f.freeze(problem,config,run);
-     if(json(config)!==json(read()))throw Error("The rules changed. Freeze the revised inputs.");
+     const pair=replies();
+     const snap=pair.some(Boolean)?await window.BlindPacket.freeze(problem,config,run,pair):await f.freeze(problem,config,run);
+     if(json(config)!==json(read())||json(pair)!==json(replies()))throw Error("The rules changed. Freeze the revised inputs.");
      locked=snap;dirty=true;lockView()
    });
    bind("Cancel",()=>{locked=null;mode("Setup");if(run)show("Results",true);jump("Setup")});

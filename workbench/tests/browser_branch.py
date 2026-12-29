@@ -14,7 +14,7 @@ def document():
     card = get("personal-panel.html").split("</style>")[0] + "</style>"
     body = ('</head><body class="onGuide"><main><section class="studio" id="startPanel">'
             '<div id="sPersonal"><div id="branchPane">')
-    js = "\n".join(get(f) for f in ("branch-engine.js","rule-set.js","rule-view.js","branch-ui.js"))
+    js = "\n".join(get(f) for f in ("branch-engine.js","rule-fast.js","rule-view.js","branch-ui.js"))
     return head + body + card + get("branch-panel.html") + "</div></div></section></main><script>" + js + "</script></body></html>"
 
 

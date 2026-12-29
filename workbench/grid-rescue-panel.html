@@ -1,0 +1,99 @@
+<style>
+#sRescue{max-width:730px;margin:18px auto 48px;color:#163e3b;line-height:1.46;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#sRescue h2{font-size:clamp(26px,5vw,34px);margin:4px 0 10px}
+#sRescue h3,#sRescue p{margin:5px 0 10px}
+#sRescue small{color:#445e60}
+#sRescue section,#sRescue details{padding:clamp(14px,3vw,22px);margin:16px 0;background:white;border:1px solid #bdd4ce;border-radius:15px}
+#sRescue .gxEyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#006b58;font-weight:700}
+#sRescue .gxPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#sRescue #gxDecision{background:#103e3b;color:white;border:0}
+#sRescue #gxDecision h3{margin:0 0 12px;font:normal clamp(23px,4vw,29px)/1.2 Georgia,serif;color:white}
+#sRescue #gxDecision .gxPair{border-block:1px solid #4c726c;padding:10px 0;margin-bottom:11px}
+#sRescue #gxDecision small{color:#e3f4f0}
+#sRescue #gxDecision b{color:#a5f2d5;font:normal 38px/1.18 Georgia,serif}
+#sRescue #gxDecision #gxBad{color:#ffd0a5}
+#sRescue select,#sRescue button{min-height:44px;min-width:0;width:100%}
+#sRescue label{font-weight:650;display:block;font-size:15px;margin:12px 0}
+#sRescue summary{cursor:pointer;min-height:30px;font-weight:700}
+#sRescue .gxLine{display:flex;flex-wrap:wrap;gap:3px 8px;justify-content:space-between;align-items:center;font-size:15px}
+#sRescue .gxLine + .gxLine{border-top:1px solid #e3e9e8;margin-top:5px;padding-top:5px}
+#sRescue .gxTint{background:#eff6f4;border-radius:9px;padding:12px;margin:12px 0}
+#sRescue .gxInk{color:#036452}
+#sRescue .gxLoss{color:#923916}
+#sRescue .gxBar{height:9px;margin:4px 0 11px;display:flex;gap:1px}
+#sRescue .gxBar span{border-radius:2px;display:block}
+#sRescue .gxBar span:first-child{background:#0a7963}
+#sRescue .gxBar span:last-child{background:#c06628}
+#sRescue .gxMark{border-left:4px solid #0d7967;padding-left:8px}
+#sRescue #gxChart{margin:14px 0 6px}
+#sRescue #gxSlot b{display:block;font-size:23px}
+#sRescue #gxExport{margin-top:14px}
+</style>
+<div class="gxEyebrow">Great Britain · Jan – Nov 2026</div>
+<h2>What all seven missed</h2>
+<p>At 2 am, run a three-hour job now or wait until noon? We tested five warnings that can override a unanimous vote for noon.</p>
+<section id="gxDecision">
+  <h3>Keep the warnings off</h3>
+  <div class="gxPair">
+    <div><b id="gxGood"></b><small>shared mistakes caught by the primary rule</small></div>
+    <div><b id="gxBad"></b><small>correct decisions it changed to mistakes</small></div>
+  </div>
+  <small id="gxHeadline"></small>
+</section>
+<section>
+  <h3>Why the original 17 went wrong</h3>
+  <p>All seven picked noon. On every miss, noon had been cleaner yesterday, a week earlier and on both the 7-day and 28-day averages. The fixed schedule, seasonal rule and linear forecast agreed. The seven votes shared much of the same evidence.</p>
+  <p id="gxPast"></p>
+  <div class="gxTint">
+    <b>What changed from 2 am to noon?</b>
+    <small>Average change in wind’s share of generation, in percentage points</small>
+    <div id="gxWind"></div>
+  </div>
+  <small id="gxGas"></small>
+  <p id="gxRepeat"></p>
+  <small>We can see this shift after the fact. The warnings only use readings through the previous midnight.</small>
+</section>
+<section>
+  <h3>Five frozen warnings</h3>
+  <small>New test only · <b class="gxInk">Catches</b> / <b class="gxLoss">false alarms</b>. Each row tests a different way to spot a cleaner overnight slot.</small>
+  <div id="gxChart"></div>
+  <small>The combined rule includes overlapping catches. Counts cannot be added across rules.</small>
+  <label>Explore a rule<select id="gxRule"></select></label>
+  <div class="gxTint" aria-live="polite">
+    <strong id="gxStatus"></strong>
+    <p id="gxHow"></p>
+    <div id="gxStats"></div>
+  </div>
+  <small id="gxCI"></small>
+</section>
+<section>
+  <h3>Check a day</h3>
+  <small id="gxWhich"></small>
+  <label>Show<select id="gxFilter"></select></label>
+  <label>Choose a date<select id="gxDate"></select></label>
+  <div id="gxExample" aria-live="polite">
+    <div id="gxSlot" class="gxTint">
+      <div class="gxPair"><div>02:00 UTC<b id="gxAM"></b></div><div>12:00 UTC<b id="gxPM"></b></div></div>
+      <small>Average grid intensity in gCO₂/kWh for each three-hour window. Lower is cleaner.</small>
+    </div>
+    <b id="gxOutcome"></b>
+    <p id="gxWhy"></p>
+    <small id="gxObserved"></small>
+  </div>
+  <p id="gxNone" hidden>No dates match. Try another filter.</p>
+</section>
+<details>
+  <summary>Compare full schedules</summary>
+  <p>Mean intensity over all 334 dates in gCO₂/kWh. Lower is better.</p>
+  <div id="gxSchedules"></div>
+  <p>With warnings off, the schedule follows the seven when they agree and uses the original C009 rule when they split. Every new strategy keeps the same split-vote decisions.</p>
+</details>
+<details>
+  <summary>How we checked the result</summary>
+  <p>We kept the original 2023 controls, used 2024 to learn patterns and searched 216 rules using the 2025 examples. We also combined two rules. We froze four finalists plus the combination before collecting this test period. Only the fuel rule was the primary test.</p>
+  <p id="gxGate"></p>
+  <p>Historical replay using NESO Carbon Intensity API national estimates and generation shares for Great Britain, CC BY 4.0. The data can be revised. The test measured grid intensity at two times. No computing job ran.</p>
+  <small id="gxLock"></small>
+  <button id="gxExport">Download results and decisions</button>
+</details>
+<button id="sRescueOriginal">Open the original 2025 comparison →</button>

@@ -208,6 +208,15 @@ def main():
                 click("sPromptGuide");fits()
                 original=p.input_value("#methodText")
                 assert original==(ROOT/"independent-search.md").read_text(encoding="utf8").strip()
+                for version in ("daily","redirect"):
+                    p.select_option("#methodVersion", version)
+                    assert p.input_value("#methodText")==(ROOT/("discovery-"+version+".md")).read_text(encoding="utf8").strip()
+                    with p.expect_download() as captured:
+                        click("methodSave")
+                    expected_name={"daily":"Daily-discovery.txt","redirect":"One-real-problem.txt"}[version]
+                    assert captured.value.suggested_filename==expected_name
+                    assert captured.value.path().read_text(encoding="utf8").strip()==p.input_value("#methodText")
+                    fits()
                 p.select_option("#methodVersion","checked")
                 checked=p.input_value("#methodText")
                 assert checked==(ROOT/"search-with-checks.md").read_text(encoding="utf8").strip()

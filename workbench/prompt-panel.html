@@ -3,10 +3,14 @@
 <div class="panel">
 <label>Choose instructions<select id="methodVersion">
 <option value="original">My original wording</option>
+<option value="daily">Daily questions and discovery</option>
+<option value="redirect">One real problem only</option>
 <option value="checked">Start small and check failures</option>
 <option value="decision">Find what changes the decision</option>
 </select></label>
 <textarea id="methodChecked" hidden readonly><!--checked-text--></textarea>
+<textarea id="methodDaily" hidden readonly><!--daily-text--></textarea>
+<textarea id="methodRedirect" hidden readonly><!--redirect-text--></textarea>
 <textarea id="methodDecision" hidden readonly><!--decision-text--></textarea>
 <p id="methodVersionHint">Your original text is preserved. See Test my prompt for the nine saved replies.</p>
 <label>Reusable instructions<textarea id="methodText" rows="8" maxlength="30000"><!--method-text--></textarea></label>

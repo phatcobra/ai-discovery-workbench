@@ -193,7 +193,21 @@ def exercise(page, url, folder):
     page.click("#apBlind")
     expect(element("Problem")).to_contain_text(goal)
     expect(element("Problem b b")).to_have_count(0)
-    element("Ideas").fill("1 1\n2\n2")
+    element("Ideas").fill("1 1")
+    element("Packets > summary").click()
+    element("Prepare").click()
+    expect(element("Ordinary")).to_be_visible()
+    requests=[element(x).input_value() for x in ("Ordinary","Alternative")]
+    assert all("sponsor" not in x and "Finish" not in x and "Pieces" not in x for x in requests)
+    assert "backward" in requests[1] and "backward" not in requests[0]
+    contract=requests[0].split('Set contract to the string "')[1].split('"')[0]
+    assert contract in requests[1]
+    element("ReplyA").fill(json.dumps([contract,[[1]]]))
+    element("ReplyB").fill(json.dumps(["wrong-contract",[[1]]]))
+    element("Freeze").click()
+    expect(element("Error")).to_contain_text("different contract")
+    element("ReplyB").fill(json.dumps([contract,[[1]]]))
+    fits()
     element("Freeze").click()
     expect(element("LockInfo")).to_contain_text("trials locked")
     element("Locked > details > summary").first.click()

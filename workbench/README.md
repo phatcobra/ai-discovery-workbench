@@ -1,5 +1,7 @@
 # Workbench guide
 
+[Grid scheduling](GRID-CHOICE.md) · [Five warning rules](GRID-RESCUE.md) · [Faster verifier](RULE-SPEED.md) · [Source-blind planning](FORWARD.md) · [Hosted demo](https://phatcobra.github.io/ai-discovery-workbench/)
+
 [Portfolio overview and setup](../README.md) · [Data sources](../ATTRIBUTION.md)
 
 Run commands in this guide from the `workbench` folder, after building the demo from the repository root. Local links require a running dashboard on port 15503. Each standalone HTML page listed here is created under `outputs/` by the build. The historical notes describe earlier versions. No private chat files, billing records or user runs are included.
@@ -872,7 +874,7 @@ Run the tests with the standard Python unittest runner, or use pytest if availab
 python -B -m unittest discover -s tests
 ```
 
-`tests/browser_check.py` is optional. It expects the default five-case mock run with three repeats, a saved rules run, both servers, Chrome and Python Playwright already available. In this workspace Playwright is under `..\work\lib`. To avoid changing system settings use a single process.
+`tests/browser_check.py` is optional. It expects the default five-case mock run with three repeats, a saved rules run, both servers, Chrome and Python Playwright already available. Use a Python environment that already provides Playwright for these optional checks.
 
 ```powershell
 python -B tests/browser_check.py
@@ -1006,4 +1008,3 @@ python -B bench.py release --holdout --provider codex --live --repeat 1 --model 
 ## Local scope
 
 The wrapper disables [Promptfoo telemetry](https://www.promptfoo.dev/docs/configuration/telemetry/), updates and sharing for its child process and stores dev state under `.lab/promptfoo`. `view -p 15500 -n` in the installed CLI has no host option. `loopback.cjs` binds the viewer process to 127.0.0.1 without changing system settings. The dashboard also supports editing development files and running the selected tests. Promptfoo itself has other actions including sharing controls. Keep both local, avoid sharing results, and close the servers when done. Live evaluation sends the selected messages and skill context to the signed-in provider. Local logs, snapshots and exports can contain sensitive inputs and replies.
-

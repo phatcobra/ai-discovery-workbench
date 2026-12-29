@@ -96,6 +96,21 @@
 <textarea id="fgHistory" rows="4" aria-label="Historical observations"></textarea>
 <small>The search takes up to 1% of all rows, rounded up. All five must fail. The largest shared shortfall comes first. These rows cannot count as validation.</small>
 </details>
+<details class="panel" id="fgPackets">
+<summary>Ask an AI for plans without giving it my opinion</summary>
+<p>Set the rules first. Create two requests and use a fresh chat for each. Review the numbers before sharing. This page sends nothing.</p>
+<button id="fgPrepare">Make two requests</button>
+<div id="fgRequests" hidden>
+<label>1. Ordinary search<textarea id="fgOrdinary" rows="5" readonly></textarea></label>
+<button id="fgCopyOrdinary">Copy ordinary request</button>
+<label>Paste first JSON reply<textarea id="fgReplyA" rows="2" maxlength="4096"></textarea></label>
+<label>2. Search backwards from the outcome<textarea id="fgAlternative" rows="5" readonly></textarea></label>
+<button id="fgCopyAlternative">Copy alternative request</button>
+<label>Paste second JSON reply<textarea id="fgReplyB" rows="2" maxlength="4096"></textarea></label>
+<small>Use both replies or leave both blank. Up to 16 plans including your own. The two replies use their own numbered moves. The software translates and checks them with the other plans. Keep fresh observations separate until after freezing.</small>
+<button id="fgClearReplies">Clear requests and replies</button>
+</div>
+</details>
 <button class="primary" id="fgFreeze">Generate and freeze proposals</button>
 <small id="fgTieRule"></small>
 <small>All submitted steps, three controls when available, ordinary sequences and a backward search. No model requests. Only fixed procedures up to six steps can be graded here.</small>

@@ -6,11 +6,15 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 WORKBENCH = ROOT / "workbench"
-PYTHON = ("test_independent_packets.py", "test_blind_rank.py")
+PYTHON = (
+    "test_independent_packets.py", "test_blind_rank.py",
+    "check_grid_choice.py", "check_grid_rescue.py",
+)
 JAVASCRIPT = (
     "search_loop", "branch_evidence", "entered_plans", "personal_search",
     "independent_rounds", "evidence_guard", "growth", "family_engine",
     "revision_pair", "rule_set",
+    "forward_discovery", "fast_rule_equivalence", "grid-choice.test", "grid-rescue.test",
 )
 
 

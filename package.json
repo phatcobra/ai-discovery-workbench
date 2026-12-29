@@ -1,0 +1,27 @@
+{
+  "name": "ai-discovery-workbench",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Test plans and AI revisions against reproducible evidence in an offline dashboard.",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phatcobra/ai-discovery-workbench.git"
+  },
+  "homepage": "https://phatcobra.github.io/ai-discovery-workbench/",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "python -B demo.py",
+    "build": "python -B demo.py --refresh --no-open",
+    "test": "python -B verify.py",
+    "test:full": "python -B workbench/build_search.py && cd workbench && python -B -m unittest discover -s tests && node --test \"tests/*.cjs\"",
+    "lint": "eslint workbench && python -B tools/check_source.py",
+    "format:check": "prettier --check package.json .prettierrc.json eslint.config.mjs .github/dependabot.yml .github/workflows/ci.yml"
+  },
+  "devDependencies": {
+    "eslint": "10.17.0",
+    "prettier": "3.10.3"
+  }
+}

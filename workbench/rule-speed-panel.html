@@ -1,0 +1,51 @@
+<style>
+#sSpeed{max-width:720px;margin:12px auto 32px;color:#143d39;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#sSpeed h2{margin:6px 0 10px}
+#sSpeed .rsCard{background:white;border:1px solid #bdd4ce;border-radius:14px;padding:clamp(12px,3vw,22px);margin:16px 0}
+#sSpeed .rsKicker{color:#006758;font-size:12px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+#sSpeed .rsHero{background:#103e3b;color:white;border:none}
+#sSpeed .rsHero strong{font:600 clamp(43px,8vw,62px)/1.14 Georgia,serif;letter-spacing:-.03em;color:#aaf2d4}
+#sSpeed .rsLine{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between}
+#sSpeed .rsTrack{height:13px;background:#24504c;border-radius:4px;overflow:hidden;margin:6px 0 17px}
+#sSpeed .rsTrack span{display:block;height:100%;background:#aaf2d4;border-radius:4px}
+#sSpeed #rsOldBar{background:#cededa}
+#sSpeed small{color:#465e5c;line-height:1.5}
+#sSpeed .rsHero small{color:#d6ebe4}
+#sSpeed .rsHero p{color:white;margin:4px 0 18px;line-height:1.35}
+#sSpeed label{display:block;font-size:15px;font-weight:650}
+#sSpeed select,#sSpeed button{display:block;width:100%;min-width:0;min-height:44px;margin:6px 0 12px;white-space:normal}
+#sSpeed .rsRows{margin-top:12px}
+#sSpeed .rsRow{border-top:1px solid #dce7e5;padding:10px 0;font-size:15px}
+#sSpeed .rsRow small{font-size:13px;margin-top:3px}
+#sSpeed summary{cursor:pointer;min-height:28px;font-weight:650;line-height:1.45}
+#sSpeed .rsPass{color:#105448;background:#e0f3ed;border-left:4px solid #168567;padding:14px 15px;margin-bottom:16px}
+#sSpeed .rsPass strong{color:#105448}
+#sSpeed .rsPass p{margin:5px 0 0}
+#sSpeed #rsLoss{color:#874117}
+</style>
+<div class="rsKicker">Recorded on the PC · Numerical verifier</div>
+<h2>Verifier speed</h2>
+<label>Choose a workload<select id="rsPick"></select></label>
+<div class="rsCard rsHero" aria-live="polite">
+  <div class="rsLine"><strong id="rsFactor"></strong><b id="rsSaving"></b></div>
+  <p id="rsDelta"></p>
+  <div class="rsLine"><span>Original</span><b id="rsOld"></b></div>
+  <div class="rsTrack"><span id="rsOldBar"></span></div>
+  <div class="rsLine"><span>Optimized</span><b id="rsNew"></b></div>
+  <div class="rsTrack"><span id="rsNewBar"></span></div>
+  <small id="rsFoot"></small>
+</div>
+<div class="rsPass"><strong id="rsExact"></strong><p id="rsProof"></p></div>
+<details class="rsCard"><summary id="rsLoss"></summary>
+<small>Each row compares median time on the same input. Very small differences can reflect timing noise.</small>
+<div class="rsRows" id="rsSlower"></div></details>
+<details class="rsCard"><summary>Compare all six rounds</summary>
+<small>Original → optimized. The first to run alternates each round.</small>
+<div class="rsRows" id="rsRounds"></div></details>
+<details class="rsCard"><summary>What changed and what was measured?</summary>
+<p>When only one question remains, the verifier scores one side and subtracts it from the total to get the other. Once it reaches the best possible score it can stop scoring that split search. It still recovers every tied rule and the examples behind each answer.</p>
+<p id="rsScope"></p>
+<p>The same fresh synthetic inputs were reused across six rounds. Each fitted model was built from scratch. Times include fitting and answering the requested queries. They exclude loading files, checking equality and rendering this page.</p>
+<p>These are recorded Node.js timings. Your phone displays this result. Its processor and any AI responses were outside the measurement.</p>
+<button id="rsExport">Download measurements</button>
+</details>

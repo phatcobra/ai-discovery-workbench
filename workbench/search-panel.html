@@ -28,6 +28,9 @@
 <p class="intro">Can the AI find another way that actually works? Keep the problem the same. Change how you ask. Check both sets of answers.</p>
 <div class="s-menu">
 <button id="sPersonalOpen" class="primary">Solve my problem →<small>Explore an open question, search combinations or test your own words.</small></button>
+<button id="sRescueOpen">What all seven missed →<small>See which warnings helped on fresh grid readings.</small></button>
+<button id="sGridOpen">Cleaner computing →<small>See the original result on real grid data and inspect each day.</small></button>
+<button id="sSpeedOpen">Verifier speed →<small>See the measured times and which answers changed.</small></button>
 <button id="sGapOpen">What did we miss? →<small>Combine failed attempts, borrow from related questions or compare model teams.</small></button>
 <button id="sBlindOpen">Ask without leading the AI →<small>Check a draft for pressure or test whether a comparison can reverse.</small></button>
 <button id="sPremisesOpen">Does my idea still hold up? →<small>Remove my answer and check which reports actually support it.</small></button>
@@ -63,6 +66,9 @@
 <div id="ideaPane" hidden><!--ideas--></div>
 <div id="sDesign" hidden><!--design-panel--></div>
 <div id="sMethod" hidden><!--prompt-panel--></div>
+<div id="sSpeed" hidden><!--speed-panel--></div>
+<div id="sGrid" hidden><!--grid-panel--></div>
+<div id="sRescue" hidden><!--grid-rescue-panel--></div>
 <div id="sTrialPane" hidden><!--practice-panel--></div>
 <div id="sFeedbackRun" hidden><!--feedback-panel--></div>
 <div id="sPersonal" hidden><!--personal-panel--></div>
@@ -177,6 +183,12 @@ mul(x,x)</textarea></label>
 /*growth*/
 /*branch-engine*/
 /*rule-study*/
+/*verifier-run*/
+/*speed-view*/
+/*grid-data*/
+/*grid-view*/
+/*grid-rescue-data*/
+/*grid-rescue-view*/
 /*rule-set*/
 /*rule-case*/
 /*rule-view*/
@@ -191,6 +203,7 @@ mul(x,x)</textarea></label>
 /*flow-superset*/
 /*flow-orders*/
 /*flow-current*/
+/*blind-packet*/
 /*flow-study*/
 /*flow-demo*/
 /*backup-records*/

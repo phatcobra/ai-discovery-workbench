@@ -1,0 +1,84 @@
+<style>
+#sGrid{max-width:720px;margin:16px auto 44px;overflow-wrap:anywhere;line-height:1.45;color:#173f3d;font-variant-numeric:tabular-nums}
+#sGrid h2{margin:4px 0 8px;font-size:clamp(26px,5vw,34px)}
+#sGrid h3,#sGrid p{margin:5px 0 10px}
+#sGrid small{color:#475f60;font-size:14px}
+#sGrid .gcTop{font-size:12px;font-weight:750;color:#006b58;text-transform:uppercase;letter-spacing:.09em}
+#sGrid .gcCard{padding:clamp(14px,3vw,22px);border:1px solid #bdd4ce;border-radius:14px;background:white;margin:15px 0}
+#sGrid .gcHero{background:#103d39;color:white;border:none}
+#sGrid .gcHero h3{color:#fbdf9e;font:normal clamp(24px,4vw,30px)/1.14 Georgia,serif;margin-top:0}
+#sGrid .gcHero p{color:white}
+#sGrid .gcPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+#sGrid .gcHero .gcPair{border-top:1px solid #44716c;padding-top:10px;margin:13px 0 0}
+#sGrid .gcHero small{color:#dfefec}
+#sGrid .gcPair b{display:block;font:normal 32px/1.2 Georgia,serif}
+#sGrid .gcHero b{font-size:40px}
+#sGrid .gcLine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;font-size:15px}
+#sGrid label{display:block;font-weight:650;font-size:15px;margin-top:12px}
+#sGrid select,#sGrid button{min-width:0;min-height:44px;width:100%}
+#sGrid .gcTrack{margin:4px 0 13px;height:9px;border-radius:3px;background:#edf1f0;display:flex;align-items:center}
+#sGrid .gcTrack span{display:block;background:#66818a;border-radius:3px;height:100%}
+#sGrid .gcTrack .gcFocus{background:#087361}
+#sGrid summary{cursor:pointer;line-height:1.4;font-weight:650}
+#sGrid details[open] summary{margin-bottom:10px}
+#sGrid .gcTint{background:#eaf5f1;color:#174842;padding:12px;border-radius:8px;margin:12px 0 0}
+#sGrid .gcDay{border-top:1px solid #c7d9d7;padding-top:12px;margin:14px 0 0}
+#sGrid .gcDay .gcPair{margin:4px 0 12px}
+#sGrid .gcDay b{font-size:25px}
+#sGrid #gcExport{margin-top:10px}
+#sGrid #gcRanks{margin-top:14px}
+#sGrid .gcDelta{color:#8e421a}
+#sGrid .gcPlus{color:#00664d}
+</style>
+<div class="gcTop">Great Britain · 2025 replay</div>
+<h2>Cleaner computing</h2>
+<p>Run the same three-hour job at 2 am or noon? We used earlier grid readings to choose the cleaner time each day. All times are UTC.</p>
+<section class="gcCard gcHero">
+  <h3 id="gcVerdict"></h3>
+  <p id="gcMargin"></p>
+  <div class="gcPair">
+    <div><b id="gcSolo"></b><small>days it got right when all seven missed</small></div>
+    <div><b id="gcWrong"></b><small>days only the new rule got wrong</small></div>
+  </div>
+</section>
+<button id="sRescueFromGrid">What all seven missed · See the 2026 test →</button>
+<section class="gcCard">
+  <h3>How the schedules compared</h3>
+  <small>Average grid intensity in gCO₂/kWh. Lower is cleaner. Each job uses the same energy.</small>
+  <div id="gcRanks"></div>
+  <small id="gcFloor"></small>
+  <label>Compare the new rule with<select id="gcRival"></select></label>
+  <div class="gcTint" aria-live="polite"><strong id="gcPairing"></strong><small id="gcCounts"></small></div>
+</section>
+<section class="gcCard">
+  <h3>Inspect a decision</h3>
+  <label>Show days when<select id="gcFilter"></select></label>
+  <label>Choose a date<select id="gcDate"></select></label>
+  <div class="gcDay" id="gcDay" aria-live="polite">
+    <small>Grid intensity in gCO₂/kWh</small>
+    <div class="gcPair">
+      <div>02:00 – 05:00<b id="gcNight"></b></div>
+      <div>12:00 – 15:00<b id="gcNoon"></b></div>
+    </div>
+    <strong id="gcChoice"></strong>
+    <p id="gcContrast"></p>
+    <small id="gcVotes"></small>
+  </div>
+  <p id="gcEmpty" hidden>No dates match this filter.</p>
+</section>
+<details class="gcCard" open>
+  <summary>Why keep the 28-day rule?</summary>
+  <p id="gcStandard"></p>
+  <div id="gcQuarters"></div>
+  <p id="gcInterval"></p>
+  <small id="gcSimilar"></small>
+</details>
+<details class="gcCard">
+  <summary>How the search worked</summary>
+  <p id="gcSearch"></p>
+  <p>The finalist uses the season and two changes in the previous day's readings. It compares the last two hours of the day with midday and overnight. The most recent input ends two hours before the decision.</p>
+  <p id="gcFallback"></p>
+  <p id="gcOmit"></p>
+  <small>Source · NESO Carbon Intensity API, national generation estimates for Great Britain, CC BY 4.0. Historical values may have changed since publication. This replay estimates the grid mix at each time. No job ran, and it cannot establish emissions avoided or compare against live grid forecasts.</small>
+  <button id="gcExport">Download the 365 decisions</button>
+</details>

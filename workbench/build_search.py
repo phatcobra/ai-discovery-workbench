@@ -7,8 +7,81 @@ ROOT = Path(__file__).resolve().parent
 def read(name):
     return (ROOT/name).read_text(encoding="utf-8")
 
+def verifier_release():
+    # Pin the recorded measurements. Do not show an old result for new code.
+    root=ROOT/"rule-speed-v1"
+    def checked(name,digest):
+        raw=(root/name).read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=digest:
+            raise ValueError("Verifier evidence changed: "+name)
+        return json.loads(raw)
+    contract=checked("contract.json","a88698f5c074060a55ac5c145c137c10c642562d93c1e6cd626cd07b67bb0492")
+    inputs=checked("input.json","6776068dcbb74d07ce8f6c0734b32e2b9d186b0c4b4f6cd57f2c0d5b85519e6f")
+    result=checked("result.json","6c82e8d355dedd7b07dc7c1ec6f3c8233fd421658530a883de4857481e1f67e6")
+    for name,digest in contract["pins"].items():
+        if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:
+            raise ValueError("Retest the verifier before changing "+name)
+    if not result["summary"]["eligible"] or any(len(set(r["hashes"].values()))!=1 for r in result["rounds"]):
+        raise ValueError("Verifier did not pass the release criteria")
+    jobs=[dict(group=c["group"],mode=c["mode"],budget=c["budget"],
+               rows=len(c["task"]["cases"]),queries=len(c["queries"])) for c in inputs["cases"]]
+    return dict(contract=contract,result=result,jobs=jobs)
+
+def grid_release():
+    # Check the frozen chain back to the solver, split files and original plan.
+    study=ROOT/"grid-choice-v1"
+    raw=(study/"result.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest()!="8b21e4ef8b4ffea05a57eebfa95b6b03a32efe64679585eca9d5aacd81389ac4":
+        raise ValueError("Changed grid replay")
+    for name in ("result","selection","contract"):
+        receipt=json.loads((study/(name+".json")).read_bytes())
+        for source,expected in receipt["pins"].items():
+            if hashlib.sha256((ROOT/source).read_bytes()).hexdigest()!=expected:
+                raise ValueError("Changed grid input "+source)
+    return json.loads(raw)
+
+def rescue_release():
+    study=ROOT/"grid-rescue-v1"
+    raw=(study/"result.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest()!="ae7b197c210751ef35e3f6c213a7e22d9bd74d2689932d6f31cf1898678ee9b6":
+        raise ValueError("Changed rescue results")
+    result=json.loads(raw)
+    lock=json.loads((study/"freeze.json").read_bytes())
+    for receipt in (result,lock):
+        for source,expected in receipt["pins"].items():
+            if hashlib.sha256((ROOT/source).read_bytes()).hexdigest()!=expected:
+                raise ValueError("Changed rescue evidence "+source)
+    search=json.loads((study/"search.json").read_bytes())
+    mix=json.loads((study/"mix-fresh.json").read_bytes())
+    # Separate post-test explanation. Realized fuel changes cannot reach the solver.
+    by_date={d["date"]:d["v"] for d in mix["days"]}
+    observed={}
+    for r in result["rows"]:
+        if len(set(r["base"]))!=1:
+            continue
+        v=by_date[r["date"]]
+        if None not in v[4:10]+v[24:30]:
+            observed[r["date"]]=[round((sum(a[i] for a in v[24:30])-sum(a[i] for a in v[4:10]))/6,4)
+                                 for i in range(3)]
+    if [p["id"] for p in lock["frozen"]]!=[s["id"] for s in result["strategies"]]:
+        raise ValueError("Changed order of rescue rules")
+    # Include only the failed development dates for the day explorer.
+    choices={entry["id"]:entry["actions"] for entry in search["entries"]}
+    for r in search["diagnosis"]["missed"]:
+        i=search["dates"].index(r["date"])
+        r["actions"]=[choices[p["id"]][i] for p in lock["frozen"]]
+    return dict(result=result,observed=observed,diagnosis=search["diagnosis"],
+                frozen=lock["frozen"],primary=lock["primary"],development=lock["development"],
+                lock=hashlib.sha256((study/"freeze.json").read_bytes()).hexdigest())
+
 def build(check=False, *, page=None):
     panel=read("search-panel.html")
+    rescue=json.dumps(rescue_release(),separators=(",",":")).replace("<","\\u003c")
+    panel=panel.replace("/*grid-rescue-data*/","window.GridRescue="+rescue+";")
+    grid=json.dumps(grid_release(),separators=(",",":")).replace("<","\\u003c")
+    panel=panel.replace("/*grid-data*/","window.GridReplay="+grid+";")
+    measured=json.dumps(verifier_release(),separators=(",",":")).replace("<","\\u003c")
+    panel=panel.replace("/*verifier-run*/","window.VerifierRun="+measured+";")
     local_queues=(ROOT/"local-queue-table.json").read_bytes()
     if hashlib.sha256(local_queues).hexdigest()!="c1bf309c0e29296fd1c404871d122496c8ac6b45330a649201c3786fb41c9a4a":
         raise ValueError("Changed team dispatch rules")
@@ -436,9 +509,12 @@ def build(check=False, *, page=None):
                          ("/*route-walk*/","route-walk.js"),("/*limits-view*/","limits-view.js"),
                          ("/*limit-claims*/","limit-claims.js"),
                          ("/*flow-residual*/","flow-residual.js"),("/*flow-loop*/","flow-loop.js"),("/*flow-superset*/","flow-superset.js"),
-                         ("/*flow-orders*/","flow-orders.js"),("/*flow-current*/","flow-current.js"),("/*flow-study*/","flow-study.js"),("/*flow-view*/","flow-view.js"),
+                         ("/*flow-orders*/","flow-orders.js"),("/*flow-current*/","flow-current.js"),("/*blind-packet*/","blind-packet.js"),("/*flow-study*/","flow-study.js"),("/*flow-view*/","flow-view.js"),
                          ("<!--branch-panel-->","branch-panel.html"),("/*branch-engine*/","branch-engine.js"),
-                         ("/*rule-set*/","rule-set.js"),("/*rule-case*/","rule-case.js"),("/*rule-view*/","rule-view.js"),
+                         ("/*rule-set*/","rule-fast.js"),("/*rule-case*/","rule-case.js"),("/*rule-view*/","rule-view.js"),
+                         ("<!--speed-panel-->","rule-speed-panel.html"),("/*speed-view*/","rule-speed-view.js"),
+                         ("<!--grid-panel-->","grid-panel.html"),("/*grid-view*/","grid-view.js"),
+                         ("<!--grid-rescue-panel-->","grid-rescue-panel.html"),("/*grid-rescue-view*/","grid-rescue-view.js"),
                          ("<!--action-panel-->","action-panel.html"),("/*action-policy*/","action-policy.js"),("/*action-ui*/","action-ui.js"),
                          ("/*tray-study*/","tray-study.js"),
                          ("/*blind-rank*/","blind-rank.js"),("/*independent-rounds*/","independent-rounds.js"),
@@ -468,6 +544,8 @@ def build(check=False, *, page=None):
         content=read(name)
         if name=="prompt-panel.html":
             content=content.replace("<!--method-text-->",html.escape(read("independent-search.md").strip()))
+            content=content.replace("<!--daily-text-->",html.escape(read("discovery-daily.md").strip()))
+            content=content.replace("<!--redirect-text-->",html.escape(read("discovery-redirect.md").strip()))
             content=content.replace("<!--decision-text-->",html.escape(read("decision-search.md").strip()))
             content=content.replace("<!--checked-text-->",html.escape(read("search-with-checks.md").strip()))
         if name=="published-panel.html":
@@ -524,6 +602,15 @@ def build(check=False, *, page=None):
             (output.parent/name).write_text(content,encoding="utf-8")
 
     emit(output.name, shell)
+    speed=shell.replace("<title>Find different solutions</title>","<title>Verifier speed</title>")
+    speed=speed.replace("<body class='onGuide'>","<body class='onGuide' data-start-speed>",1)
+    emit("Verifier-speed.html", speed)
+    grid_page=shell.replace("<title>Find different solutions</title>","<title>Cleaner computing</title>")
+    grid_page=grid_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-grid>",1)
+    emit("Grid-choices.html", grid_page)
+    rescue_page=shell.replace("<title>Find different solutions</title>","<title>What all seven missed</title>")
+    rescue_page=rescue_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-rescuegrid>",1)
+    emit("Grid-rescue.html", rescue_page)
     dispatch_page=shell.replace("<title>Find different solutions</title>","<title>How many checks?</title>")
     dispatch_page=dispatch_page.replace("<body class='onGuide'>","<body class='onGuide' data-start-dispatch>",1)
     emit("Two-counter-search.html", dispatch_page)

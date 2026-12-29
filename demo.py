@@ -12,6 +12,9 @@ PAGES = {
     "search": "Independent-idea-search.html",
     "blind": "Ask-without-leading.html",
     "explore": "Find-different-solutions.html",
+    "speed": "Verifier-speed.html",
+    "grid": "Grid-choices.html",
+    "warnings": "Grid-rescue.html",
 }
 
 

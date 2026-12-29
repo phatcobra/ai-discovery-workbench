@@ -2,7 +2,7 @@
 ;(()=>{
  "use strict";
  const node=typeof module==="object"&&module.exports;
- const R=node?require("./rule-set"):window.RuleSet;
+ const R=node?require("./rule-fast"):window.RuleSet;
  const limits=[[14,50],[0,32],[2,14]],levels=[0,4,7];
  const orders=Array.from({length:243},(_,n)=>Array.from({length:5},(_,j)=>levels[Math.floor(n/3**(4-j))%3]));
  const changes=x=>x.slice(1).filter((v,i)=>v!==x[i]).length;

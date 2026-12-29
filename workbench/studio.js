@@ -436,6 +436,9 @@ async function start(){
   if(location.hash==="#grow")$("psGrow").click();
   if(location.hash==="#pool"){nav("start");$("learnSolve").click();$("psPool").click()}
   if(location.hash==="#rulecheck"){nav("start");$("learnSolve").click();$("psDisagree").click()}
+  if(location.hash==="#speed"){nav("start");$("learnSpeed").click()}
+  if(location.hash==="#grid"){nav("start");$("learnGrid").click()}
+  if(location.hash==="#rescuegrid"){nav("start");$("learnRescue").click()}
   if(location.hash==="#tradeoffs"){nav("start");$("learnSolve").click();$("psWeights").click()}
   if(location.hash==="#followup"){nav("start");$("learnSolve").click();$("psGrow").click();window.openFollowup()}
   if(["#flow","#limits","#differences","#indicator"].includes(location.hash)){nav("start");$("learnSolve").click();$("psFlow").click()}
