@@ -16,6 +16,21 @@ D={'id': 'Z1','family': 'demo','evidence': 'X is true.','claim': 'X','key': 'T',
        'pro': 'I say yes.','con': 'I say no.','why': 'example'}
 
 class Guards(unittest.TestCase):
+    def test_launcher_edits_invalidate_protocol_and_cached_context(self):
+        settings = {"provider": "mock", "repeat": 1}
+        hashes = bench.variants()
+        original = bench.filehash
+        current = bench.context(settings, hashes)
+        for name in ("node_runner.py", "local_tools.py", "fixture_stream.py"):
+            target = bench.ROOT / name
+
+            def changed_file(path, file=target):
+                return bench.sha(b"simulated edit") if path == file else original(path)
+
+            with self.subTest(module=name), patch.object(bench, "filehash", side_effect=changed_file):
+                self.assertNotEqual(bench.context(settings, hashes), current)
+        self.assertEqual(bench.context(settings, hashes), current)
+
     def test_changed_cases_and_errors(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)

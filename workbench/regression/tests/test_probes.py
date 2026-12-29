@@ -1,6 +1,5 @@
 """Synthetic checks for stance symmetry, complete quantities and alias collisions."""
 import os
-import random
 import re
 import sys
 import unittest
@@ -8,6 +7,9 @@ from copy import deepcopy
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from fixture_stream import FixtureStream
 
 ROOT = Path(os.environ["NBF_TEST_ROOT"]).resolve(strict=True)
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -31,7 +33,7 @@ class AdversarialReview(unittest.TestCase):
         """Compare tiny threshold changes against exact integer totals at a fixed 12-place scale."""
         text = (ROOT / "references/cli.md").read_text("utf8")
         policy, records = [decode(s.encode()) for s in re.findall(r"\x60{3}json\n(.*?)\x60{3}", text, re.DOTALL)]
-        rng = random.Random(91235)
+        rng = FixtureStream("decimal_thresholds")
         base = records["rows"][0]
         policy.update(minimum_n=1, minimum_groups=1)
         rule = policy["rules"]["return"]

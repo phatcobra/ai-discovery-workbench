@@ -1,5 +1,6 @@
 """Process isolation and original fixture stream checks without external calls."""
 import asyncio
+import io
 import os
 import random
 import sys
@@ -44,6 +45,16 @@ class LocalTools(unittest.TestCase):
                     tools.run_tool([sys.executable], cwd=ROOT, timeout=timeout, limit=limit)
             launch.assert_not_called()
 
+    def test_log_preserves_both_streams_but_keeps_no_copy(self):
+        code = "import sys;print('first',flush=True);print('second',file=sys.stderr);sys.exit(7)"
+        command = [sys.executable, "-I", "-B", "-c", code]
+        log = io.BytesIO()
+        result = tools.run_tool(command, cwd=ROOT, timeout=8, log=log, check=False)
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (7, b"", b""))
+        self.assertEqual(log.getvalue().splitlines(), [b"first", b"second"])
+        with self.assertRaisesRegex(ValueError, "output limit"):
+            tools.run_tool(command, cwd=ROOT, timeout=8, log=io.BytesIO(), limit=8)
+
     def test_synchronous_adapter_under_an_active_event_loop(self):
         async def host():
             return tools.run_tool([sys.executable, "-I", "-B", "-c",
@@ -56,7 +67,7 @@ class LocalTools(unittest.TestCase):
 class FixtureTests(unittest.TestCase):
     def test_preserves_each_first_draw_and_global_state(self):
         before = random.getstate()
-        self.assertEqual(len(fixtures.STREAMS), 8)
+        self.assertEqual(len(fixtures.STREAMS), 11)
         for cohort, (_, first) in fixtures.STREAMS.items():
             with self.subTest(cohort=cohort):
                 self.assertEqual(fixtures.FixtureStream(cohort).getrandbits(64), first)

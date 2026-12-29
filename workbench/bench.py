@@ -1,5 +1,12 @@
 """Local command line. All live work requires an explicit --live option."""
-import argparse, hashlib, json, os, re, secrets, shutil, subprocess, sys
+import argparse
+import hashlib
+import json
+import os
+import re
+import secrets
+import shutil
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -7,6 +14,7 @@ import cases as personal
 import dialogue
 import lockbox
 import matrix
+from local_tools import local_environment, run_tool
 from node_runner import node_executable
 from scorers.behavior import ARMS, LABELS, unique
 
@@ -53,7 +61,7 @@ def variants():
          'skill_current changed. Restore the verified current snapshot and edit only skill_candidate.')
     return digests
 def protocol(settings):
-    code={p:filehash(ROOT/p) for p in ('bench.py','matrix.py','lockbox.py','settings.json','promptfooconfig.yaml','rules.yaml','package-lock.json')}
+    code={p:filehash(ROOT/p) for p in ('bench.py','matrix.py','lockbox.py','node_runner.py','local_tools.py','fixture_stream.py','settings.json','promptfooconfig.yaml','rules.yaml','package-lock.json')}
     code["exposed"]=filehash(ROOT/'configs/exposed.json')
     code["intent_exposed"]=filehash(ROOT/'configs/intent_exposed.json')
     for path in ('dialogue.py','cases.py','dialogues.yaml','configs/dialogue_examples.json','configs/dialogues_exposed.json'):
@@ -203,7 +211,11 @@ def run_job(opts,cases,kind,hashes,ctx,hold=False,dev_files=None,*,recordings=No
     if hold:cmd.append('--no-write')
     print('Running',ident,kind,opts['provider'],opts['model'],'cases',len(cases),'repeat',opts['repeat'],flush=True)
     with open(folder/'runner.log','wb') as out:
-        p=subprocess.run(cmd,cwd=ROOT,stdout=out,stderr=subprocess.STDOUT,env=env)
+        # Respect the configured per-evaluation timeout even for serial runs.
+        evaluations = max(1, len(cases) * len(versions) * opts["repeat"])
+        seconds = int(env["PROMPTFOO_EVAL_TIMEOUT_MS"]) / 1000
+        p = run_tool(cmd, cwd=ROOT, log=out, env=env, check=False,
+                     timeout=60 + evaluations * seconds)
     must(p.returncode in (0,100) and result.is_file(),f'Promptfoo failed (exit {p.returncode}). Inspect local runner.log for {ident}.')
     must(variants()==hashes and context(opts,hashes)==ctx,'Snapshot changed during the run. No comparable report.')
     for a in DIRS:must(sha(dump(tree(folder/'skills'/a/SKILL)))==hashes[a],'Snapshot modified during evaluation')
@@ -239,7 +251,9 @@ def main():
         from viewer import serve
         setup();return serve(pf_env(),CLI)
     if args.cmd=='test':
-        return subprocess.call([sys.executable,'-B','-m','unittest','discover','-s','tests','-v'],cwd=ROOT)
+        env = {**local_environment(), "PATH": str(Path(node_executable()).parent), "PYTHONUTF8": "1"}
+        tests = [sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v"]
+        return run_tool(tests, cwd=ROOT, log=sys.stderr.buffer, env=env, timeout=1800, check=False).returncode
     must(args.cmd in ('dev','dialogues') or not (args.changed or args.ids or args.all),'Selection is only supported for development.')
     must(args.cmd=='dev' or not args.intent,'--intent applies to dev claims only.')
     must(args.cmd=='release' or not (args.token or args.holdout),'Release switches apply only to release.')
@@ -300,5 +314,5 @@ def main():
     return 0 if kind=='dialogue' else int(report['passed']!=report['total'])
 if __name__=='__main__':
     try:sys.exit(main())
-    except (ValueError,OSError,RuntimeError,subprocess.SubprocessError) as e:
+    except (ValueError,OSError,RuntimeError) as e:
         print('Stopped:',e,file=sys.stderr);sys.exit(2)
