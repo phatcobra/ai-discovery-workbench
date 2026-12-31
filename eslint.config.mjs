@@ -5,6 +5,10 @@ export default [
     languageOptions: { ecmaVersion: "latest", sourceType: "commonjs" },
     rules: {
       "no-debugger": "error",
+      "no-eval": "error",
+      "no-implied-eval": "error",
+      "no-new-func": "error",
+      "no-script-url": "error",
       "no-dupe-args": "error",
       "no-dupe-keys": "error",
       "no-duplicate-case": "error",
