@@ -38,11 +38,12 @@ jobs:
         run: npm test
       - name: Build reports and run Python discovery and the full Node suite
         run: npm run test:full
-      - name: Stage the verified standalone demo only
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+      - name: Stage the reviewed demo and compare with the full build
         run: |
+          test "$(git ls-tree HEAD -- demo.html | cut -d ' ' -f1)" = 100644
           mkdir .site
-          cp demo.html .site/index.html
+          git show HEAD:demo.html > .site/index.html
+          cmp .site/index.html outputs/When-rules-disagree.html
       # actions/upload-pages-artifact v5.0.1
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
